@@ -6,7 +6,7 @@
  "state": "NH",
  "high_point_ft": 4314,
  "draft": true,
- "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0.",
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.",
  "route": {
   "id": "osceola",
   "name": "Mount Osceola and East Osceola",
@@ -15,45 +15,13 @@
   "segments": [
    {
     "id": "s1",
-    "name": "Trailhead to Mount Osceola",
+    "name": "Woods near Mount Osceola East Peak",
     "surface": "trail",
     "above_treeline": false,
+    "sun": "shade",
     "review": true,
-    "length_mi": 2.74,
-    "gain_ft": 2202,
-    "elev_low_ft": 2320,
-    "elev_high_ft": 4314
-   },
-   {
-    "id": "s2",
-    "name": "Mount Osceola to East Osceola",
-    "surface": "trail",
-    "above_treeline": false,
-    "review": true,
-    "length_mi": 1.0,
-    "gain_ft": 239,
-    "elev_low_ft": 3786,
-    "elev_high_ft": 4314
-   },
-   {
-    "id": "s3",
-    "name": "East Osceola to Mount Osceola",
-    "surface": "trail",
-    "above_treeline": false,
-    "review": true,
-    "length_mi": 0.95,
-    "gain_ft": 567,
-    "elev_low_ft": 3786,
-    "elev_high_ft": 4314
-   },
-   {
-    "id": "s4",
-    "name": "Mount Osceola to Trailhead",
-    "surface": "trail",
-    "above_treeline": false,
-    "review": true,
-    "length_mi": 2.74,
-    "gain_ft": 160,
+    "length_mi": 7.43,
+    "gain_ft": 3168,
     "elev_low_ft": 2320,
     "elev_high_ft": 4314
    }

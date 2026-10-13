@@ -6,7 +6,7 @@
  "state": "NH",
  "high_point_ft": 4373,
  "draft": true,
- "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0.",
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.",
  "route": {
   "id": "hancock",
   "name": "North and South Hancock",
@@ -15,36 +15,15 @@
   "segments": [
    {
     "id": "s1",
-    "name": "Trailhead to North Hancock",
+    "name": "Woods near Mount Hancock",
     "surface": "trail",
     "above_treeline": false,
+    "sun": "shade",
     "review": true,
-    "length_mi": 4.05,
-    "gain_ft": 2287,
+    "length_mi": 8.86,
+    "gain_ft": 3122,
     "elev_low_ft": 2119,
     "elev_high_ft": 4373
-   },
-   {
-    "id": "s2",
-    "name": "North Hancock to South Hancock",
-    "surface": "trail",
-    "above_treeline": false,
-    "review": true,
-    "length_mi": 1.0,
-    "gain_ft": 791,
-    "elev_low_ft": 3294,
-    "elev_high_ft": 4373
-   },
-   {
-    "id": "s3",
-    "name": "South Hancock to Trailhead",
-    "surface": "trail",
-    "above_treeline": false,
-    "review": true,
-    "length_mi": 3.81,
-    "gain_ft": 60,
-    "elev_low_ft": 2119,
-    "elev_high_ft": 4098
    }
   ],
   "waypoints": [
