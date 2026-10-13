@@ -1,0 +1,88 @@
+"""HTTP tests for the API. Skipped automatically if FastAPI isn't installed."""
+import json
+import unittest
+from pathlib import Path
+
+try:
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+except ImportError:
+    TestClient = None
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def load(name):
+    return json.loads((FIXTURES / name).read_text())
+
+
+@unittest.skipIf(TestClient is None, "FastAPI is not installed; run: pip install -r requirements.txt")
+class ApiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = TestClient(app)
+
+    def post_trip(self, data):
+        return self.client.post("/v1/trips/assess", json=data)
+
+    def test_site_is_served(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("The climb", page.text)
+        data = self.client.get("/data/sample-peak.json")
+        self.assertEqual(data.status_code, 200)
+        self.assertEqual(data.json()["peak"]["name"], "Sample Peak")
+
+    def test_health(self):
+        response = self.client.get("/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["status"], "ok")
+
+    def test_trip_assessment(self):
+        response = self.post_trip(load("trip_request.json"))
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["level"], "FAVORABLE")
+
+    def test_swim_assessment(self):
+        response = self.client.post("/v1/swims/assess", json=load("swim_request.json"))
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["level"], "FAVORABLE")
+
+    def test_defaults_are_applied(self):
+        data = load("trip_request.json")
+        for key in ("alerts", "reports"):
+            del data[key]
+        for key in ("activity", "tread", "traction", "pace_factor"):
+            del data["trip"][key]
+        response = self.post_trip(data)
+        self.assertEqual(response.status_code, 200, response.text)
+
+    def test_datetime_without_offset_is_rejected(self):
+        data = load("trip_request.json")
+        data["trip"]["start"] = "2026-07-18T08:00:00"
+        self.assertEqual(self.post_trip(data).status_code, 422)
+
+    def test_unknown_surface_is_rejected(self):
+        data = load("trip_request.json")
+        data["route"]["segments"][0]["surface"] = "lava"
+        self.assertEqual(self.post_trip(data).status_code, 422)
+
+    def test_inverted_elevations_are_rejected(self):
+        data = load("trip_request.json")
+        data["route"]["segments"][0]["elev_high_ft"] = 900
+        self.assertEqual(self.post_trip(data).status_code, 422)
+
+    def test_probability_out_of_range_is_rejected(self):
+        data = load("trip_request.json")
+        data["forecast"]["hours"][0]["precip_prob"] = 1.5
+        self.assertEqual(self.post_trip(data).status_code, 422)
+
+    def test_route_needs_segments(self):
+        data = load("trip_request.json")
+        data["route"]["segments"] = []
+        self.assertEqual(self.post_trip(data).status_code, 422)
+
+
+if __name__ == "__main__":
+    unittest.main()

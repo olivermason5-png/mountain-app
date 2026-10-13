@@ -1,0 +1,346 @@
+"""Importer tests on a small simulated trail network, so they run without internet access.
+
+Network: a trailhead (1) with a short stem to a fork (2), and a loop over Peak A (near 4)
+and Peak B (near 6). A spur leaves Peak B toward Test Pond, and a road at the trailhead
+must be ignored because it isn't a trail.
+"""
+import io
+import json
+import tempfile
+import unittest
+import urllib.error
+from pathlib import Path
+from unittest import mock
+
+from app import service
+from importer.build import build_hike
+from importer.route import (
+    MAX_SNAP_M, RouteError, build_graph, climb_ft, cumulative_miles, haversine_m, resample,
+    resolve_waypoint, route_points,
+)
+from importer import __main__ as cli
+from importer.sources import (
+    OPEN_METEO_BATCH, ElevationCache, fetch_elevation_ft, fetch_open_meteo_ft, fetch_osm,
+    overpass_query, parse_epqs, parse_open_meteo,
+)
+from tests.test_service import as_model_dump
+
+NODES = {
+    1: (44.0000, -71.5000), 2: (44.0010, -71.5000), 3: (44.0030, -71.4990),
+    4: (44.0050, -71.4980), 5: (44.0060, -71.4995), 6: (44.0065, -71.5010),
+    7: (44.0035, -71.5015), 8: (43.9990, -71.5010), 10: (44.0080, -71.5020),
+    11: (44.0095, -71.5030),
+}
+POND = [(44.0098, -71.5040), (44.0102, -71.5045), (44.0105, -71.5038), (44.0098, -71.5040)]
+
+
+def way(way_id, name, node_ids, highway="path"):
+    return {"type": "way", "id": way_id, "nodes": node_ids,
+            "geometry": [{"lat": NODES[n][0], "lon": NODES[n][1]} for n in node_ids],
+            "tags": {"highway": highway, "name": name}}
+
+
+OSM = {"elements": [
+    way(100, "Loop Trail", [1, 2, 3, 4]),
+    way(101, "Loop Trail", [4, 5, 6]),
+    way(102, "Loop Trail", [6, 7, 2]),
+    way(103, "Some Road", [1, 8], highway="residential"),
+    way(104, "Spur Trail", [6, 10, 11]),
+    {"type": "node", "id": 900, "lat": 44.0051, "lon": -71.4981, "tags": {"natural": "peak", "name": "Peak A"}},
+    {"type": "node", "id": 901, "lat": 44.0066, "lon": -71.5011, "tags": {"natural": "peak", "name": "Peak B"}},
+    {"type": "way", "id": 950, "nodes": [], "tags": {"natural": "water", "name": "Test Pond"},
+     "geometry": [{"lat": lat, "lon": lon} for lat, lon in POND]},
+]}
+
+LOOP_HIKE = {
+    "id": "test-loop", "name": "Test Loop", "kind": "summit", "region": "Test Range", "state": "NH",
+    "bbox": [43.99, -71.51, 44.02, -71.49],
+    "trails": ["Loop Trail"],
+    "waypoints": [
+        {"label": "Trailhead", "trail_end": "Loop Trail", "near": [44.0001, -71.5001]},
+        {"label": "Peak A", "peak": ["Peak A"], "near": [44.0050, -71.4980]},
+        {"label": "Peak B", "peak": ["Peak B"], "near": [44.0065, -71.5010]},
+        {"label": "Trailhead", "trail_end": "Loop Trail", "near": [44.0001, -71.5001]},
+    ],
+}
+
+
+def elevation(point):
+    """Simulated terrain: rises 200 ft for every 0.001 degree north of the trailhead."""
+    return 1000 + (point[0] - 44.0) * 200_000
+
+
+def elevations(points, progress=None):
+    """Simulated terrain for a list of points, in the shape build_hike expects."""
+    return [elevation(p) for p in points]
+
+
+CREDIT = "Simulated elevation."
+
+
+class RouteTests(unittest.TestCase):
+    def test_graph_uses_only_listed_trails(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail"])
+        self.assertNotIn(8, graph.coords)    # the road
+        self.assertNotIn(10, graph.coords)   # the spur
+        self.assertEqual(len(graph.adjacency[1]), 1)
+
+    def test_missing_trail_name_is_reported(self):
+        with self.assertRaisesRegex(RouteError, "No trail found named Nonexistent Trail"):
+            build_graph(OSM["elements"], ["Loop Trail", "Nonexistent Trail"])
+
+    def test_loop_goes_out_one_side_and_back_the_other(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail"])
+        nodes = [resolve_waypoint(graph, OSM["elements"], w)[0] for w in LOOP_HIKE["waypoints"]]
+        self.assertEqual(nodes, [1, 4, 6, 1])
+        points, indexes = route_points(graph, nodes)
+        self.assertEqual(points, [NODES[n] for n in [1, 2, 3, 4, 5, 6, 7, 2, 1]])
+        self.assertEqual(indexes, [0, 3, 5, 8])
+
+    def test_trail_end_picks_the_end_nearest_the_point(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
+        spec = {"label": "Far end", "trail_end": "Spur Trail", "near": [44.0094, -71.5029]}
+        self.assertEqual(resolve_waypoint(graph, OSM["elements"], spec), (11, None))
+
+    def test_water_snaps_to_the_closest_trail_point(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
+        spec = {"label": "Test Pond", "water": ["Test Pond"], "near": [44.0100, -71.5040]}
+        self.assertEqual(resolve_waypoint(graph, OSM["elements"], spec), (11, None))
+
+    def test_unmapped_summit_falls_back_to_coordinates_with_a_note(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail"])
+        spec = {"label": "Peak C", "peak": ["Peak C"], "near": [44.0059, -71.4996]}
+        node, note = resolve_waypoint(graph, OSM["elements"], spec)
+        self.assertEqual(node, 5)
+        self.assertIn("approximate coordinates", note)
+
+    def test_far_from_trail_is_rejected(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail"])
+        far = {"label": "Elsewhere", "peak": ["Peak Z"], "near": [44.05, -71.5]}
+        self.assertGreater(haversine_m((44.05, -71.5), NODES[6]), MAX_SNAP_M)
+        with self.assertRaisesRegex(RouteError, "Elsewhere"):
+            resolve_waypoint(graph, OSM["elements"], far)
+
+    def test_disconnected_waypoints_are_reported(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
+        graph.adjacency[6] = [(n, m) for n, m in graph.adjacency[6] if n != 10]
+        graph.adjacency[10] = [(n, m) for n, m in graph.adjacency[10] if n != 6]
+        with self.assertRaisesRegex(RouteError, "aren't connected"):
+            route_points(graph, [1, 11])
+
+    def test_resample_spacing_and_ends(self):
+        points = [NODES[n] for n in [1, 2, 3, 4, 5, 6]]
+        samples = resample(points, 0.05)
+        total = cumulative_miles(points)[-1]
+        miles = [mi for mi, _ in samples]
+        self.assertEqual(miles[0], 0)
+        self.assertAlmostEqual(miles[-1], total)
+        self.assertEqual(samples[0][1], points[0])
+        self.assertAlmostEqual(samples[-1][1][0], points[-1][0])
+        self.assertTrue(all(0 < b - a <= 0.05 * 1.25 for a, b in zip(miles, miles[1:])))
+
+
+class ClimbTests(unittest.TestCase):
+    def test_steady_climb_counts_in_full(self):
+        self.assertEqual(climb_ft([1000, 1010, 1020, 1030, 1040, 1050]), 50)
+
+    def test_small_wiggles_are_ignored(self):
+        self.assertEqual(climb_ft([1000, 1008, 1001, 1009, 1002, 1007, 1000]), 0)
+
+    def test_real_dip_and_climb_both_count(self):
+        # up 300, down into a col 100 ft, up 200 to the higher summit
+        self.assertEqual(climb_ft([1000, 1150, 1300, 1250, 1200, 1300, 1400]), 500)
+
+    def test_wiggles_on_a_climb_do_not_add_extra(self):
+        self.assertEqual(climb_ft([1000, 1030, 1025, 1060, 1055, 1090, 1085, 1120]), 120)
+
+
+class BuildTests(unittest.TestCase):
+    def setUp(self):
+        self.data, self.notes = build_hike(LOOP_HIKE, OSM, elevations, CREDIT)
+
+    def test_draft_sections_follow_the_waypoints(self):
+        segments = self.data["route"]["segments"]
+        self.assertEqual([s["name"] for s in segments],
+                         ["Trailhead to Peak A", "Peak A to Peak B", "Peak B to Trailhead"])
+        self.assertTrue(self.data["draft"])
+        self.assertTrue(all(s["review"] for s in segments))
+        self.assertTrue(any("drafts" in n for n in self.notes))
+
+    def test_sections_match_the_profile(self):
+        route = self.data["route"]
+        profile = route["profile"]
+        self.assertAlmostEqual(sum(s["length_mi"] for s in route["segments"]), profile[-1][0], places=2)
+        start = 0.0
+        for s in route["segments"]:
+            end = start + s["length_mi"]
+            fts = [ft for mi, ft in profile if start - 1e-6 <= mi <= end + 1e-6]
+            self.assertEqual(s["elev_low_ft"], min(fts))
+            self.assertEqual(s["elev_high_ft"], max(fts))
+            self.assertEqual(s["gain_ft"], round(climb_ft(fts)))
+            start = end
+        self.assertEqual(self.data["high_point_ft"], max(ft for _, ft in profile))
+        self.assertEqual(len(route["path"]), len(profile))
+
+    def test_defined_sections_replace_the_drafts(self):
+        hike = {**LOOP_HIKE, "sections": [
+            {"name": "Approach", "until_mi": 0.15, "surface": "trail", "above_treeline": False},
+            {"name": "Ledges", "until_mi": 0.35, "surface": "slab", "above_treeline": True},
+            {"name": "Descent", "surface": "trail", "above_treeline": False},
+        ]}
+        data, notes = build_hike(hike, OSM, elevations, CREDIT)
+        segments = data["route"]["segments"]
+        self.assertEqual([s["surface"] for s in segments], ["trail", "slab", "trail"])
+        self.assertFalse(data["draft"])
+        self.assertFalse(any("drafts" in n for n in notes))
+
+    def test_sections_out_of_order_are_rejected(self):
+        hike = {**LOOP_HIKE, "sections": [
+            {"name": "A", "until_mi": 0.3, "surface": "trail", "above_treeline": False},
+            {"name": "B", "until_mi": 0.1, "surface": "trail", "above_treeline": False},
+            {"name": "C", "surface": "trail", "above_treeline": False},
+        ]}
+        with self.assertRaisesRegex(RouteError, "Section ends"):
+            build_hike(hike, OSM, elevations, CREDIT)
+
+    def test_built_route_is_valid_engine_input(self):
+        peak_file = Path(__file__).parents[2] / "frontend" / "data" / "sample-peak.json"
+        sample = as_model_dump(json.loads(peak_file.read_text()))
+        result = service.assess_trip({
+            "now": sample["now"], "route": self.data["route"], "forecast": sample["forecast"],
+            "history": sample["history"], "reports": [], "alerts": [],
+            "trip": {"start": sample["now"].replace(hour=8), "sunset": sample["sunset"],
+                     "activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.0},
+        })
+        self.assertEqual(len(result["segments"]), 3)
+        self.assertNotEqual(result["level"], "UNKNOWN")
+
+
+class SourceTests(unittest.TestCase):
+    def test_epqs_value_is_parsed(self):
+        self.assertEqual(parse_epqs({"value": "1234.5"}), 1234.5)
+
+    def test_epqs_no_data_is_rejected(self):
+        with self.assertRaises(ValueError):
+            parse_epqs({"value": -1000000})
+
+    def test_overpass_query_covers_the_box(self):
+        query = overpass_query([43.9, -71.6, 44.0, -71.5])
+        self.assertIn("(43.9,-71.6,44.0,-71.5)", query)
+        self.assertIn('"natural"="peak"', query)
+        self.assertTrue(query.endswith("out geom;"))
+
+    def test_busy_map_server_is_retried_then_mirror_used(self):
+        busy = urllib.error.HTTPError("url", 504, "Gateway Timeout", None, None)
+        answer = io.BytesIO(json.dumps(OSM).encode())
+        with mock.patch("importer.sources.urllib.request.urlopen", side_effect=[busy, busy, answer]) as urlopen, \
+                mock.patch("importer.sources.time.sleep"):
+            self.assertEqual(fetch_osm([43.9, -71.6, 44.0, -71.5]), OSM)
+        urls = [call.args[0].full_url for call in urlopen.call_args_list]
+        self.assertEqual(urls[0], urls[1])
+        self.assertNotEqual(urls[1], urls[2])
+
+    def test_all_map_servers_busy_gives_a_clear_error(self):
+        busy = urllib.error.HTTPError("url", 504, "Gateway Timeout", None, None)
+        with mock.patch("importer.sources.urllib.request.urlopen", side_effect=busy), \
+                mock.patch("importer.sources.time.sleep"):
+            with self.assertRaisesRegex(RuntimeError, "busy or unreachable"):
+                fetch_osm([43.9, -71.6, 44.0, -71.5])
+
+    def test_dropped_usgs_connection_is_retried(self):
+        reset = ConnectionResetError(10054, "An existing connection was forcibly closed by the remote host")
+        answer = io.BytesIO(json.dumps({"value": "2605.3"}).encode())
+        with mock.patch("importer.sources.urllib.request.urlopen", side_effect=[reset, answer]), \
+                mock.patch("importer.sources.time.sleep"), mock.patch("builtins.print"):
+            self.assertEqual(fetch_elevation_ft((43.9193, -71.5759)), 2605.3)
+
+    def test_usgs_down_gives_a_clear_error(self):
+        reset = ConnectionResetError(10054, "forcibly closed")
+        with mock.patch("importer.sources.urllib.request.urlopen", side_effect=reset) as urlopen, \
+                mock.patch("importer.sources.time.sleep"), mock.patch("builtins.print"):
+            with self.assertRaisesRegex(RuntimeError, "Couldn't get the elevation"):
+                fetch_elevation_ft((43.9193, -71.5759))
+        self.assertEqual(urlopen.call_count, 6)   # the first try plus one per wait
+
+    def test_open_meteo_meters_become_feet(self):
+        self.assertEqual([round(ft) for ft in parse_open_meteo({"elevation": [794.0, 833.3]}, 2)], [2605, 2734])
+
+    def test_open_meteo_wrong_count_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "1 elevations for 2 points"):
+            parse_open_meteo({"elevation": [794.0]}, 2)
+
+    def test_open_meteo_sends_all_points_in_one_request(self):
+        points = [(43.9193, -71.5759), (43.9255, -71.5835)]
+        answer = io.BytesIO(json.dumps({"elevation": [794.0, 833.3]}).encode())
+        with mock.patch("importer.sources.urllib.request.urlopen", return_value=answer) as urlopen:
+            self.assertEqual(len(fetch_open_meteo_ft(points)), 2)
+        url = urlopen.call_args.args[0].full_url
+        self.assertIn("latitude=43.919300%2C43.925500", url)
+        self.assertIn("longitude=-71.575900%2C-71.583500", url)
+
+    def test_cache_asks_only_for_missing_points_in_batches(self):
+        batches = []
+
+        def fetch(points):
+            batches.append(len(points))
+            return [2000.0] * len(points)
+
+        points = [(44.0 + i / 10_000, -71.5) for i in range(250)]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "elevations.json"
+            cache = ElevationCache(path, fetch, batch_size=OPEN_METEO_BATCH)
+            reports = []
+            self.assertEqual(cache(points + points[:5], lambda done, total: reports.append((done, total))),
+                             [2000.0] * 255)
+            self.assertEqual(batches, [100, 100, 50])
+            self.assertEqual(reports, [(0, 250), (100, 250), (200, 250), (250, 250)])
+            self.assertEqual(ElevationCache(path, fetch)(points[:3]), [2000.0] * 3)   # read back from disk
+        self.assertEqual(batches, [100, 100, 50])
+
+
+class CommandTests(unittest.TestCase):
+    def test_progress_and_credit_pass_through(self):
+        received = []
+
+        def recording(points, progress=None):
+            received.append(progress)
+            return elevations(points)
+
+        report = lambda done, total: None
+        data, _ = build_hike(LOOP_HIKE, OSM, recording, "Elevation from a test source.", progress=report)
+        self.assertEqual(received, [report])
+        self.assertTrue(data["attribution"].endswith("Elevation from a test source."))
+
+    def test_hike_list_is_written_even_when_nothing_was_built(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(cli, "OUTPUT_DIR", Path(folder) / "not-yet-made"):
+            cli.write_index({"test-loop": LOOP_HIKE})
+            self.assertEqual(json.loads((cli.OUTPUT_DIR / "index.json").read_text()), {"hikes": []})
+
+
+class HikeDefinitionTests(unittest.TestCase):
+    """Checks the five real hike definitions for mistakes before anything is downloaded."""
+
+    def test_definitions_are_consistent(self):
+        path = Path(__file__).parents[1] / "importer" / "hikes.json"
+        hikes = json.loads(path.read_text())["hikes"]
+        self.assertEqual(len({h["id"] for h in hikes}), len(hikes))
+        for hike in hikes:
+            with self.subTest(hike=hike["id"]):
+                south, west, north, east = hike["bbox"]
+                self.assertLess(south, north)
+                self.assertLess(west, east)
+                self.assertIn(hike["kind"], ("summit", "water"))
+                first, last = hike["waypoints"][0], hike["waypoints"][-1]
+                self.assertIn("trail_end", first)
+                self.assertEqual(first, last)
+                for w in hike["waypoints"]:
+                    lat, lon = w["near"]
+                    self.assertTrue(south <= lat <= north and west <= lon <= east, w["label"])
+                    self.assertEqual(sum(k in w for k in ("trail_end", "peak", "water")), 1, w["label"])
+                    if "trail_end" in w:
+                        self.assertIn(w["trail_end"], hike["trails"])
+
+
+if __name__ == "__main__":
+    unittest.main()

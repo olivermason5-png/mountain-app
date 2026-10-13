@@ -1,0 +1,29 @@
+{
+ "hikes": [
+  {
+   "id": "welch-dickey",
+   "name": "Welch-Dickey Loop",
+   "kind": "summit"
+  },
+  {
+   "id": "osceola",
+   "name": "Mount Osceola and East Osceola",
+   "kind": "summit"
+  },
+  {
+   "id": "hancock",
+   "name": "North and South Hancock",
+   "kind": "summit"
+  },
+  {
+   "id": "greeley-ponds",
+   "name": "Greeley Ponds",
+   "kind": "water"
+  },
+  {
+   "id": "lonesome-lake",
+   "name": "Lonesome Lake",
+   "kind": "water"
+  }
+ ]
+}

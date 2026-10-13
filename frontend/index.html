@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peak conditions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="app.js?v=4" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+    <header class="sign" aria-labelledby="peak-name">
+      <h1 id="peak-name" class="sign-name">Loading</h1>
+      <p class="sign-elev" id="peak-elev"></p>
+      <p class="sign-range" id="peak-range"></p>
+    </header>
+    <p class="sample-note" id="sample-note"></p>
+
+    <section class="now" aria-labelledby="now-title">
+      <h2 id="now-title" class="visually-hidden">Right now at the summit</h2>
+      <dl class="now-stats" id="now-stats"></dl>
+      <div class="now-rating" id="now-rating" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="climb-title">
+      <h2 id="climb-title">The climb</h2>
+      <p class="lede">Move along the profile to see each point of the route. Change your plan to re-rate every section for the hours you'll be on it.</p>
+      <div class="climb-card">
+        <div id="result-head" class="result-head" aria-live="polite"></div>
+        <div class="profile-wrap">
+          <div id="profile"></div>
+          <div id="profile-tip" class="profile-tip" hidden></div>
+        </div>
+        <div id="timeline"></div>
+        <form id="plan-form" class="plan-form" aria-label="Your plan" autocomplete="off">
+          <fieldset class="field">
+            <legend>Activity</legend>
+            <label class="choice"><input type="radio" name="activity" value="hike" checked> Hike</label>
+            <label class="choice"><input type="radio" name="activity" value="trail_run"> Trail run</label>
+          </fieldset>
+          <label class="field">Start time
+            <input type="time" name="start" value="08:00" min="06:00" max="18:00" step="900" required>
+          </label>
+          <label class="field">Shoes
+            <select name="tread">
+              <option value="good">Good tread</option>
+              <option value="worn">Worn tread</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </label>
+          <label class="field">Traction
+            <select name="traction">
+              <option value="none">None</option>
+              <option value="microspikes">Microspikes</option>
+              <option value="crampons">Crampons</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Check my hike</button>
+        </form>
+        <div id="result-details" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="today-title">
+      <h2 id="today-title">Today on the mountain</h2>
+      <div class="table-wrap">
+        <table class="bands" id="bands">
+          <caption class="visually-hidden">Temperature and wind by elevation</caption>
+          <thead><tr><th scope="col">Elevation</th><th scope="col">Temperature</th><th scope="col">Wind</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="reports-title">
+      <h2 id="reports-title">Recent trail reports</h2>
+      <ul class="reports" id="reports"></ul>
+    </section>
+
+    <section aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Three-day forecast</h2>
+      <div class="table-wrap">
+        <table class="forecast" id="forecast">
+          <caption class="visually-hidden">Summit forecast by day and time of day</caption>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="route-title">
+      <h2 id="route-title">Route</h2>
+      <div id="route"></div>
+    </section>
+
+    <section aria-labelledby="swim-title">
+      <h2 id="swim-title">Cool off after</h2>
+      <div id="swim" aria-live="polite">
+        <p class="muted">Check your hike to see swim spots rated for when you'd arrive.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="agents-title">
+      <h2 id="agents-title">For apps and AI agents</h2>
+      <p>The ratings on this page come from a public API, with the same rules and caveats. <a href="/docs">Read the API docs</a> or send trips to <code>POST /v1/trips/assess</code>.</p>
+    </section>
+
+    <p class="credit" id="credit"></p>
+  </main>
+</body>
+</html>

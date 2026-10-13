@@ -1,0 +1,775 @@
+{
+  "notice": "Sample data for a made-up peak. Live weather and real routes arrive in later build steps.",
+  "now": "2026-07-18T06:00:00-04:00",
+  "date_label": "Saturday, July 18",
+  "sunset": "2026-07-18T20:20:00-04:00",
+  "peak": {
+    "name": "Sample Peak",
+    "elevation_ft": 2700,
+    "range": "White Mountains",
+    "state": "NH"
+  },
+  "current": {
+    "temp_f": 64,
+    "feels_f": 64,
+    "wind_mph": 8,
+    "wind_dir": "NW",
+    "sky": "Clear"
+  },
+  "elevation_bands": [
+    {
+      "label": "Summit",
+      "elev_ft": 2700,
+      "temp_f": 64,
+      "wind_mph": 8
+    },
+    {
+      "label": "Mid-mountain",
+      "elev_ft": 1900,
+      "temp_f": 67,
+      "wind_mph": 6
+    },
+    {
+      "label": "Trailhead",
+      "elev_ft": 1100,
+      "temp_f": 70,
+      "wind_mph": 4
+    }
+  ],
+  "three_day": [
+    {
+      "day": "Today",
+      "periods": [
+        {
+          "name": "Morning",
+          "sky": "Clear",
+          "temp_f": 66,
+          "wind_mph": 8,
+          "precip_pct": 5
+        },
+        {
+          "name": "Afternoon",
+          "sky": "Clear",
+          "temp_f": 72,
+          "wind_mph": 10,
+          "precip_pct": 5
+        },
+        {
+          "name": "Night",
+          "sky": "Clear",
+          "temp_f": 58,
+          "wind_mph": 6,
+          "precip_pct": 5
+        }
+      ]
+    },
+    {
+      "day": "Sunday",
+      "periods": [
+        {
+          "name": "Morning",
+          "sky": "Cloudy",
+          "temp_f": 63,
+          "wind_mph": 12,
+          "precip_pct": 30
+        },
+        {
+          "name": "Afternoon",
+          "sky": "Showers",
+          "temp_f": 65,
+          "wind_mph": 15,
+          "precip_pct": 60
+        },
+        {
+          "name": "Night",
+          "sky": "Showers",
+          "temp_f": 57,
+          "wind_mph": 12,
+          "precip_pct": 50
+        }
+      ]
+    },
+    {
+      "day": "Monday",
+      "periods": [
+        {
+          "name": "Morning",
+          "sky": "Partly sunny",
+          "temp_f": 61,
+          "wind_mph": 10,
+          "precip_pct": 10
+        },
+        {
+          "name": "Afternoon",
+          "sky": "Sunny",
+          "temp_f": 68,
+          "wind_mph": 8,
+          "precip_pct": 5
+        },
+        {
+          "name": "Night",
+          "sky": "Clear",
+          "temp_f": 55,
+          "wind_mph": 5,
+          "precip_pct": 5
+        }
+      ]
+    }
+  ],
+  "route": {
+    "id": "sample-loop",
+    "name": "Sample Peak Loop",
+    "closed": false,
+    "radar_gap": false,
+    "segments": [
+      {
+        "id": "s1",
+        "name": "Lower trail",
+        "length_mi": 1.2,
+        "gain_ft": 600,
+        "elev_low_ft": 1100,
+        "elev_high_ft": 1700,
+        "surface": "trail",
+        "above_treeline": false
+      },
+      {
+        "id": "s2",
+        "name": "Open slabs",
+        "length_mi": 0.8,
+        "gain_ft": 700,
+        "elev_low_ft": 1700,
+        "elev_high_ft": 2400,
+        "surface": "slab",
+        "above_treeline": true
+      },
+      {
+        "id": "s3",
+        "name": "Summit ledges",
+        "length_mi": 0.6,
+        "gain_ft": 400,
+        "elev_low_ft": 2300,
+        "elev_high_ft": 2700,
+        "surface": "scramble",
+        "above_treeline": true
+      },
+      {
+        "id": "s4",
+        "name": "Descent",
+        "length_mi": 1.8,
+        "gain_ft": 0,
+        "elev_low_ft": 1100,
+        "elev_high_ft": 2700,
+        "surface": "trail",
+        "above_treeline": false
+      }
+    ],
+    "profile": [
+      [
+        0.0,
+        1100
+      ],
+      [
+        0.05,
+        1111
+      ],
+      [
+        0.1,
+        1131
+      ],
+      [
+        0.15,
+        1161
+      ],
+      [
+        0.2,
+        1200
+      ],
+      [
+        0.25,
+        1239
+      ],
+      [
+        0.3,
+        1269
+      ],
+      [
+        0.35,
+        1289
+      ],
+      [
+        0.4,
+        1300
+      ],
+      [
+        0.45,
+        1311
+      ],
+      [
+        0.5,
+        1331
+      ],
+      [
+        0.55,
+        1361
+      ],
+      [
+        0.6,
+        1400
+      ],
+      [
+        0.65,
+        1439
+      ],
+      [
+        0.7,
+        1469
+      ],
+      [
+        0.75,
+        1489
+      ],
+      [
+        0.8,
+        1500
+      ],
+      [
+        0.85,
+        1511
+      ],
+      [
+        0.9,
+        1531
+      ],
+      [
+        0.95,
+        1561
+      ],
+      [
+        1.0,
+        1600
+      ],
+      [
+        1.05,
+        1639
+      ],
+      [
+        1.1,
+        1669
+      ],
+      [
+        1.15,
+        1689
+      ],
+      [
+        1.2,
+        1700
+      ],
+      [
+        1.25,
+        1714
+      ],
+      [
+        1.3,
+        1746
+      ],
+      [
+        1.35,
+        1802
+      ],
+      [
+        1.4,
+        1875
+      ],
+      [
+        1.45,
+        1948
+      ],
+      [
+        1.5,
+        2004
+      ],
+      [
+        1.55,
+        2036
+      ],
+      [
+        1.6,
+        2050
+      ],
+      [
+        1.65,
+        2064
+      ],
+      [
+        1.7,
+        2096
+      ],
+      [
+        1.75,
+        2152
+      ],
+      [
+        1.8,
+        2225
+      ],
+      [
+        1.85,
+        2298
+      ],
+      [
+        1.9,
+        2354
+      ],
+      [
+        1.95,
+        2386
+      ],
+      [
+        2.0,
+        2400
+      ],
+      [
+        2.05,
+        2375
+      ],
+      [
+        2.1,
+        2325
+      ],
+      [
+        2.15,
+        2300
+      ],
+      [
+        2.2,
+        2324
+      ],
+      [
+        2.25,
+        2358
+      ],
+      [
+        2.3,
+        2406
+      ],
+      [
+        2.35,
+        2467
+      ],
+      [
+        2.4,
+        2533
+      ],
+      [
+        2.45,
+        2594
+      ],
+      [
+        2.5,
+        2642
+      ],
+      [
+        2.55,
+        2676
+      ],
+      [
+        2.6,
+        2700
+      ],
+      [
+        2.65,
+        2690
+      ],
+      [
+        2.7,
+        2664
+      ],
+      [
+        2.75,
+        2614
+      ],
+      [
+        2.8,
+        2541
+      ],
+      [
+        2.85,
+        2459
+      ],
+      [
+        2.9,
+        2386
+      ],
+      [
+        2.95,
+        2336
+      ],
+      [
+        3.0,
+        2310
+      ],
+      [
+        3.05,
+        2300
+      ],
+      [
+        3.1,
+        2290
+      ],
+      [
+        3.15,
+        2264
+      ],
+      [
+        3.2,
+        2214
+      ],
+      [
+        3.25,
+        2141
+      ],
+      [
+        3.3,
+        2059
+      ],
+      [
+        3.35,
+        1986
+      ],
+      [
+        3.4,
+        1936
+      ],
+      [
+        3.45,
+        1910
+      ],
+      [
+        3.5,
+        1900
+      ],
+      [
+        3.55,
+        1890
+      ],
+      [
+        3.6,
+        1864
+      ],
+      [
+        3.65,
+        1814
+      ],
+      [
+        3.7,
+        1741
+      ],
+      [
+        3.75,
+        1659
+      ],
+      [
+        3.8,
+        1586
+      ],
+      [
+        3.85,
+        1536
+      ],
+      [
+        3.9,
+        1510
+      ],
+      [
+        3.95,
+        1500
+      ],
+      [
+        4.0,
+        1490
+      ],
+      [
+        4.05,
+        1464
+      ],
+      [
+        4.1,
+        1414
+      ],
+      [
+        4.15,
+        1341
+      ],
+      [
+        4.2,
+        1259
+      ],
+      [
+        4.25,
+        1186
+      ],
+      [
+        4.3,
+        1136
+      ],
+      [
+        4.35,
+        1110
+      ],
+      [
+        4.4,
+        1100
+      ]
+    ]
+  },
+  "forecast": {
+    "issued_at": "2026-07-18T05:00:00-04:00",
+    "hours": [
+      {
+        "start": "2026-07-18T06:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T07:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T08:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T09:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T10:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T11:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T12:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T13:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T14:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T15:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T16:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T17:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T18:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T19:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T20:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T21:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      }
+    ],
+    "models": [
+      "NBM",
+      "HRRR"
+    ],
+    "temp_spread_f": 2.0,
+    "precip_prob_spread": 0.1
+  },
+  "history": {
+    "precip_48h_in": 0.0,
+    "min_temp_since_precip_f": 58,
+    "ref_elev_ft": 1100,
+    "snow_on_ground_above_ft": null
+  },
+  "reports": [
+    {
+      "observed_at": "2026-07-17T18:00:00-04:00",
+      "elev_ft": 1400,
+      "ground": "DRY",
+      "trail": "Lower trail",
+      "note": "Dry and fast. A few roots on the first mile."
+    },
+    {
+      "observed_at": "2026-07-17T18:00:00-04:00",
+      "elev_ft": 2000,
+      "ground": "DRY",
+      "trail": "Open slabs",
+      "note": "Slabs dry and grippy by late afternoon."
+    },
+    {
+      "observed_at": "2026-07-17T18:00:00-04:00",
+      "elev_ft": 2500,
+      "ground": "DRY",
+      "trail": "Summit ledges",
+      "note": "Dry ledges, light breeze on top."
+    }
+  ],
+  "swim": {
+    "spot": {
+      "id": "pool-1",
+      "name": "Sample River Pool",
+      "kind": "river",
+      "swimming_allowed": true,
+      "median_flow_cfs": 100,
+      "depth_verified": true
+    },
+    "conditions": {
+      "observed_at": "2026-07-18T05:30:00-04:00",
+      "flow_cfs": 90,
+      "water_temp_f": 68,
+      "advisories": [],
+      "last_tested_at": "2026-07-16T09:00:00-04:00"
+    },
+    "drive_min": 15
+  }
+}

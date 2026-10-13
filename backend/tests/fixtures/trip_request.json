@@ -1,0 +1,286 @@
+{
+  "now": "2026-07-18T06:00:00-04:00",
+  "route": {
+    "id": "sample-loop",
+    "name": "Sample loop (illustrative data)",
+    "closed": false,
+    "radar_gap": false,
+    "segments": [
+      {
+        "id": "s1",
+        "name": "Lower trail",
+        "length_mi": 1.2,
+        "gain_ft": 600,
+        "elev_low_ft": 1100,
+        "elev_high_ft": 1700,
+        "surface": "trail",
+        "above_treeline": false
+      },
+      {
+        "id": "s2",
+        "name": "Open slabs",
+        "length_mi": 0.8,
+        "gain_ft": 700,
+        "elev_low_ft": 1700,
+        "elev_high_ft": 2400,
+        "surface": "slab",
+        "above_treeline": true
+      },
+      {
+        "id": "s3",
+        "name": "Summit ledges",
+        "length_mi": 0.6,
+        "gain_ft": 400,
+        "elev_low_ft": 2300,
+        "elev_high_ft": 2700,
+        "surface": "scramble",
+        "above_treeline": true
+      },
+      {
+        "id": "s4",
+        "name": "Descent",
+        "length_mi": 1.8,
+        "gain_ft": 0,
+        "elev_low_ft": 1100,
+        "elev_high_ft": 2700,
+        "surface": "trail",
+        "above_treeline": false
+      }
+    ]
+  },
+  "forecast": {
+    "issued_at": "2026-07-18T05:00:00-04:00",
+    "hours": [
+      {
+        "start": "2026-07-18T06:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T07:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T08:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T09:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T10:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T11:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T12:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T13:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T14:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T15:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T16:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T17:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T18:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T19:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T20:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      },
+      {
+        "start": "2026-07-18T21:00:00-04:00",
+        "temp_f": 70.0,
+        "ref_elev_ft": 1100,
+        "wind_mph": 8,
+        "gust_mph": 14,
+        "precip_prob": 0.05,
+        "freezing_level_ft": 13000,
+        "thunder_prob": 0.0,
+        "visibility_mi": 10.0,
+        "freezing_rain": false
+      }
+    ],
+    "models": [
+      "NBM",
+      "HRRR"
+    ],
+    "temp_spread_f": 2.0,
+    "precip_prob_spread": 0.1
+  },
+  "history": {
+    "precip_48h_in": 0.0,
+    "min_temp_since_precip_f": 58,
+    "ref_elev_ft": 1100,
+    "snow_on_ground_above_ft": null
+  },
+  "reports": [
+    {
+      "observed_at": "2026-07-17T18:00:00-04:00",
+      "elev_ft": 1400,
+      "ground": "DRY"
+    },
+    {
+      "observed_at": "2026-07-17T18:00:00-04:00",
+      "elev_ft": 2000,
+      "ground": "DRY"
+    },
+    {
+      "observed_at": "2026-07-17T18:00:00-04:00",
+      "elev_ft": 2500,
+      "ground": "DRY"
+    }
+  ],
+  "trip": {
+    "start": "2026-07-18T08:00:00-04:00",
+    "sunset": "2026-07-18T20:20:00-04:00",
+    "activity": "hike",
+    "tread": "good",
+    "traction": "none",
+    "pace_factor": 1.0
+  },
+  "alerts": []
+}

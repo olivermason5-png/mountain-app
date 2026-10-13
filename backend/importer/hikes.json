@@ -1,0 +1,78 @@
+{
+  "hikes": [
+    {
+      "id": "welch-dickey",
+      "name": "Welch-Dickey Loop",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.885, -71.615, 43.945, -71.555],
+      "trails": ["Welch-Dickey Loop Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Welch-Dickey Loop Trail", "near": [43.9042, -71.5888]},
+        {"label": "Welch Mountain", "peak": ["Welch Mountain"], "near": [43.9193, -71.5759]},
+        {"label": "Dickey Mountain", "peak": ["Dickey Mountain"], "near": [43.9255, -71.5835]},
+        {"label": "Trailhead", "trail_end": "Welch-Dickey Loop Trail", "near": [43.9042, -71.5888]}
+      ]
+    },
+    {
+      "id": "osceola",
+      "name": "Mount Osceola and East Osceola",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.955, -71.62, 44.03, -71.48],
+      "trails": ["Mount Osceola Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.560]},
+        {"label": "Mount Osceola", "peak": ["Mount Osceola"], "near": [44.0016, -71.5356]},
+        {"label": "East Osceola", "peak": ["Mount Osceola East Peak", "East Osceola"], "near": [44.0068, -71.5197]},
+        {"label": "Mount Osceola", "peak": ["Mount Osceola"], "near": [44.0016, -71.5356]},
+        {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.560]}
+      ]
+    },
+    {
+      "id": "hancock",
+      "name": "North and South Hancock",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.02, -71.56, 44.10, -71.44],
+      "trails": ["Hancock Notch Trail", "Cedar Brook Trail", "Hancock Loop Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Hancock Notch Trail", "near": [44.041, -71.505]},
+        {"label": "North Hancock", "peak": ["Mount Hancock", "North Hancock", "Hancock Mountain"], "near": [44.0834, -71.4936]},
+        {"label": "South Hancock", "peak": ["South Hancock"], "near": [44.070, -71.487]},
+        {"label": "Trailhead", "trail_end": "Hancock Notch Trail", "near": [44.041, -71.505]}
+      ]
+    },
+    {
+      "id": "greeley-ponds",
+      "name": "Greeley Ponds",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.97, -71.56, 44.05, -71.47],
+      "trails": ["Greeley Ponds Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Greeley Ponds Trail", "near": [44.030, -71.520]},
+        {"label": "Lower Greeley Pond", "water": ["Lower Greeley Pond", "Greeley Ponds"], "near": [43.998, -71.507]},
+        {"label": "Trailhead", "trail_end": "Greeley Ponds Trail", "near": [44.030, -71.520]}
+      ]
+    },
+    {
+      "id": "lonesome-lake",
+      "name": "Lonesome Lake",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.12, -71.72, 44.16, -71.66],
+      "trails": ["Lonesome Lake Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]},
+        {"label": "Lonesome Lake", "water": ["Lonesome Lake"], "near": [44.1385, -71.7030]},
+        {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]}
+      ]
+    }
+  ]
+}
