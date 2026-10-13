@@ -1,8 +1,14 @@
 {
   "notice": "Sample data for a made-up peak. Live weather and real routes arrive in later build steps.",
   "now": "2026-07-18T06:00:00-04:00",
-  "date_label": "Saturday, July 18",
-  "sunset": "2026-07-18T20:20:00-04:00",
+  "days": [
+    {
+      "date": "2026-07-18",
+      "label": "Saturday",
+      "sunrise": "2026-07-18T05:22:00-04:00",
+      "sunset": "2026-07-18T20:20:00-04:00"
+    }
+  ],
   "peak": {
     "name": "Sample Peak",
     "elevation_ft": 2700,
@@ -20,100 +26,67 @@
     {
       "label": "Summit",
       "elev_ft": 2700,
-      "temp_f": 64,
-      "wind_mph": 8
+      "temp_f": 64
     },
     {
       "label": "Mid-mountain",
       "elev_ft": 1900,
-      "temp_f": 67,
-      "wind_mph": 6
+      "temp_f": 67
     },
     {
       "label": "Trailhead",
       "elev_ft": 1100,
-      "temp_f": 70,
-      "wind_mph": 4
+      "temp_f": 70
     }
   ],
-  "three_day": [
+  "periods": [
     {
-      "day": "Today",
-      "periods": [
-        {
-          "name": "Morning",
-          "sky": "Clear",
-          "temp_f": 66,
-          "wind_mph": 8,
-          "precip_pct": 5
-        },
-        {
-          "name": "Afternoon",
-          "sky": "Clear",
-          "temp_f": 72,
-          "wind_mph": 10,
-          "precip_pct": 5
-        },
-        {
-          "name": "Night",
-          "sky": "Clear",
-          "temp_f": 58,
-          "wind_mph": 6,
-          "precip_pct": 5
-        }
-      ]
+      "name": "Today",
+      "sky": "Clear",
+      "temp_f": 72,
+      "wind": "10 mph",
+      "precip_pct": 5,
+      "is_day": true
     },
     {
-      "day": "Sunday",
-      "periods": [
-        {
-          "name": "Morning",
-          "sky": "Cloudy",
-          "temp_f": 63,
-          "wind_mph": 12,
-          "precip_pct": 30
-        },
-        {
-          "name": "Afternoon",
-          "sky": "Showers",
-          "temp_f": 65,
-          "wind_mph": 15,
-          "precip_pct": 60
-        },
-        {
-          "name": "Night",
-          "sky": "Showers",
-          "temp_f": 57,
-          "wind_mph": 12,
-          "precip_pct": 50
-        }
-      ]
+      "name": "Tonight",
+      "sky": "Clear",
+      "temp_f": 58,
+      "wind": "6 mph",
+      "precip_pct": 5,
+      "is_day": false
     },
     {
-      "day": "Monday",
-      "periods": [
-        {
-          "name": "Morning",
-          "sky": "Partly sunny",
-          "temp_f": 61,
-          "wind_mph": 10,
-          "precip_pct": 10
-        },
-        {
-          "name": "Afternoon",
-          "sky": "Sunny",
-          "temp_f": 68,
-          "wind_mph": 8,
-          "precip_pct": 5
-        },
-        {
-          "name": "Night",
-          "sky": "Clear",
-          "temp_f": 55,
-          "wind_mph": 5,
-          "precip_pct": 5
-        }
-      ]
+      "name": "Sunday",
+      "sky": "Showers",
+      "temp_f": 65,
+      "wind": "15 mph",
+      "precip_pct": 60,
+      "is_day": true
+    },
+    {
+      "name": "Sunday Night",
+      "sky": "Showers",
+      "temp_f": 57,
+      "wind": "12 mph",
+      "precip_pct": 50,
+      "is_day": false
+    },
+    {
+      "name": "Monday",
+      "sky": "Sunny",
+      "temp_f": 68,
+      "wind": "8 mph",
+      "precip_pct": 5,
+      "is_day": true
+    },
+    {
+      "name": "Monday Night",
+      "sky": "Clear",
+      "temp_f": 55,
+      "wind": "5 mph",
+      "precip_pct": 5,
+      "is_day": false
     }
   ],
   "route": {
@@ -725,6 +698,72 @@
     "temp_spread_f": 2.0,
     "precip_prob_spread": 0.1
   },
+  "sky_cover": [
+    [
+      "2026-07-18T06:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T07:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T08:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T09:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T10:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T11:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T12:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T13:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T14:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T15:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T16:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T17:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T18:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T19:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T20:00:00-04:00",
+      0.15
+    ],
+    [
+      "2026-07-18T21:00:00-04:00",
+      0.15
+    ]
+  ],
   "history": {
     "precip_48h_in": 0.0,
     "min_temp_since_precip_f": 58,
@@ -754,22 +793,25 @@
       "note": "Dry ledges, light breeze on top."
     }
   ],
-  "swim": {
-    "spot": {
-      "id": "pool-1",
-      "name": "Sample River Pool",
-      "kind": "river",
-      "swimming_allowed": true,
-      "median_flow_cfs": 100,
-      "depth_verified": true
-    },
-    "conditions": {
-      "observed_at": "2026-07-18T05:30:00-04:00",
-      "flow_cfs": 90,
-      "water_temp_f": 68,
-      "advisories": [],
-      "last_tested_at": "2026-07-16T09:00:00-04:00"
-    },
-    "drive_min": 15
-  }
+  "swims": [
+    {
+      "spot": {
+        "id": "pool-1",
+        "name": "Sample River Pool",
+        "kind": "river",
+        "swimming_allowed": true,
+        "median_flow_cfs": 100,
+        "depth_verified": true
+      },
+      "conditions": {
+        "observed_at": "2026-07-18T05:30:00-04:00",
+        "flow_cfs": 90,
+        "water_temp_f": 68,
+        "advisories": [],
+        "last_tested_at": "2026-07-16T09:00:00-04:00"
+      },
+      "drive_min": 15,
+      "details": "Made-up swim spot for the sample peak."
+    }
+  ]
 }

@@ -69,8 +69,21 @@ def _reports_for(seg: Segment, reports: Iterable[TrailReport], now: datetime) ->
             and seg.elev_low_ft - tol <= r.elev_ft <= seg.elev_high_ft + tol]
 
 
-def _ground(seg: Segment, window: list[ForecastHour], history: RecentHistory,
-            reports: list[TrailReport]) -> Ground:
+def _precip_ground(seg: Segment, hour: ForecastHour) -> Ground:
+    if hour.freezing_rain:
+        return Ground.ICE
+    if seg.elev_high_ft >= hour.freezing_level_ft - C.SNOW_LEVEL_BELOW_FREEZING_FT:
+        return Ground.SNOW
+    return Ground.WET
+
+
+def _ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour],
+            history: RecentHistory, reports: list[TrailReport]) -> Ground:
+    """Surface state while the user is on the segment.
+
+    lead_in holds the forecast hours between now and the user's arrival, so rain
+    forecast for tonight counts toward tomorrow morning's surface.
+    """
     # Existing surface: recent reports win; otherwise infer from the last 48 hours.
     if reports:
         ground = max(r.ground for r in reports)
@@ -84,22 +97,16 @@ def _ground(seg: Segment, window: list[ForecastHour], history: RecentHistory,
                                seg.elev_high_ft)
             ground = max(ground, Ground.ICE if low <= C.FREEZING_F else Ground.WET)
 
-    # Precipitation expected while the user is on the segment can only make it worse.
-    for h in window:
-        if not _precip_expected(h):
-            continue
-        if h.freezing_rain:
-            new = Ground.ICE
-        elif seg.elev_high_ft >= h.freezing_level_ft - C.SNOW_LEVEL_BELOW_FREEZING_FT:
-            new = Ground.SNOW
-        else:
-            new = Ground.WET
-        ground = max(ground, new)
+    # Precipitation forecast before arrival or while on the segment can only make it worse.
+    wet_hours = [h for h in lead_in + window if _precip_expected(h)]
+    for h in wet_hours:
+        ground = max(ground, _precip_ground(seg, h))
 
-    # Wet surfaces refreeze if the segment reaches freezing while the user is on it.
+    # Wet surfaces refreeze if the segment reaches freezing after the last wet hour.
+    since = wet_hours[-1].start if wet_hours else None
     if ground is Ground.WET and any(
             temp_at_elev(h.temp_f, h.ref_elev_ft, seg.elev_high_ft) <= C.FREEZING_F
-            for h in window):
+            for h in lead_in + window if since is None or h.start >= since):
         ground = Ground.ICE
     return ground
 
@@ -314,7 +321,9 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
 
         any_precip = any_precip or any(_precip_expected(h) for h in window)
         seg_reports = _reports_for(seg, reports, now)
-        ground = _ground(seg, window, history, seg_reports)
+        lead_in = [h for h in forecast.hours
+                   if enter - timedelta(hours=48) <= h.start and h.start + timedelta(hours=1) <= enter]
+        ground = _ground(seg, lead_in, window, history, seg_reports)
         cold, coldest = _cold_hazard(seg, window)
         hazards = [h for h in (_footing_hazard(seg, ground, trip), _wind_hazard(seg, window),
                                cold, _thunder_hazard(seg, window),

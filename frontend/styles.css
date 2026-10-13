@@ -48,7 +48,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radius: 4px; }
 .muted { color: var(--ink-soft); }
-.lede { color: var(--ink-soft); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -70,6 +69,41 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 }
 .sign-elev { font: 500 1.6rem/1.2 var(--font-sign); margin: 0.35rem 0 0; }
 .sign-range { margin: 0.25rem 0 0; }
+
+/* Backdrop: the hike's ridgeline under the forecast sky, with the sign standing in front */
+.scene {
+  position: relative; overflow: hidden; border-radius: 10px;
+  min-height: 23rem; padding: 1.25rem; display: flex; align-items: flex-start;
+  background: #a9c6dc;
+}
+.scene-art { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+.scene-art svg { display: block; width: 100%; height: auto; }
+.scene .sign { position: relative; max-width: 100%; padding: 1.1rem 1.5rem 1rem; }
+.scene .sign-name { font-size: clamp(2rem, 5vw, 3.25rem); }
+.scene .sign-elev { font-size: 1.35rem; }
+.scene-caption { margin: 0.25rem 0 0; font-weight: 500; color: var(--ink); }
+.scene-caption[hidden] { display: none; }
+.scene-note { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
+.scene-tip {
+  position: absolute; z-index: 1; transform: translate(-50%, calc(-100% - 14px));
+  display: flex; flex-direction: column; gap: 0.15rem;
+  background: rgba(24, 32, 27, 0.9); color: #fff; border-radius: var(--radius);
+  padding: 0.5rem 0.75rem; font-size: 0.8125rem; line-height: 1.4; white-space: nowrap; pointer-events: none;
+}
+.scene-tip.below { transform: translate(-50%, 14px); }
+.scene-tip[hidden] { display: none; }
+.detail-label { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.badge-small { font-size: 0.75rem; padding: 0.05rem 0.45rem; }
+.emergency { border-left: 4px solid var(--serious); padding-left: 1rem; }
+.emergency ul { padding-left: 1.1rem; margin: 0 0 1rem; }
+.emergency li { margin-bottom: 0.5rem; max-width: 70ch; }
+.emergency h3 { font-size: 1rem; margin: 0 0 0.35rem; }
+.scene-time { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; font-size: 0.875rem; color: var(--ink-soft); }
+.scene-time input { flex: 1; accent-color: var(--sign); }
+.scene-time output { min-width: 4.5rem; color: var(--ink); font-weight: 500; }
+@keyframes fall { from { transform: translateY(-3rem); } to { transform: translateY(22rem); } }
+.scene-art .drop { animation: fall linear infinite; }
+@media (prefers-reduced-motion: reduce) { .scene-art .drop { animation: none; } }
 .hike-picker { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.9rem; font-size: 0.9375rem; }
 .hike-picker a {
   color: var(--ink-soft); text-decoration: none; padding: 0.3rem 0;
@@ -84,7 +118,7 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 /* Right now */
 .now {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1rem 2rem; margin-top: 1.5rem;
+  gap: 1rem 2rem; margin: 0 0 1rem;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   padding: 1rem 0;
 }
@@ -107,37 +141,16 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .level-NOT_RECOMMENDED { background: var(--not-recommended-bg); color: var(--not-recommended); }
 .level-UNKNOWN { background: var(--unknown-bg); color: var(--unknown); }
 
-/* The climb */
-.climb-card {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-  padding: 1.25rem 1.5rem 1.5rem;
-}
+/* Your plan's rating, under the scene */
+.result { margin-top: 1.25rem; }
 .result-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
-.result-head h3 { font: 600 1.4rem/1.2 var(--font-sign); margin: 0; }
+.result-title { font: 600 1.4rem/1.2 var(--font-sign); margin: 0; }
 .result-meta { font-size: 0.875rem; color: var(--ink-soft); margin: 0.2rem 0 0; }
 
-.profile-wrap { position: relative; margin-top: 1rem; }
-.profile-wrap svg { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; }
-.profile-wrap .axis { font-size: 13px; fill: var(--ink-soft); }
-.profile-tip {
-  position: absolute; top: 0; transform: translateX(-50%);
-  display: flex; flex-direction: column; gap: 0.1rem;
-  background: var(--ink); color: #fff; border-radius: var(--radius);
-  padding: 0.45rem 0.7rem; font-size: 0.8125rem; line-height: 1.35;
-  white-space: nowrap; pointer-events: none;
-}
-.profile-tip[hidden] { display: none; }
-
-.timeline { display: flex; gap: 3px; margin-top: 0.5rem; }
-.timeline div { padding: 0.45rem 0.6rem; font-size: 0.8125rem; line-height: 1.35; min-width: 0; }
-.timeline div:first-child { border-radius: var(--radius) 0 0 var(--radius); }
-.timeline div:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
-.timeline strong { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.plan-form {
-  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.25rem;
-  margin-top: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-}
+.plan { margin: 1.25rem 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.25rem 1rem; }
+.plan-title { font: 600 1.35rem/1.2 var(--font-sign); margin: 0; }
+.plan-prompt { font-size: 0.875rem; color: var(--ink-soft); margin: 0.15rem 0 0.75rem; }
+.plan-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.25rem; }
 .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--ink-soft); border: 0; margin: 0; padding: 0; }
 .field legend { padding: 0; margin-bottom: 0.3rem; }
 fieldset.field { flex-direction: row; gap: 1rem; }
@@ -147,11 +160,6 @@ input[type="time"], select {
   border: 1px solid #b9c3bb; border-radius: var(--radius); background: #fff;
   padding: 0.45rem 0.6rem; min-height: 2.5rem;
 }
-button.primary {
-  font: 600 1rem var(--font-body); color: #fff; background: var(--ink);
-  border: 0; border-radius: var(--radius); padding: 0.65rem 1.2rem; min-height: 2.5rem; cursor: pointer;
-}
-button.primary:hover { background: #2f4036; }
 
 .reasons { list-style: none; padding: 0; margin: 1rem 0 0; }
 .reasons li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
@@ -188,6 +196,5 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 
 @media (max-width: 40rem) {
   .sign { padding: 1.5rem 1.5rem 1.25rem; }
-  .timeline { flex-direction: column; }
-  .timeline div, .timeline div:first-child, .timeline div:last-child { border-radius: var(--radius); }
+  .scene { min-height: 18rem; padding: 0.75rem; }
 }

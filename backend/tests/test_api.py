@@ -1,11 +1,14 @@
 """HTTP tests for the API. Skipped automatically if FastAPI isn't installed."""
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 try:
     from fastapi.testclient import TestClient
 
+    from app import main
     from app.main import app
 except ImportError:
     TestClient = None
@@ -29,10 +32,23 @@ class ApiTests(unittest.TestCase):
     def test_site_is_served(self):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
-        self.assertIn("The climb", page.text)
+        self.assertIn("Your plan", page.text)
+        self.assertEqual(page.headers["cache-control"], "no-cache")
         data = self.client.get("/data/sample-peak.json")
         self.assertEqual(data.status_code, 200)
         self.assertEqual(data.json()["peak"]["name"], "Sample Peak")
+
+    def test_weather_for_unknown_hike_is_404(self):
+        self.assertEqual(self.client.get("/v1/hikes/no-such-hike/weather").status_code, 404)
+        self.assertEqual(self.client.get("/v1/hikes/..%2Fsecrets/weather").status_code, 404)
+
+    def test_weather_outage_is_a_clear_502(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main, "HIKES_DIR", Path(folder)), \
+                mock.patch.object(main.weather, "hike_weather", side_effect=RuntimeError("service down")):
+            (Path(folder) / "test-hike.json").write_text("{}")
+            response = self.client.get("/v1/hikes/test-hike/weather")
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("service down", response.json()["detail"])
 
     def test_health(self):
         response = self.client.get("/health")

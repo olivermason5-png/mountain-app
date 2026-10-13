@@ -1,0 +1,24 @@
+{
+  "welch-dickey": [
+    {
+      "spot": {
+        "id": "the-eddy",
+        "name": "The Eddy",
+        "kind": "river",
+        "swimming_allowed": true,
+        "median_flow_cfs": null,
+        "depth_verified": false
+      },
+      "conditions": {
+        "advisories": []
+      },
+      "drive_min": 10,
+      "details": "A large pool on the Mad River at a Forest Service day-use area on NH Route 49. Open 6 AM to 10 PM, no fee. No restrooms or drinking water.",
+      "location": [
+        43.880422,
+        -71.600225
+      ],
+      "source": "https://www.fs.usda.gov/r09/whitemountain/recreation/eddy-day-use-area"
+    }
+  ]
+}

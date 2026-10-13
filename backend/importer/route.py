@@ -21,6 +21,8 @@ SAME_MILE = 1e-6
 # inflate a hike's total climb. A rise counts only once it reaches this many feet
 # (starting value, compared against published guidebook figures).
 CLIMB_THRESHOLD_FT = 20
+SURFACES = ("trail", "slab", "scramble")       # the risk engine's surface types
+SUN_EXPOSURES = ("shade", "partial", "open")
 
 
 class RouteError(Exception):
@@ -225,14 +227,18 @@ def build_sections(profile: list[list[float]], waypoints: list[dict], definition
     """Route sections with stats computed from the profile.
 
     Without definitions, drafts one section per leg between waypoints, marked for review.
-    Definitions give each section's name, surface and above_treeline, and an until_mi for
-    every section but the last, which runs to the end.
+    Definitions give each section's name, surface, above_treeline (open to the weather)
+    and sun exposure, and an until_mi for every section but the last, which runs to the end.
     """
     total = profile[-1][0]
     if definitions:
+        for d in definitions:
+            if d["surface"] not in SURFACES or d["sun"] not in SUN_EXPOSURES:
+                raise RouteError(f"{d['name']}: surface must be one of {', '.join(SURFACES)} "
+                                 f"and sun one of {', '.join(SUN_EXPOSURES)}.")
         ends = [_snap_mile(profile, d["until_mi"]) for d in definitions[:-1]] + [total]
-        sections = [{"name": d["name"], "surface": d["surface"],
-                     "above_treeline": d["above_treeline"], "review": False} for d in definitions]
+        sections = [{"name": d["name"], "surface": d["surface"], "above_treeline": d["above_treeline"],
+                     "sun": d["sun"], "review": False} for d in definitions]
     else:
         ends = [_snap_mile(profile, w["mi"]) for w in waypoints[1:]]
         sections = [{"name": f"{a['label']} to {b['label']}", "surface": "trail",

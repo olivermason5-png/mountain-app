@@ -13,6 +13,15 @@
         {"label": "Welch Mountain", "peak": ["Welch Mountain"], "near": [43.9193, -71.5759]},
         {"label": "Dickey Mountain", "peak": ["Dickey Mountain"], "near": [43.9255, -71.5835]},
         {"label": "Trailhead", "trail_end": "Welch-Dickey Loop Trail", "near": [43.9042, -71.5888]}
+      ],
+      "sections": [
+        {"name": "Lower woods along the brook", "until_mi": 0.95, "surface": "trail", "above_treeline": false, "sun": "shade"},
+        {"name": "Welch's lower ledges", "until_mi": 1.35, "surface": "slab", "above_treeline": true, "sun": "open"},
+        {"name": "Welch summit cone", "until_mi": 1.85, "surface": "scramble", "above_treeline": true, "sun": "open"},
+        {"name": "Col between the summits", "until_mi": 2.0, "surface": "trail", "above_treeline": false, "sun": "partial"},
+        {"name": "Dickey summit ledges", "until_mi": 2.25, "surface": "slab", "above_treeline": true, "sun": "open"},
+        {"name": "Dickey's long slabs", "until_mi": 2.9, "surface": "slab", "above_treeline": true, "sun": "open"},
+        {"name": "Woods back to the trailhead", "surface": "trail", "above_treeline": false, "sun": "shade"}
       ]
     },
     {

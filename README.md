@@ -31,6 +31,9 @@ uvicorn app.main:app --reload
 Then open http://127.0.0.1:8000 for the peak page, or http://127.0.0.1:8000/docs
 for the API docs.
 
+The page fetches the live National Weather Service forecast for each hike (cached for an hour),
+so the server needs internet. Swim spots for each hike are listed in `frontend/data/swim-spots.json`.
+
 ## Build hike data
 
 From the backend folder, with the environment active (needs internet):

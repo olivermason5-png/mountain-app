@@ -5,7 +5,7 @@
  "region": "White Mountains",
  "state": "NH",
  "high_point_ft": 2723,
- "draft": true,
+ "draft": false,
  "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0.",
  "route": {
   "id": "welch-dickey",
@@ -15,36 +15,87 @@
   "segments": [
    {
     "id": "s1",
-    "name": "Trailhead to Welch Mountain",
+    "name": "Lower woods along the brook",
     "surface": "trail",
     "above_treeline": false,
-    "review": true,
-    "length_mi": 1.86,
-    "gain_ft": 1412,
+    "sun": "shade",
+    "review": false,
+    "length_mi": 0.96,
+    "gain_ft": 555,
     "elev_low_ft": 1115,
-    "elev_high_ft": 2487
+    "elev_high_ft": 1683
    },
    {
     "id": "s2",
-    "name": "Welch Mountain to Dickey Mountain",
-    "surface": "trail",
-    "above_treeline": false,
-    "review": true,
-    "length_mi": 0.35,
-    "gain_ft": 236,
-    "elev_low_ft": 2484,
-    "elev_high_ft": 2723
+    "name": "Welch's lower ledges",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": false,
+    "length_mi": 0.4,
+    "gain_ft": 279,
+    "elev_low_ft": 1657,
+    "elev_high_ft": 1936
    },
    {
     "id": "s3",
-    "name": "Dickey Mountain to Trailhead",
+    "name": "Welch summit cone",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": false,
+    "length_mi": 0.5,
+    "gain_ft": 591,
+    "elev_low_ft": 1936,
+    "elev_high_ft": 2487
+   },
+   {
+    "id": "s4",
+    "name": "Col between the summits",
     "surface": "trail",
     "above_treeline": false,
-    "review": true,
-    "length_mi": 1.81,
+    "sun": "partial",
+    "review": false,
+    "length_mi": 0.15,
+    "gain_ft": 69,
+    "elev_low_ft": 2484,
+    "elev_high_ft": 2556
+   },
+   {
+    "id": "s5",
+    "name": "Dickey summit ledges",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": false,
+    "length_mi": 0.25,
+    "gain_ft": 151,
+    "elev_low_ft": 2556,
+    "elev_high_ft": 2723
+   },
+   {
+    "id": "s6",
+    "name": "Dickey's long slabs",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": false,
+    "length_mi": 0.66,
+    "gain_ft": 0,
+    "elev_low_ft": 2267,
+    "elev_high_ft": 2700
+   },
+   {
+    "id": "s7",
+    "name": "Woods back to the trailhead",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": false,
+    "length_mi": 1.1,
     "gain_ft": 0,
     "elev_low_ft": 1115,
-    "elev_high_ft": 2723
+    "elev_high_ft": 2267
    }
   ],
   "waypoints": [

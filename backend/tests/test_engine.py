@@ -120,6 +120,41 @@ class RatingTests(unittest.TestCase):
         self.assertEqual(result.level, Level.NOT_RECOMMENDED)
 
 
+def overnight_rain_forecast(morning_temp_f=50.0):
+    """Rain from 6 to 7 AM, then dry from 7 AM on; the hike starts at 8 AM."""
+    base = make_forecast(temp_f=morning_temp_f)
+    hours = tuple(replace(h, precip_prob=0.8) if h.start.hour == 6 else h for h in base.hours)
+    return replace(base, hours=hours)
+
+
+class RainBeforeArrivalTests(unittest.TestCase):
+    """Rain forecast between now and the start counts, even with a dry morning and dry reports."""
+
+    def test_rain_before_the_start_wets_the_slabs(self):
+        result = run(forecast=overnight_rain_forecast())
+        slabs = segment(result, "s2")
+        self.assertEqual(slabs.ground, Ground.WET)
+        self.assertEqual(slabs.level, Level.CAUTION)            # good tread on wet slabs
+
+    def test_rain_then_freezing_makes_ice(self):
+        # 33°F at the trailhead is below freezing at the slabs' 2,400 ft
+        result = run(forecast=overnight_rain_forecast(morning_temp_f=33.0))
+        self.assertEqual(segment(result, "s2").ground, Ground.ICE)
+
+    def test_cold_before_the_rain_does_not_make_ice(self):
+        base = make_forecast()
+        hours = tuple(replace(h, temp_f=30.0) if h.start.hour == 6 else
+                      replace(h, precip_prob=0.8) if h.start.hour == 7 else h for h in base.hours)
+        result = run(forecast=replace(base, hours=hours))
+        self.assertEqual(segment(result, "s2").ground, Ground.WET)
+
+    def test_rain_after_the_section_is_passed_does_not_count(self):
+        base = make_forecast()
+        hours = tuple(replace(h, precip_prob=0.8) if h.start.hour == 15 else h for h in base.hours)
+        result = run(forecast=replace(base, hours=hours))
+        self.assertEqual(segment(result, "s2").ground, Ground.DRY)
+
+
 class DataQualityTests(unittest.TestCase):
     def test_stale_forecast_is_unknown(self):
         result = run(forecast=make_forecast(age_h=13))

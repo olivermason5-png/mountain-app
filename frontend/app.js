@@ -52,12 +52,17 @@ function clock(iso) {
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${suffix}`;
 }
 
+// The UTC offset at the end of an ISO time, such as -04:00; times may carry fractions of a second.
+function offsetOf(iso) {
+  return iso.match(/[+-]\d\d:\d\d$/)[0];
+}
+
 function withClock(iso, hhmm) {
-  return `${iso.slice(0, 11)}${hhmm}:00${iso.slice(19)}`;
+  return `${iso.slice(0, 11)}${hhmm}:00${offsetOf(iso)}`;
 }
 
 function addMinutes(iso, minutes) {
-  const offset = iso.slice(19);
+  const offset = offsetOf(iso);
   const sign = offset.startsWith("-") ? -1 : 1;
   const offsetMin = sign * (Number(offset.slice(1, 3)) * 60 + Number(offset.slice(4, 6)));
   const shifted = new Date(Date.parse(iso) + (minutes + offsetMin) * 60000);
@@ -86,7 +91,7 @@ function tripRequest(trip) {
     history: peak.history,
     reports: peak.reports,
     alerts: [],
-    trip: { sunset: peak.sunset, pace_factor: 1.0, ...trip },
+    trip: { pace_factor: 1.0, ...trip },
   };
 }
 
@@ -118,8 +123,7 @@ function renderBands() {
   const rows = peak.elevation_bands.map((band) =>
     el("tr", {},
       el("th", { scope: "row" }, `${band.label}, ${feet(band.elev_ft)}`),
-      el("td", {}, `${band.temp_f}°F`),
-      el("td", {}, `${band.wind_mph} mph`)));
+      el("td", {}, `${band.temp_f}°F`)));
   document.querySelector("#bands tbody").replaceChildren(...rows);
 }
 
@@ -136,22 +140,19 @@ function renderReports() {
 }
 
 function renderForecast() {
-  const periods = peak.three_day[0].periods.map((p) => p.name);
   const head = el("thead", {}, el("tr", {},
-    el("th", { scope: "col" }, "Day"),
-    el("th", { scope: "col" }, "Time"),
+    el("th", { scope: "col" }, "When"),
     el("th", { scope: "col" }, "Sky"),
     el("th", { scope: "col" }, "Temperature"),
     el("th", { scope: "col" }, "Wind"),
     el("th", { scope: "col" }, "Chance of rain")));
-  const rows = peak.three_day.flatMap((day) => day.periods.map((p, i) =>
+  const rows = peak.periods.map((p) =>
     el("tr", {},
-      i === 0 ? el("td", { class: "day", rowspan: periods.length }, day.day) : null,
-      el("td", {}, p.name),
+      el("td", { class: "day" }, p.name),
       el("td", {}, p.sky),
-      el("td", {}, `${p.temp_f}°F`),
-      el("td", {}, `${p.wind_mph} mph`),
-      el("td", {}, `${p.precip_pct}%`))));
+      el("td", {}, `${p.is_day ? "High" : "Low"} ${p.temp_f}°F`),
+      el("td", {}, p.wind),
+      el("td", {}, `${p.precip_pct}%`)));
   document.getElementById("forecast").append(head, el("tbody", {}, rows));
 }
 
@@ -172,16 +173,259 @@ function renderRoute() {
   );
 }
 
-// ---------- trip result
+// ---------- backdrop
 
-const GRID_FT = 500;
+const SCENE = { width: 720, height: 300 };
+// Same thresholds as the engine (risk_engine/config.py), so the picture matches the rating.
+const PRECIP_LIKELY = 0.3;
+const SNOW_BELOW_FREEZING_FT = 1000;
+const FOG_BELOW_MI = 1.0;
+// Sky color through the day: 0 is sunrise, 1 is sunset.
+const SKY_STOPS = [[-0.1, [48, 54, 88]], [0, [234, 166, 128]], [0.12, [160, 200, 228]], [0.5, [124, 180, 222]],
+                   [0.86, [150, 194, 224]], [1, [236, 158, 104]], [1.1, [58, 54, 92]]];
+const CLOUD_GREY = [170, 177, 182];
 
-// Chart drawing size matched to the space available, so labels keep a readable size.
-function chartBox(available) {
-  const width = Math.round(Math.min(Math.max(available, 300), 720));
-  const height = Math.max(230, Math.round(width * 0.375));
-  return { width, height, left: 58, right: 12, top: 22, bottom: height - 34 };
+// The plan currently shown: its day, section times and where the summit falls.
+let plan = null;
+// Until the user changes the plan, the scene shows the summit right now.
+let planChosen = false;
+// The day the slider moves through.
+let sceneDay = null;
+// Maps a (mile, feet) point onto the front ridge of the scene.
+let frontRidge = null;
+
+function mixColor(a, b, t) {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * t));
 }
+
+function skyColor(share) {
+  const s = Math.min(Math.max(share, SKY_STOPS[0][0]), SKY_STOPS.at(-1)[0]);
+  const i = Math.max(SKY_STOPS.findIndex(([at]) => at >= s), 1);
+  const [a0, c0] = SKY_STOPS[i - 1];
+  const [a1, c1] = SKY_STOPS[i];
+  return mixColor(c0, c1, (s - a0) / (a1 - a0));
+}
+
+function hourCovering(list, iso, startOf) {
+  const t = Date.parse(iso);
+  return list.find((item) => Date.parse(startOf(item)) <= t && t < Date.parse(startOf(item)) + 3600000);
+}
+
+// Conditions at an elevation for the forecast hour covering iso, or null outside the forecast.
+function conditionsAt(iso, elevFt) {
+  const hour = hourCovering(peak.forecast.hours, iso, (h) => h.start);
+  if (!hour) return null;
+  const cover = hourCovering(peak.sky_cover ?? [], iso, ([start]) => start)?.[1];
+  const precip = hour.precip_prob < PRECIP_LIKELY ? null
+    : hour.freezing_rain ? "freezing rain"
+    : elevFt >= hour.freezing_level_ft - SNOW_BELOW_FREEZING_FT ? "snow" : "rain";
+  const fog = hour.visibility_mi < FOG_BELOW_MI;
+  const sky = cover ?? (precip ? 0.9 : 0.3);
+  const label = precip ? precip[0].toUpperCase() + precip.slice(1)
+    : fog ? "Fog" : sky >= 0.85 ? "Overcast" : sky >= 0.5 ? "Mostly cloudy" : sky >= 0.2 ? "Partly cloudy" : "Clear";
+  const tempF = hour.temp_f - (LAPSE_F_PER_1000_FT * (elevFt - hour.ref_elev_ft)) / 1000;
+  return { precip, fog, cover: sky, label, tempF };
+}
+
+function dayOf(iso) {
+  return peak.days.find((d) => d.date === iso.slice(0, 10)) ?? plan.day;
+}
+
+function nowIso() {
+  return withClock(peak.now, peak.now.slice(11, 16));
+}
+
+function showDefaultScene() {
+  drawScene(planChosen ? plan.summitIso : nowIso());
+}
+
+// What the scene shows for a point on the route: the section, its rating,
+// where and when the plan has you there, and the forecast conditions at that spot.
+function pointDetail(mi) {
+  const i = sectionAt(plan.bounds, mi);
+  const level = plan.assessments[i].level;
+  const ft = elevationAt(peak.route.profile, mi);
+  const iso = timeAtMile(plan.assessments, plan.bounds, mi);
+  const conditions = conditionsAt(iso, ft);
+  return [
+    el("strong", { class: "detail-label" }, `${i + 1} – ${peak.route.segments[i].name}`),
+    el("span", {}, el("span", { class: `badge badge-small level-${level}` }, LEVEL_LABELS[level])),
+    el("span", {}, `Mile ${mi.toFixed(1)} · ${feet(ft)} · about ${clock(iso)}`),
+    el("span", {}, conditions ? `${conditions.label}, ${Math.round(conditions.tempF)}°F` : "No forecast for this time"),
+  ];
+}
+
+// Maps (mile, feet) points across the scene width, with the lowest point at base.
+function ridgeMapper(points, base, amplitude) {
+  const totalMi = points.at(-1)[0];
+  const fts = points.map(([, ft]) => ft);
+  const lo = Math.min(...fts);
+  const span = Math.max(...fts) - lo || 1;
+  return ([mi, ft]) => [(mi / totalMi) * SCENE.width, base - ((ft - lo) / span) * amplitude];
+}
+
+function ridgePath(points, toXY) {
+  const xy = points.map((point) => toXY(point).map((v) => v.toFixed(1)).join(","));
+  return `M0,${SCENE.height} L${xy.join(" L")} L${SCENE.width},${SCENE.height} Z`;
+}
+
+function buildScene() {
+  const profile = peak.route.profile;
+  const totalMi = profile.at(-1)[0];
+  const mirrored = profile.map(([mi, ft]) => [totalMi - mi, ft]).reverse();
+  const smooth = profile.map(([mi], i) => {
+    const near = profile.slice(Math.max(i - 6, 0), i + 7);
+    return [mi, near.reduce((sum, [, ft]) => sum + ft, 0) / near.length];
+  });
+  frontRidge = ridgeMapper(profile, 290, 150);
+  const art = svg("svg", { viewBox: `0 0 ${SCENE.width} ${SCENE.height}`, preserveAspectRatio: "xMidYMax meet",
+                           role: "img", id: "scene-svg" });
+  art.append(
+    svg("rect", { id: "scene-sky", width: SCENE.width, height: SCENE.height }),
+    svg("circle", { id: "scene-sun", r: 16, fill: "#fbe7a1" }),
+    svg("g", { id: "scene-clouds" }),
+    svg("path", { d: ridgePath(smooth, ridgeMapper(smooth, 190, 70)), fill: "#9aaeb0" }),
+    svg("path", { d: ridgePath(mirrored, ridgeMapper(mirrored, 235, 80)), fill: "#6f8a78" }),
+    svg("path", { d: ridgePath(profile, frontRidge), fill: "#3f5a45" }),
+    svg("g", { id: "scene-route" }),
+    svg("circle", { id: "scene-hiker", r: 6, fill: "#ffffff", stroke: "#1f2b24", "stroke-width": 2.5, opacity: 0 }),
+    svg("rect", { id: "scene-fog", width: SCENE.width, height: SCENE.height, fill: "#e9ecea", opacity: 0 }),
+    svg("g", { id: "scene-precip", "data-kind": "" }),
+    svg("rect", { id: "scene-night", width: SCENE.width, height: SCENE.height, fill: "#1d2440", opacity: 0 }));
+  document.getElementById("scene-art").replaceChildren(art);
+  document.getElementById("scene-time").addEventListener("input", (event) => {
+    const minutes = Number(event.target.value);
+    const hhmm = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+    drawScene(withClock(sceneDay.sunset, hhmm));
+  });
+
+  // Moving along the ridge pops out the details of the nearest point on the route.
+  const tip = document.getElementById("scene-tip");
+  const show = (event) => {
+    if (!plan) return;
+    const box = art.getBoundingClientRect();
+    const mi = Math.min(Math.max(((event.clientX - box.left) / box.width) * totalMi, 0), totalMi);
+    drawScene(timeAtMile(plan.assessments, plan.bounds, mi), mi);
+    tip.replaceChildren(...pointDetail(mi));
+    tip.hidden = false;
+    const scene = tip.parentElement.getBoundingClientRect();
+    const scale = box.width / SCENE.width;
+    const [x, y] = frontRidge([mi, elevationAt(profile, mi)]);
+    const top = box.top - scene.top + y * scale;
+    const half = tip.offsetWidth / 2;
+    tip.style.left = `${Math.min(Math.max(box.left - scene.left + x * scale, half + 8), scene.width - half - 8)}px`;
+    tip.style.top = `${top}px`;
+    tip.classList.toggle("below", top < tip.offsetHeight + 20);
+  };
+  art.addEventListener("pointermove", show);
+  art.addEventListener("pointerdown", show);
+  art.addEventListener("pointerleave", () => {
+    tip.hidden = true;
+    showDefaultScene();
+  });
+}
+
+// Mile the plan reaches at a time, or null before the start or after the finish.
+function mileAtTime(iso) {
+  const t = Date.parse(iso);
+  const i = plan.assessments.findIndex((a) => Date.parse(a.enter) <= t && t <= Date.parse(a.exit));
+  if (i === -1) return null;
+  const a = plan.assessments[i];
+  const share = (t - Date.parse(a.enter)) / (Date.parse(a.exit) - Date.parse(a.enter));
+  return plan.bounds[i].start + share * (plan.bounds[i].end - plan.bounds[i].start);
+}
+
+// The route along the front ridge in rating colors, with numbered section markers matching the strip.
+function drawRoute() {
+  const profile = peak.route.profile;
+  const lines = plan.bounds.map((b, i) => svg("polyline", {
+    points: profile.filter(([mi]) => mi >= b.start - 1e-6 && mi <= b.end + 1e-6)
+      .map((point) => frontRidge(point).map((v) => v.toFixed(1)).join(",")).join(" "),
+    fill: "none", stroke: LEVEL_STROKES[plan.assessments[i].level],
+    "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round",
+  }));
+  const markers = plan.bounds.map((b, i) => {
+    const mid = (b.start + b.end) / 2;
+    const [x, y] = frontRidge([mid, elevationAt(profile, mid)]);
+    const marker = svg("g", { transform: `translate(${x.toFixed(1)},${(y + 18).toFixed(1)})` });
+    marker.append(
+      svg("circle", { r: 9, fill: LEVEL_STROKES[plan.assessments[i].level], stroke: "#ffffff", "stroke-width": 1.5 }),
+      svg("text", { y: 4, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: "#ffffff" }, i + 1));
+    return marker;
+  });
+  document.getElementById("scene-route").replaceChildren(...lines, ...markers);
+}
+
+function setPrecip(kind) {
+  const group = document.getElementById("scene-precip");
+  if (group.dataset.kind === kind) return;
+  group.dataset.kind = kind;
+  group.replaceChildren(...(kind ? Array.from({ length: 70 }, (_, i) => {
+    const x = (i * 97) % SCENE.width;
+    const y = (i * 53) % SCENE.height;
+    const drop = kind === "snow"
+      ? svg("circle", { cx: x, cy: y, r: 2, fill: "#ffffff", opacity: 0.9 })
+      : svg("line", { x1: x, y1: y, x2: x - 3, y2: y + 12, stroke: "#dfe8ee", "stroke-width": 1.2, opacity: 0.75 });
+    drop.setAttribute("class", "drop");
+    drop.style.animationDuration = `${(kind === "snow" ? 4 : 0.9) + (i % 5) * 0.3}s`;
+    drop.style.animationDelay = `${-(i % 7) * 0.4}s`;
+    return drop;
+  }) : []));
+}
+
+// Weather for a time, seen from where the plan has the hiker then (mi), or from the top if off the trail.
+function drawScene(iso, mi = mileAtTime(iso)) {
+  const onTrail = mi !== null;
+  const elevFt = onTrail ? elevationAt(peak.route.profile, mi) : peak.peak.elevation_ft;
+  const conditions = conditionsAt(iso, elevFt);
+  sceneDay = dayOf(iso);
+  const t = Date.parse(iso);
+  const rise = Date.parse(sceneDay.sunrise);
+  const share = (t - rise) / (Date.parse(sceneDay.sunset) - rise);
+  const cover = conditions ? conditions.cover : 0.5;
+  const daylight = share > 0 && share < 1;
+
+  // The whole ridge always fits the width; the sky color also fills the space above it.
+  const sky = `rgb(${mixColor(skyColor(share), CLOUD_GREY, cover * 0.85)})`;
+  document.getElementById("scene-sky").setAttribute("fill", sky);
+  document.querySelector(".scene").style.background = sky;
+  const sun = document.getElementById("scene-sun");
+  sun.setAttribute("cx", 40 + share * (SCENE.width - 80));
+  sun.setAttribute("cy", 200 - Math.sin(Math.PI * share) * 160);
+  sun.setAttribute("opacity", daylight && cover < 0.7 && !conditions?.precip && !conditions?.fog ? 1 : 0);
+  document.getElementById("scene-clouds").replaceChildren(...Array.from({ length: Math.round(cover * 8) }, (_, i) =>
+    svg("ellipse", { cx: 50 + i * 88, cy: 40 + (i % 3) * 26, rx: 72, ry: 20,
+                     fill: cover > 0.6 ? "#c9cfd3" : "#f4f6f7", opacity: 0.9 })));
+  document.getElementById("scene-fog").setAttribute("opacity", conditions?.fog ? 0.62 : 0);
+  setPrecip(conditions?.precip === "snow" ? "snow" : conditions?.precip ? "rain" : "");
+  document.getElementById("scene-night").setAttribute("opacity", daylight ? 0 : Math.min(0.5, Math.abs(share < 0 ? share : share - 1) * 6));
+
+  const hiker = document.getElementById("scene-hiker");
+  hiker.setAttribute("opacity", onTrail ? 1 : 0);
+  if (onTrail) {
+    const [x, y] = frontRidge([mi, elevFt]);
+    hiker.setAttribute("cx", x);
+    hiker.setAttribute("cy", y);
+  }
+
+  const top = peak.kind === "water" ? "high point" : "summit";
+  const where = iso === nowIso() ? `At the ${top} now, ${clock(iso)}`
+    : iso === plan.summitIso ? `At the ${top} around ${clock(iso)}`
+    : onTrail ? `Mile ${mi.toFixed(1)}, ${feet(elevFt)}, around ${clock(iso)}`
+    : `At the ${top} at ${clock(iso)}`;
+  const text = conditions
+    ? `${where}: ${conditions.label}, ${Math.round(conditions.tempF)}°F`
+    : `No forecast for ${clock(iso)}`;
+  const caption = document.getElementById("scene-caption");
+  caption.textContent = text;
+  caption.hidden = false;
+  document.getElementById("scene-svg").setAttribute("aria-label", `${peak.peak.name} ridgeline. ${text}.`);
+  document.getElementById("scene-time-out").textContent = clock(iso);
+  const [hh, mm] = iso.slice(11, 16).split(":").map(Number);
+  document.getElementById("scene-time").value = hh * 60 + mm;
+}
+
+// ---------- trip result
 
 // Start and end mile of each route section.
 function sectionBounds(segments) {
@@ -198,6 +442,14 @@ function sectionAt(bounds, mi) {
   return i === -1 ? bounds.length - 1 : i;
 }
 
+// Clock time at a mile, assuming a steady pace through each section.
+function timeAtMile(assessments, bounds, mi) {
+  const i = sectionAt(bounds, mi);
+  const a = assessments[i];
+  const share = (mi - bounds[i].start) / (bounds[i].end - bounds[i].start);
+  return addMinutes(a.enter, (share * (Date.parse(a.exit) - Date.parse(a.enter))) / 60000);
+}
+
 function elevationAt(profile, mi) {
   const i = profile.findIndex(([m]) => m >= mi);
   if (i === -1) return profile.at(-1)[1];
@@ -207,113 +459,24 @@ function elevationAt(profile, mi) {
   return f0 + ((mi - m0) / (m1 - m0)) * (f1 - f0);
 }
 
-// Elevation profile drawn from the route's elevation points, each section
-// colored by its rating, with a cursor readout of mile, elevation and time.
-function climbChart(profile, bounds, assessments) {
-  const { width, height, left, right, top, bottom } = chartBox(document.getElementById("profile").clientWidth);
-  const segments = peak.route.segments;
-  const totalMi = profile.at(-1)[0];
-  const elevations = profile.map(([, ft]) => ft);
-  const lo = Math.floor(Math.min(...elevations) / GRID_FT) * GRID_FT;
-  const hi = Math.ceil(Math.max(...elevations) / GRID_FT) * GRID_FT;
-  const x = (mi) => left + (mi / totalMi) * (width - left - right);
-  const y = (ft) => bottom - ((ft - lo) / (hi - lo)) * (bottom - top);
-  const toPoints = (pts) => pts.map(([mi, ft]) => `${x(mi)},${y(ft)}`).join(" ");
-
-  const chart = svg("svg", {
-    viewBox: `0 0 ${width} ${height}`,
-    role: "img",
-    "aria-label": `Elevation profile from ${feet(Math.min(...elevations))} to ${feet(Math.max(...elevations))} over ${totalMi.toFixed(1)} miles, colored by rating`,
-  });
-  for (let ft = lo; ft <= hi; ft += GRID_FT) {
-    chart.append(svg("line", { x1: left, x2: width - right, y1: y(ft), y2: y(ft), stroke: "#e3e8e2" }));
-    chart.append(svg("text", { x: left - 8, y: y(ft) + 5, "text-anchor": "end", class: "axis" }, feet(ft)));
-  }
-  for (let mi = 0; mi <= totalMi + 1e-6; mi += 1) {
-    chart.append(svg("text", { x: x(mi), y: height - 8, "text-anchor": "middle", class: "axis" }, `${mi} mi`));
-  }
-  chart.append(svg("polygon", { points: `${x(0)},${bottom} ${toPoints(profile)} ${x(totalMi)},${bottom}`, fill: "#e8eee6" }));
-  bounds.forEach((b, i) => {
-    if (i > 0) {
-      chart.append(svg("line", { x1: x(b.start), x2: x(b.start), y1: top, y2: bottom, stroke: "#c3ccc2", "stroke-dasharray": "3 4" }));
-    }
-    const pts = profile.filter(([mi]) => mi >= b.start - 1e-6 && mi <= b.end + 1e-6);
-    chart.append(svg("polyline", {
-      points: toPoints(pts), fill: "none", stroke: LEVEL_STROKES[assessments[i].level],
-      "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round",
-    }));
-  });
-  const [summitMi, summitFt] = profile.reduce((best, p) => (p[1] > best[1] ? p : best));
-  chart.append(svg("text", { x: x(summitMi), y: y(summitFt) - 10, "text-anchor": "middle", class: "axis" }, feet(summitFt)));
-
-  const guide = svg("line", { y1: top, y2: bottom, stroke: "#1f2b24", visibility: "hidden" });
-  const dot = svg("circle", { r: 6, fill: "#ffffff", "stroke-width": 3, visibility: "hidden" });
-  chart.append(guide, dot);
-
-  const tip = document.getElementById("profile-tip");
-  const show = (event) => {
-    const box = chart.getBoundingClientRect();
-    const vx = ((event.clientX - box.left) / box.width) * width;
-    const mi = Math.min(Math.max(((vx - left) / (width - left - right)) * totalMi, 0), totalMi);
-    const ft = elevationAt(profile, mi);
-    const i = sectionAt(bounds, mi);
-    const a = assessments[i];
-    const share = (mi - bounds[i].start) / (bounds[i].end - bounds[i].start);
-    const when = clock(addMinutes(a.enter, (share * (Date.parse(a.exit) - Date.parse(a.enter))) / 60000));
-
-    guide.setAttribute("x1", x(mi));
-    guide.setAttribute("x2", x(mi));
-    dot.setAttribute("cx", x(mi));
-    dot.setAttribute("cy", y(ft));
-    dot.setAttribute("stroke", LEVEL_STROKES[a.level]);
-    guide.setAttribute("visibility", "visible");
-    dot.setAttribute("visibility", "visible");
-
-    tip.replaceChildren(
-      el("strong", {}, `${mi.toFixed(1)} mi, ${feet(ft)}`),
-      el("span", {}, `${segments[i].name}, ${LEVEL_LABELS[a.level]}`),
-      el("span", {}, `About ${when}`));
-    tip.hidden = false;
-    const wrap = tip.parentElement.getBoundingClientRect();
-    const half = tip.offsetWidth / 2;
-    tip.style.left = `${Math.min(Math.max(event.clientX - wrap.left, half), wrap.width - half)}px`;
-  };
-  const hide = () => {
-    guide.setAttribute("visibility", "hidden");
-    dot.setAttribute("visibility", "hidden");
-    tip.hidden = true;
-  };
-  chart.addEventListener("pointermove", show);
-  chart.addEventListener("pointerdown", show);
-  chart.addEventListener("pointerleave", hide);
-  return chart;
+function dateLabel(day) {
+  return new Date(`${day.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 }
 
-function timeline(segments, assessments) {
-  return el("div", { class: "timeline" }, assessments.map((a, i) => {
-    const minutes = (Date.parse(a.exit) - Date.parse(a.enter)) / 60000;
-    const cell = el("div", { class: `level-${a.level}` },
-      el("strong", {}, segments[i].name),
-      `${clock(a.enter)}, ${LEVEL_LABELS[a.level]}`);
-    cell.style.flex = `${minutes} 1 0`;
-    return cell;
-  }));
-}
-
-function renderTripResult(result, activity) {
-  const segments = peak.route.segments;
-  document.getElementById("profile-tip").hidden = true;
-  document.getElementById("result-head").replaceChildren(
-    el("div", {},
-      el("h3", {}, `Your ${activity === "trail_run" ? "run" : "hike"}`),
-      el("p", { class: "result-meta" },
-        `${peak.date_label}, ${clock(result.segments[0].enter)} to ${clock(result.est_finish)}`)),
-    el("div", {},
-      badge(result.level, true),
-      el("p", { class: "result-meta" }, `${result.confidence.toLowerCase()} confidence, forecast ${result.forecast_age_min} min old`)));
-  document.getElementById("profile").replaceChildren(
-    climbChart(peak.route.profile, sectionBounds(segments), result.segments));
-  document.getElementById("timeline").replaceChildren(timeline(segments, result.segments));
+function renderTripResult(result, activity, day) {
+  const bounds = sectionBounds(peak.route.segments);
+  document.getElementById("result-title").textContent = `Your ${activity === "trail_run" ? "run" : "hike"}`;
+  document.getElementById("result-when").textContent =
+    `${dateLabel(day)}, ${clock(result.segments[0].enter)} to ${clock(result.est_finish)}`;
+  document.getElementById("result-rating").replaceChildren(
+    badge(result.level, true),
+    el("p", { class: "result-meta" }, `${result.confidence.toLowerCase()} confidence, forecast ${result.forecast_age_min} min old`));
+  const [summitMi] = peak.route.profile.reduce((best, p) => (p[1] > best[1] ? p : best));
+  const atSummit = timeAtMile(result.segments, bounds, summitMi);
+  plan = { day, assessments: result.segments, bounds,
+           summitIso: withClock(atSummit, atSummit.slice(11, 16)) };   // whole minutes, like the slider
+  drawRoute();
+  showDefaultScene();
 
   const reasons = result.top_reasons.length
     ? el("ul", { class: "reasons" }, result.top_reasons.map((r) =>
@@ -326,7 +489,7 @@ function renderTripResult(result, activity) {
       el("div", {}, el("h4", {}, "Bring"), el("ul", {}, result.gear.map((g) => el("li", {}, g)))),
       el("div", {}, el("h4", {}, "Timing"), el("ul", {},
         el("li", {}, `Back by ${clock(result.est_finish)}`),
-        el("li", {}, `Sunset ${clock(peak.sunset)}`),
+        el("li", {}, `Sunset ${clock(day.sunset)}`),
         el("li", {}, `Latest start for an hour of daylight to spare: ${clock(result.latest_start)}`)))),
     unknown ? el("p", { class: "data-note" }, unknown.unknown_reason) : null,
     el("p", { class: "data-note" }, result.notice),
@@ -334,33 +497,44 @@ function renderTripResult(result, activity) {
   document.getElementById("result-details").replaceChildren(...parts.filter(Boolean));
 }
 
-function renderNowRating(result) {
+function renderNowRating(result, day) {
+  const when = ["Today", "Tomorrow"].includes(day.label) ? day.label.toLowerCase() : day.label;
   document.getElementById("now-rating").replaceChildren(
     badge(result.level, true),
-    el("p", {}, "For a hiker with good shoes", el("br"), `starting at ${clock(result.segments[0].enter)}`));
+    el("p", {}, "For a hiker with good shoes", el("br"), `starting ${when} at ${clock(result.segments[0].enter)}`));
 }
 
 // ---------- swim
 
-async function checkSwim(finishIso) {
+async function checkSwims(finishIso, day) {
   const target = document.getElementById("swim");
-  const arrive = addMinutes(finishIso, peak.swim.drive_min);
+  if (!peak.swims.length) {
+    target.replaceChildren(el("p", { class: "muted" }, "No swim spot has been added for this hike yet."));
+    return;
+  }
   try {
-    const result = await postJson("/v1/swims/assess", {
-      now: peak.now,
-      spot: peak.swim.spot,
-      conditions: peak.swim.conditions,
-      forecast: peak.forecast,
-      history: peak.history,
-      plan: { arrive, sunset: peak.sunset, profile: "dip", alone: true, after_activity: true, duration_min: 45 },
-      travel_min: peak.swim.drive_min,
-    });
-    target.replaceChildren(el("div", { class: "swim-card" },
-      el("div", {},
-        el("h3", {}, peak.swim.spot.name),
-        el("p", { class: "muted" }, `${peak.swim.drive_min} min drive, arriving about ${clock(arrive)}`),
-        el("ul", {}, result.hazards.map((h) => el("li", {}, h.message, h.change_if ? ` ${h.change_if}` : "")))),
-      badge(result.level, true)));
+    const cards = await Promise.all(peak.swims.map(async (swim) => {
+      const arrive = addMinutes(finishIso, swim.drive_min);
+      const result = await postJson("/v1/swims/assess", {
+        now: peak.now,
+        spot: swim.spot,
+        conditions: swim.conditions,
+        forecast: peak.forecast,
+        history: peak.history,
+        plan: { arrive, sunset: day.sunset, profile: "dip", alone: true, after_activity: true, duration_min: 45 },
+        travel_min: swim.drive_min,
+      });
+      return el("div", { class: "swim-card" },
+        el("div", {},
+          el("h3", {}, swim.spot.name),
+          el("p", { class: "muted" },
+            `About ${swim.drive_min} min drive, arriving around ${clock(arrive)}. ` +
+            `${result.confidence[0]}${result.confidence.slice(1).toLowerCase()} confidence.`),
+          el("p", {}, swim.details, " ", swim.source ? el("a", { href: swim.source }, "Source") : null),
+          el("ul", {}, result.hazards.map((h) => el("li", {}, h.message, h.change_if ? ` ${h.change_if}` : "")))),
+        badge(result.level, true));
+    }));
+    target.replaceChildren(...cards);
   } catch (error) {
     target.replaceChildren(el("p", { class: "error" }, `Couldn't rate swim spots. ${error.message}`));
   }
@@ -368,23 +542,40 @@ async function checkSwim(finishIso) {
 
 // ---------- form
 
-// Rates the plan in the form and redraws the climb; returns the result, or null on failure.
+const ACTIVITY_TEXT = { hike: "a hike", trail_run: "a trail run" };
+const TREAD_TEXT = { good: "shoes with good tread", worn: "worn shoes", unknown: "shoes of unknown tread" };
+const TRACTION_TEXT = { none: "no traction", microspikes: "microspikes", crampons: "crampons", unknown: "unknown traction" };
+
+// Says what the route colors are rating.
+function renderSceneNote(values, day) {
+  const when = ["Today", "Tomorrow"].includes(day.label) ? day.label.toLowerCase() : day.label;
+  const described = `${ACTIVITY_TEXT[values.get("activity")]} ${when} at ${clock(withClock(day.sunset, values.get("start")))}, ` +
+    `in ${TREAD_TEXT[values.get("tread")]}, with ${TRACTION_TEXT[values.get("traction")]}`;
+  document.getElementById("scene-note").textContent = planChosen
+    ? `The route colors rate your plan: ${described}.`
+    : `The route colors rate a sample plan until you choose yours below: ${described}.`;
+}
+
+// Rates the plan in the form and redraws the route; returns the result and day, or null on failure.
 async function checkTrip(form) {
   const values = new FormData(form);
   const activity = values.get("activity");
+  const day = peak.days.find((d) => d.date === values.get("day"));
   const trip = {
-    start: withClock(peak.now, values.get("start")),
+    start: withClock(day.sunset, values.get("start")),
+    sunset: day.sunset,
     activity,
     tread: values.get("tread"),
     traction: values.get("traction"),
   };
   try {
     const result = await postJson("/v1/trips/assess", tripRequest(trip));
-    renderTripResult(result, activity);
-    await checkSwim(result.est_finish);
-    return result;
+    renderTripResult(result, activity, day);
+    renderSceneNote(values, day);
+    await checkSwims(result.est_finish, day);
+    return { result, day };
   } catch (error) {
-    document.getElementById("result-head").replaceChildren(el("p", { class: "error" },
+    document.getElementById("result-details").replaceChildren(el("p", { class: "error" },
       `Couldn't check your hike. ${error.message} Make sure the server is running.`));
     return null;
   }
@@ -392,35 +583,74 @@ async function checkTrip(form) {
 
 async function getJson(path) {
   const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path} answered ${response.status}.`);
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.detail ?? `${path} answered ${response.status}.`);
+  }
   return response.json();
 }
 
 // Same lapse rate as the engine (risk_engine/config.py): about 3.5°F cooler per 1,000 ft.
 const LAPSE_F_PER_1000_FT = 3.5;
 
-// A real hike under the sample weather, with sample temperatures shifted to the hike's elevations,
-// until live forecasts replace the sample.
-function hikeWithSampleWeather(hike, sample) {
+// National Weather Service wind chill, as in the engine.
+function windChill(tempF, windMph) {
+  if (tempF > 50 || windMph <= 3) return tempF;
+  const v = windMph ** 0.16;
+  return 35.74 + 0.6215 * tempF - 35.75 * v + 0.4275 * tempF * v;
+}
+
+function elevationBands(hike, tempAt) {
   const trailhead = hike.route.profile[0][1];
   const high = hike.high_point_ft;
   const mid = Math.round((trailhead + high) / 200) * 100;
-  const [summitBand, midBand, baseBand] = sample.elevation_bands;
-  const tempAt = (ft) => Math.round(baseBand.temp_f - (LAPSE_F_PER_1000_FT * (ft - baseBand.elev_ft)) / 1000);
+  return [
+    { label: hike.kind === "water" ? "High point" : "Summit", elev_ft: high, temp_f: tempAt(high) },
+    { label: "Mid-route", elev_ft: mid, temp_f: tempAt(mid) },
+    { label: "Trailhead", elev_ft: trailhead, temp_f: tempAt(trailhead) },
+  ];
+}
+
+function hikeBasics(hike, swims) {
   return {
-    ...sample,
     kind: hike.kind,
-    peak: { name: hike.name, elevation_ft: high, range: hike.region, state: hike.state },
-    notice: `Real route${hike.draft ? " with draft sections still under review" : ""}. ` +
-      "Weather on this page is sample data until live forecasts arrive.",
-    current: { ...sample.current, temp_f: tempAt(high), feels_f: tempAt(high) },
-    elevation_bands: [
-      { label: hike.kind === "water" ? "High point" : "Summit", elev_ft: high, temp_f: tempAt(high), wind_mph: summitBand.wind_mph },
-      { label: "Mid-route", elev_ft: mid, temp_f: tempAt(mid), wind_mph: midBand.wind_mph },
-      { label: "Trailhead", elev_ft: trailhead, temp_f: tempAt(trailhead), wind_mph: baseBand.wind_mph },
-    ],
+    peak: { name: hike.name, elevation_ft: hike.high_point_ft, range: hike.region, state: hike.state },
     route: hike.route,
     reports: [],
+    swims,
+  };
+}
+
+function withLiveWeather(hike, live, swims) {
+  const now = live.forecast.hours[0];
+  const exact = (ft) => now.temp_f - (LAPSE_F_PER_1000_FT * (ft - now.ref_elev_ft)) / 1000;
+  const summit = exact(hike.high_point_ft);
+  return {
+    ...hikeBasics(hike, swims),
+    notice: hike.draft ? "Real route with draft sections still under review." : "",
+    now: live.now,
+    days: live.days,
+    current: { temp_f: Math.round(summit), feels_f: Math.round(windChill(summit, now.wind_mph)),
+               wind_mph: Math.round(now.wind_mph), wind_dir: live.wind_dir, sky: live.sky },
+    elevation_bands: elevationBands(hike, (ft) => Math.round(exact(ft))),
+    periods: live.periods,
+    forecast: live.forecast,
+    sky_cover: live.sky_cover,
+    history: live.history,
+    attribution: `${hike.attribution} ${live.sources}`,
+  };
+}
+
+// A real hike under the sample weather, shifted to the hike's elevations, for when live weather is down.
+function withSampleWeather(hike, sample, swims, reason) {
+  const base = sample.elevation_bands.at(-1);
+  const tempAt = (ft) => Math.round(base.temp_f - (LAPSE_F_PER_1000_FT * (ft - base.elev_ft)) / 1000);
+  return {
+    ...sample,
+    ...hikeBasics(hike, swims),
+    notice: `${reason.replace(/\.?$/, ".")} This page is showing sample weather instead, so ratings are not for today.`,
+    current: { ...sample.current, temp_f: tempAt(hike.high_point_ft), feels_f: tempAt(hike.high_point_ft) },
+    elevation_bands: elevationBands(hike, tempAt),
     attribution: hike.attribution,
   };
 }
@@ -438,7 +668,45 @@ async function loadPeak() {
   const wanted = new URLSearchParams(window.location.search).get("hike");
   const chosen = hikes.find((h) => h.id === wanted) ?? hikes[0];
   const hike = await getJson(`data/hikes/${chosen.id}.json`);
-  return { data: hikeWithSampleWeather(hike, sample), hikes, current: chosen.id };
+  const swims = (await getJson("data/swim-spots.json").catch(() => ({})))[chosen.id] ?? [];
+  try {
+    const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
+    return { data: withLiveWeather(hike, live, swims), hikes, current: chosen.id };
+  } catch (error) {
+    return { data: withSampleWeather(hike, sample, swims, error.message), hikes, current: chosen.id };
+  }
+}
+
+// The first day an 8 AM start is still ahead.
+const FIRST_START = "06:00";
+
+// The next quarter hour from now, as HH:MM. The forecast starts at the current hour,
+// so a start earlier than this today couldn't be rated.
+function earliestToday() {
+  const [h, m] = peak.now.slice(11, 16).split(":").map(Number);
+  const minutes = Math.ceil((h * 60 + m) / 15) * 15;
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+}
+
+function isToday(date) {
+  return date === peak.now.slice(0, 10);
+}
+
+// Today is offered only while a start before the latest start time is still ahead.
+function renderDays() {
+  const select = document.querySelector("select[name=day]");
+  const lastStart = document.querySelector("input[name=start]").max;
+  const days = peak.days.filter((d) => !isToday(d.date) || earliestToday() <= lastStart);
+  select.replaceChildren(...days.map((d) => el("option", { value: d.date }, d.label)));
+  const next = days.find((d) => Date.parse(withClock(d.sunset, "08:00")) > Date.parse(peak.now));
+  select.value = (next ?? days.at(-1)).date;
+}
+
+// For today, moves the start time up to the next quarter hour if it has already passed.
+function limitStart(form) {
+  const input = form.elements.start;
+  input.min = isToday(form.elements.day.value) && earliestToday() > FIRST_START ? earliestToday() : FIRST_START;
+  if (input.value < input.min) input.value = input.min;
 }
 
 function renderPicker(hikes, current) {
@@ -466,17 +734,22 @@ async function start() {
   renderReports();
   renderForecast();
   renderRoute();
+  renderDays();
+  buildScene();
 
   const form = document.getElementById("plan-form");
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  // Any change to the plan re-rates it, and from then on the scene follows the plan.
+  form.addEventListener("change", () => {
+    planChosen = true;
+    limitStart(form);
     checkTrip(form);
   });
 
   // The form opens on the typical plan, so its first result also rates the summit bar.
+  limitStart(form);
   const typical = await checkTrip(form);
   if (typical) {
-    renderNowRating(typical);
+    renderNowRating(typical.result, typical.day);
   } else {
     document.getElementById("now-rating").replaceChildren(
       el("p", { class: "error" }, "Ratings are unavailable right now."));

@@ -64,7 +64,7 @@ class SamplePeakDataTests(unittest.TestCase):
         result = service.assess_trip({
             "now": p["now"], "route": p["route"], "forecast": p["forecast"],
             "history": p["history"], "reports": p["reports"], "alerts": [],
-            "trip": {"start": p["now"].replace(hour=8), "sunset": p["sunset"],
+            "trip": {"start": p["now"].replace(hour=8), "sunset": p["days"][0]["sunset"],
                      "activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.0},
         })
         self.assertEqual(result["level"], "FAVORABLE")
@@ -91,9 +91,9 @@ class SamplePeakDataTests(unittest.TestCase):
     def test_swim_after_hike_flags_swimming_alone(self):
         p = self.peak
         result = service.assess_swim({
-            "now": p["now"], "spot": p["swim"]["spot"], "conditions": p["swim"]["conditions"],
-            "forecast": p["forecast"], "history": p["history"], "travel_min": p["swim"]["drive_min"],
-            "plan": {"arrive": p["now"].replace(hour=11, minute=18), "sunset": p["sunset"],
+            "now": p["now"], "spot": p["swims"][0]["spot"], "conditions": p["swims"][0]["conditions"],
+            "forecast": p["forecast"], "history": p["history"], "travel_min": p["swims"][0]["drive_min"],
+            "plan": {"arrive": p["now"].replace(hour=11, minute=18), "sunset": p["days"][0]["sunset"],
                      "profile": "dip", "alone": True, "after_activity": True, "duration_min": 45},
         })
         self.assertEqual(result["level"], "CAUTION")

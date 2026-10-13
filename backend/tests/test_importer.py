@@ -184,21 +184,30 @@ class BuildTests(unittest.TestCase):
 
     def test_defined_sections_replace_the_drafts(self):
         hike = {**LOOP_HIKE, "sections": [
-            {"name": "Approach", "until_mi": 0.15, "surface": "trail", "above_treeline": False},
-            {"name": "Ledges", "until_mi": 0.35, "surface": "slab", "above_treeline": True},
-            {"name": "Descent", "surface": "trail", "above_treeline": False},
+            {"name": "Approach", "until_mi": 0.15, "surface": "trail", "above_treeline": False, "sun": "shade"},
+            {"name": "Ledges", "until_mi": 0.35, "surface": "slab", "above_treeline": True, "sun": "open"},
+            {"name": "Descent", "surface": "trail", "above_treeline": False, "sun": "shade"},
         ]}
         data, notes = build_hike(hike, OSM, elevations, CREDIT)
         segments = data["route"]["segments"]
         self.assertEqual([s["surface"] for s in segments], ["trail", "slab", "trail"])
+        self.assertEqual([s["sun"] for s in segments], ["shade", "open", "shade"])
         self.assertFalse(data["draft"])
         self.assertFalse(any("drafts" in n for n in notes))
 
+    def test_misspelled_surface_or_sun_is_rejected(self):
+        for typo in ({"surface": "slabs"}, {"sun": "sunny"}):
+            hike = {**LOOP_HIKE, "sections": [
+                {"name": "A", "until_mi": 0.3, "surface": "trail", "above_treeline": False, "sun": "shade"},
+                {"name": "B", "surface": "trail", "above_treeline": False, "sun": "shade", **typo}]}
+            with self.assertRaisesRegex(RouteError, "B: surface must be one of"):
+                build_hike(hike, OSM, elevations, CREDIT)
+
     def test_sections_out_of_order_are_rejected(self):
         hike = {**LOOP_HIKE, "sections": [
-            {"name": "A", "until_mi": 0.3, "surface": "trail", "above_treeline": False},
-            {"name": "B", "until_mi": 0.1, "surface": "trail", "above_treeline": False},
-            {"name": "C", "surface": "trail", "above_treeline": False},
+            {"name": "A", "until_mi": 0.3, "surface": "trail", "above_treeline": False, "sun": "shade"},
+            {"name": "B", "until_mi": 0.1, "surface": "trail", "above_treeline": False, "sun": "shade"},
+            {"name": "C", "surface": "trail", "above_treeline": False, "sun": "shade"},
         ]}
         with self.assertRaisesRegex(RouteError, "Section ends"):
             build_hike(hike, OSM, elevations, CREDIT)
@@ -209,7 +218,7 @@ class BuildTests(unittest.TestCase):
         result = service.assess_trip({
             "now": sample["now"], "route": self.data["route"], "forecast": sample["forecast"],
             "history": sample["history"], "reports": [], "alerts": [],
-            "trip": {"start": sample["now"].replace(hour=8), "sunset": sample["sunset"],
+            "trip": {"start": sample["now"].replace(hour=8), "sunset": sample["days"][0]["sunset"],
                      "activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.0},
         })
         self.assertEqual(len(result["segments"]), 3)

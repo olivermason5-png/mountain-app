@@ -1,4 +1,4 @@
-# Risk Engine: Phase 1 Rules (v1.1.0)
+# Risk Engine: Phase 1 Rules (v1.2.0)
 
 Scope: hiking, trail running, and swimming in the White Mountains. The engine rates a planned trip section by section, for the hours the user is expected to be on each section, then rates the trip as a whole. The website, the public API, and the MCP server all call this one engine, so people and AI agents always get the same answer.
 
@@ -36,8 +36,8 @@ Each segment's duration is AMC book time (30 minutes per mile plus 30 minutes pe
 Worked out per segment, taking the worst result:
 
 1. **Existing surface.** Trail reports from the last 72 hours within 500 ft of the segment's elevation range take priority. Without one, the engine infers: snow if the segment reaches the observed snow line; if 0.10 in or more of precipitation fell in the last 48 hours, ice if the segment has been at or below 32°F since, otherwise wet.
-2. **Precipitation during the trip.** Any hour with at least a 30% chance: freezing rain means ice; if the segment reaches within 1,000 ft of the freezing level, snow; otherwise wet.
-3. **Refreeze.** A wet segment becomes ice if its temperature reaches 32°F while the user is on it.
+2. **Precipitation before arrival and during the trip.** Any forecast hour with at least a 30% chance, from up to 48 hours before the user reaches the segment through the time they leave it: freezing rain means ice; if the segment reaches within 1,000 ft of the freezing level, snow; otherwise wet. Rain forecast overnight therefore counts toward a dry morning.
+3. **Refreeze.** A wet segment becomes ice if its temperature reaches 32°F after the last wet hour and before the user leaves it.
 
 Temperatures are adjusted to each segment's highest point at 3.5°F per 1,000 ft.
 

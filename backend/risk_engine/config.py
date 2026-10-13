@@ -6,7 +6,7 @@ Each value is labeled with its basis:
                    and incident data; not yet validated
 """
 
-RULES_VERSION = "1.1.0"
+RULES_VERSION = "1.2.0"
 
 NOTICE = (
     "Informational only. Mountain conditions change quickly and forecasts can be "
