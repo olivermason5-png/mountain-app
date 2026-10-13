@@ -1,4 +1,5 @@
-"""Downloads: trails from OpenStreetMap (Overpass API); elevations from Open-Meteo or USGS (EPQS)."""
+"""Downloads: trails from OpenStreetMap (Overpass API); elevations from Open-Meteo or USGS (EPQS);
+and a disk cache for elevations and land cover."""
 from __future__ import annotations
 
 import http.client
@@ -10,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from .estimate import MAPPED_ROCK
 from .route import TRAIL_HIGHWAYS, Point
 
 # The main public Overpass server and two community mirrors, tried in order.
@@ -36,15 +38,18 @@ NO_DATA_FT = -1000   # USGS reports missing elevation as a large negative number
 
 
 def overpass_query(bbox: list[float]) -> str:
-    """Named trails, mapped summits and named water inside bbox (south, west, north, east)."""
+    """Named trails, mapped summits, named water and mapped bare rock inside bbox (south, west, north, east)."""
     south, west, north, east = bbox
     area = f"({south},{west},{north},{east})"
     highways = "|".join(TRAIL_HIGHWAYS)
+    rock = "|".join(MAPPED_ROCK)
     return ("[out:json][timeout:90];("
             f'way["highway"~"^({highways})$"]["name"]{area};'
             f'node["natural"="peak"]{area};'
             f'way["natural"="water"]["name"]{area};'
             f'relation["natural"="water"]["name"]{area};'
+            f'way["natural"~"^({rock})$"]{area};'
+            f'relation["natural"~"^({rock})$"]{area};'
             ");out geom;")
 
 
@@ -148,22 +153,22 @@ ELEVATION_SOURCES = {
 }
 
 
-class ElevationCache:
-    """Remembers elevations on disk, so a rebuild only asks for points it doesn't have yet."""
+class PointCache:
+    """Remembers a value per point (an elevation, or land cover) on disk, so a rebuild only
+    asks for points it doesn't have yet, and works offline once everything is saved."""
 
-    def __init__(self, path: Path, fetch: Callable[[list[Point]], list[float]], batch_size: int = 1):
+    def __init__(self, path: Path, fetch: Callable[[list[Point]], list], batch_size: int = 1):
         self.path = path
         self.fetch = fetch
         self.batch_size = batch_size
-        self.values: dict[str, float] = json.loads(path.read_text()) if path.exists() else {}
+        self.values: dict[str, object] = json.loads(path.read_text()) if path.exists() else {}
 
     @staticmethod
     def _key(point: Point) -> str:
         return f"{point[0]:.6f},{point[1]:.6f}"
 
-    def __call__(self, points: list[Point],
-                 progress: Callable[[int, int], None] | None = None) -> list[float]:
-        """Elevation in feet for each point; progress gets (points ready, total points)."""
+    def __call__(self, points: list[Point], progress: Callable[[int, int], None] | None = None) -> list:
+        """The value for each point; progress gets (points ready, total points)."""
         unique = list(dict.fromkeys(points))
         missing = [p for p in unique if self._key(p) not in self.values]
         ready = len(unique) - len(missing)
@@ -171,8 +176,8 @@ class ElevationCache:
             progress(ready, len(unique))
         for start in range(0, len(missing), self.batch_size):
             batch = missing[start:start + self.batch_size]
-            for point, feet in zip(batch, self.fetch(batch)):
-                self.values[self._key(point)] = feet
+            for point, value in zip(batch, self.fetch(batch)):
+                self.values[self._key(point)] = value
             self.save()
             ready += len(batch)
             if progress:

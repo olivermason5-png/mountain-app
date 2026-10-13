@@ -16,11 +16,11 @@ from app import service
 from importer.build import build_hike
 from importer.route import (
     MAX_SNAP_M, RouteError, build_graph, climb_ft, cumulative_miles, haversine_m, resample,
-    resolve_waypoint, route_points,
+    resolve_waypoint, route_nodes,
 )
 from importer import __main__ as cli
 from importer.sources import (
-    OPEN_METEO_BATCH, ElevationCache, fetch_elevation_ft, fetch_open_meteo_ft, fetch_osm,
+    OPEN_METEO_BATCH, PointCache, fetch_elevation_ft, fetch_open_meteo_ft, fetch_osm,
     overpass_query, parse_epqs, parse_open_meteo,
 )
 from tests.test_service import as_model_dump
@@ -75,6 +75,15 @@ def elevations(points, progress=None):
     return [elevation(p) for p in points]
 
 
+def land_cover(points, progress=None):
+    """Simulated land cover: woods below 44.004 degrees north, open rock above it."""
+    return [[60] * 9 if lat > 44.004 else [10] * 9 for lat, _ in points]
+
+
+def no_land_cover(points, progress=None):
+    raise AssertionError("land cover is only needed for estimated sections")
+
+
 CREDIT = "Simulated elevation."
 
 
@@ -93,9 +102,10 @@ class RouteTests(unittest.TestCase):
         graph = build_graph(OSM["elements"], ["Loop Trail"])
         nodes = [resolve_waypoint(graph, OSM["elements"], w)[0] for w in LOOP_HIKE["waypoints"]]
         self.assertEqual(nodes, [1, 4, 6, 1])
-        points, indexes = route_points(graph, nodes)
-        self.assertEqual(points, [NODES[n] for n in [1, 2, 3, 4, 5, 6, 7, 2, 1]])
+        route, indexes = route_nodes(graph, nodes)
+        self.assertEqual(route, [1, 2, 3, 4, 5, 6, 7, 2, 1])
         self.assertEqual(indexes, [0, 3, 5, 8])
+        self.assertEqual(graph.edge_tags[(2, 3)]["name"], "Loop Trail")
 
     def test_trail_end_picks_the_end_nearest_the_point(self):
         graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
@@ -126,7 +136,7 @@ class RouteTests(unittest.TestCase):
         graph.adjacency[6] = [(n, m) for n, m in graph.adjacency[6] if n != 10]
         graph.adjacency[10] = [(n, m) for n, m in graph.adjacency[10] if n != 6]
         with self.assertRaisesRegex(RouteError, "aren't connected"):
-            route_points(graph, [1, 11])
+            route_nodes(graph, [1, 11])
 
     def test_resample_spacing_and_ends(self):
         points = [NODES[n] for n in [1, 2, 3, 4, 5, 6]]
@@ -157,15 +167,21 @@ class ClimbTests(unittest.TestCase):
 
 class BuildTests(unittest.TestCase):
     def setUp(self):
-        self.data, self.notes = build_hike(LOOP_HIKE, OSM, elevations, CREDIT)
+        self.data, self.notes = build_hike(LOOP_HIKE, OSM, elevations, CREDIT, land_cover)
 
-    def test_draft_sections_follow_the_waypoints(self):
+    def test_sections_are_estimated_without_definitions(self):
         segments = self.data["route"]["segments"]
-        self.assertEqual([s["name"] for s in segments],
-                         ["Trailhead to Peak A", "Peak A to Peak B", "Peak B to Trailhead"])
+        # woods up from the trailhead, open rock over the peaks (steep up to Peak A, gentler
+        # between the peaks), woods back down
+        self.assertEqual([(s["surface"], s["sun"]) for s in segments],
+                         [("trail", "shade"), ("scramble", "open"), ("slab", "open"), ("scramble", "open"),
+                          ("trail", "shade")])
+        self.assertEqual(segments[-1]["name"], "Woods on Loop Trail, descending")
+        self.assertIn("near Peak A", segments[1]["name"])
         self.assertTrue(self.data["draft"])
         self.assertTrue(all(s["review"] for s in segments))
-        self.assertTrue(any("drafts" in n for n in self.notes))
+        self.assertTrue(any("estimated" in n for n in self.notes))
+        self.assertIn("ESA WorldCover", self.data["attribution"])
 
     def test_sections_match_the_profile(self):
         route = self.data["route"]
@@ -188,12 +204,14 @@ class BuildTests(unittest.TestCase):
             {"name": "Ledges", "until_mi": 0.35, "surface": "slab", "above_treeline": True, "sun": "open"},
             {"name": "Descent", "surface": "trail", "above_treeline": False, "sun": "shade"},
         ]}
-        data, notes = build_hike(hike, OSM, elevations, CREDIT)
+        data, notes = build_hike(hike, OSM, elevations, CREDIT, no_land_cover)
         segments = data["route"]["segments"]
         self.assertEqual([s["surface"] for s in segments], ["trail", "slab", "trail"])
         self.assertEqual([s["sun"] for s in segments], ["shade", "open", "shade"])
         self.assertFalse(data["draft"])
-        self.assertFalse(any("drafts" in n for n in notes))
+        self.assertFalse(any(s["review"] for s in segments))
+        self.assertFalse(notes)
+        self.assertNotIn("WorldCover", data["attribution"])
 
     def test_misspelled_surface_or_sun_is_rejected(self):
         for typo in ({"surface": "slabs"}, {"sun": "sunny"}):
@@ -201,7 +219,7 @@ class BuildTests(unittest.TestCase):
                 {"name": "A", "until_mi": 0.3, "surface": "trail", "above_treeline": False, "sun": "shade"},
                 {"name": "B", "surface": "trail", "above_treeline": False, "sun": "shade", **typo}]}
             with self.assertRaisesRegex(RouteError, "B: surface must be one of"):
-                build_hike(hike, OSM, elevations, CREDIT)
+                build_hike(hike, OSM, elevations, CREDIT, no_land_cover)
 
     def test_sections_out_of_order_are_rejected(self):
         hike = {**LOOP_HIKE, "sections": [
@@ -210,7 +228,7 @@ class BuildTests(unittest.TestCase):
             {"name": "C", "surface": "trail", "above_treeline": False, "sun": "shade"},
         ]}
         with self.assertRaisesRegex(RouteError, "Section ends"):
-            build_hike(hike, OSM, elevations, CREDIT)
+            build_hike(hike, OSM, elevations, CREDIT, no_land_cover)
 
     def test_built_route_is_valid_engine_input(self):
         peak_file = Path(__file__).parents[2] / "frontend" / "data" / "sample-peak.json"
@@ -221,7 +239,7 @@ class BuildTests(unittest.TestCase):
             "trip": {"start": sample["now"].replace(hour=8), "sunset": sample["days"][0]["sunset"],
                      "activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.0},
         })
-        self.assertEqual(len(result["segments"]), 3)
+        self.assertEqual(len(result["segments"]), len(self.data["route"]["segments"]))
         self.assertNotEqual(result["level"], "UNKNOWN")
 
 
@@ -237,6 +255,7 @@ class SourceTests(unittest.TestCase):
         query = overpass_query([43.9, -71.6, 44.0, -71.5])
         self.assertIn("(43.9,-71.6,44.0,-71.5)", query)
         self.assertIn('"natural"="peak"', query)
+        self.assertIn('way["natural"~"^(bare_rock|scree|shingle)$"]', query)
         self.assertTrue(query.endswith("out geom;"))
 
     def test_busy_map_server_is_retried_then_mirror_used(self):
@@ -297,28 +316,36 @@ class SourceTests(unittest.TestCase):
         points = [(44.0 + i / 10_000, -71.5) for i in range(250)]
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "elevations.json"
-            cache = ElevationCache(path, fetch, batch_size=OPEN_METEO_BATCH)
+            cache = PointCache(path, fetch, batch_size=OPEN_METEO_BATCH)
             reports = []
             self.assertEqual(cache(points + points[:5], lambda done, total: reports.append((done, total))),
                              [2000.0] * 255)
             self.assertEqual(batches, [100, 100, 50])
             self.assertEqual(reports, [(0, 250), (100, 250), (200, 250), (250, 250)])
-            self.assertEqual(ElevationCache(path, fetch)(points[:3]), [2000.0] * 3)   # read back from disk
+            self.assertEqual(PointCache(path, fetch)(points[:3]), [2000.0] * 3)   # read back from disk
         self.assertEqual(batches, [100, 100, 50])
 
 
 class CommandTests(unittest.TestCase):
     def test_progress_and_credit_pass_through(self):
+        asked = []
+
+        def progress(what):
+            asked.append(what)
+            return what
+
+        def recording(fetch):
+            def call(points, progress=None):
+                received.append(progress)
+                return fetch(points)
+            return call
+
         received = []
-
-        def recording(points, progress=None):
-            received.append(progress)
-            return elevations(points)
-
-        report = lambda done, total: None
-        data, _ = build_hike(LOOP_HIKE, OSM, recording, "Elevation from a test source.", progress=report)
-        self.assertEqual(received, [report])
-        self.assertTrue(data["attribution"].endswith("Elevation from a test source."))
+        data, _ = build_hike(LOOP_HIKE, OSM, recording(elevations), "Elevation from a test source.",
+                             recording(land_cover), progress=progress)
+        self.assertEqual(asked, ["elevations", "land cover"])
+        self.assertEqual(received, ["elevations", "land cover"])
+        self.assertIn("Elevation from a test source.", data["attribution"])
 
     def test_hike_list_is_written_even_when_nothing_was_built(self):
         with tempfile.TemporaryDirectory() as folder, \

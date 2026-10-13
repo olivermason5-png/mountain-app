@@ -46,6 +46,7 @@ class TrailGraph:
     coords: dict[int, Point]
     adjacency: dict[int, list[tuple[int, float]]]   # node -> [(neighbor, meters)]
     trail_nodes: dict[str, set[int]]                # normalized trail name -> node ids
+    edge_tags: dict[tuple[int, int], dict]          # (node, next node) -> the trail's map tags
 
 
 def build_graph(elements: list[dict], trail_names: list[str]) -> TrailGraph:
@@ -54,6 +55,7 @@ def build_graph(elements: list[dict], trail_names: list[str]) -> TrailGraph:
     coords: dict[int, Point] = {}
     adjacency: dict[int, list[tuple[int, float]]] = {}
     trail_nodes: dict[str, set[int]] = {key: set() for key in wanted}
+    edge_tags: dict[tuple[int, int], dict] = {}
     for el in elements:
         tags = el.get("tags", {})
         if el.get("type") != "way" or tags.get("highway") not in TRAIL_HIGHWAYS:
@@ -68,11 +70,12 @@ def build_graph(elements: list[dict], trail_names: list[str]) -> TrailGraph:
             meters = haversine_m(coords[a], coords[b])
             adjacency.setdefault(a, []).append((b, meters))
             adjacency.setdefault(b, []).append((a, meters))
+            edge_tags[(a, b)] = edge_tags[(b, a)] = tags
     missing = [original for key, original in wanted.items() if not trail_nodes[key]]
     if missing:
         raise RouteError(f"No trail found named {', '.join(missing)}. "
                          "Run the names command to see the trail names mapped in this area.")
-    return TrailGraph(coords, adjacency, trail_nodes)
+    return TrailGraph(coords, adjacency, trail_nodes, edge_tags)
 
 
 def nearest_node(graph: TrailGraph, point: Point, candidates=None) -> tuple[int, float]:
@@ -156,14 +159,14 @@ def shortest_path(graph: TrailGraph, start: int, goal: int) -> list[int]:
     return path[::-1]
 
 
-def route_points(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[Point], list[int]]:
-    """Points along the route through every waypoint in order, and each waypoint's index in them."""
-    points = [graph.coords[waypoint_nodes[0]]]
+def route_nodes(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[int], list[int]]:
+    """Trail nodes along the route through every waypoint in order, and each waypoint's index in them."""
+    nodes = [waypoint_nodes[0]]
     indexes = [0]
     for a, b in zip(waypoint_nodes, waypoint_nodes[1:]):
-        points.extend(graph.coords[n] for n in shortest_path(graph, a, b)[1:])
-        indexes.append(len(points) - 1)
-    return points, indexes
+        nodes.extend(shortest_path(graph, a, b)[1:])
+        indexes.append(len(nodes) - 1)
+    return nodes, indexes
 
 
 def cumulative_miles(points: list[Point]) -> list[float]:
@@ -223,29 +226,22 @@ def _snap_mile(profile: list[list[float]], mile: float) -> float:
     return min((mi for mi, _ in profile), key=lambda mi: abs(mi - mile))
 
 
-def build_sections(profile: list[list[float]], waypoints: list[dict], definitions: list[dict] | None) -> list[dict]:
+def build_sections(profile: list[list[float]], definitions: list[dict], review: bool) -> list[dict]:
     """Route sections with stats computed from the profile.
 
-    Without definitions, drafts one section per leg between waypoints, marked for review.
-    Definitions give each section's name, surface, above_treeline (open to the weather)
+    Each definition gives a section's name, surface, above_treeline (open to the weather)
     and sun exposure, and an until_mi for every section but the last, which runs to the end.
+    review marks estimated sections that nobody has checked yet.
     """
-    total = profile[-1][0]
-    if definitions:
-        for d in definitions:
-            if d["surface"] not in SURFACES or d["sun"] not in SUN_EXPOSURES:
-                raise RouteError(f"{d['name']}: surface must be one of {', '.join(SURFACES)} "
-                                 f"and sun one of {', '.join(SUN_EXPOSURES)}.")
-        ends = [_snap_mile(profile, d["until_mi"]) for d in definitions[:-1]] + [total]
-        sections = [{"name": d["name"], "surface": d["surface"], "above_treeline": d["above_treeline"],
-                     "sun": d["sun"], "review": False} for d in definitions]
-    else:
-        ends = [_snap_mile(profile, w["mi"]) for w in waypoints[1:]]
-        sections = [{"name": f"{a['label']} to {b['label']}", "surface": "trail",
-                     "above_treeline": False, "review": True}
-                    for a, b in zip(waypoints, waypoints[1:])]
+    for d in definitions:
+        if d["surface"] not in SURFACES or d["sun"] not in SUN_EXPOSURES:
+            raise RouteError(f"{d['name']}: surface must be one of {', '.join(SURFACES)} "
+                             f"and sun one of {', '.join(SUN_EXPOSURES)}.")
+    ends = [_snap_mile(profile, d["until_mi"]) for d in definitions[:-1]] + [profile[-1][0]]
     starts = [0.0] + ends[:-1]
     if any(end <= start for start, end in zip(starts, ends)):
         raise RouteError("Section ends must increase along the route and stay inside it.")
-    return [{"id": f"s{i + 1}", **s, **section_stats(profile, start, end)}
-            for i, (s, start, end) in enumerate(zip(sections, starts, ends))]
+    return [{"id": f"s{i + 1}", "name": d["name"], "surface": d["surface"],
+             "above_treeline": d["above_treeline"], "sun": d["sun"], "review": review,
+             **section_stats(profile, start, end)}
+            for i, (d, start, end) in enumerate(zip(definitions, starts, ends))]

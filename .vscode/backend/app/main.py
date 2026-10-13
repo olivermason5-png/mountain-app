@@ -1,0 +1,63 @@
+"""Web API and site. Run from the backend folder with: uvicorn app.main:app --reload"""
+import json
+import re
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+
+from risk_engine import RULES_VERSION
+
+from . import service, weather
+from .schemas import SwimAssessRequest, TripAssessRequest
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
+
+app = FastAPI(
+    title="Mountain Conditions API",
+    version="0.1.0",
+    description="Hiking, trail running and swim conditions ratings for people and AI agents.",
+)
+
+
+@app.middleware("http")
+async def revalidate_pages(request, call_next):
+    """Browsers check for a newer page on every visit, so updates show up after a plain refresh."""
+    response = await call_next(request)
+    if response.headers.get("content-type", "").startswith("text/html"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok", "rules_version": RULES_VERSION}
+
+
+@app.post("/v1/trips/assess")
+def assess_trip(request: TripAssessRequest) -> dict:
+    """Rate a planned hike or trail run, section by section."""
+    return service.assess_trip(request.model_dump())
+
+
+@app.post("/v1/swims/assess")
+def assess_swim(request: SwimAssessRequest) -> dict:
+    """Rate a planned swim at one lake or river spot."""
+    return service.assess_swim(request.model_dump())
+
+
+@app.get("/v1/hikes/{hike_id}/weather")
+def hike_weather(hike_id: str) -> dict:
+    """Live forecast, recent rain and sunsets for a built hike, ready to pass to the assess endpoints."""
+    path = HIKES_DIR / f"{hike_id}.json"
+    if not re.fullmatch(r"[a-z0-9-]+", hike_id) or not path.is_file():
+        raise HTTPException(404, f"No hike named {hike_id}.")
+    try:
+        return weather.hike_weather(json.loads(path.read_text()))
+    except (RuntimeError, ValueError, KeyError) as error:
+        raise HTTPException(502, f"Live weather is unavailable: {error}") from error
+
+
+# Mounted last so the API routes above take priority over the site's files.
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="site")

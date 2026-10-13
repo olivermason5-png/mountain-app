@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peak conditions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="app.js?v=14" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+    <section class="now" aria-labelledby="now-title">
+      <h2 id="now-title" class="visually-hidden">Right now at the summit</h2>
+      <dl class="now-stats" id="now-stats"></dl>
+      <div class="now-rating" id="now-rating" aria-live="polite"></div>
+    </section>
+
+    <div class="scene">
+      <div class="scene-art" id="scene-art"></div>
+      <div class="scene-tip" id="scene-tip" role="status" hidden></div>
+      <header class="sign" aria-labelledby="peak-name">
+        <h1 id="peak-name" class="sign-name">Loading</h1>
+        <p class="sign-elev" id="peak-elev"></p>
+        <p class="sign-range" id="peak-range"></p>
+      </header>
+    </div>
+    <label class="scene-time">Conditions at
+      <input type="range" id="scene-time" min="300" max="1260" step="15" value="660">
+      <output id="scene-time-out" for="scene-time"></output>
+    </label>
+    <p class="scene-caption" id="scene-caption" aria-live="polite" hidden></p>
+    <p class="scene-note" id="scene-note"></p>
+    <section class="plan" aria-labelledby="plan-title">
+      <h2 id="plan-title" class="plan-title">Your plan</h2>
+      <p class="plan-prompt">Choose your activity, day, start time and gear. Everything on this page is rated for your choices.</p>
+      <form id="plan-form" class="plan-form" aria-label="Your plan" autocomplete="off">
+        <fieldset class="field">
+          <legend>Activity</legend>
+          <label class="choice"><input type="radio" name="activity" value="hike" checked> Hike</label>
+          <label class="choice"><input type="radio" name="activity" value="trail_run"> Trail run</label>
+        </fieldset>
+        <label class="field">Day
+          <select name="day"></select>
+        </label>
+        <label class="field">Start time
+          <input type="time" name="start" value="08:00" max="18:00" step="900" required>
+        </label>
+        <label class="field">Shoes
+          <select name="tread">
+            <option value="good">Good tread</option>
+            <option value="worn">Worn tread</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </label>
+        <label class="field">Traction
+          <select name="traction">
+            <option value="none">None</option>
+            <option value="microspikes">Microspikes</option>
+            <option value="crampons">Crampons</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </label>
+      </form>
+    </section>
+    <section class="result" aria-labelledby="result-title" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <h2 id="result-title" class="result-title">Your hike</h2>
+          <p class="result-meta" id="result-when"></p>
+        </div>
+        <div id="result-rating"></div>
+      </div>
+      <div id="result-details"></div>
+    </section>
+    <p class="sample-note" id="sample-note"></p>
+
+    <section aria-labelledby="today-title">
+      <h2 id="today-title">On the mountain now</h2>
+      <div class="table-wrap">
+        <table class="bands" id="bands">
+          <caption class="visually-hidden">Temperature by elevation this hour</caption>
+          <thead><tr><th scope="col">Elevation</th><th scope="col">Temperature now</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="reports-title">
+      <h2 id="reports-title">Recent trail reports</h2>
+      <ul class="reports" id="reports"></ul>
+    </section>
+
+    <section aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Three-day forecast</h2>
+      <div class="table-wrap">
+        <table class="forecast" id="forecast">
+          <caption class="visually-hidden">National Weather Service forecast for the high point</caption>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="route-title">
+      <h2 id="route-title">Route</h2>
+      <div id="route"></div>
+    </section>
+
+    <section aria-labelledby="swim-title">
+      <h2 id="swim-title">Cool off after</h2>
+      <div id="swim" aria-live="polite">
+        <p class="muted">Check your hike to see swim spots rated for when you'd arrive.</p>
+      </div>
+    </section>
+
+    <section class="emergency" aria-labelledby="emergency-title">
+      <h2 id="emergency-title">If something goes wrong</h2>
+      <ul>
+        <li><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911. Both need a cell signal, and coverage in the mountains is patchy, so open ground or a ridge may get through where a valley won't.</li>
+        <li><strong>Say where you are:</strong> the trail name, the numbered section from this page, and any landmark. If your phone's map shows coordinates, read them out.</li>
+        <li><strong>Who comes:</strong> New Hampshire Fish and Game conservation officers lead search and rescue in the state, usually with volunteer rescue teams. A rescue in the mountains can take hours, so stay warm and stay where you are once help is on the way.</li>
+      </ul>
+      <h3>Before you go</h3>
+      <p>Leave your plan and your turnaround time with someone who will call for help if you're late. A <a href="https://www.wildnh.com/safe">Hike Safe card</a> ($25, or $35 for a family) supports New Hampshire's search and rescue fund.</p>
+      <p>The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
+    </section>
+
+    <section aria-labelledby="agents-title">
+      <h2 id="agents-title">For apps and AI agents</h2>
+      <p>The ratings on this page come from a public API, with the same rules and caveats. <a href="/docs">Read the API docs</a> or send trips to <code>POST /v1/trips/assess</code>.</p>
+    </section>
+
+    <p class="credit" id="credit"></p>
+  </main>
+</body>
+</html>

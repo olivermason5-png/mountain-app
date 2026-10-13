@@ -1,0 +1,247 @@
+"""Route building from downloaded map data. No network access, so all of it is testable offline.
+
+Map data is the JSON that the Overpass API returns with `out geom`: ways carry a
+`nodes` list of OpenStreetMap node ids and a matching `geometry` list of lat/lon.
+"""
+from __future__ import annotations
+
+import heapq
+import math
+from dataclasses import dataclass
+
+Point = tuple[float, float]  # (latitude, longitude)
+
+EARTH_RADIUS_M = 6_371_008.8
+METERS_PER_MILE = 1609.344
+TRAIL_HIGHWAYS = ("bridleway", "footway", "path", "steps", "track")
+MAX_SNAP_M = 500          # a summit or pond may sit this far from the trail at most
+MAX_TRAIL_END_M = 3000    # the approximate trailhead point only has to pick the right trail end
+SAME_MILE = 1e-6
+# Terrain data has small errors that look like tiny ups and downs; counted naively they
+# inflate a hike's total climb. A rise counts only once it reaches this many feet
+# (starting value, compared against published guidebook figures).
+CLIMB_THRESHOLD_FT = 20
+SURFACES = ("trail", "slab", "scramble")       # the risk engine's surface types
+SUN_EXPOSURES = ("shade", "partial", "open")
+
+
+class RouteError(Exception):
+    """A problem with a hike definition or with the downloaded map data."""
+
+
+def _norm(name: str) -> str:
+    return name.strip().lower()
+
+
+def haversine_m(a: Point, b: Point) -> float:
+    lat1, lon1 = map(math.radians, a)
+    lat2, lon2 = map(math.radians, b)
+    h = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return 2 * EARTH_RADIUS_M * math.asin(math.sqrt(h))
+
+
+@dataclass
+class TrailGraph:
+    coords: dict[int, Point]
+    adjacency: dict[int, list[tuple[int, float]]]   # node -> [(neighbor, meters)]
+    trail_nodes: dict[str, set[int]]                # normalized trail name -> node ids
+    edge_tags: dict[tuple[int, int], dict]          # (node, next node) -> the trail's map tags
+
+
+def build_graph(elements: list[dict], trail_names: list[str]) -> TrailGraph:
+    """Network of the named trails only, so routes can't wander onto other paths."""
+    wanted = {_norm(n): n for n in trail_names}
+    coords: dict[int, Point] = {}
+    adjacency: dict[int, list[tuple[int, float]]] = {}
+    trail_nodes: dict[str, set[int]] = {key: set() for key in wanted}
+    edge_tags: dict[tuple[int, int], dict] = {}
+    for el in elements:
+        tags = el.get("tags", {})
+        if el.get("type") != "way" or tags.get("highway") not in TRAIL_HIGHWAYS:
+            continue
+        name = _norm(tags.get("name", ""))
+        if name not in wanted:
+            continue
+        for node_id, g in zip(el["nodes"], el["geometry"]):
+            coords[node_id] = (g["lat"], g["lon"])
+            trail_nodes[name].add(node_id)
+        for a, b in zip(el["nodes"], el["nodes"][1:]):
+            meters = haversine_m(coords[a], coords[b])
+            adjacency.setdefault(a, []).append((b, meters))
+            adjacency.setdefault(b, []).append((a, meters))
+            edge_tags[(a, b)] = edge_tags[(b, a)] = tags
+    missing = [original for key, original in wanted.items() if not trail_nodes[key]]
+    if missing:
+        raise RouteError(f"No trail found named {', '.join(missing)}. "
+                         "Run the names command to see the trail names mapped in this area.")
+    return TrailGraph(coords, adjacency, trail_nodes, edge_tags)
+
+
+def nearest_node(graph: TrailGraph, point: Point, candidates=None) -> tuple[int, float]:
+    ids = graph.coords.keys() if candidates is None else candidates
+    return min(((i, haversine_m(point, graph.coords[i])) for i in ids), key=lambda t: t[1])
+
+
+def _feature_points(elements: list[dict], kind: str, names: list[str]) -> list[list[Point]]:
+    """Point lists for mapped summits (kind 'peak') or ponds and lakes (kind 'water') with these names."""
+    wanted = {_norm(n) for n in names}
+    features = []
+    for el in elements:
+        tags = el.get("tags", {})
+        if _norm(tags.get("name", "")) not in wanted:
+            continue
+        if kind == "peak" and el["type"] == "node" and tags.get("natural") == "peak":
+            features.append([(el["lat"], el["lon"])])
+        elif kind == "water" and tags.get("natural") == "water":
+            if el["type"] == "way":
+                features.append([(g["lat"], g["lon"]) for g in el["geometry"]])
+            elif el["type"] == "relation":
+                features.append([(g["lat"], g["lon"]) for m in el.get("members", [])
+                                 for g in m.get("geometry", [])])
+    return [f for f in features if f]
+
+
+def resolve_waypoint(graph: TrailGraph, elements: list[dict], spec: dict) -> tuple[int, str | None]:
+    """Trail node for one waypoint, plus a note when it had to fall back to approximate coordinates."""
+    near = (spec["near"][0], spec["near"][1])
+    label = spec["label"]
+
+    if "trail_end" in spec:
+        nodes = graph.trail_nodes.get(_norm(spec["trail_end"]))
+        if not nodes:
+            raise RouteError(f"{label}: {spec['trail_end']} is not one of this hike's trails.")
+        ends = [n for n in nodes if len(graph.adjacency.get(n, [])) == 1]
+        node, meters = nearest_node(graph, near, ends or nodes)
+        if meters > MAX_TRAIL_END_M:
+            raise RouteError(f"{label}: the nearest end of {spec['trail_end']} is {meters:.0f} m "
+                             "from the approximate point. Check the point's coordinates.")
+        return node, None
+
+    kind = "peak" if "peak" in spec else "water"
+    features = _feature_points(elements, kind, spec[kind])
+    note = None
+    if features:
+        feature = min(features, key=lambda pts: min(haversine_m(near, p) for p in pts))
+        node, meters = min((nearest_node(graph, p) for p in feature), key=lambda t: t[1])
+    else:
+        node, meters = nearest_node(graph, near)
+        note = (f"no mapped {kind} named {' or '.join(spec[kind])}, "
+                "so the approximate coordinates were used")
+    if meters > MAX_SNAP_M:
+        raise RouteError(f"{label}: the trail passes {meters:.0f} m away, more than {MAX_SNAP_M} m. "
+                         "Check the trail names and the point's coordinates.")
+    return node, note
+
+
+def shortest_path(graph: TrailGraph, start: int, goal: int) -> list[int]:
+    dist = {start: 0.0}
+    prev: dict[int, int] = {}
+    heap = [(0.0, start)]
+    while heap:
+        d, node = heapq.heappop(heap)
+        if node == goal:
+            break
+        if d > dist[node]:
+            continue
+        for neighbor, meters in graph.adjacency.get(node, []):
+            nd = d + meters
+            if nd < dist.get(neighbor, math.inf):
+                dist[neighbor] = nd
+                prev[neighbor] = node
+                heapq.heappush(heap, (nd, neighbor))
+    if goal not in dist:
+        raise RouteError("Two waypoints aren't connected by the listed trails. "
+                         "A connecting trail may be missing from the hike's trail list.")
+    path = [goal]
+    while path[-1] != start:
+        path.append(prev[path[-1]])
+    return path[::-1]
+
+
+def route_nodes(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[int], list[int]]:
+    """Trail nodes along the route through every waypoint in order, and each waypoint's index in them."""
+    nodes = [waypoint_nodes[0]]
+    indexes = [0]
+    for a, b in zip(waypoint_nodes, waypoint_nodes[1:]):
+        nodes.extend(shortest_path(graph, a, b)[1:])
+        indexes.append(len(nodes) - 1)
+    return nodes, indexes
+
+
+def cumulative_miles(points: list[Point]) -> list[float]:
+    miles = [0.0]
+    for a, b in zip(points, points[1:]):
+        miles.append(miles[-1] + haversine_m(a, b) / METERS_PER_MILE)
+    return miles
+
+
+def resample(points: list[Point], step_mi: float) -> list[tuple[float, Point]]:
+    """Evenly spaced points (about step_mi apart) along the route, as (mile, point)."""
+    miles = cumulative_miles(points)
+    total = miles[-1]
+    count = max(1, round(total / step_mi))
+    samples = []
+    j = 0
+    for k in range(count + 1):
+        target = total * k / count
+        while j < len(miles) - 2 and miles[j + 1] < target:
+            j += 1
+        span = miles[j + 1] - miles[j]
+        t = 0.0 if span == 0 else min(max((target - miles[j]) / span, 0.0), 1.0)
+        a, b = points[j], points[j + 1]
+        samples.append((target, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))))
+    return samples
+
+
+def climb_ft(elevations: list[float], threshold: float = CLIMB_THRESHOLD_FT) -> float:
+    """Total climb, ignoring wiggles smaller than threshold.
+
+    Follows the profile from a reference point: a rise counts once it reaches the
+    threshold, and a drop of the threshold resets the reference to the new low. Any
+    rise still pending when the profile ends is real climbing, so it counts too.
+    """
+    total = 0.0
+    reference = elevations[0]
+    for ft in elevations[1:]:
+        if ft - reference >= threshold:
+            total += ft - reference
+            reference = ft
+        elif reference - ft >= threshold:
+            reference = ft
+    return total + max(elevations[-1] - reference, 0)
+
+
+def section_stats(profile: list[list[float]], start_mi: float, end_mi: float) -> dict:
+    elevations = [ft for mi, ft in profile if start_mi - SAME_MILE <= mi <= end_mi + SAME_MILE]
+    return {
+        "length_mi": round(end_mi - start_mi, 2),
+        "gain_ft": round(climb_ft(elevations)),
+        "elev_low_ft": round(min(elevations)),
+        "elev_high_ft": round(max(elevations)),
+    }
+
+
+def _snap_mile(profile: list[list[float]], mile: float) -> float:
+    return min((mi for mi, _ in profile), key=lambda mi: abs(mi - mile))
+
+
+def build_sections(profile: list[list[float]], definitions: list[dict], review: bool) -> list[dict]:
+    """Route sections with stats computed from the profile.
+
+    Each definition gives a section's name, surface, above_treeline (open to the weather)
+    and sun exposure, and an until_mi for every section but the last, which runs to the end.
+    review marks estimated sections that nobody has checked yet.
+    """
+    for d in definitions:
+        if d["surface"] not in SURFACES or d["sun"] not in SUN_EXPOSURES:
+            raise RouteError(f"{d['name']}: surface must be one of {', '.join(SURFACES)} "
+                             f"and sun one of {', '.join(SUN_EXPOSURES)}.")
+    ends = [_snap_mile(profile, d["until_mi"]) for d in definitions[:-1]] + [profile[-1][0]]
+    starts = [0.0] + ends[:-1]
+    if any(end <= start for start, end in zip(starts, ends)):
+        raise RouteError("Section ends must increase along the route and stay inside it.")
+    return [{"id": f"s{i + 1}", "name": d["name"], "surface": d["surface"],
+             "above_treeline": d["above_treeline"], "sun": d["sun"], "review": review,
+             **section_stats(profile, start, end)}
+            for i, (d, start, end) in enumerate(zip(definitions, starts, ends))]

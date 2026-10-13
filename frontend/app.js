@@ -169,7 +169,7 @@ function renderRoute() {
     el("ol", { class: "route-sections" },
       segments.map((s) => el("li", {},
         `${s.name}: ${s.length_mi} mi, ${feet(s.elev_low_ft)} to ${feet(s.elev_high_ft)}` +
-        `${s.above_treeline ? ", exposed" : ""}${s.review ? " (draft)" : ""}`))),
+        `${s.above_treeline ? ", exposed" : ""}${s.review ? " (estimated)" : ""}`))),
   );
 }
 
@@ -627,7 +627,7 @@ function withLiveWeather(hike, live, swims) {
   const summit = exact(hike.high_point_ft);
   return {
     ...hikeBasics(hike, swims),
-    notice: hike.draft ? "Real route with draft sections still under review." : "",
+    notice: hike.draft ? "Sections on this hike are estimated from tree cover, mapped rock and steepness, and haven't been checked on the trail yet." : "",
     now: live.now,
     days: live.days,
     current: { temp_f: Math.round(summit), feels_f: Math.round(windChill(summit, now.wind_mph)),
