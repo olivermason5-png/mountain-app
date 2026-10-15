@@ -185,6 +185,7 @@ class HikeWeatherTests(unittest.TestCase):
             return OPEN_METEO if "open-meteo" in url else answers["points" if "points" in url else url]
 
         weather._cache.clear()
+        weather._open_meteo.clear()
         with mock.patch.object(weather, "get_json", side_effect=fake_get) as get:
             first = weather.hike_weather(self.HIKE, NOW)
             second = weather.hike_weather(self.HIKE, NOW + timedelta(minutes=5))
@@ -193,6 +194,88 @@ class HikeWeatherTests(unittest.TestCase):
         self.assertEqual(second["now"], "2026-10-13T09:35:00-04:00")
         self.assertEqual((first["sky"], first["wind_dir"]), ("Mostly Sunny", "NW"))
         weather._cache.clear()
+
+
+class FallbackTests(unittest.TestCase):
+    """Open-Meteo's extras are optional, and a silent weather service shows the last forecast."""
+    HIKE = HikeWeatherTests.HIKE
+    POINTS = {"properties": {"forecastGridData": "grid", "forecast": "periods", "observationStations": "stations"}}
+    STATIONS = {"features": [{"properties": {"stationIdentifier": "KXYZ", "elevation": {"value": 300}}}]}
+
+    def setUp(self):
+        weather._cache.clear()
+        weather._open_meteo.clear()
+        weather._open_meteo_paused_until[0] = 0.0
+
+    tearDown = setUp
+
+    def observations(self, rain_mm):
+        return {"features": [{"properties": {"timestamp": (NOW - timedelta(hours=h)).isoformat(),
+                                             "temperature": {"value": 4.0 + h / 10},
+                                             "precipitationLastHour": {"value": rain_mm if h == 5 else 0.0}}}
+                             for h in range(1, 40)]}
+
+    def fake(self, open_meteo_error=None, observations=None):
+        def get(url):
+            if "open-meteo" in url:
+                raise open_meteo_error or AssertionError("unexpected Open-Meteo call")
+            if "observations" in url:
+                if observations is None:
+                    raise RuntimeError("station down")
+                return observations
+            return {"points": self.POINTS, "grid": GRID, "periods": NWS_FORECAST, "stations": self.STATIONS}[
+                "points" if "points" in url else url]
+        return get
+
+    def test_rate_limited_open_meteo_falls_back_and_pauses(self):
+        get = self.fake(weather.RateLimited("slow down"), self.observations(rain_mm=5.08))
+        with mock.patch.object(weather, "get_json", side_effect=get) as calls:
+            data = weather.hike_weather(self.HIKE, NOW)
+            weather._cache.clear()
+            weather.hike_weather(self.HIKE, NOW)
+        self.assertEqual(sum("open-meteo" in c.args[0] for c in calls.call_args_list), 1)   # paused after the 429
+        self.assertEqual(data["history"]["precip_48h_in"], 0.2)                               # 5.08 mm from the station
+        self.assertEqual(data["history"]["ref_elev_ft"], 984)
+        self.assertEqual([d["label"] for d in data["days"]][:2], ["Today", "Tomorrow"])
+        self.assertTrue(data["days"][0]["sunrise"].startswith("2026-10-13T06:5"))
+        self.assertIsNone(data["forecast"]["hours"][0]["uv_index"])
+        self.assertEqual(data["notice"], "")
+        self.assertNotIn("Open-Meteo", data["sources"])
+
+    def test_no_recent_rain_anywhere_assumes_wet_rock(self):
+        with mock.patch.object(weather, "get_json", side_effect=self.fake(RuntimeError("down"), None)):
+            data = weather.hike_weather(self.HIKE, NOW)
+        self.assertEqual(data["history"]["precip_48h_in"], weather.RECENT_PRECIP_WET_IN)
+        self.assertIn("assumes the rock may be wet", data["notice"])
+
+    def test_silent_weather_service_shows_the_last_forecast_for_a_while(self):
+        with mock.patch.object(weather, "get_json", side_effect=self.fake(RuntimeError("down"), self.observations(0))):
+            first = weather.hike_weather(self.HIKE, NOW)
+        stamp, data = weather._cache["test-hike"]
+        weather._cache["test-hike"] = (stamp - weather.CACHE_S - 1, data)   # an hour old: time to ask again
+        with mock.patch.object(weather, "get_json", side_effect=RuntimeError("weather service down")):
+            stale = weather.hike_weather(self.HIKE, NOW + timedelta(hours=2))
+        self.assertEqual(stale["forecast"], first["forecast"])
+        self.assertIn("isn't answering right now", stale["notice"])
+        weather._cache["test-hike"] = (stamp - weather.STALE_MAX_S - 1, data)
+        with mock.patch.object(weather, "get_json", side_effect=RuntimeError("weather service down")):
+            with self.assertRaises(RuntimeError):
+                weather.hike_weather(self.HIKE, NOW + timedelta(hours=7))
+
+    def test_too_many_requests_isnt_retried(self):
+        error = weather.urllib.error.HTTPError("https://api.open-meteo.com/x", 429, "Too Many Requests", {}, None)
+        with mock.patch.object(weather.urllib.request, "urlopen", side_effect=error) as opened, \
+                mock.patch.object(weather.time, "sleep") as slept:
+            with self.assertRaises(weather.RateLimited):
+                weather.get_json("https://api.open-meteo.com/x")
+        self.assertEqual(opened.call_count, 1)
+        slept.assert_not_called()
+
+    def test_sunrise_and_sunset_from_the_sun(self):
+        sunrise, sunset = weather.sun_times(44.0247, -71.8314, NOW.date())
+        self.assertEqual((sunrise.hour, sunset.hour), (6, 18))      # about 6:58 AM and 6:07 PM in mid-October
+        self.assertLess(abs(sunrise.minute - 58), 4)
+        self.assertLess(abs(sunset.minute - 7), 4)
 
 
 if __name__ == "__main__":

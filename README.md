@@ -32,7 +32,11 @@ Then open http://127.0.0.1:8000 for the peak page, or http://127.0.0.1:8000/docs
 for the API docs.
 
 The page fetches the live National Weather Service forecast for each hike (cached for an hour),
-so the server needs internet. Swim spots for each hike are listed in `frontend/data/swim-spots.json`
+so the server needs internet. Open-Meteo (recent rain, sunrise, sunset, UV) is optional: its free
+service limits how often it's asked, and Render's servers share addresses with other apps, so it sometimes
+says "too many requests". Then the server works out sunrise and sunset itself, takes recent rain from the
+nearest weather station (or rates the rock as possibly wet, and says so), and leaves UV out. If the National
+Weather Service stops answering, the last forecast is shown for up to six hours, with a note. Swim spots for each hike are listed in `frontend/data/swim-spots.json`
 (see Swim spots below).
 
 ## Put it online

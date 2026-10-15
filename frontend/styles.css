@@ -405,6 +405,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer-inner, .drawer-tab::after { transition: none; } }
 /* Live weather down: only the sign and a note show, so nothing looks rated. */
 .weather-note { display: none; }
+.weather-note.shown { display: block; flex-basis: 100%; margin: 0; padding: 0.45rem 0.8rem; border-radius: 8px;
+  background: var(--caution-bg); color: var(--caution); font-size: 0.9375rem; }
 body.weather-down .weather-note { display: block; flex-basis: 100%; margin: 0; font-size: 1.0625rem; }
 body.weather-down main > :not(.masthead):not(.now),
 body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }

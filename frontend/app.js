@@ -103,6 +103,10 @@ function renderHeader() {
   document.getElementById("peak-elev").textContent = feet(peak.peak.elevation_ft);
   document.getElementById("peak-range").textContent = `${peak.peak.range}, ${peak.peak.state}`;
   document.getElementById("sample-note").textContent = peak.notice;
+  // a note from the weather service side: an older forecast, or recent rain that couldn't be checked
+  const weatherNote = document.getElementById("weather-down");
+  weatherNote.textContent = peak.weatherNotice ?? "";
+  weatherNote.classList.toggle("shown", Boolean(peak.weatherNotice));
   document.getElementById("credit").textContent = peak.attribution ?? "";
 }
 
@@ -2067,6 +2071,7 @@ function withLiveWeather(hike, live, swims, picks, netc) {
     forecast: live.forecast,
     history: live.history,
     attribution: `${hike.attribution} ${live.sources}`,
+    weatherNotice: live.notice || "",
   };
 }
 

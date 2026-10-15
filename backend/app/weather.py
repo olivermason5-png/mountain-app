@@ -12,18 +12,25 @@ import json
 import math
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from risk_engine.config import FREEZING_F, LAPSE_RATE_F_PER_1000FT
+from risk_engine.config import FREEZING_F, LAPSE_RATE_F_PER_1000FT, RECENT_PRECIP_WET_IN
 
 TRAIL_TZ = ZoneInfo("America/New_York")
 NWS_POINTS_URL = "https://api.weather.gov/points/{lat:.4f},{lon:.4f}"
 OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 USER_AGENT = "mountain-app/0.1 (personal hiking conditions project)"  # the weather service asks apps to identify themselves
 CACHE_S = 3600          # the weather service updates about hourly
+STALE_MAX_S = 6 * 3600  # if the weather service stops answering, the last forecast is shown this long, marked as such
+OPEN_METEO_CACHE_S = 2 * 3600   # recent rain, sunrise and UV change slowly, and Open-Meteo limits how often it's asked
+RATE_LIMIT_PAUSE_S = 1200       # after Open-Meteo says "too many requests", it isn't asked again for this long
+NWS_OBSERVATIONS_URL = "https://api.weather.gov/stations/{station}/observations"
+SUNRISE_DEG = -0.833    # the sun's center is this far below the horizon at sunrise and sunset (refraction and its size)
+FORECAST_DAYS = 4
 RETRY_WAITS_S = (2, 5)
 RETRYABLE = (OSError, http.client.HTTPException)
 FT_PER_M = 3.28084
@@ -38,6 +45,12 @@ UNIT_CONVERSIONS = {
 }
 
 _cache: dict[str, tuple[float, dict]] = {}
+_open_meteo: dict[str, tuple[float, dict]] = {}
+_open_meteo_paused_until = [0.0]
+
+
+class RateLimited(RuntimeError):
+    """A service said it's been asked too often; asking again straight away only makes it worse."""
 
 
 def get_json(url: str) -> dict:
@@ -48,6 +61,12 @@ def get_json(url: str) -> dict:
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
+        except urllib.error.HTTPError as caught:
+            if caught.code == 429:
+                raise RateLimited(f"{urllib.parse.urlparse(url).netloc} asked us to slow down") from caught
+            error = caught
+            if wait is not None:
+                time.sleep(wait)
         except (*RETRYABLE, ValueError) as caught:
             error = caught
             if wait is not None:
@@ -210,6 +229,88 @@ def build_days(om: dict, now: datetime) -> list[dict]:
     return days
 
 
+def sun_times(lat: float, lon: float, day: date) -> tuple[datetime, datetime]:
+    """Sunrise and sunset on a day, to within a minute, from the sun's position (no service needed)."""
+    def above(when: datetime) -> bool:
+        return sun_elevation_deg(lat, lon, when) > SUNRISE_DEG
+
+    def crossing(lo: datetime, hi: datetime) -> datetime:
+        rising = not above(lo)
+        while hi - lo > timedelta(seconds=30):
+            mid = lo + (hi - lo) / 2
+            if above(mid) == rising:
+                hi = mid
+            else:
+                lo = mid
+        return (lo + (hi - lo) / 2).replace(second=0, microsecond=0)
+
+    midnight = datetime(day.year, day.month, day.day, tzinfo=TRAIL_TZ)
+    noon = midnight + timedelta(hours=12)
+    return crossing(midnight, noon), crossing(noon, midnight + timedelta(hours=23, minutes=59))
+
+
+def days_from_sun(point: tuple[float, float], now: datetime, count: int = FORECAST_DAYS) -> list[dict]:
+    """Today and the next few days, with sunrise and sunset worked out from the sun's position."""
+    days = []
+    for offset in range(count):
+        day = now.date() + timedelta(days=offset)
+        sunrise, sunset = sun_times(*point, day)
+        label = "Today" if offset == 0 else "Tomorrow" if offset == 1 else day.strftime("%A")
+        days.append({"date": day.isoformat(), "label": label, "sunrise": sunrise.isoformat(), "sunset": sunset.isoformat()})
+    return days
+
+
+def history_from_observations(observations: dict, station_elev_m: float, now: datetime) -> dict:
+    """Rain over the last 48 hours from a weather station's hourly observations, as build_history does."""
+    rows = []
+    for feature in observations.get("features", []):
+        p = feature["properties"]
+        when = datetime.fromisoformat(p["timestamp"]).astimezone(TRAIL_TZ)
+        if not now - timedelta(hours=48) <= when <= now:
+            continue
+        rain_mm = (p.get("precipitationLastHour") or {}).get("value")
+        temp_c = (p.get("temperature") or {}).get("value")
+        rows.append((when, None if rain_mm is None else rain_mm / 25.4, None if temp_c is None else temp_c * 9 / 5 + 32))
+    rows.sort()
+    if not any(rain is not None for _, rain, _ in rows) or not any(t is not None for _, _, t in rows):
+        raise ValueError("the station hasn't reported rain and temperature lately")
+    wet = [i for i, (_, rain, _) in enumerate(rows) if (rain or 0) >= WET_HOUR_IN]
+    since = rows[wet[-1]:] if wet else rows
+    return {
+        "precip_48h_in": round(sum(rain or 0 for _, rain, _ in rows), 2),
+        "min_temp_since_precip_f": round(min(t for _, _, t in since if t is not None), 1),
+        "ref_elev_ft": round(station_elev_m * FT_PER_M),
+        "snow_on_ground_above_ft": None,
+    }
+
+
+def assumed_history(forecast: dict) -> dict:
+    """When no recent rain can be found: assume the rock could be wet, so the rating errs on the safe side."""
+    first = forecast["hours"][0]
+    return {"precip_48h_in": RECENT_PRECIP_WET_IN, "min_temp_since_precip_f": first["temp_f"],
+            "ref_elev_ft": first["ref_elev_ft"], "snow_on_ground_above_ft": None}
+
+
+def open_meteo(lat: float, lon: float) -> dict | None:
+    """Open-Meteo's recent rain, sunrise, sunset and UV, reused for two hours; None when it can't be had.
+    After it says it's been asked too often (its free service is shared, and busy), it's left alone a while."""
+    key = f"{lat:.4f},{lon:.4f}"
+    cached = _open_meteo.get(key)
+    if cached and time.monotonic() - cached[0] < OPEN_METEO_CACHE_S:
+        return cached[1]
+    if time.monotonic() < _open_meteo_paused_until[0]:
+        return cached[1] if cached else None
+    try:
+        om = get_json(open_meteo_url(lat, lon))
+    except RateLimited:
+        _open_meteo_paused_until[0] = time.monotonic() + RATE_LIMIT_PAUSE_S
+        return cached[1] if cached else None
+    except RuntimeError:
+        return cached[1] if cached else None
+    _open_meteo[key] = (time.monotonic(), om)
+    return om
+
+
 def high_point(hike: dict) -> tuple[float, float]:
     route = hike["route"]
     i = max(range(len(route["profile"])), key=lambda k: route["profile"][k][1])
@@ -228,27 +329,61 @@ def open_meteo_url(lat: float, lon: float) -> str:
 
 
 def hike_weather(hike: dict, now: datetime | None = None) -> dict:
-    """Live weather for a hike, reused for up to an hour."""
+    """Live weather for a hike, reused for up to an hour. The National Weather Service forecast is needed;
+    Open-Meteo's extras aren't: without them, sunrise and sunset are worked out here, recent rain comes
+    from the nearest weather station (or, failing that, the rock is assumed to be wet), and UV is left out.
+    If the weather service stops answering, the last forecast is shown for a few hours, marked as such."""
     now = now or datetime.now(TRAIL_TZ)
     cached = _cache.get(hike["id"])
     if cached and time.monotonic() - cached[0] < CACHE_S:
         return {**cached[1], "now": now.isoformat()}
+    try:
+        data = _fetch_weather(hike, now)
+    except (RuntimeError, ValueError, KeyError):
+        if cached and time.monotonic() - cached[0] < STALE_MAX_S:
+            issued = datetime.fromisoformat(cached[1]["forecast"]["issued_at"])
+            at = f"{issued.hour % 12 or 12}:{issued.minute:02d} {'AM' if issued.hour < 12 else 'PM'}"
+            return {**cached[1], "now": now.isoformat(), "notice": (
+                f"The weather service isn't answering right now, so this uses its forecast from {at}. "
+                "Check again before you go.")}
+        raise
+    _cache[hike["id"]] = (time.monotonic(), data)
+    return data
 
+
+def _fetch_weather(hike: dict, now: datetime) -> dict:
     lat, lon = high_point(hike)
     point = get_json(NWS_POINTS_URL.format(lat=lat, lon=lon))["properties"]
     grid = get_json(point["forecastGridData"])
     forecast = get_json(point["forecast"])
-    om = get_json(open_meteo_url(lat, lon))
+    om = open_meteo(lat, lon)
     periods = build_periods(forecast)
-    data = {
+    built = build_forecast(grid, now, (lat, lon), build_uv(om) if om else {})
+    notices = []
+    history = None
+    if om:
+        try:
+            history = build_history(om, now)
+        except ValueError:
+            history = None
+    if history is None:
+        try:
+            stations = get_json(point["observationStations"])["features"][0]
+            observations = get_json(NWS_OBSERVATIONS_URL.format(station=stations["properties"]["stationIdentifier"]) + "?"
+                                    + urllib.parse.urlencode({"start": (now - timedelta(hours=48)).isoformat()}))
+            history = history_from_observations(observations, stations["properties"]["elevation"]["value"], now)
+        except (RuntimeError, ValueError, KeyError, IndexError, TypeError):
+            history = assumed_history(built)
+            notices.append("Recent rain couldn't be checked, so the rating assumes the rock may be wet.")
+    return {
         "now": now.isoformat(),
-        "forecast": build_forecast(grid, now, (lat, lon), build_uv(om)),
-        "history": build_history(om, now),
-        "days": build_days(om, now),
+        "forecast": built,
+        "history": history,
+        "days": build_days(om, now) if om else days_from_sun((lat, lon), now),
         "periods": periods,
         "sky": periods[0]["sky"],
         "wind_dir": forecast["properties"]["periods"][0].get("windDirection", ""),
-        "sources": "Forecast from the National Weather Service. Recent rain, sunrise, sunset and UV index from Open-Meteo.",
+        "notice": " ".join(notices),
+        "sources": "Forecast and recent weather from the National Weather Service."
+                   + (" Recent rain, sunrise, sunset and UV index from Open-Meteo." if om else ""),
     }
-    _cache[hike["id"]] = (time.monotonic(), data)
-    return data
