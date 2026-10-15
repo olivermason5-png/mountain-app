@@ -9,6 +9,12 @@
   --stream: #509cbf;         /* swim spots: the water on the way down */
   --stream-deep: #2a6380;    /* its text color, dark enough to read */
   --stream-mist: #eaf4f8;
+  --ticket: #efe3c4;         /* Plan B: an 1800s railroad ticket */
+  --ticket-dark: #e2d2aa;
+  --press: #3b2a1c;
+  --oxblood: #7b2d1e;
+  --rule: #8a7352;
+  --font-old: "Old Standard TT", Georgia, "Times New Roman", serif;
   --amber: #c7892b;          /* NH Beer Trail stops */
   --amber-text: #94600f;
   --amber-deep: #7a4c0f;
@@ -119,7 +125,12 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .hike-picker label { font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; }
 .hike-picker select { min-width: 0; max-width: 100%; font-weight: 600; }
 .hike-picker[hidden] { display: none; }
-.credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-soft); }
+/* Data sources: required credits, tucked under a small toggle at the very bottom */
+.credits { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.credits summary { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.credits summary::-webkit-details-marker { display: none; }
+.credits summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.credits p { margin: 0.5rem 0 0; }
 .sample-note { font-size: 0.875rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
 
 /* Right now */
@@ -619,3 +630,102 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
   .sign { padding: 1.5rem 1.5rem 1.25rem; }
   .scene { min-height: 18rem; padding: 0.75rem; }
 }
+
+/* ---------- Plan B: the rail trail, as an 1800s railroad ticket. Three inks only: paper, press
+   brown and oxblood. The type is a 19th-century book face; the drawings are engraved line work. */
+.plan-b-chit {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; margin: 0.9rem 0 0.2rem;
+  background: var(--ticket); color: var(--press); border-radius: 4px; overflow: hidden;
+  box-shadow: 0 1px 0 var(--ticket-dark), 0 3px 9px rgba(59, 42, 28, 0.16);
+  animation: ticket-in 0.45s ease-out both;
+}
+.plan-b-chit[hidden] { display: none; }
+.chit-stub { display: flex; align-items: center; padding: 0 0.85rem; background: var(--ticket-dark); border-right: 2px dotted var(--rule); }
+.chit-stub .locomotive { width: 3.4rem; height: auto; color: var(--press); }
+.plan-b-chit p { margin: 0; padding: 0.6rem 1rem 0.7rem; font-size: 1rem; }
+.chit-kicker { font: 700 0.75rem/1.4 var(--font-old); letter-spacing: 0.2em; text-transform: uppercase; color: var(--oxblood); }
+.plan-b-chit a { color: var(--oxblood); font-weight: 600; white-space: nowrap; }
+@keyframes ticket-in { from { opacity: 0; transform: translateY(6px) rotate(-0.4deg); } }
+
+.rail h2 { margin-bottom: 0.6rem; }
+.ticket {
+  position: relative; display: grid; grid-template-columns: 4rem minmax(0, 1fr); color: var(--press);
+  border-radius: 6px; box-shadow: 0 10px 26px rgba(59, 42, 28, 0.22);
+  /* aged paper: two faint foxing spots and a fine grain */
+  background: radial-gradient(circle at 18% 26%, rgba(139, 105, 60, 0.1) 0 2.5rem, transparent 4rem),
+    radial-gradient(circle at 84% 80%, rgba(139, 105, 60, 0.08) 0 3rem, transparent 5rem),
+    repeating-linear-gradient(0deg, rgba(59, 42, 28, 0.018) 0 1px, transparent 1px 3px), var(--ticket);
+}
+/* the notches where the stub tears off */
+.ticket::before, .ticket::after { content: ""; position: absolute; left: calc(4rem - 0.75rem); width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--paper); }
+.ticket::before { top: -0.75rem; }
+.ticket::after { bottom: -0.75rem; }
+.ticket-stub {
+  display: flex; flex-direction: column; align-items: center; gap: 1.1rem; padding: 1.2rem 0;
+  border-right: 2px dotted var(--rule); border-radius: 6px 0 0 6px; background: rgba(226, 210, 170, 0.55);
+}
+.ticket-stub .seal { width: 3rem; height: 3rem; }
+/* the conductor's punch through the stub */
+.ticket-punch { width: 0.85rem; height: 0.85rem; margin-top: auto; border-radius: 50%; background: var(--paper);
+  box-shadow: inset 0 1px 2px rgba(59, 42, 28, 0.45); }
+.ticket-stub span {
+  writing-mode: vertical-rl; transform: rotate(180deg); font: 700 0.8125rem/1 var(--font-old);
+  letter-spacing: 0.32em; text-transform: uppercase; color: var(--oxblood);
+}
+.ticket-body { padding: 1.2rem 1.6rem 1.35rem; min-width: 0; }
+.ticket-frame p { max-width: none; }
+.ticket-frame { padding: 1rem 1.25rem 1.1rem; border: 1.5px solid var(--press); outline: 1px solid var(--press); outline-offset: 3px; font-family: var(--font-old); }
+.ticket-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin: 0;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.ticket-drive { color: var(--oxblood); }
+.ticket-ornament { display: flex; align-items: center; gap: 0.6rem; margin: 0.55rem 0 0; color: var(--rule); font-size: 0.875rem; }
+.ticket-ornament::before, .ticket-ornament::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+.ticket-name { margin: 0.4rem 0 0; text-align: center; font: 700 2.1rem/1.08 var(--font-old); letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance; }
+.ticket-sub { margin: 0.4rem 0 0; text-align: center; font-style: italic; font-size: 1.0625rem; }
+.ticket-scene { display: block; width: 100%; height: auto; margin: 0.8rem 0 0.2rem; color: var(--press); }
+.ticket-scene .milepost path { stroke: var(--press); stroke-width: 2; }
+.ticket-scene .milepost rect { fill: var(--ticket); stroke: var(--press); stroke-width: 1.2; }
+.ticket-scene .milepost text { font: 700 11px var(--font-old); fill: var(--press); text-anchor: middle; }
+.ticket-scene .milepost.picked rect { fill: var(--oxblood); stroke: var(--oxblood); }
+.ticket-scene .milepost.picked text { fill: var(--ticket); }
+.ticket-scene .smoke circle { animation: smoke 2.6s ease-out 0.4s both; transform-box: fill-box; transform-origin: center; }
+.ticket-scene .smoke circle:nth-child(2) { animation-delay: 0.7s; }
+.ticket-scene .smoke circle:nth-child(3) { animation-delay: 1s; }
+@keyframes smoke { from { opacity: 0; transform: translate(-6px, 10px) scale(0.4); } }
+.timetable { width: 100%; margin-top: 0.4rem; border-collapse: collapse; font-size: 1rem; }
+.timetable th { padding: 0.3rem 0.4rem; border-bottom: 1.5px solid var(--press); font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-align: left; text-transform: uppercase; }
+.timetable td { padding: 0.35rem 0.4rem; border-bottom: 1px dotted var(--rule); }
+.timetable th:not(:first-child), .timetable td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.timetable td:not(:first-child) { white-space: nowrap; }
+.timetable tr.picked td { background: rgba(123, 45, 30, 0.08); }
+.timetable em { color: var(--oxblood); }
+.ticket-notes { margin: 0.8rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.ticket-shared { margin: 0.35rem 0 0; text-align: center; font-style: italic; color: var(--oxblood); }
+.ticket-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.25rem; margin: 0.8rem 0 0; font: 0.9375rem var(--font-body); }
+.ticket a, .ticket .link-button { color: var(--oxblood); }
+.ticket-other { margin: 0.6rem 0 0; text-align: center; font-style: italic; }
+.ticket-other .link-button { font-style: normal; font-weight: 700; }
+@media (max-width: 40rem) {
+  .ticket { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .ticket::before, .ticket::after { left: calc(2.6rem - 0.75rem); }
+  .ticket-stub .seal { width: 1.9rem; height: 1.9rem; }
+  .ticket-body { padding: 0.9rem 0.7rem 1rem; }
+  .ticket-frame { padding: 0.8rem 0.7rem 0.9rem; }
+  .ticket-name { font-size: 1.55rem; }
+  .timetable { font-size: 0.875rem; table-layout: fixed; }
+  .timetable th { letter-spacing: 0.08em; vertical-align: bottom; }
+  .timetable th:first-child { width: 46%; }
+  .ticket-top { letter-spacing: 0.14em; }
+  .timetable th, .timetable td { padding-inline: 0.25rem; overflow-wrap: anywhere; }
+  .timetable th:nth-child(2), .timetable td:nth-child(2) { display: none; }
+  .timetable th:last-child, .timetable td:last-child { white-space: normal; }
+  .timetable em { display: block; font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-b-chit, .ticket-scene .smoke circle { animation: none; }
+}
+
+/* In memory of the Old Man of the Mountain */
+.tribute { display: flex; align-items: center; gap: 0.9rem; margin: 3rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(31, 43, 36, 0.25); color: var(--ink); }
+.tribute-seal .seal { display: block; width: 7rem; height: 7rem; }
+.tribute p { margin: 0; max-width: 34rem; font: italic 1rem/1.45 var(--font-old); }

@@ -6,9 +6,9 @@
   <title>Peak conditions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=78">
-  <script src="app.js?v=78" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=81">
+  <script src="app.js?v=81" defer></script>
 </head>
 <body>
   <main class="page">
@@ -34,6 +34,7 @@
         <div class="verdict-head" id="verdict-head" aria-live="polite">
           <p class="verdict-spare">Checking your hike…</p>
         </div>
+        <div class="plan-b-chit" id="plan-b-chit" hidden></div>
         <form id="plan-form" class="plan-sentence" aria-label="Your plan" autocomplete="off" novalidate>
           <span>I'm</span>
           <input class="choice" data-choice="activity" placeholder="hiking or running" aria-label="Activity: hiking or trail running">
@@ -134,6 +135,11 @@
     <p class="data-note" id="plan-note"></p>
     <p class="sample-note" id="sample-note"></p>
 
+    <section class="rail" id="rail" aria-labelledby="rail-title" hidden>
+      <h2 id="rail-title">Plan B: a rail trail</h2>
+      <div id="rail-ticket"></div>
+    </section>
+
     <section aria-labelledby="today-title">
       <h2 id="today-title">On the mountain now</h2>
       <div class="table-wrap">
@@ -185,12 +191,14 @@
       <p>The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
     </section>
 
-    <section aria-labelledby="agents-title">
-      <h2 id="agents-title">For apps and AI agents</h2>
-      <p>The ratings on this page come from a public API, with the same rules and caveats. <a href="/docs">Read the API docs</a> or send trips to <code>POST /v1/trips/assess</code>.</p>
-    </section>
-
-    <p class="credit" id="credit"></p>
+    <footer class="tribute">
+      <span class="tribute-seal" id="tribute-seal"></span>
+      <p>In memory of the Old Man of the Mountain, the granite profile that kept watch over Franconia Notch until it fell on May 3, 2003.</p>
+    </footer>
+    <details class="credits">
+      <summary>Data sources</summary>
+      <p id="credit"></p>
+    </details>
   </main>
 </body>
 </html>

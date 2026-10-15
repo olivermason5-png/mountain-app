@@ -737,6 +737,7 @@ function clearPlanViews() {
   document.getElementById("plan-note").textContent = "";
   document.getElementById("scene-note").textContent = "Fill in your plan above and the route takes on the colors of how each section rates.";
   lastFinish = null;
+  renderPlanB(null);
   renderFood(null);
   renderBeer(null);
   renderSwims();
@@ -922,6 +923,7 @@ function renderTripResult(result, day) {
   showDefaultScene();
   renderTripAlerts(result);
   renderVerdict(result, day);
+  renderPlanB(result);
   const unknown = result.segments.find((s) => s.unknown_reason);
   document.getElementById("plan-note").replaceChildren(
     [unknown?.unknown_reason, result.notice].filter(Boolean).join(" "));
@@ -1229,6 +1231,199 @@ function renderBeer(finish = lastFinish) {
         el("span", { class: "key-trail" }, hopIcon(), "NH Beer Trail stop, with a guidebook coupon"),
         all.some((b) => b.member) ? el("span", { class: "key-member" }, "Brewers Association member, not in the guidebook") : null),
       el("p", { class: "stops-hint" }, "Choose a brewery to see directions.")));
+}
+
+// ---------- plan B
+
+// When the hike rates Serious or Not recommended, the nearest rail trail is offered instead: an old
+// railroad bed, flat, low and sheltered. It's shown as a small ticket in the plan card and a full
+// railroad ticket below, in the style of an 1800s New England line.
+const PLAN_B_LEVELS = ["SERIOUS", "NOT_RECOMMENDED"];
+const PLAN_B_REASONS = {
+  FOOTING: "Slick footing up high today", WIND: "Too windy up high today", COLD: "Bitter cold up high today",
+  HEAT: "Too hot for the climb today", VISIBILITY: "Socked in up high today", DAYLIGHT: "Not enough daylight for the climb",
+  CLOSED: "The trail is closed", ALERT: "A weather alert is out for the mountains",
+};
+// Miles out before turning around, offered on the ticket's timetable.
+const TURNAROUNDS = [1, 1.5, 2, 3, 4, 5, 6, 8, 10];
+const WALK_MPH = { hike: 2.5, trail_run: 5.5 };
+let railChoice = 0;
+
+// Inline drawings, drawn once: they're fixed artwork, with no data in them.
+function drawing(markup, attrs) {
+  const art = svg("svg", { "aria-hidden": "true", focusable: "false", ...attrs });
+  art.innerHTML = markup;
+  return art;
+}
+
+// A 19th-century locomotive in engraved line work: balloon stack, cowcatcher and big driving wheels.
+const LOCOMOTIVE = `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M24 44h96v-14h-8V12h30v32h6" fill="var(--ticket)"/><path d="M34 30h70a10 10 0 0 1 0 14H34z" fill="var(--ticket-dark)"/>
+  <path d="M40 30v-6h-4l-3-12h18l-3 12h-4v6" fill="var(--ticket-dark)"/><path d="M62 30v-5a6 6 0 0 1 12 0v5" fill="var(--ticket-dark)"/>
+  <path d="M114 16h26M120 22h8v8h-8z"/><path d="M24 44l-14 12h24" fill="var(--ticket-dark)"/><path d="M14 52l8-8M19 56l8-10"/>
+  <circle cx="48" cy="54" r="9" fill="var(--ticket)"/><circle cx="82" cy="50" r="14" fill="var(--ticket)"/>
+  <circle cx="118" cy="50" r="14" fill="var(--ticket)"/><path d="M82 50h36" stroke-width="3"/>
+  <circle cx="82" cy="50" r="2" fill="currentColor"/><circle cx="118" cy="50" r="2" fill="currentColor"/>
+  <circle cx="28" cy="40" r="3" fill="var(--oxblood)" stroke="none"/></g>`;
+
+// The Old Man of the Mountain, as he looked from Profile Lake: his outline is traced from a photograph
+// of the profile, then drawn the way granite breaks, along joints, so every edge is straight. The
+// seams between the five ledges are one joint set dipping gently to the left; behind them the cliff is
+// broken into blocks by steep joints. Seen from far below, the undersides of the ledges are in shadow.
+// The steel rods and turnbuckles across the forehead held the split ledge from 1916 until he fell on
+// May 3, 2003. Drawn in a round seal, with words around the rim when there's room.
+const OLD_MAN = `<defs>
+ <pattern id="F" width="9" height="8" patternUnits="userSpaceOnUse">
+  <rect x="1" y="1.2" width=".5" height=".4" fill="#211f1d" opacity=".6"/><rect x="5" y=".8" width=".45" height=".35" fill="#f4f1ea" opacity=".7"/>
+  <rect x="7.2" y="4.2" width=".5" height=".4" fill="#211f1d" opacity=".5"/><rect x="2.6" y="5" width=".55" height=".4" fill="#c79f92" opacity=".7"/>
+  <rect x="6" y="7" width=".45" height=".35" fill="#211f1d" opacity=".45"/></pattern>
+ <clipPath id="R"><circle cx="50" cy="50" r="40"/></clipPath>
+ <clipPath id="R-face"><polygon points="73.12,14.0 69.88,17.6 62.32,20.48 47.2,21.92 44.32,24.8 42.52,26.24 36.76,27.68 31.36,30.2 31.0,33.44 32.8,36.32 34.96,40.64 33.88,42.08 31.72,46.4 31.0,49.28 34.6,50.72 34.24,55.04 34.96,57.92 33.52,60.8 32.44,65.12 31.72,69.44 32.8,70.52 43.96,70.88 43.6,76.64 44.68,86.72 44.68,95.36 42.16,99.68 41.08,102.56 38.56,114.8 110,110 110,-10 73.12,14.0"/></clipPath>
+</defs>
+<g clip-path="url(#R)">
+ <rect width="100" height="100" fill="#8fb0c8"/>
+ <path d="M0 58 L8 55 L20 57 L30 53 L40 57 L40 74 L26 78 L10 75 L0 77Z" fill="#dfe6ea" opacity=".75"/>
+ <g clip-path="url(#R-face)">
+  <polygon points="-10,-40 60.64,-40 60.64,32.0 26.64,36.08" fill="#a0948d"/><polygon points="26.64,36.08 60.64,32.0 60.64,38.12 26.64,42.199999999999996" fill="#8c8079"/><polygon points="26.64,42.199999999999996 60.64,38.12 60.64,46.4 26.64,50.48" fill="#9b8f88"/><polygon points="26.64,50.48 60.64,46.4 60.64,56.48 26.64,60.559999999999995" fill="#857a74"/><polygon points="26.64,60.559999999999995 60.64,56.48 60.64,66.92 26.64,71.0" fill="#968a83"/><polygon points="26.64,71.0 60.64,66.92 60.64,140 -10,140" fill="#ad9b90"/>
+  <rect width="110" height="120" y="-10" fill="url(#F)"/>
+  <polygon points="26.64,36.08 60.64,32.0 60.64,33.6 26.64,38.28" fill="#2b2826" opacity=".55"/><polygon points="26.64,42.199999999999996 60.64,38.12 60.64,39.72 26.64,44.4" fill="#2b2826" opacity=".55"/><polygon points="26.64,50.48 60.64,46.4 60.64,48.0 26.64,52.68" fill="#2b2826" opacity=".55"/><polygon points="26.64,60.559999999999995 60.64,56.48 60.64,58.08 26.64,62.76" fill="#2b2826" opacity=".55"/><polygon points="26.64,71.0 60.64,66.92 60.64,68.52 26.64,73.2" fill="#2b2826" opacity=".55"/>
+  <path d="M26.64,36.08 L60.64,32.0M26.64,42.199999999999996 L60.64,38.12M26.64,50.48 L60.64,46.4M26.64,60.559999999999995 L60.64,56.48M26.64,71.0 L60.64,66.92" fill="none" stroke="#2b2826" stroke-width=".7"/>
+  <path d="M40 30 L39.4 37M44 46 L43.6 53M41 63 L40.6 70M37 76 L36.4 90" fill="none" stroke="#2b2826" stroke-width=".55" opacity=".75"/>
+  <polygon points="51.64,-10 110,-10 110,110 54.64,110 53.64,69.52 50.64,60.08 54.14,50.0 51.64,41.72 53.64,35.6" fill="#83776f"/>
+  <polygon points="51.64,-10 110,-10 110,110 54.64,110 53.64,69.52 50.64,60.08 54.14,50.0 51.64,41.72 53.64,35.6" fill="url(#F)"/>
+  <path d="M56 14 L66 12.8M54 30 L70 28M58 46 L74 44M55 62 L70 60.2M57 76 L76 73.8M58 88 L78 86M61 13 L60 29M67 28 L65.6 45M62 45 L61 61M69 60 L67.6 74M64 74 L62.6 88M74 12 L72.6 28M78 44 L76.6 60M80 72 L78.6 90" fill="none" stroke="#2b2826" stroke-width=".55" opacity=".6"/>
+ </g>
+ <polyline points="47.2,21.92 44.32,24.8 42.52,26.24 36.76,27.68 31.36,30.2 31.0,33.44 32.8,36.32 34.96,40.64 33.88,42.08 31.72,46.4 31.0,49.28 34.6,50.72 34.24,55.04 34.96,57.92 33.52,60.8 32.44,65.12 31.72,69.44 32.8,70.52" fill="none" stroke="#e2dcd2" stroke-width=".8" stroke-linejoin="miter" opacity=".85"/>
+ <!-- the steel rods and turnbuckles across the forehead block (1916, 1957) -->
+ <g stroke="#34312e" stroke-width=".6" fill="none"><path d="M33.52 31.28 L56.56 24.8"/>
+  <path d="M41.44 29.12 l2.2 -.66" stroke-width="1.5"/></g>
+</g>`;
+let sealCount = 0;
+function oldManSeal(words) {
+  const n = ++sealCount;
+  const art = OLD_MAN.replaceAll('id="F"', `id="fleck-${n}"`).replaceAll("url(#F)", `url(#fleck-${n})`)
+    .replaceAll('id="R-face"', `id="face-${n}"`).replaceAll("url(#R-face)", `url(#face-${n})`)
+    .replaceAll('id="R"', `id="ring-${n}"`).replaceAll("url(#R)", `url(#ring-${n})`);
+  return drawing(`<circle cx="50" cy="50" r="47" fill="#ebe7da" stroke="#3a3d38" stroke-width="2"/>${art}
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#3a3d38" stroke-width="1.2"/>
+    ${words ? `<path id="arc-${n}" d="M50 50m-41.7 0a41.7 41.7 0 1 1 83.4 0a41.7 41.7 0 1 1-83.4 0" fill="none"/>
+      <text font-size="5" font-weight="700" fill="#3a3d38"><textPath href="#arc-${n}" textLength="258"
+        lengthAdjust="spacing">${words}</textPath></text>` : ""}`,
+    { viewBox: "0 0 100 100", class: "seal" });
+}
+
+// The turnarounds to offer: the one nearest half your hike's distance, and one either side of it.
+function turnarounds(trail, hikeMiles) {
+  const fits = TURNAROUNDS.filter((mi) => mi <= Math.min(trail.length_mi, 10));
+  if (!fits.length) return { rows: [], pick: null };
+  const pick = fits.reduce((best, mi) => (Math.abs(mi - hikeMiles / 2) < Math.abs(best - hikeMiles / 2) ? mi : best));
+  const from = Math.max(0, Math.min(fits.indexOf(pick) - 1, fits.length - 3));
+  return { rows: fits.slice(from, from + 3), pick };
+}
+
+function hours(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = Math.round((minutes % 60) / 5) * 5;
+  return h ? `${h} h${m ? ` ${m} min` : ""}` : `${m} min`;
+}
+
+// True rail trails first; hiking trails that only follow an old railroad grade for part of the way after.
+function isRailTrail(trail) {
+  return trail.rail_trail ?? /rail[- ]?trail|recreational trail/i.test(trail.name);
+}
+
+function planBTrails() {
+  return [...(peak.railTrails ?? [])].sort((a, b) => isRailTrail(b) - isRailTrail(a));
+}
+
+function renderPlanB(result) {
+  const chit = document.getElementById("plan-b-chit");
+  const section = document.getElementById("rail");
+  const trails = planBTrails();
+  const show = PLAN_B_LEVELS.includes(result?.level) && trails.length > 0;
+  chit.hidden = section.hidden = !show;
+  if (!show) return;
+  railChoice = Math.min(railChoice, trails.length - 1);
+  const trail = trails[0];
+  const code = result.top_reasons?.[0]?.code;
+  const why = code === "THUNDER"
+    ? "Storms are likely, down low too, so keep any outing short and head back at the first thunder"
+    : PLAN_B_REASONS[code] ?? "Not a day for the summit";
+  const ticketLink = el("a", { href: "#rail" }, "Your ticket ↓");
+  chit.replaceChildren(
+    el("div", { class: "chit-stub" }, drawing(LOCOMOTIVE, { viewBox: "0 0 150 66", class: "locomotive" })),
+    el("p", {}, el("span", { class: "chit-kicker" }, "Plan B · All aboard"), el("br"),
+      `${why}. The `, el("strong", {}, trail.name),
+      isRailTrail(trail) ? ` is flat, low and ${trail.drive_min} min away. ` : ` follows an old railroad grade below treeline, ${trail.drive_min} min away. `,
+      ticketLink));
+  renderTicket(result);
+}
+
+function renderTicket(result) {
+  const trails = planBTrails();
+  const trail = trails[railChoice];
+  const activity = document.querySelector("input[name=activity]").value || "hike";
+  const pace = Number(document.querySelector("input[name=pace]").value) || 1;
+  const hikeMiles = peak.route.profile.at(-1)[0];
+  const { rows, pick } = turnarounds(trail, hikeMiles);
+  const longest = rows.at(-1) ?? 1;
+  const minutesFor = (mi) => ((2 * mi) / WALK_MPH[activity]) * 60 * pace;
+
+  // Mileposts along the track for each turnaround, the locomotive setting out from the trailhead.
+  const width = 760;
+  const post = (mi) => 150 + ((width - 190) * mi) / longest;
+  const posts = rows.map((mi) => `<g class="milepost${mi === pick ? " picked" : ""}"><path d="M${post(mi)} 100V80"/>
+    <rect x="${post(mi) - 15}" y="68" width="30" height="13"/><text x="${post(mi)}" y="78.5">${mi}</text></g>`).join("");
+  const ties = Array.from({ length: 32 }, (_, i) => `M${10 + i * 24} 97v12`).join("");
+  const scene = drawing(`
+    <g fill="none" stroke="var(--rule)" stroke-width="1.2"><path d="M0 78C80 40 150 52 220 70S360 30 440 62 600 40 760 70"/>
+      <path d="M0 86C120 66 200 76 300 82S520 64 760 82" opacity=".6"/></g>
+    <g fill="var(--rule)" opacity=".7"><path d="M640 90l9-24 9 24zM656 90l7-18 7 18zM680 90l10-28 10 28zM706 90l7-19 7 19z
+      M40 90l8-20 8 20zM58 90l10-26 10 26z"/></g>
+    <g class="smoke" fill="none" stroke="var(--rule)" stroke-width="1.3">
+      <circle cx="96" cy="40" r="7"/><circle cx="110" cy="28" r="9"/><circle cx="130" cy="17" r="11"/></g>
+    <g stroke="currentColor"><path d="M0 100H760M0 106H760" stroke-width="2"/><path d="${ties}" stroke-width="3" opacity=".5"/></g>
+    <g transform="translate(70 34)">${LOCOMOTIVE}</g>${posts}`, { viewBox: `0 0 ${width} 120`, class: "ticket-scene" });
+
+  const rail = isRailTrail(trail);
+  const notes = [trail.surface, rail ? "gentle grade" : "old railroad grade", "below treeline",
+    trail.bicycles === true ? "bikes welcome" : trail.bicycles === false ? "no bikes" : null].filter(Boolean);
+  const shared = trail.shared_with.map((w) => (w === "snowmobiles" ? "snowmobiles in winter" : w));
+  const start = result.segments[0].enter;
+  const place = { name: trail.name, location: trail.access };
+  const verb = activity === "trail_run" ? "Running" : "Walking";
+  document.getElementById("rail-ticket").replaceChildren(el("div", { class: "ticket" },
+    el("div", { class: "ticket-stub" }, oldManSeal(null), el("span", {}, "Plan B · Admit one"),
+      el("i", { class: "ticket-punch", "aria-hidden": "true" })),
+    el("div", { class: "ticket-body" }, el("div", { class: "ticket-frame" },
+      el("p", { class: "ticket-top" }, el("span", {}, rail ? "Rail trail · good for this day" : "Railroad grade · good for this day"),
+        el("span", { class: "ticket-drive" }, `${trail.drive_min} min from the trailhead`)),
+      el("p", { class: "ticket-ornament", "aria-hidden": "true" }, "✦"),
+      el("h3", { class: "ticket-name" }, trail.name),
+      el("p", { class: "ticket-sub" }, rail
+        ? `On an old railroad bed, with about ${Math.round(trail.length_mi)} miles of it mapped near here.`
+        : `A hiking trail that follows an old logging railroad grade for about ${Math.round(trail.length_mi)} miles, through the woods.`),
+      scene,
+      rows.length ? el("table", { class: "timetable" },
+        el("caption", { class: "visually-hidden" }, `Where to turn around, and how long it takes ${verb.toLowerCase()}`),
+        el("thead", {}, el("tr", {}, ["Turn around at", "Out", "Round trip", `${verb}, roughly`].map((h) => el("th", { scope: "col" }, h)))),
+        el("tbody", {}, rows.map((mi) => el("tr", { class: mi === pick ? "picked" : "" },
+          el("td", {}, `Milepost ${mi}`, mi === pick ? el("em", {}, " · about your hike's distance") : null),
+          el("td", {}, `${mi} mi`), el("td", {}, `${mi * 2} mi`), el("td", {}, hours(minutesFor(mi))))))) : null,
+      el("p", { class: "ticket-notes" }, notes.join(" · ")),
+      shared.length ? el("p", { class: "ticket-shared" }, `Shared with ${shared.join(" and ")}, so keep to the side.`) : null,
+      el("p", { class: "ticket-links" },
+        el("a", { href: directionsUrl(place) }, "Directions"),
+        ...calendarLinks(`Plan B: ${trail.name} (${trail.drive_min} min from the trailhead)`, start,
+          Math.round(minutesFor(pick ?? 2)) + 30, place, `Rail trail, ${notes.join(", ")}.`),
+        el("a", { href: trail.source }, "Map")),
+      trails.length > 1 ? el("p", { class: "ticket-other" }, "Or take the ",
+        (() => {
+          const other = trails[(railChoice + 1) % trails.length];
+          const swap = el("button", { type: "button", class: "link-button" }, other.name);
+          swap.addEventListener("click", () => { railChoice = (railChoice + 1) % trails.length; renderTicket(result); });
+          return swap;
+        })(), `, ${trails[(railChoice + 1) % trails.length].drive_min} min away.`) : null))));
 }
 
 // ---------- swim
@@ -1649,7 +1844,8 @@ async function loadPeak() {
   const picks = await foodPicks(chosen.id);
   try {
     const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
-    return { data: withLiveWeather(hike, live, swims, picks, netc), hikes, current: chosen.id };
+    const railTrails = (await getJson("data/rail-trails.json").catch(() => null))?.hikes[chosen.id] ?? [];
+    return { data: { ...withLiveWeather(hike, live, swims, picks, netc), railTrails }, hikes, current: chosen.id };
   } catch {
     return { down: hike, hikes, current: chosen.id };
   }
@@ -2055,6 +2251,7 @@ async function start() {
   renderDays();
   buildScene();
 
+  document.getElementById("tribute-seal").replaceChildren(oldManSeal("LIVE FREE OR HIKE · NEW HAMPSHIRE ·"));
   const form = document.getElementById("plan-form");
   restoreFields(form);
   for (const key of PLAN_ORDER) showChoice(form, key);

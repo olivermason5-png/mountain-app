@@ -1,0 +1,458 @@
+{
+ "hikes": {
+  "welch-dickey": [
+   {
+    "name": "Beebe River Railroad",
+    "drive_min": 10,
+    "length_mi": 2.4,
+    "surface": "dirt",
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.863029,
+     -71.514092
+    ],
+    "source": "https://www.openstreetmap.org/way/507116721"
+   },
+   {
+    "name": "Guinea Pond Trail",
+    "drive_min": 10,
+    "length_mi": 3.8,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.848328,
+     -71.518412
+    ],
+    "source": "https://www.openstreetmap.org/way/18809477"
+   }
+  ],
+  "osceola": [
+   {
+    "name": "Lincoln Woods Trail",
+    "drive_min": 15,
+    "length_mi": 2.8,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.064764,
+     -71.588615
+    ],
+    "source": "https://www.openstreetmap.org/way/120211111"
+   },
+   {
+    "name": "Flat Mountain Pond Trail",
+    "drive_min": 15,
+    "length_mi": 4.9,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.912611,
+     -71.468981
+    ],
+    "source": "https://www.openstreetmap.org/way/541429064"
+   }
+  ],
+  "hancock": [
+   {
+    "name": "Lincoln Woods Trail",
+    "drive_min": 10,
+    "length_mi": 2.8,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.068357,
+     -71.585663
+    ],
+    "source": "https://www.openstreetmap.org/way/120211111"
+   },
+   {
+    "name": "Wilderness Trail",
+    "drive_min": 10,
+    "length_mi": 3.9,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.108342,
+     -71.529341
+    ],
+    "source": "https://www.openstreetmap.org/way/1093893890"
+   }
+  ],
+  "franconia-ridge": [
+   {
+    "name": "Franconia Brook Trail",
+    "drive_min": 10,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.164405,
+     -71.594747
+    ],
+    "source": "https://www.openstreetmap.org/way/120230946"
+   },
+   {
+    "name": "Lincoln Woods Trail",
+    "drive_min": 15,
+    "length_mi": 2.8,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.100059,
+     -71.575021
+    ],
+    "source": "https://www.openstreetmap.org/way/1303270160"
+   }
+  ],
+  "moosilauke": [
+   {
+    "name": "Warren Recreational Rail Trail",
+    "drive_min": 10,
+    "length_mi": 19.5,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.986404,
+     -71.897835
+    ],
+    "source": "https://www.openstreetmap.org/way/18848759"
+   },
+   {
+    "name": "Lincoln Woods Trail",
+    "drive_min": 25,
+    "length_mi": 2.8,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.064764,
+     -71.588615
+    ],
+    "source": "https://www.openstreetmap.org/way/120211111"
+   }
+  ],
+  "monadnock": [
+   {
+    "name": "Monadnock Recreational Rail Trail",
+    "drive_min": 10,
+    "length_mi": 21.8,
+    "surface": "grass",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     42.815048,
+     -72.021681
+    ],
+    "source": "https://www.openstreetmap.org/way/93239286"
+   },
+   {
+    "name": "Harrisville Rail Trail",
+    "drive_min": 15,
+    "length_mi": 3.5,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     42.935486,
+     -72.069646
+    ],
+    "source": "https://www.openstreetmap.org/way/1008763857"
+   }
+  ],
+  "washington": [
+   {
+    "name": "Rocky Branch Trail",
+    "drive_min": 10,
+    "length_mi": 4.4,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.201546,
+     -71.293752
+    ],
+    "source": "https://www.openstreetmap.org/way/1110461634"
+   },
+   {
+    "name": "Presidential Rail Trail",
+    "drive_min": 15,
+    "length_mi": 19.2,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     44.366867,
+     -71.246278
+    ],
+    "source": "https://www.openstreetmap.org/way/937916851"
+   }
+  ],
+  "pierce": [
+   {
+    "name": "Ethan Pond Trail",
+    "drive_min": 10,
+    "length_mi": 2.3,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.190211,
+     -71.485983
+    ],
+    "source": "https://www.openstreetmap.org/way/907793978"
+   },
+   {
+    "name": "Thoreau Falls Trail",
+    "drive_min": 10,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.170729,
+     -71.471076
+    ],
+    "source": "https://www.openstreetmap.org/way/1096433858"
+   }
+  ],
+  "eisenhower": [
+   {
+    "name": "Ethan Pond Trail",
+    "drive_min": 10,
+    "length_mi": 2.3,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.195716,
+     -71.490351
+    ],
+    "source": "https://www.openstreetmap.org/way/907793978"
+   },
+   {
+    "name": "Thoreau Falls Trail",
+    "drive_min": 15,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.170729,
+     -71.471076
+    ],
+    "source": "https://www.openstreetmap.org/way/1096433858"
+   }
+  ],
+  "jackson": [
+   {
+    "name": "Ethan Pond Trail",
+    "drive_min": 10,
+    "length_mi": 2.3,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.186085,
+     -71.482787
+    ],
+    "source": "https://www.openstreetmap.org/way/907793978"
+   },
+   {
+    "name": "Thoreau Falls Trail",
+    "drive_min": 10,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.170729,
+     -71.471076
+    ],
+    "source": "https://www.openstreetmap.org/way/1096433858"
+   }
+  ],
+  "willard": [
+   {
+    "name": "Ethan Pond Trail",
+    "drive_min": 10,
+    "length_mi": 2.3,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.190211,
+     -71.485983
+    ],
+    "source": "https://www.openstreetmap.org/way/907793978"
+   },
+   {
+    "name": "Thoreau Falls Trail",
+    "drive_min": 10,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.170729,
+     -71.471076
+    ],
+    "source": "https://www.openstreetmap.org/way/1096433858"
+   }
+  ],
+  "chocorua": [
+   {
+    "name": "Logging Railroad",
+    "drive_min": 5,
+    "length_mi": 2.1,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.982495,
+     -71.322753
+    ],
+    "source": "https://www.openstreetmap.org/way/1330447706"
+   },
+   {
+    "name": "Flat Mountain Pond Trail",
+    "drive_min": 20,
+    "length_mi": 4.9,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.917734,
+     -71.445299
+    ],
+    "source": "https://www.openstreetmap.org/way/1330779906"
+   }
+  ],
+  "tecumseh": [
+   {
+    "name": "Flat Mountain Pond Trail",
+    "drive_min": 10,
+    "length_mi": 4.9,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.912611,
+     -71.468981
+    ],
+    "source": "https://www.openstreetmap.org/way/541429064"
+   },
+   {
+    "name": "Guinea Pond Trail",
+    "drive_min": 15,
+    "length_mi": 3.8,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.876772,
+     -71.468218
+    ],
+    "source": "https://www.openstreetmap.org/way/267037938"
+   }
+  ],
+  "cannon": [
+   {
+    "name": "Franconia Brook Trail",
+    "drive_min": 10,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.164405,
+     -71.594747
+    ],
+    "source": "https://www.openstreetmap.org/way/120230946"
+   },
+   {
+    "name": "Lincoln Woods Trail",
+    "drive_min": 15,
+    "length_mi": 2.8,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.100594,
+     -71.574459
+    ],
+    "source": "https://www.openstreetmap.org/way/1303270160"
+   }
+  ],
+  "pemigewasset": [
+   {
+    "name": "Lincoln Woods Trail",
+    "drive_min": 10,
+    "length_mi": 2.8,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.088801,
+     -71.582255
+    ],
+    "source": "https://www.openstreetmap.org/way/120211111"
+   },
+   {
+    "name": "Franconia Brook Trail",
+    "drive_min": 10,
+    "length_mi": 4.8,
+    "surface": "dirt",
+    "bicycles": false,
+    "shared_with": [],
+    "access": [
+     44.102299,
+     -71.572174
+    ],
+    "source": "https://www.openstreetmap.org/way/1069806799"
+   }
+  ],
+  "cardigan": [
+   {
+    "name": "Northern Rail Trail",
+    "drive_min": 5,
+    "length_mi": 55.0,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     43.628836,
+     -71.976295
+    ],
+    "source": "https://www.openstreetmap.org/way/4732204"
+   },
+   {
+    "name": "Mascoma River Greenway",
+    "drive_min": 35,
+    "length_mi": 2.3,
+    "surface": "paved",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     43.643181,
+     -72.253387
+    ],
+    "source": "https://www.openstreetmap.org/way/288403149"
+   }
+  ]
+ }
+}

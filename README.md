@@ -124,6 +124,22 @@ for every hike at once: get a free key at https://api.waterdata.usgs.gov/signup 
 `$env:USGS_API_KEY="your key"`. Set `USGS_API_KEY` in Render too (the service's Environment page), so
 live readings keep working as visits grow.
 
+## Rail trails (Plan B)
+
+When a hike rates Serious or Not recommended, the page offers the nearest rail trail instead: an old
+railroad bed, flat, low and sheltered. They're listed in `frontend/data/rail-trails.json`, found from
+OpenStreetMap (paths named as rail trails or recreational trails, or mapped on an abandoned railway).
+To find them (needs internet):
+
+```
+cd backend
+.venv\Scripts\activate
+python -m importer.railtrails
+```
+
+Name hikes to do only those (`python -m importer.railtrails cannon washington`). If the map servers are
+busy, it skips those hikes and prints the line to run again for them.
+
 ## Build hike data
 
 From the backend folder, with the environment active (needs internet):
