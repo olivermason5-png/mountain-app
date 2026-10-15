@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import netc, referrals, service, visits, weather
+from . import gauges, netc, referrals, service, visits, weather
 from .schemas import ReferralRequest, SwimAssessRequest, TripAssessRequest, VisitRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -57,6 +57,19 @@ def hike_weather(hike_id: str) -> dict:
         return weather.hike_weather(json.loads(path.read_text()))
     except (RuntimeError, ValueError, KeyError) as error:
         raise HTTPException(502, f"Live weather is unavailable: {error}") from error
+
+
+@app.get("/v1/gauges/{gauge_id}")
+def gauge_reading(gauge_id: str) -> dict:
+    """The latest flow and water temperature at a USGS stream gauge paired with a swim spot."""
+    if not re.fullmatch(r"[A-Z]+-[0-9A-Za-z]+", gauge_id):
+        raise HTTPException(404, f"No gauge named {gauge_id}.")
+    try:
+        return gauges.latest(gauge_id)
+    except KeyError as error:
+        raise HTTPException(404, f"No swim spot uses gauge {gauge_id}.") from error
+    except (OSError, ValueError) as error:
+        raise HTTPException(502, f"The gauge reading is unavailable: {error}") from error
 
 
 @app.get("/v1/hikes/{hike_id}/reports")

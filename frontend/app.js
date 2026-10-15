@@ -738,7 +738,6 @@ function clearPlanViews() {
   document.getElementById("scene-note").textContent = "Fill in your plan above and the route takes on the colors of how each section rates.";
   lastFinish = null;
   renderFood(null);
-  document.getElementById("food").replaceChildren(el("p", { class: "muted" }, "Fill in your plan to see places open when you're back."));
   renderBeer(null);
   document.getElementById("swim").replaceChildren(el("p", { class: "muted" }, "Fill in your plan to see swim spots rated for when you'd arrive."));
 }
@@ -1007,9 +1006,15 @@ function minutesOf(hhmm) {
   return Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 }
 
-// Whether a place is open from iso until STAY_MIN later: true, false, or null when hours aren't mapped.
+// When you'd get to a place from the trailhead, or null before there's a plan.
+function arriveAt(place, finish) {
+  return finish ? addMinutes(finish, place.drive_min) : null;
+}
+
+// Whether a place is open from iso until STAY_MIN later: true, false, or null when hours aren't mapped
+// or there's no time yet.
 function openAt(place, iso) {
-  if (!place.hours) return null;
+  if (!place.hours || !iso) return null;
   const day = WEEKDAYS[new Date(`${iso.slice(0, 10)}T12:00:00`).getDay()];
   const t = minutesOf(iso.slice(11, 16));
   return place.hours[day].some(([s, e]) => minutesOf(s) <= t && t + STAY_MIN <= minutesOf(e));
@@ -1019,7 +1024,7 @@ function placeLine(place, arrive, open) {
   const bits = [place.kind, place.beer_trail ? "on the NH Beer Trail" : place.member ? "NH Brewers Association member"
     : place.landmark ? "a local landmark" : place.local ? "local" : null,
     `${place.pick ? "about " : ""}${place.drive_min} min drive`,
-    place.pick ? "check hours before you go"
+    place.pick || !arrive ? "check hours before you go"
       : open === null ? "hours not mapped, so check before you go" : `open when you'd get there, around ${clock(arrive)}`];
   return bits.filter(Boolean).join(" · ");
 }
@@ -1050,10 +1055,11 @@ function counting(link, place, action) {
   return link;
 }
 
+// A featured place. Before there's a plan it has no arrival time, so no calendar links either.
 function placeCard(place, label, finish) {
-  const arrive = addMinutes(finish, place.drive_min);
+  const arrive = arriveAt(place, finish);
   const open = openAt(place, arrive);
-  const calendar = calendarLinks(`After your hike: ${place.name} (${place.drive_min} min drive)`, finish, place.drive_min + 45,
+  const calendar = !finish ? [] : calendarLinks(`After your hike: ${place.name} (${place.drive_min} min drive)`, finish, place.drive_min + 45,
     place, `${place.kind}. ${open ? `Open when you'd get there, as mapped in OpenStreetMap; ` : ""}hours can change, so check before you go.`);
   return el("div", { class: "pick" },
     el("p", { class: "pick-label" }, label),
@@ -1064,6 +1070,11 @@ function placeCard(place, label, finish) {
       counting(el("a", { href: directionsUrl(place) }, "Directions"), place, "directions"),
       ...calendar.map((link) => counting(link, place, "calendar")),
       place.website ? el("a", { href: place.website }, "Website") : null));
+}
+
+// A line under the choices before the plan is filled in, saying what the plan adds.
+function planNudge(adds) {
+  return el("p", { class: "plan-nudge" }, `Fill in your plan above to see ${adds}.`);
 }
 
 // A row of choice chips; pressing one sets the choice and redraws.
@@ -1122,11 +1133,11 @@ function renderFood(finish = lastFinish) {
     return;
   }
   renderChips(choices, FOOD_CHOICES, foodChoice, (value) => { foodChoice = value; renderFood(); });
-  if (!finish) return;
 
-  const notClosed = (p) => openAt(p, addMinutes(finish, p.drive_min)) !== false;
+  // Before there's a plan, every place shows; once there is, only ones not closed when you'd arrive.
+  const notClosed = (p) => openAt(p, arriveAt(p, finish)) !== false;
   const best = (a, b) => (b.pick === true) - (a.pick === true)
-    || (openAt(b, addMinutes(finish, b.drive_min)) === true) - (openAt(a, addMinutes(finish, a.drive_min)) === true)
+    || (openAt(b, arriveAt(b, finish)) === true) - (openAt(a, arriveAt(a, finish)) === true)
     || b.local - a.local || a.drive_min - b.drive_min;
   const near = peak.food.filter((p) => !p.far && notClosed(p));
   const pool = foodChoice === "surprise" ? near.filter((p) => p.local)
@@ -1140,9 +1151,11 @@ function renderFood(finish = lastFinish) {
 
   const label = foodChoice === "surprise" ? "Something different" : "Our pick for after your hike";
   let card = pick ? placeCard(pick, label, finish)
-    : el("p", { class: "muted" }, "Nothing like that is open near the trailhead when you'd be back. Try another choice.");
+    : el("p", { class: "muted" }, finish ? "Nothing like that is open near the trailhead when you'd be back. Try another choice."
+      : "Nothing like that is near the trailhead. Try another choice.");
   const stop = placeStops(pick, (p) => { card = swapCard(card, placeCard(p, p === pick ? label : "Your choice", finish)); });
   target.replaceChildren(...[
+    finish ? null : planNudge("what's open when you're back"),
     card,
     far ? placeCard(far, "Worth the drive", finish) : null,
     others.length ? el("div", { class: "stops" },
@@ -1169,7 +1182,7 @@ let lastBeerSurprise = null;
 function renderBeer(finish = lastFinish) {
   const section = document.getElementById("beer");
   const nearby = peak.breweries ?? [];
-  section.hidden = !nearby.length || !finish;
+  section.hidden = !nearby.length;
   if (section.hidden) return;
   const key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
   const why = new Map(peak.food?.filter((p) => p.pick && p.why).map((p) => [key(p.name), p.why]));
@@ -1205,7 +1218,7 @@ function renderBeer(finish = lastFinish) {
     if (rows.at(-1)?.minutes === b.drive_min) rows.at(-1).breweries.push(b);
     else rows.push({ minutes: b.drive_min, breweries: [b] });
   }
-  document.getElementById("beer-body").replaceChildren(card,
+  document.getElementById("beer-body").replaceChildren(...[finish ? null : planNudge("when you'd get there, with a calendar link"), card].filter(Boolean),
     el("div", { class: "stops stops-by-time" },
       ...rows.map(({ minutes, breweries }) => el("div", { class: "stops-row" },
         el("p", { class: "stops-time", "aria-hidden": "true" }, `${minutes}`, el("span", {}, "min")),
@@ -1220,6 +1233,26 @@ function renderBeer(finish = lastFinish) {
 
 // ---------- swim
 
+// "MAD RIVER NEAR CAMPTON, NH" as "Mad River near Campton, NH".
+function gaugeName(name) {
+  return name.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase())
+    .replace(/\b(Near|At|Above|Below|In|Of|And)\b/g, (w) => w.toLowerCase()).replace(/\b([A-Z][a-z])$/, (s) => s.toUpperCase());
+}
+
+// What the river's gauge says now: its flow against the usual for the month, and the water temperature.
+function gaugeLine(gauge, reading, usual, arrive) {
+  const month = new Date(`${arrive.slice(0, 10)}T12:00:00`).toLocaleDateString("en-US", { month: "long" });
+  const ratio = reading.flow_cfs !== null && usual ? reading.flow_cfs / usual : null;
+  const flow = ratio === null ? (reading.flow_cfs !== null ? `flowing ${Math.round(reading.flow_cfs)} cubic feet a second` : null)
+    : ratio >= 1.5 ? `running high, ${ratio.toFixed(1)} times its usual ${month} flow`
+    : ratio <= 0.5 ? `running low for ${month}` : `flow about normal for ${month}`;
+  const temp = reading.water_temp_f !== null ? `water ${Math.round(reading.water_temp_f)}°F` : null;
+  const ago = reading.observed_at ? Math.round((Date.parse(peak.now) - Date.parse(reading.observed_at)) / 60000) : null;
+  const when = ago === null ? "" : ago < 90 ? ` (measured ${Math.max(ago, 1)} min ago)` : ` (measured ${Math.round(ago / 60)} h ago)`;
+  const said = [flow, temp].filter(Boolean).join(", ");
+  return said ? el("p", { class: "swim-gauge" }, `Live: ${said}${when}, at the USGS gauge on the ${gaugeName(gauge.name)}.`) : null;
+}
+
 async function checkSwims(finishIso, day) {
   const target = document.getElementById("swim");
   if (!peak.swims.length) {
@@ -1229,10 +1262,15 @@ async function checkSwims(finishIso, day) {
   try {
     const cards = await Promise.all(peak.swims.map(async (swim) => {
       const arrive = addMinutes(finishIso, swim.drive_min);
+      // A river spot's gauge, read live, against its usual flow for the month you'd swim. Without a
+      // reading the rating goes on without one, at lower confidence.
+      const reading = swim.gauge ? await getJson(`/v1/gauges/${encodeURIComponent(swim.gauge.id)}`).catch(() => null) : null;
+      const usual = swim.gauge?.median_flow_cfs?.[Number(arrive.slice(5, 7))] ?? swim.spot.median_flow_cfs;
       const result = await postJson("/v1/swims/assess", {
         now: peak.now,
-        spot: swim.spot,
-        conditions: swim.conditions,
+        spot: { ...swim.spot, median_flow_cfs: usual },
+        conditions: reading ? { ...swim.conditions, observed_at: reading.observed_at, flow_cfs: reading.flow_cfs,
+          water_temp_f: reading.water_temp_f } : swim.conditions,
         forecast: peak.forecast,
         history: peak.history,
         plan: { arrive, sunset: day.sunset, profile: "dip", alone: true, after_activity: true, duration_min: 45 },
@@ -1241,6 +1279,8 @@ async function checkSwims(finishIso, day) {
       return el("div", { class: "swim-card" },
         el("div", {},
           el("h3", {}, swim.spot.name),
+          swim.checked === false ? el("p", { class: "swim-unchecked" }, "Mapped swim spot, not checked by us") : null,
+          reading ? gaugeLine(swim.gauge, reading, usual, arrive) : null,
           el("p", { class: "muted" },
             `About ${swim.drive_min} min drive, arriving around ${clock(arrive)}. ` +
             `${result.confidence[0]}${result.confidence.slice(1).toLowerCase()} confidence.`),
@@ -1497,7 +1537,7 @@ function isToday(date) {
 
 // ---------- the plan sentence
 
-// Each part of the plan sentence is a text box you can type in or pick from. Typed words are matched
+// Each part of the plan sentence is a dropdown you can also type in (see setUpPlanSentence). Typed words are matched
 // to a choice: its own words first, then common ways of saying it, then the start of its words
 // ("eas" for easygoing). Each part's value lives in a hidden field of the same name, which is what
 // the rating reads, so a part that isn't recognized stays empty instead of guessing.
@@ -1537,9 +1577,6 @@ function renderDays() {
   const times = [];
   for (const hour of [6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5]) times.push(`${hour}:00`, `${hour}:30`);
   PLAN_CHOICES.time.options = times.map((t) => [t, t]);
-  for (const key of PLAN_ORDER) {
-    document.getElementById(`${key}-options`).replaceChildren(...PLAN_CHOICES[key].options.map(([, words]) => el("option", { value: words })));
-  }
 }
 
 // A typed start time, like "8", "830", "8:30", "8.30 pm", "13:15" or "noon", as the time on a 12-hour
@@ -1661,36 +1698,160 @@ function missingChoices(form) {
   return missing.length || form.elements.start.value ? missing : ["time"];
 }
 
+// Each part opens a list of its choices under it, drawn in the plan card's own colors, so it reads
+// as a dropdown whether or not someone thinks to type. Typing narrows the list and finishes the
+// first matching choice in place ("hi" shows "hiking"), so Enter or Tab takes it; a start time can be
+// any time typed, the list being only a shortcut. Picking or pressing Enter moves on to the next part
+// still empty. Arrow keys move through the list and Escape closes it, putting the part back as it was.
 function setUpPlanSentence(form, replan) {
+  const menu = el("ul", { class: "plan-menu", id: "plan-menu", role: "listbox", hidden: "" });
+  form.append(menu);
+  let open = null;      // the part whose list is showing
+  let active = -1;      // the highlighted item in it
+  let moved = false;    // whether the arrow keys chose that item, rather than typing
+
+  const items = () => [...menu.querySelectorAll("[role=option]")];
+  const highlight = (index) => {
+    const all = items();
+    active = index < 0 || !all.length ? -1 : Math.min(index, all.length - 1);
+    all.forEach((item, i) => item.classList.toggle("active", i === active));
+    const input = choiceInput(open);
+    if (active >= 0) {
+      input.setAttribute("aria-activedescendant", all[active].id);
+      all[active].scrollIntoView({ block: "nearest" });
+    } else input.removeAttribute("aria-activedescendant");
+  };
+
+  // The choices whose words start with what's typed, or all of them when nothing new is typed.
+  const listFor = (key, typed) => {
+    const options = PLAN_CHOICES[key].options;
+    const words = typed.trim().toLowerCase();
+    if (!words || words === choiceLabel(key, form.elements[key].value).toLowerCase()) return options;
+    if (key === "time") return options.filter(([, label]) => label.startsWith(words.replace(/[^\d:]/g, "")));
+    return options.filter(([, label]) => label.split(" ").some((w) => w.startsWith(words)) || label.startsWith(words));
+  };
+
+  const fill = (key, typed) => {
+    const current = form.elements[key].value;
+    const shown = listFor(key, typed);
+    menu.className = key === "time" ? "plan-menu plan-menu-times" : "plan-menu";
+    menu.replaceChildren(...[
+      key === "time" ? el("li", { class: "plan-menu-note", role: "presentation" }, "Type any time, like 8:45, or pick one") : null,
+      ...shown.map(([value, label], i) => {
+        const item = el("li", { id: `plan-option-${i}`, role: "option", "aria-selected": String(value === current) }, label);
+        item.addEventListener("mousedown", (event) => event.preventDefault());   // keeps focus in the box
+        item.addEventListener("click", () => choose(key, label));
+        return item;
+      }),
+      !shown.length && key !== "time" ? el("li", { class: "plan-menu-note", role: "presentation" }, "No choice starts like that") : null,
+    ].filter(Boolean));
+    const selected = shown.findIndex(([value]) => value === current);
+    highlight(typed.trim() && shown.length ? 0 : selected);
+  };
+
+  const place = (input) => {
+    menu.hidden = false;
+    const box = form.getBoundingClientRect();
+    const at = input.getBoundingClientRect();
+    menu.style.minWidth = `${Math.max(at.width, 160)}px`;
+    menu.style.top = `${at.bottom - box.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(at.left - box.left, box.width - menu.offsetWidth))}px`;
+  };
+
+  const show = (key) => {
+    const input = choiceInput(key);
+    open = key;
+    moved = false;
+    input.setAttribute("aria-expanded", "true");
+    fill(key, "");
+    place(input);
+  };
+
+  const hide = () => {
+    if (!open) return;
+    const input = choiceInput(open);
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    menu.hidden = true;
+    open = null;
+    active = -1;
+  };
+
+  // Reads the part's text as its choice, unless it already shows that choice, and re-rates.
+  const commit = (key) => {
+    const input = choiceInput(key);
+    if (input.value === choiceLabel(key, form.elements[key].value) && input.getAttribute("aria-invalid") !== "true") return;
+    input.dataset.typed = input.value.trim().toLowerCase();   // before it's rewritten as the choice's words
+    readChoice(form, key);
+    replan();
+  };
+
+  // After a pick, on to the next part that's still empty, or out of the sentence when all are in.
+  const next = (key) => {
+    const after = [...PLAN_ORDER.slice(PLAN_ORDER.indexOf(key) + 1), ...PLAN_ORDER.slice(0, PLAN_ORDER.indexOf(key))];
+    const empty = after.find((k) => !form.elements[k].value);
+    if (empty && form.elements[key].value) choiceInput(empty).focus();
+    else choiceInput(key).blur();
+  };
+
+  const choose = (key, label) => {
+    const input = choiceInput(key);
+    input.value = label;
+    hide();
+    commit(key);
+    next(key);
+  };
+
   for (const key of PLAN_ORDER) {
     const input = choiceInput(key);
-    const read = () => {
-      input.dataset.typed = input.value.trim().toLowerCase();   // before it's rewritten as the choice's words
-      readChoice(form, key);
-      replan();
-    };
-    input.addEventListener("change", read);
-    // A pick from the list arrives as input, without a change until the box loses focus.
-    input.addEventListener("input", () => {
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-controls", "plan-menu");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-autocomplete", key === "time" ? "list" : "both");
+    input.addEventListener("focus", () => { input.dataset.was = input.value; input.select(); show(key); });
+    input.addEventListener("click", () => { if (open !== key) show(key); });
+    input.addEventListener("blur", () => { hide(); commit(key); });
+    input.addEventListener("change", () => commit(key));
+    input.addEventListener("input", (event) => {
+      moved = false;
+      if (open !== key) show(key);
+      const typed = input.value;
+      // Finish the first choice that starts with what's typed, selected so more typing replaces it.
+      if (key !== "time" && event.inputType?.startsWith("insert") && typed.trim()) {
+        const match = PLAN_CHOICES[key].options.find(([, label]) => label.startsWith(typed.toLowerCase()));
+        if (match) {
+          input.value = match[1];
+          input.setSelectionRange(typed.length, match[1].length);
+        }
+      }
+      fill(key, typed);
       fitChoice(input);
-      if (PLAN_CHOICES[key].options.some(([, words]) => words === input.value)) read();
+      place(input);
     });
-    input.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); input.blur(); } });
-    // On focus the box empties, showing the current choice as its hint, so the whole list is
-    // offered; leaving it without typing anything puts the choice back.
-    const hint = input.placeholder;
-    input.addEventListener("focus", () => {
-      input.dataset.was = input.value;
-      input.placeholder = input.value || hint;
-      input.value = "";
-      try { input.showPicker?.(); } catch {}
-    });
-    input.addEventListener("blur", () => {
-      if (!input.value && input.dataset.was) input.value = input.dataset.was;
-      input.placeholder = hint;
-      fitChoice(input);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (open !== key) show(key);
+        else highlight(event.key === "ArrowDown" ? active + 1 : Math.max(0, active - 1));
+        moved = true;
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const item = items()[active];
+        // A typed time is taken as typed ("8:45"), unless an arrow key picked from the list.
+        const ownTime = key === "time" && !moved && input.value.trim() && matchChoice("time", input.value) !== null;
+        if (item && !ownTime) choose(key, item.textContent);
+        else { hide(); commit(key); next(key); }
+      } else if (event.key === "Escape" && open === key) {
+        event.preventDefault();
+        input.value = input.dataset.was ?? "";
+        fitChoice(input);
+        hide();
+      } else if (event.key === "Tab" && open === key) {
+        hide();   // the blur that follows reads what's in the box, completion included
+      }
     });
   }
+  window.addEventListener("resize", () => { if (open) place(choiceInput(open)); });
   form.addEventListener("submit", (event) => event.preventDefault());
 }
 

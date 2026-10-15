@@ -74,6 +74,16 @@ class ApiTests(unittest.TestCase):
                 mock.patch.object(main.netc, "latest", side_effect=OSError("timed out")):
             self.assertEqual(self.client.get("/v1/hikes/washington/reports").status_code, 502)
 
+    def test_gauge_readings(self):
+        reading = {"gauge": "USGS-01075000", "observed_at": None, "flow_cfs": 10.0, "water_temp_f": None}
+        with mock.patch.object(main.gauges, "latest", return_value=reading):
+            self.assertEqual(self.client.get("/v1/gauges/USGS-01075000").json(), reading)
+        with mock.patch.object(main.gauges, "latest", side_effect=KeyError("USGS-1")):
+            self.assertEqual(self.client.get("/v1/gauges/USGS-1").status_code, 404)
+        with mock.patch.object(main.gauges, "latest", side_effect=OSError("timed out")):
+            self.assertEqual(self.client.get("/v1/gauges/USGS-01075000").status_code, 502)
+        self.assertEqual(self.client.get("/v1/gauges/..%2Fetc").status_code, 404)
+
     def test_visits_are_counted(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
             self.assertEqual(self.client.post("/v1/visits", json={"kind": "returning"}).status_code, 204)

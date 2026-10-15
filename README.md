@@ -32,7 +32,8 @@ Then open http://127.0.0.1:8000 for the peak page, or http://127.0.0.1:8000/docs
 for the API docs.
 
 The page fetches the live National Weather Service forecast for each hike (cached for an hour),
-so the server needs internet. Swim spots for each hike are listed in `frontend/data/swim-spots.json`.
+so the server needs internet. Swim spots for each hike are listed in `frontend/data/swim-spots.json`
+(see Swim spots below).
 
 ## Put it online
 
@@ -96,6 +97,32 @@ $env:NETC_REPORTS="on"; uvicorn app.main:app --reload
 ```
 
 The first command prints what the reader finds for a hike, to check it reads the reports correctly.
+
+## Swim spots
+
+`frontend/data/swim-spots.json` lists the swim spots for each hike. Spots added by hand are kept as they
+are. More are found from OpenStreetMap: places mapped as swimming areas, bathing places or named beaches
+near the trailhead. A spot beside a mapped river or stream is rated as a river, and is paired with a
+USGS stream gauge on the same named river when there is one. The page shows the gauge's live flow
+against its usual flow for the month, and the water temperature where it's measured, and the swim
+rating uses them. Found spots are marked "Mapped swim spot, not checked by us". To name the river for a
+hand-added spot, so it gets a gauge too, give it `"river": "Mad River"`.
+
+To find spots (needs internet; it can take a few minutes):
+
+```
+cd backend
+.venv\Scripts\activate
+python -m importer.swims
+python -m app.gauges GAUGE_ID
+```
+
+The first command finds spots for every hike (or name hikes, like `python -m importer.swims
+welch-dickey`) and saves them, listing each spot's gauge. The second checks one gauge's live reading:
+put in an ID from that list. USGS answers a few requests an hour without a key, which may not be enough
+for every hike at once: get a free key at https://api.waterdata.usgs.gov/signup and set it first with
+`$env:USGS_API_KEY="your key"`. Set `USGS_API_KEY` in Render too (the service's Environment page), so
+live readings keep working as visits grow.
 
 ## Build hike data
 
