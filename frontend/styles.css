@@ -121,7 +121,15 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 @keyframes fall { from { transform: translateY(-3rem); } to { transform: translateY(22rem); } }
 .scene-art .drop { animation: fall linear infinite; }
 @media (prefers-reduced-motion: reduce) { .scene-art .drop { animation: none; } }
-.hike-picker { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.9rem; }
+/* The masthead: the logo in the top left corner, the hike picker beside it */
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 0 0 0.9rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink); text-decoration: none; }
+.brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 999px; }
+.brand-logo .logo { display: block; width: 3.6rem; height: 3.6rem; filter: drop-shadow(0 2px 3px rgba(31, 43, 36, 0.25)); }
+.brand-text { display: flex; flex-direction: column; }
+.brand-name { font: 600 1.6rem/1 var(--font-sign); letter-spacing: 0.02em; }
+.brand-tag { margin-top: 0.2rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.hike-picker { display: flex; align-items: center; gap: 0.6rem; }
 .hike-picker label { font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; }
 .hike-picker select { min-width: 0; max-width: 100%; font-weight: 600; }
 .hike-picker[hidden] { display: none; }
@@ -398,7 +406,7 @@ html { scroll-behavior: smooth; }
 /* Live weather down: only the sign and a note show, so nothing looks rated. */
 .weather-note { display: none; }
 body.weather-down .weather-note { display: block; flex-basis: 100%; margin: 0; font-size: 1.0625rem; }
-body.weather-down main > :not(.hike-picker):not(.now),
+body.weather-down main > :not(.masthead):not(.now),
 body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
 .outlook { flex-basis: 100%; min-width: 0; }   /* the forecast scrolls inside it on phones */
 /* One column per forecast period, day and night side by side */

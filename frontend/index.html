@@ -7,12 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=83">
-  <script src="app.js?v=83" defer></script>
+  <link rel="stylesheet" href="styles.css?v=86">
+  <script src="app.js?v=86" defer></script>
 </head>
 <body>
   <main class="page">
-    <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Live Free or Hike, home">
+        <span class="brand-logo" id="brand-logo"></span>
+        <span class="brand-text"><span class="brand-name">Live Free or Hike</span>
+          <span class="brand-tag">New Hampshire hiking conditions</span></span>
+      </a>
+      <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+    </header>
     <nav class="blazes" id="blazes" aria-label="On this page"></nav>
     <section class="now" aria-labelledby="peak-name">
       <div class="now-head">

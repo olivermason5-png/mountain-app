@@ -1322,8 +1322,8 @@ function rememberShare(result, day) {
   document.getElementById("share-row").hidden = false;
 }
 
-function sealImage() {
-  const art = oldManSeal(null);
+function logoImage() {
+  const art = logo();
   art.setAttribute("xmlns", SVG_NS);
   art.setAttribute("width", "400");
   art.setAttribute("height", "400");
@@ -1385,7 +1385,7 @@ async function postcard(plan) {
   }
 
   text("LIVE FREE OR HIKE", X, 118, `600 34px ${sign}`, token("--ink"), { spacing: 5 });
-  c.drawImage(await sealImage(), W - X - 130, 52, 130, 130);
+  c.drawImage(await logoImage(), W - X - 130, 52, 130, 130);
   text("MY HIKE PLAN", X, 262, `600 24px ${body}`, token("--ink-soft"), { spacing: 4 });
   let size = 124;
   let lines;
@@ -2465,7 +2465,28 @@ function countVisit() {
   } catch {}  // storage blocked (private mode, strict settings): don't count rather than guess
 }
 
+// The logo: a White Mountain trail marker pointing the way, with two peaks on it, the higher one
+// capped with snow.
+const LOGO = `<path d="M4 14 H50 L61 32 L50 50 H4 Q2 50 2 48 V16 Q2 14 4 14Z" fill="#4f3220"/>
+  <path d="M8.5 18.5 H47.6 L56 32 L47.6 45.5 H8.5Z" fill="none" stroke="#f2d77e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 41 L22 28 L27 34 L34 24 L45 41Z" fill="#f2d77e"/>
+  <path d="M34 24 L37.8 29.8 L35.4 28.8 L33.6 30.6 L31.4 29.2Z" fill="#ffffff"/>`;
+function logo() {
+  return drawing(LOGO, { viewBox: "0 0 64 64", class: "logo" });
+}
+
+// The logo in the corner of every page, and as the browser tab's icon.
+function renderBrand() {
+  document.getElementById("brand-logo").replaceChildren(logo());
+  const icon = logo();
+  icon.setAttribute("xmlns", SVG_NS);
+  const link = document.querySelector("link[rel=icon]") ?? document.head.appendChild(el("link", { rel: "icon" }));
+  link.setAttribute("type", "image/svg+xml");
+  link.setAttribute("href", `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(icon))}`);
+}
+
 async function start() {
+  renderBrand();
   countVisit();
   let loaded;
   try {
