@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=82">
-  <script src="app.js?v=82" defer></script>
+  <link rel="stylesheet" href="styles.css?v=83">
+  <script src="app.js?v=83" defer></script>
 </head>
 <body>
   <main class="page">
@@ -98,10 +98,20 @@
       <output id="scene-time-out" for="scene-time"></output>
     </label>
     <p class="scene-caption" id="scene-caption" aria-live="polite" hidden></p>
-    <details class="fold route-fold" aria-label="Route">
-      <summary>Route <span class="fold-note" id="route-summary"></span></summary>
-      <div class="fold-body" id="route"></div>
-    </details>
+    <div class="drawers" id="mountain">
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="temps-drawer">
+          <span class="drawer-name">On the mountain now</span> <span class="fold-note" id="temps-summary"></span></button>
+        <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="route-drawer">
+          <span class="drawer-name">Route</span> <span class="fold-note" id="route-summary"></span></button>
+      </div>
+      <div class="drawer" id="temps-drawer" role="region" aria-label="Temperature on the mountain now">
+        <div class="drawer-inner"><ol class="ladder" id="bands"></ol></div>
+      </div>
+      <div class="drawer" id="route-drawer" role="region" aria-label="Route">
+        <div class="drawer-inner"><div class="fold-body" id="route"></div></div>
+      </div>
+    </div>
     <p class="scene-note" id="scene-note"></p>
     <section class="water" aria-labelledby="water-title" hidden>
       <div class="water-head">
@@ -143,17 +153,6 @@
     <section class="rail" id="rail" aria-labelledby="rail-title" hidden>
       <h2 id="rail-title">Plan B: a rail trail</h2>
       <div id="rail-ticket"></div>
-    </section>
-
-    <section id="mountain" aria-labelledby="today-title">
-      <h2 id="today-title">On the mountain now</h2>
-      <div class="table-wrap">
-        <table class="bands" id="bands">
-          <caption class="visually-hidden">Temperature by elevation this hour</caption>
-          <thead><tr><th scope="col">Elevation</th><th scope="col">Temperature now</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
     </section>
 
     <section id="trail-reports" aria-labelledby="reports-title">

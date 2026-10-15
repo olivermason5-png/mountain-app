@@ -193,12 +193,29 @@ function renderNow() {
   );
 }
 
+// Temperature now from the summit down to the trailhead, as rungs on a line shaded from cold to warm.
 function renderBands() {
-  const rows = peak.elevation_bands.map((band) =>
-    el("tr", {},
-      el("th", { scope: "row" }, `${band.label}, ${feet(band.elev_ft)}`),
-      el("td", {}, `${band.temp_f}°F`)));
-  document.querySelector("#bands tbody").replaceChildren(...rows);
+  const bands = peak.elevation_bands;
+  const temps = bands.map((b) => b.temp_f);
+  const low = Math.min(...temps), high = Math.max(...temps);
+  document.getElementById("bands").replaceChildren(...bands.map((band) =>
+    el("li", { class: "rung", style: `--warmth: ${high > low ? (band.temp_f - low) / (high - low) : 0.5}` },
+      el("span", { class: "rung-dot", "aria-hidden": "true" }),
+      el("span", { class: "rung-place" }, band.label, el("span", { class: "rung-elev" }, feet(band.elev_ft))),
+      el("span", { class: "rung-temp" }, `${band.temp_f}°`))));
+  const top = bands[0], bottom = bands.at(-1);
+  document.getElementById("temps-summary").textContent = `${top.temp_f}°F up top · ${bottom.temp_f}°F at the trailhead`;
+}
+
+// The two drawers under the picture of the mountain: each opens and closes on its own, sliding.
+function setUpDrawers() {
+  for (const tab of document.querySelectorAll(".drawer-tab")) {
+    tab.addEventListener("click", () => {
+      const open = tab.getAttribute("aria-expanded") !== "true";
+      tab.setAttribute("aria-expanded", String(open));
+      document.getElementById(tab.getAttribute("aria-controls")).classList.toggle("open", open);
+    });
+  }
 }
 
 const NETC = "https://www.newenglandtrailconditions.com/";
@@ -1241,38 +1258,50 @@ function renderBeer(finish = lastFinish) {
 
 // A bar of trail blazes that stays at the top while you scroll: one painted blaze per part of the
 // page, in that part's color, to jump straight to it. Parts that are hidden (no Plan B today, no
-// breweries near this hike) drop out, and the one you're reading is marked.
+// breweries near this hike) drop out. The part you're reading is the last one whose top has passed
+// just under the bar; a marker slides along the bar to it, rather than jumping.
 const BLAZES = [
   ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"], ["mountain", "Mountain", "mountain"],
   ["trail-reports", "Reports", "reports"], ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
   ["beer", "Pint", "beer"], ["help", "Help", "help"],
 ];
-let blazeWatch = null;
 
 function setUpBlazes() {
   const nav = document.getElementById("blazes");
+  const marker = el("span", { class: "blaze-marker", "aria-hidden": "true" });
   nav.replaceChildren(...BLAZES.map(([id, label, kind]) => el("a", { href: `#${id}`, class: `blaze blaze-${kind}`, "data-for": id },
-    el("span", { class: "blaze-mark", "aria-hidden": "true" }), label)));
-  blazeWatch = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      for (const link of nav.querySelectorAll(".blaze")) {
-        if (link.dataset.for === entry.target.id) {
-          link.setAttribute("aria-current", "location");
-          // on a narrow screen the bar scrolls sideways; keep the marked blaze in view
-          const bar = nav.getBoundingClientRect();
-          const at = link.getBoundingClientRect();
-          if (at.left < bar.left || at.right > bar.right) nav.scrollBy({ left: at.left - bar.left - 16, behavior: "smooth" });
-        } else link.removeAttribute("aria-current");
-      }
+    el("span", { class: "blaze-mark", "aria-hidden": "true" }), label)), marker);
+  let current = null;
+  let pending = false;
+  const update = () => {
+    pending = false;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    const shown = [...nav.querySelectorAll(".blaze")].filter((link) => !link.hidden);
+    let reading = shown[0];
+    for (const link of shown) {
+      if (document.getElementById(link.dataset.for).getBoundingClientRect().top <= line) reading = link;
     }
-  }, { rootMargin: "-30% 0px -60% 0px" });
-  for (const [id] of BLAZES) blazeWatch.observe(document.getElementById(id));
+    if (reading === current) return;
+    current?.removeAttribute("aria-current");
+    current = reading;
+    current.setAttribute("aria-current", "location");
+    marker.style.transform = `translateX(${current.offsetLeft}px)`;
+    marker.style.width = `${current.offsetWidth}px`;
+    // on a narrow screen the bar scrolls sideways; keep the marked blaze in view
+    const bar = nav.getBoundingClientRect();
+    const at = current.getBoundingClientRect();
+    if (at.left < bar.left || at.right > bar.right) nav.scrollBy({ left: at.left - bar.left - 16, behavior: "smooth" });
+  };
+  const soon = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", soon, { passive: true });
+  window.addEventListener("resize", () => { current = null; soon(); });
+  nav.addEventListener("refresh", () => { current = null; soon(); });
   refreshBlazes();
 }
 
 function refreshBlazes() {
   for (const link of document.querySelectorAll("#blazes .blaze")) link.hidden = document.getElementById(link.dataset.for).hidden;
+  document.getElementById("blazes").dispatchEvent(new Event("refresh"));
 }
 
 // ---------- share my plan
@@ -2463,6 +2492,7 @@ async function start() {
   buildScene();
 
   setUpBlazes();
+  setUpDrawers();
   document.getElementById("share-plan").addEventListener("click", shareMyPlan);
   document.getElementById("tribute-seal").replaceChildren(oldManSeal("LIVE FREE OR HIKE · NEW HAMPSHIRE ·"));
   const form = document.getElementById("plan-form");
