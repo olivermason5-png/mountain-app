@@ -379,7 +379,6 @@ const CLOUD_SUN_GAP = 90;   // no cloud closer to the sun than this, across
 // The plan currently shown: its day, section times and where the summit falls.
 let plan = null;
 // Until the user changes the plan, the scene shows the summit right now.
-let planChosen = false;
 // The day the slider moves through.
 // Maps a (mile, feet) point onto the front ridge of the scene.
 let frontRidge = null;
@@ -426,7 +425,7 @@ function nowIso() {
 }
 
 function showDefaultScene() {
-  drawScene(planChosen ? plan.summitIso : nowIso());
+  drawScene(plan ? plan.summitIso : nowIso());
 }
 
 // What the scene shows for a point on the route: the section, its rating,
@@ -521,8 +520,9 @@ function buildScene() {
   });
 }
 
-// Mile the plan reaches at a time, or null before the start or after the finish.
+// Mile the plan reaches at a time, or null before the start, after the finish or with no plan yet.
 function mileAtTime(iso) {
+  if (!plan) return null;
   const t = Date.parse(iso);
   const i = plan.assessments.findIndex((a) => Date.parse(a.enter) <= t && t <= Date.parse(a.exit));
   if (i === -1) return null;
@@ -691,7 +691,7 @@ function renderVerdict(result, day) {
   band.dataset.light = kind;
   document.getElementById("verdict-head").replaceChildren(
     el("div", { class: "verdict-stat" },
-      el("span", { class: "verdict-label" }, planChosen ? "Your plan" : "Sample plan"),
+      el("span", { class: "verdict-label" }, "Your plan"),
       badge(result.level, true)),
     el("div", { class: "verdict-stat verdict-back" },
       el("span", { class: "verdict-label" }, "Back by"),
@@ -701,18 +701,62 @@ function renderVerdict(result, day) {
     daylightStrip(start, finish, sunrise, sunset));
 }
 
+const MISSING_WORDS = { activity: "activity", day: "day", time: "start time", half: "AM or PM", pace: "pace", tread: "shoes",
+  traction: "traction" };
+
+// Until every part of the plan is filled in, the band asks for what's missing and rates nothing, and
+// the parts of the page that depend on the plan wait too.
+function renderPending(form, missing) {
+  ++tripSeq;   // an answer still on its way is for a plan that's no longer complete
+  const band = document.getElementById("verdict");
+  delete band.dataset.level;
+  delete band.dataset.light;
+  const day = peak.days.find((d) => d.date === form.elements.day.value) ?? peak.days[0];
+  const list = missing.map((key) => MISSING_WORDS[key]);
+  const words = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
+  document.getElementById("verdict-head").replaceChildren(
+    el("div", { class: "verdict-stat" },
+      el("span", { class: "verdict-label" }, "Your plan"),
+      el("span", { class: "badge badge-large badge-pending" }, "Not rated yet")),
+    el("div", { class: "verdict-stat verdict-back" },
+      el("span", { class: "verdict-label" }, "Back by"),
+      el("span", { class: "verdict-time verdict-empty" }, "--:--"),
+      el("span", { class: "verdict-spare" }, `Add your ${words} to see your rating.`)),
+    daylightStrip(null, null, Date.parse(day.sunrise), Date.parse(day.sunset)));
+  clearPlanViews();
+}
+
+function clearPlanViews() {
+  plan = null;
+  lastTripResult = null;
+  renderAlerts([]);
+  document.getElementById("scene-route").replaceChildren();
+  drawScene(nowIso());
+  document.querySelector(".water").hidden = true;
+  document.getElementById("heat-aid").hidden = true;
+  document.getElementById("plan-note").textContent = "";
+  document.getElementById("scene-note").textContent = "Fill in your plan above and the route takes on the colors of how each section rates.";
+  lastFinish = null;
+  renderFood(null);
+  document.getElementById("food").replaceChildren(el("p", { class: "muted" }, "Fill in your plan to see places open when you're back."));
+  renderBeer(null);
+  document.getElementById("swim").replaceChildren(el("p", { class: "muted" }, "Fill in your plan to see swim spots rated for when you'd arrive."));
+}
+
 // The day as a strip: night at either end, daylight between sunrise and sunset, and the hike on top,
 // so a finish that runs past sunset shows at a glance.
 function daylightStrip(start, finish, sunrise, sunset) {
-  const from = Math.min(start, sunrise) - 3600000;
-  const to = Math.max(finish, sunset) + 3600000;
+  const hike = start !== null;
+  const from = Math.min(hike ? start : sunrise, sunrise) - 3600000;
+  const to = Math.max(hike ? finish : sunset, sunset) + 3600000;
   const at = (t) => `${(100 * (t - from)) / (to - from)}%`;
   const width = (a, b) => `${(100 * (b - a)) / (to - from)}%`;
+  const daylight = `daylight is ${clock(isoAt(sunrise))} to ${clock(isoAt(sunset))}`;
   return el("div", { class: "daylight", role: "img",
-      "aria-label": `Your hike runs ${clock(isoAt(start))} to ${clock(isoAt(finish))}; daylight is ${clock(isoAt(sunrise))} to ${clock(isoAt(sunset))}.` },
+      "aria-label": hike ? `Your hike runs ${clock(isoAt(start))} to ${clock(isoAt(finish))}; ${daylight}.` : `On this day, ${daylight}.` },
     el("div", { class: "daylight-track" },
       el("span", { class: "daylight-day", style: `left:${at(sunrise)};width:${width(sunrise, sunset)}` }),
-      el("span", { class: "daylight-hike", style: `left:${at(start)};width:${width(start, finish)}` })),
+      hike ? el("span", { class: "daylight-hike", style: `left:${at(start)};width:${width(start, finish)}` }) : null),
     el("div", { class: "daylight-labels", "aria-hidden": "true" },
       el("span", { style: `left:${at(sunrise)}` }, `Sunrise ${clock(isoAt(sunrise))}`),
       el("span", { style: `left:${at(sunset)}` }, `Sunset ${clock(isoAt(sunset))}`)));
@@ -725,18 +769,17 @@ function isoAt(ms) {
   return `${new Date(ms + minutes * 60000).toISOString().slice(0, 19)}${offset}`;
 }
 
-// Sizes each choice in the plan sentence to the words it shows, so the sentence reads naturally.
+// Sizes each part of the plan sentence to the words in it (or its hint while empty).
 const measure = document.createElement("canvas").getContext("2d");
-function fitChoice(select) {
-  const style = getComputedStyle(select);
+function fitChoice(input) {
+  const style = getComputedStyle(input);
   measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  const text = select.selectedOptions[0]?.textContent ?? "";
   const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-  select.style.width = `${Math.ceil(measure.measureText(text).width + padding + 2)}px`;
+  input.style.width = `${Math.ceil(measure.measureText(input.value || input.placeholder).width + padding + 4)}px`;
 }
 
-function fitPlanChoices(form) {
-  for (const select of form.querySelectorAll("select")) fitChoice(select);
+function fitPlanChoices() {
+  for (const input of document.querySelectorAll(".plan-sentence .choice")) fitChoice(input);
 }
 
 // ---------- water
@@ -1033,13 +1076,21 @@ function renderChips(container, options, current, choose) {
   }));
 }
 
+// A hop cone, the mark for NH Beer Trail stops; drawn in the text color so it works on any background.
+function hopIcon() {
+  const icon = svg("svg", { class: "hop", viewBox: "0 0 12 16", "aria-hidden": "true", focusable: "false" });
+  icon.append(svg("path", { d: "M6 .8v2.4M6 3.2C9.4 3.2 10.4 6.6 9.7 9.6 9.1 12.4 7.4 14.8 6 15.3 4.6 14.8 2.9 12.4 2.3 9.6 1.6 6.6 2.6 3.2 6 3.2Z" +
+    "M2.4 6.9Q6 9.1 9.6 6.9M2.3 10.2Q6 12.4 9.7 10.2M6 3.2V8M4 9.5V12M8 9.5V12" }));
+  return icon;
+}
+
 // Places as a flowing set of buttons. Pressing one shows it in the card above (swapped in place, so
 // focus stays on the button) and marks it as chosen. Returns a function that makes each item.
 function placeStops(chosen, showCard) {
   const buttons = [];
   return (place, meta, variant) => {
     const button = el("button", { type: "button", class: variant ? `stop ${variant}` : "stop", "aria-pressed": String(place === chosen) },
-      el("span", { class: "stop-name" }, place.name),
+      el("span", { class: "stop-name" }, variant === "trail" ? hopIcon() : null, place.name),
       el("span", { class: "stop-meta" }, meta, variant === "member" ? el("span", { class: "visually-hidden" }, ", Brewers Association member") : null));
     button.addEventListener("click", () => {
       if (button.getAttribute("aria-pressed") === "true") return;
@@ -1140,9 +1191,11 @@ function renderBeer(finish = lastFinish) {
     lastBeerSurprise = featured.name;
   }
   const label = BEER_LABELS[beerChoice];
+  // Beer Trail stops carry the guidebook stamp; other members are green.
   const breweryCard = (b, text) => {
     const made = placeCard(b, text, finish);
-    if (b.member) made.classList.add("member");
+    made.classList.add(b.member ? "member" : "trail");
+    if (!b.member) made.prepend(el("p", { class: "trail-stamp" }, hopIcon(), "NH Beer Trail stop"));
     return made;
   };
   let card = breweryCard(featured, label);
@@ -1157,9 +1210,10 @@ function renderBeer(finish = lastFinish) {
       ...rows.map(({ minutes, breweries }) => el("div", { class: "stops-row" },
         el("p", { class: "stops-time", "aria-hidden": "true" }, `${minutes}`, el("span", {}, "min")),
         el("ul", { class: "stops-list", "aria-label": `About ${minutes} minutes away` },
-          breweries.map((b) => stop(b, b.address.split(", ").at(-2), b.member ? "member" : "trail"))))),
+          breweries.map((b) => stop(b, b.member ? b.address.split(", ").at(-2) : `${b.address.split(", ").at(-2)} · Beer Trail`,
+            b.member ? "member" : "trail"))))),
       el("p", { class: "stops-key" },
-        el("span", { class: "key-trail" }, "NH Beer Trail stop, with a guidebook coupon"),
+        el("span", { class: "key-trail" }, hopIcon(), "NH Beer Trail stop, with a guidebook coupon"),
         all.some((b) => b.member) ? el("span", { class: "key-member" }, "Brewers Association member, not in the guidebook") : null),
       el("p", { class: "stops-hint" }, "Choose a brewery to see directions.")));
 }
@@ -1215,9 +1269,7 @@ function renderSceneNote(values, day) {
   const when = ["Today", "Tomorrow"].includes(day.label) ? day.label.toLowerCase() : day.label;
   const described = `${ACTIVITY_TEXT[values.get("activity")]} ${when} at ${clock(withClock(day.sunset, values.get("start")))}, ` +
     `in ${TREAD_TEXT[values.get("tread")]}, with ${TRACTION_TEXT[values.get("traction")]}`;
-  document.getElementById("scene-note").textContent = planChosen
-    ? `The route colors rate your plan: ${described}.`
-    : `The route colors rate a sample plan until you choose yours above: ${described}.`;
+  document.getElementById("scene-note").textContent = `The route colors rate your plan: ${described}.`;
 }
 
 // Rates the plan in the form and redraws the route; returns the result and day, or null on failure.
@@ -1443,21 +1495,203 @@ function isToday(date) {
   return date === peak.now.slice(0, 10);
 }
 
-// Today is offered only while a start before the latest start time is still ahead, and is the default.
+// ---------- the plan sentence
+
+// Each part of the plan sentence is a text box you can type in or pick from. Typed words are matched
+// to a choice: its own words first, then common ways of saying it, then the start of its words
+// ("eas" for easygoing). Each part's value lives in a hidden field of the same name, which is what
+// the rating reads, so a part that isn't recognized stays empty instead of guessing.
+const NOT_SURE = /not sure|unsure|unknown|don.?t know|\bidk\b|no idea/;
+const PLAN_CHOICES = {
+  activity: { what: "activity", options: [["hike", "hiking"], ["trail_run", "trail running"]],
+    synonyms: [["trail_run", /run|jog/], ["hike", /hik|walk|trek/]] },
+  pace: { what: "pace", options: [["0.8", "tenacious"], ["1", "standard"], ["1.25", "easygoing"]],
+    synonyms: [["0.8", /fast|quick|speed|brisk|tenac|strong/], ["1.25", /slow|easy|relax|leisur|casual|chill/],
+      ["1", /stand|normal|average|book|regular|moderate|medium/]] },
+  tread: { what: "shoes", options: [["good", "shoes with good tread"], ["worn", "worn shoes"], ["unknown", "shoes of unknown tread"]],
+    synonyms: [["unknown", NOT_SURE], ["worn", /worn|old|bald|smooth|sneaker|bad|flat/], ["good", /good|new|boot|grip|lug|trail/]] },
+  traction: { what: "traction", options: [["none", "no traction"], ["microspikes", "microspikes"], ["crampons", "crampons"],
+    ["unknown", "unknown traction"]],
+    synonyms: [["unknown", NOT_SURE], ["crampons", /crampon/], ["microspikes", /micro|spike|chain|yak|kahtoola|cleat/],
+      ["none", /^no\b|none|nothing|without|^nah/]] },
+  day: { what: "day", options: [], synonyms: [] },        // filled in from the forecast's days
+  time: { what: "start time", options: [], synonyms: [] },  // like 8:30, with AM or PM chosen beside it
+  half: { what: "AM or PM", options: [["am", "AM"], ["pm", "PM"]], synonyms: [["pm", /^p|after|even|noon|night/], ["am", /^a|morn/]] },
+};
+const PLAN_ORDER = ["activity", "day", "time", "half", "pace", "tread", "traction"];
+
+// Days to choose from: today only while a start before the latest start time is still ahead.
 function renderDays() {
-  const select = document.querySelector("select[name=day]");
   const lastStart = document.querySelector("input[name=start]").max;
   const days = peak.days.filter((d) => !isToday(d.date) || earliestToday() <= lastStart);
-  const words = (d) => (["Today", "Tomorrow"].includes(d.label) ? d.label.toLowerCase() : `on ${d.label}`);
-  select.replaceChildren(...days.map((d) => el("option", { value: d.date }, words(d))));
-  select.value = days[0].date;   // today, while a start is still possible; otherwise tomorrow
+  const choice = PLAN_CHOICES.day;
+  choice.options = days.map((d) => [d.date, ["Today", "Tomorrow"].includes(d.label) ? d.label.toLowerCase() : `on ${d.label}`]);
+  choice.synonyms = days.flatMap((d) => {
+    const when = new Date(`${d.date}T12:00:00`);
+    const weekday = when.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+    const numeric = `${when.getMonth() + 1}/${when.getDate()}`;
+    return [[d.date, new RegExp(`^(on )?(${weekday.slice(0, 3)}|${numeric.replace("/", "\\/")}\\b)`)],
+      ...(d.label === "Today" ? [[d.date, /^(tod|now|this morning)/]] : []),
+      ...(d.label === "Tomorrow" ? [[d.date, /^(tom|tmr|tmrw)/]] : [])];
+  });
+  const times = [];
+  for (const hour of [6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5]) times.push(`${hour}:00`, `${hour}:30`);
+  PLAN_CHOICES.time.options = times.map((t) => [t, t]);
+  for (const key of PLAN_ORDER) {
+    document.getElementById(`${key}-options`).replaceChildren(...PLAN_CHOICES[key].options.map(([, words]) => el("option", { value: words })));
+  }
 }
 
-// For today, moves the start time up to the next quarter hour if it has already passed.
+// A typed start time, like "8", "830", "8:30", "8.30 pm", "13:15" or "noon", as the time on a 12-hour
+// clock ("8:30") and AM or PM when the words say which ("pm"), or null when it can't be read.
+function parseClock(text) {
+  if (/^(noon|midday)/.test(text)) return { time: "12:00", half: "pm" };
+  const match = text.replace(/\s+/g, "").replace(/\.?([ap])\.?m?\.?$/, "$1m").match(/^(\d{1,2})(?:[:.h]?(\d{2}))?([ap]m)?$/);
+  if (!match) return null;
+  let hours = Number(match[1]);
+  const minutes = Number(match[2] ?? 0);
+  let half = match[3] ?? null;
+  if (hours > 23 || minutes > 59 || hours === 0 || (half && hours > 12)) return null;
+  if (hours > 12) [hours, half] = [hours - 12, "pm"];
+  return { time: `${hours}:${String(minutes).padStart(2, "0")}`, half };
+}
+
+// The 24-hour start ("14:30") from the 12-hour time and AM or PM.
+function startFrom(time, half) {
+  const [h, m] = time.split(":").map(Number);
+  const hours = (h % 12) + (half === "pm" ? 12 : 0);
+  return `${String(hours).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+// The value typed words stand for, "" when nothing is typed, or null when they aren't recognized.
+function matchChoice(key, text) {
+  const words = text.trim().toLowerCase();
+  if (!words) return "";
+  if (key === "time") return parseClock(words)?.time ?? null;
+  const { options, synonyms } = PLAN_CHOICES[key];
+  const exact = options.find(([, label]) => label === words);
+  if (exact) return exact[0];
+  const similar = synonyms.find(([, pattern]) => pattern.test(words));
+  if (similar) return similar[0];
+  const start = words.length >= 2 && options.filter(([, label]) => label.split(" ").some((w) => w.startsWith(words)));
+  return start?.length === 1 ? start[0][0] : null;
+}
+
+function choiceLabel(key, value) {
+  if (key === "time") return value;
+  return PLAN_CHOICES[key].options.find(([v]) => v === value)?.[1] ?? "";
+}
+
+function choiceInput(key) {
+  return document.querySelector(`.choice[data-choice="${key}"]`);
+}
+
+// Shows a value in its part of the sentence, sized to its words.
+function showChoice(form, key) {
+  const input = choiceInput(key);
+  input.value = choiceLabel(key, form.elements[key].value);
+  input.removeAttribute("aria-invalid");
+  fitChoice(input);
+}
+
+function showProblem(text) {
+  const problem = document.getElementById("plan-problem");
+  problem.textContent = text;
+  problem.hidden = !text;
+}
+
+// Reads what was typed or picked into a part; says so when it isn't one of the choices. A typed time
+// that says AM or PM ("2 pm") fills in that part too.
+function readChoice(form, key) {
+  const input = choiceInput(key);
+  const value = matchChoice(key, input.value);
+  showProblem("");
+  if (value === null) {
+    form.elements[key].value = "";
+    input.setAttribute("aria-invalid", "true");
+    showProblem(key === "time"
+      ? `"${input.value.trim()}" isn't a time we can read. Try 8:30 or 2:15.`
+      : `"${input.value.trim()}" isn't one of the ${PLAN_CHOICES[key].what} choices. Try ${PLAN_CHOICES[key].options.map(([, w]) => w).join(", ").replace(/, ([^,]*)$/, " or $1")}.`);
+    fitChoice(input);
+  } else {
+    form.elements[key].value = value;
+    showChoice(form, key);
+    const half = key === "time" && value ? parseClock(input.dataset.typed ?? "")?.half : null;
+    if (half) {
+      form.elements.half.value = half;
+      showChoice(form, "half");
+    }
+  }
+  setStart(form);
+}
+
+// The start the rating uses, once both the time and AM or PM are in, kept to daylight hours.
+function setStart(form) {
+  const { time, half, start } = form.elements;
+  start.value = "";
+  if (!time.value || !half.value) return;
+  const value = startFrom(time.value, half.value);
+  if (value < FIRST_START || value > start.max) {
+    choiceInput("time").setAttribute("aria-invalid", "true");
+    showProblem("Start between 6:00 AM and 6:00 PM, so there's daylight for the hike.");
+    return;
+  }
+  choiceInput("time").removeAttribute("aria-invalid");
+  start.value = value;
+}
+
+// For today, moves the start time up to the next quarter hour if it has already passed, and says so.
 function limitStart(form) {
   const input = form.elements.start;
   input.min = isToday(form.elements.day.value) && earliestToday() > FIRST_START ? earliestToday() : FIRST_START;
-  if (input.value < input.min) input.value = input.min;
+  if (input.value && input.value < input.min) {
+    input.value = input.min;
+    const [h, m] = input.min.split(":").map(Number);
+    form.elements.time.value = `${h % 12 || 12}:${String(m).padStart(2, "0")}`;
+    form.elements.half.value = h >= 12 ? "pm" : "am";
+    showChoice(form, "time");
+    showChoice(form, "half");
+    showProblem(`That time has passed today, so the start is the next one ahead: ${clock(`2000-01-01T${input.min}`)}.`);
+  }
+}
+
+function missingChoices(form) {
+  const missing = PLAN_ORDER.filter((key) => !form.elements[key].value);
+  // A time and AM or PM that are both in but outside daylight hours still leave the start missing.
+  return missing.length || form.elements.start.value ? missing : ["time"];
+}
+
+function setUpPlanSentence(form, replan) {
+  for (const key of PLAN_ORDER) {
+    const input = choiceInput(key);
+    const read = () => {
+      input.dataset.typed = input.value.trim().toLowerCase();   // before it's rewritten as the choice's words
+      readChoice(form, key);
+      replan();
+    };
+    input.addEventListener("change", read);
+    // A pick from the list arrives as input, without a change until the box loses focus.
+    input.addEventListener("input", () => {
+      fitChoice(input);
+      if (PLAN_CHOICES[key].options.some(([, words]) => words === input.value)) read();
+    });
+    input.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); input.blur(); } });
+    // On focus the box empties, showing the current choice as its hint, so the whole list is
+    // offered; leaving it without typing anything puts the choice back.
+    const hint = input.placeholder;
+    input.addEventListener("focus", () => {
+      input.dataset.was = input.value;
+      input.placeholder = input.value || hint;
+      input.value = "";
+      try { input.showPicker?.(); } catch {}
+    });
+    input.addEventListener("blur", () => {
+      if (!input.value && input.dataset.was) input.value = input.dataset.was;
+      input.placeholder = hint;
+      fitChoice(input);
+    });
+  }
+  form.addEventListener("submit", (event) => event.preventDefault());
 }
 
 // One dropdown for every built hike, summits first, then ponds and lakes.
@@ -1527,36 +1761,22 @@ async function start() {
 
   const form = document.getElementById("plan-form");
   restoreFields(form);
-  fitPlanChoices(form);
-  document.fonts?.ready.then(() => fitPlanChoices(form));   // widths change once the web fonts arrive
+  for (const key of PLAN_ORDER) showChoice(form, key);
+  document.fonts?.ready.then(fitPlanChoices);   // widths change once the web fonts arrive
   setUpInfoButtons();
-  // Any change to the plan re-rates it, and from then on the scene follows the plan. Weight and
-  // heat sit in the water card, outside the form, so their changes are caught separately.
+  // Any change to the plan re-rates it once every part is filled in; until then nothing is rated.
+  // Weight and heat sit in the water card, outside the sentence, so their changes are caught separately.
   const replan = () => {
-    planChosen = true;
-    fitPlanChoices(form);
     limitStart(form);
     rememberFields(form);
-    checkTrip(form);
+    const missing = missingChoices(form);
+    if (missing.length) renderPending(form, missing);
+    else checkTrip(form);
   };
-  form.addEventListener("change", replan);
+  setUpPlanSentence(form, replan);
   form.elements.weight.addEventListener("change", replan);
   form.elements.heat.addEventListener("change", replan);
-
-  // The form opens on the typical plan. Today is the default only while the hike still fits in
-  // daylight; later in the day, the page opens on tomorrow morning instead of rating an evening
-  // start nobody is planning.
-  limitStart(form);
-  let typical = await checkTrip(form);
-  const tomorrow = peak.days.find((d) => !isToday(d.date));
-  if (typical && tomorrow && isToday(typical.day.date)
-      && Date.parse(typical.result.segments[0].enter) > Date.parse(typical.result.latest_start)) {
-    form.elements.day.value = tomorrow.date;
-    form.elements.start.value = "08:00";
-    limitStart(form);
-    fitPlanChoices(form);
-    typical = await checkTrip(form);
-  }
+  replan();
 }
 
 start();

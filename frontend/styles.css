@@ -6,6 +6,9 @@
   --line: #dde3dc;
   --sign: #4f3220;
   --sign-text: #f2d77e;
+  --amber: #c7892b;          /* NH Beer Trail stops */
+  --amber-text: #94600f;
+  --amber-deep: #7a4c0f;
   --link: #173f59;
   --ok-text: #174028;        /* green and red dark enough to read on the sage page */
   --error-text: #6e1f11;
@@ -185,6 +188,9 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
   padding-bottom: 1rem; border-bottom: 1px dashed rgba(31, 43, 36, 0.18);
 }
 .verdict-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+.verdict-back { align-items: flex-end; justify-self: end; text-align: right; }   /* the finish time sits in the far right corner */
+.badge-pending { background: transparent; color: var(--ink-soft); border: 2px dashed #c4ccc4; font-size: 1.25rem !important; }
+.verdict-empty { color: #c4ccc4; }
 .verdict-label { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
 .verdict-head .badge-large {
   font: 600 1.65rem/1 var(--font-sign); padding: 0.5rem 1.05rem; border-radius: 8px;
@@ -212,19 +218,19 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .daylight-labels span:last-child { transform: translateX(-100%); }
 .verdict .error { margin: 0; }
 .plan-sentence { margin: 0.75rem 0 0; font-size: 1.1875rem; line-height: 2.15; color: var(--ink); }
-.plan-sentence select, .plan-sentence input[type="time"] {
-  -webkit-appearance: none; appearance: none; min-height: 0; margin: 0 0.1em; padding: 0 1em 0 0.15em;
-  font: inherit; font-weight: 600; line-height: 1.35; color: var(--sign); cursor: pointer;
-  border: 0; border-bottom: 2px dashed var(--sign); border-radius: 0;
+.plan-sentence .choice {
+  min-height: 0; margin: 0 0.1em; padding: 0 1em 0 0.15em; font: inherit; font-weight: 600; line-height: 1.35;
+  color: var(--sign); border: 0; border-bottom: 2px dashed var(--sign); border-radius: 0;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234f3220' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.15em center / 0.6em;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.plan-sentence input[type="time"] { padding-right: 0.15em; background-image: none; width: auto; min-width: 7.5em; }
-.plan-sentence select:hover, .plan-sentence input[type="time"]:hover,
-.plan-sentence select:focus-visible, .plan-sentence input[type="time"]:focus-visible {
-  background-color: #f3eee2; border-bottom-style: solid; outline: none;
-}
-.plan-sentence select:focus-visible, .plan-sentence input[type="time"]:focus-visible { box-shadow: 0 2px 0 var(--sign); }
+.plan-sentence .choice::placeholder { color: rgba(79, 50, 32, 0.45); font-weight: 500; }
+.plan-sentence .choice::-webkit-calendar-picker-indicator { display: none !important; }   /* our own arrow instead */
+.plan-sentence .choice:hover, .plan-sentence .choice:focus { background-color: #f3eee2; border-bottom-style: solid; outline: none; }
+.plan-sentence .choice:focus-visible { box-shadow: 0 2px 0 var(--sign); }
+.plan-sentence .choice[aria-invalid="true"] { color: var(--serious); border-bottom-color: var(--serious); }
+.plan-problem { margin: 0.35rem 0 0; padding: 0.35rem 0.6rem; border-radius: 6px; background: var(--caution-bg); color: var(--caution); font-size: 0.875rem; }
+.plan-problem[hidden] { display: none; }
 .plan-help { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .verdict .info-text { margin-top: 0.6rem; background: #f4f1e8; }
 @media (max-width: 40rem) {
@@ -235,7 +241,7 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
   .verdict-time .stat-icon { width: 1.4rem; height: 1.4rem; }
   .plan-sentence { font-size: 1.0625rem; }
 }
-@media (prefers-reduced-motion: reduce) { .verdict, .plan-sentence select { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .verdict, .plan-sentence .choice { transition: none; } }
 
 .verdict, .now-stats { flex-basis: 100%; min-width: 0; }
 .now-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0; }
@@ -476,11 +482,28 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .stop.member { --blaze: #2d4a34; border-left-color: var(--blaze); }
 .stop.member:hover, .stop.member:focus-visible, .stop.member[aria-pressed="true"] { background: var(--blaze); border-color: var(--blaze); }
 .pick.member { background: #2d4a34; box-shadow: inset 0 0 0 5px #2d4a34, inset 0 0 0 6.5px var(--sign-text); }
+/* NH Beer Trail stops: amber, with a hop cone, so they stand apart from both the brown that marks a
+   chosen place and the green of other members. Chosen, they fill with deep amber and keep the ring. */
+.hop { width: 0.75em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.stop.trail { --blaze: var(--amber); border-left-color: var(--blaze); }
+.stop.trail .stop-name { display: inline-flex; align-items: center; gap: 0.3rem; }
+.stop.trail .hop { color: var(--amber-text); transition: color 0.18s ease; }
+.stop.trail:hover, .stop.trail:focus-visible, .stop.trail[aria-pressed="true"] { background: var(--amber-deep); border-color: var(--amber-deep); }
+.stop.trail:hover .hop, .stop.trail:focus-visible .hop, .stop.trail[aria-pressed="true"] .hop { color: var(--sign-text); }
+.pick.trail { background: var(--amber-deep); box-shadow: inset 0 0 0 5px var(--amber-deep), inset 0 0 0 6.5px var(--sign-text); }
+.trail-stamp {
+  float: right; display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.4rem 0.75rem; padding: 0.2rem 0.55rem;
+  border: 1.5px dashed var(--sign-text); border-radius: 4px; transform: rotate(-2deg);
+  font: 600 0.8125rem/1.2 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sign-text);
+}
 .stops-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .stops-key span::before {
   content: ""; display: inline-block; width: 4px; height: 0.9em; margin-right: 0.45rem; vertical-align: -0.1em;
   border-radius: 1px; background: var(--sign);
 }
+.stops-key span { display: inline-flex; align-items: center; }
+.stops-key .key-trail::before { background: var(--amber); }
+.stops-key .key-trail .hop { margin-right: 0.3rem; color: var(--amber-text); }
 .stops-key .key-member::before { background: #2d4a34; }
 .stops-by-time { margin-top: 0.25rem; }
 .stops-row { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.6rem 0; }
@@ -490,7 +513,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .pick.swap { animation: swap-in 0.22s ease; }
 @keyframes swap-in { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) {
-  .stop, .stop-meta { transition: none; }
+  .stop, .stop-meta, .stop .hop { transition: none; }
   .stop:hover, .stop:focus-visible { transform: none; }
   .pick.swap { animation: none; }
 }
