@@ -5,8 +5,8 @@ from unittest import mock
 
 from app import service, weather
 from app.weather import (
-    TRAIL_TZ, build_days, build_forecast, build_history, build_periods, expand_hourly,
-    freezing_level_ft, high_point, parse_duration,
+    TRAIL_TZ, build_days, build_forecast, build_history, build_periods, build_uv, expand_hourly,
+    freezing_level_ft, high_point, parse_duration, sun_elevation_deg,
 )
 
 NOW = datetime(2026, 10, 13, 9, 30, tzinfo=TRAIL_TZ)
@@ -30,6 +30,7 @@ GRID = {"properties": {
     "probabilityOfPrecipitation": layer("wmoUnit:percent", (12, 2, 10), (14, 3, 60)),
     "probabilityOfThunder": layer("wmoUnit:percent", (12, 5, 0)),
     "skyCover": layer("wmoUnit:percent", (12, 2, 40), (14, 3, 100)),
+    "dewpoint": layer("wmoUnit:degC", (12, 5, 10.0)),                  # 50°F
     "visibility": layer("wmoUnit:m", (12, 5, 16093.44)),             # 10 miles
     "weather": layer(None, (12, 2, [{"weather": "rain_showers"}]), (14, 3, [{"weather": "freezing_rain"}])),
 }}
@@ -40,6 +41,7 @@ OPEN_METEO = {
         "time": [(NOW.replace(minute=0) - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in range(50, -1, -1)],
         "precipitation": [0.0] * 51,
         "temperature_2m": [50.0] * 51,
+        "uv_index": [0.0] * 48 + [1.5, 3.0, 4.5],
     },
     "daily": {
         "time": ["2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15"],
@@ -77,9 +79,12 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(freezing_level_ft(39.0, 2500), 4500)   # 7°F above freezing, 3.5°F per 1,000 ft
 
 
+POINT = (44.0, -71.5)
+
+
 class ForecastTests(unittest.TestCase):
     def setUp(self):
-        self.forecast = build_forecast(GRID, NOW)
+        self.forecast = build_forecast(GRID, NOW, POINT, build_uv(OPEN_METEO))
 
     def test_hours_start_at_the_current_hour_in_trail_time(self):
         starts = [h["start"] for h in self.forecast["hours"]]
@@ -96,15 +101,26 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(later["precip_prob"], 0.6)
         self.assertTrue(later["freezing_rain"])
 
-    def test_sky_cover_from_the_current_hour(self):
-        cover = weather.build_sky_cover(GRID, NOW)
-        self.assertEqual(cover[0], ["2026-10-13T09:00:00-04:00", 0.4])   # 12:00 UTC hour is over
-        self.assertEqual([c for _, c in cover], [0.4, 1.0, 1.0, 1.0])
+    def test_heat_and_sun_values_for_each_hour(self):
+        first, later = self.forecast["hours"][0], self.forecast["hours"][1]
+        self.assertEqual((first["dewpoint_f"], first["sky_cover"], later["sky_cover"]), (50.0, 0.4, 1.0))
+        self.assertEqual(first["uv_index"], 4.5)        # Open-Meteo's 9:00 hour
+        self.assertIsNone(later["uv_index"])            # past the end of Open-Meteo's data here
+        self.assertAlmostEqual(first["sun_elevation_deg"],
+                               sun_elevation_deg(*POINT, NOW.replace(minute=30)), places=1)
+
+    def test_sun_elevation(self):
+        # equinox noon on the equator at Greenwich: sun nearly overhead
+        self.assertGreater(sun_elevation_deg(0, 0, datetime.fromisoformat("2026-03-20T12:07:00+00:00")), 89)
+        # summer solstice, solar noon in Boston: 90 - 42.36 + 23.44 = 71.1
+        self.assertAlmostEqual(sun_elevation_deg(42.36, -71.06, datetime.fromisoformat("2026-06-21T12:42:00-04:00")),
+                               71.1, delta=0.3)
+        self.assertLess(sun_elevation_deg(42.36, -71.06, datetime.fromisoformat("2026-06-21T00:00:00-04:00")), 0)
 
     def test_wrong_elevation_unit_is_rejected(self):
         grid = {"properties": {**GRID["properties"], "elevation": {"unitCode": "wmoUnit:ft", "value": 2500}}}
         with self.assertRaisesRegex(ValueError, "elevation unit"):
-            build_forecast(grid, NOW)
+            build_forecast(grid, NOW, POINT, {})
 
     def test_forecast_is_valid_engine_input(self):
         hike = {"id": "x", "name": "X", "closed": False, "radar_gap": False, "segments": [
@@ -176,7 +192,6 @@ class HikeWeatherTests(unittest.TestCase):
         self.assertEqual(first["forecast"], second["forecast"])
         self.assertEqual(second["now"], "2026-10-13T09:35:00-04:00")
         self.assertEqual((first["sky"], first["wind_dir"]), ("Mostly Sunny", "NW"))
-        self.assertEqual(len(first["sky_cover"]), 4)
         weather._cache.clear()
 
 

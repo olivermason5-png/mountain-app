@@ -59,7 +59,7 @@ class SamplePeakDataTests(unittest.TestCase):
         path = Path(__file__).parents[2] / "frontend" / "data" / "sample-peak.json"
         self.peak = as_model_dump(json.loads(path.read_text()))
 
-    def test_typical_hike_is_favorable(self):
+    def test_typical_summer_hike_flags_only_the_sun_on_open_ledges(self):
         p = self.peak
         result = service.assess_trip({
             "now": p["now"], "route": p["route"], "forecast": p["forecast"],
@@ -67,8 +67,11 @@ class SamplePeakDataTests(unittest.TestCase):
             "trip": {"start": p["now"].replace(hour=8), "sunset": p["days"][0]["sunset"],
                      "activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.0},
         })
-        self.assertEqual(result["level"], "FAVORABLE")
+        # a clear July day at 70°F: about 71°F WBGT in full sun by mid-morning, just past the caution line
+        self.assertEqual(result["level"], "CAUTION")
         self.assertEqual(result["confidence"], "HIGH")
+        self.assertEqual({h["code"] for h in result["top_reasons"]}, {"HEAT"})
+        self.assertEqual([s["level"] for s in result["segments"]], ["FAVORABLE", "CAUTION", "CAUTION", "FAVORABLE"])
 
     def test_profile_matches_route_sections(self):
         segments = self.peak["route"]["segments"]

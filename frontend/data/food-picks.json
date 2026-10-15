@@ -1,0 +1,1006 @@
+{
+ "note": "Hand-picked places to eat after a hike, by trailhead area. Checked October 2026; drive times are rough estimates from the area's main trailhead. breweries lists the NH Brewers Association (nhbrewers.org) member breweries within about 45 minutes; beer_trail marks those in the NH Beer Trail program.",
+ "areas": {
+  "crawford-notch": {
+   "name": "Crawford Notch",
+   "picks": [
+    {
+     "name": "AMC Highland Center",
+     "kind": "Lodge café",
+     "choice": "meal",
+     "cuisine": null,
+     "address": "US-302, Bretton Woods, NH",
+     "drive_min": 5,
+     "why": "Right at the trailheads: a café for lunch and a hearty dinner open to the public.",
+     "beer_trail": false
+    },
+    {
+     "name": "Fabyan's Station",
+     "kind": "Pub",
+     "choice": "beer",
+     "cuisine": "burger;pizza",
+     "address": "US-302, Bretton Woods, NH",
+     "drive_min": 10,
+     "why": "Casual pub in a restored 1800s train station across from Bretton Woods: burgers and local beer.",
+     "beer_trail": false
+    },
+    {
+     "name": "YaYa's Market and Deli",
+     "kind": "Deli",
+     "choice": "quick",
+     "cuisine": "sandwich;pizza",
+     "address": "130 Route 3 North, Twin Mountain, NH",
+     "drive_min": 15,
+     "why": "Huge subs, pizza and homemade treats; a long-time favorite of hikers and skiers.",
+     "beer_trail": false
+    },
+    {
+     "name": "Rek-Lis Brewing Company",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "pizza",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 30,
+     "why": "Brewery with a big menu, outdoor seating and live music most nights.",
+     "beer_trail": true
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Rek-Lis Brewing Company",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Pint House",
+     "address": "2087 Main St, Bethlehem, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Iron Furnace Brewing",
+     "address": "115 Main St, Franconia, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Wildbloom Beer",
+     "address": "42 Main St, Littleton, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Schilling Beer Co.",
+     "address": "18 Mill St, Littleton, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Copper Pig Brewery",
+     "address": "1 Middle St, Lancaster, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "pinkham-notch": {
+   "name": "Pinkham Notch",
+   "picks": [
+    {
+     "name": "Wildcat Inn & Tavern",
+     "kind": "Tavern",
+     "choice": "beer",
+     "cuisine": "american",
+     "address": "94 Main St, Jackson, NH",
+     "drive_min": 20,
+     "why": "Cozy ski-lodge tavern in Jackson village, often with live music.",
+     "beer_trail": false
+    },
+    {
+     "name": "Shovel Handle Pub",
+     "kind": "Pub",
+     "choice": "beer",
+     "cuisine": "burger",
+     "address": "357 Black Mountain Rd, Jackson, NH",
+     "drive_min": 15,
+     "why": "Relaxed pub at Whitney's Inn: big burgers, ribs and fire pits.",
+     "beer_trail": false
+    },
+    {
+     "name": "J-Town Deli & Country Store",
+     "kind": "Deli",
+     "choice": "quick",
+     "cuisine": "sandwich",
+     "address": "174 Main St, Jackson, NH",
+     "drive_min": 20,
+     "why": "Homemade sandwiches, whoopie pies and ice cream to go.",
+     "beer_trail": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "barbecue;pizza",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 30,
+     "why": "The valley's classic brewpub: house beer and smokehouse food.",
+     "beer_trail": true
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    }
+   ]
+  },
+  "franconia-notch": {
+   "name": "Franconia Notch",
+   "picks": [
+    {
+     "name": "Polly's Pancake Parlor",
+     "kind": "Breakfast",
+     "choice": "meal",
+     "cuisine": "pancake;breakfast",
+     "address": "672 Sugar Hill Rd, Sugar Hill, NH",
+     "drive_min": 15,
+     "why": "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish.",
+     "beer_trail": false
+    },
+    {
+     "name": "Iron Furnace Brewing",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "pizza;sandwich",
+     "address": "115 Main St, Franconia, NH",
+     "drive_min": 15,
+     "why": "Family-run brewery with pizza and paninis.",
+     "beer_trail": true
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "kind": "Brewpub",
+     "choice": "beer",
+     "cuisine": "burger",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 15,
+     "why": "Big, busy brewpub in North Woodstock; a post-hike classic.",
+     "beer_trail": true
+    },
+    {
+     "name": "Black Mtn. Burger Co.",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "burger",
+     "address": "264 Main St, Lincoln, NH",
+     "drive_min": 15,
+     "why": "Creative burgers and local beer; expect a wait on weekends.",
+     "beer_trail": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Iron Furnace Brewing",
+     "address": "115 Main St, Franconia, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Rek-Lis Brewing Company",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Pint House",
+     "address": "2087 Main St, Bethlehem, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Schilling Beer Co.",
+     "address": "18 Mill St, Littleton, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Wildbloom Beer",
+     "address": "42 Main St, Littleton, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    }
+   ]
+  },
+  "kancamagus-west": {
+   "name": "the Kancamagus, Lincoln side",
+   "picks": [
+    {
+     "name": "Basecamp Brewing Co.",
+     "kind": "Brewpub",
+     "choice": "beer",
+     "cuisine": "burger",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 20,
+     "why": "Roomy brewpub at the Lincoln end of the Kancamagus with comfort food.",
+     "beer_trail": true
+    },
+    {
+     "name": "El Charro",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "mexican",
+     "address": "Paper Mill Dr, Lincoln, NH",
+     "drive_min": 20,
+     "why": "Mexican food and big margaritas in Lincoln.",
+     "beer_trail": false
+    },
+    {
+     "name": "Black Mtn. Burger Co.",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "burger",
+     "address": "264 Main St, Lincoln, NH",
+     "drive_min": 15,
+     "why": "Creative burgers and local beer; expect a wait on weekends.",
+     "beer_trail": false
+    },
+    {
+     "name": "Fired On The Mtn. Cafe",
+     "kind": "Bakery",
+     "choice": "sweet",
+     "cuisine": "vegetarian;coffee",
+     "address": "437 US-3 North, Lincoln, NH",
+     "drive_min": 20,
+     "why": "Vegetarian café and bakery: coffee, breakfast sandwiches and baked goods. Closes early afternoon.",
+     "beer_trail": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Iron Furnace Brewing",
+     "address": "115 Main St, Franconia, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Brewing Company",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Pint House",
+     "address": "2087 Main St, Bethlehem, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "waterville-campton": {
+   "name": "Waterville Valley and Campton",
+   "picks": [
+    {
+     "name": "Dam Brewhouse",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": null,
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 20,
+     "why": "Small local brewery with outdoor seating and a food truck.",
+     "beer_trail": true
+    },
+    {
+     "name": "Mad River Coffee House",
+     "kind": "Café",
+     "choice": "quick",
+     "cuisine": "coffee;sandwich",
+     "address": "18 Six Flags Rd, Campton, NH",
+     "drive_min": 20,
+     "why": "Fresh-roasted coffee, sandwiches and cookies by the I-93 exit.",
+     "beer_trail": false
+    },
+    {
+     "name": "Kalki Indian Cuisine",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "indian",
+     "address": "41 Village Rd, Waterville Valley, NH",
+     "drive_min": 5,
+     "why": "Indian food with a full bar in Waterville Valley.",
+     "beer_trail": false
+    },
+    {
+     "name": "Six Burner Bistro",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "american",
+     "address": "13 Main St, Plymouth, NH",
+     "drive_min": 35,
+     "why": "Cozy bistro in Plymouth for a sit-down dinner on the way home.",
+     "beer_trail": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dark Nebula Brewing Company",
+     "address": "612 Tenney Mountain Hwy, Plymouth, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Last Chair Brewery & Restaurant",
+     "address": "5 NH-25, Plymouth, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "White Mountain Brewing",
+     "address": "50 Winter St, Ashland, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Tavern and Brewery",
+     "address": "8 Plymouth St, Meredith, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "conway": {
+   "name": "Conway and the Kancamagus east",
+   "picks": [
+    {
+     "name": "Tuckerman Brewing",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "pizza",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 25,
+     "why": "Long-running Conway brewery with a big patio and pizza.",
+     "beer_trail": true
+    },
+    {
+     "name": "Delaney's Hole in the Wall",
+     "kind": "Pub",
+     "choice": "meal",
+     "cuisine": "sushi;american",
+     "address": "2966 White Mountain Hwy, North Conway, NH",
+     "drive_min": 25,
+     "why": "Log-cabin pub known for sushi, lobster rolls and ribs.",
+     "beer_trail": false
+    },
+    {
+     "name": "El Reparo",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "mexican",
+     "address": "12 US-302, Glen, NH",
+     "drive_min": 20,
+     "why": "Mexican food and margaritas in Glen.",
+     "beer_trail": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "barbecue;pizza",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 25,
+     "why": "The valley's classic brewpub: house beer and smokehouse food.",
+     "beer_trail": true
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "moosilauke": {
+   "name": "Mount Moosilauke",
+   "picks": [
+    {
+     "name": "Calamity Jane's Restaurant",
+     "kind": "Diner",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "21 Water St, Warren, NH",
+     "drive_min": 15,
+     "why": "Old-fashioned diner in Warren with huge breakfasts. Closes mid-afternoon most days.",
+     "beer_trail": false
+    },
+    {
+     "name": "Ore Mill Bar & Grille",
+     "kind": "Bar & grill",
+     "choice": "beer",
+     "cuisine": "burger",
+     "address": "17 Lake Tarleton Rd, Warren, NH",
+     "drive_min": 15,
+     "why": "Small bar and grill in Warren; open late in the week.",
+     "beer_trail": false
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "kind": "Brewpub",
+     "choice": "beer",
+     "cuisine": "burger",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 15,
+     "why": "Big, busy brewpub in North Woodstock; a post-hike classic.",
+     "beer_trail": true
+    },
+    {
+     "name": "Black Mtn. Burger Co.",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "burger",
+     "address": "264 Main St, Lincoln, NH",
+     "drive_min": 20,
+     "why": "Creative burgers and local beer; expect a wait on weekends.",
+     "beer_trail": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Last Chair Brewery & Restaurant",
+     "address": "5 NH-25, Plymouth, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Dark Nebula Brewing Company",
+     "address": "612 Tenney Mountain Hwy, Plymouth, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Iron Furnace Brewing",
+     "address": "115 Main St, Franconia, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Brewing Company",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Pint House",
+     "address": "2087 Main St, Bethlehem, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "monadnock": {
+   "name": "Mount Monadnock",
+   "picks": [
+    {
+     "name": "Dublin Road Taproom and Eatery",
+     "kind": "Taproom",
+     "choice": "beer",
+     "cuisine": "burger",
+     "address": "53 Dublin Rd, Jaffrey, NH",
+     "drive_min": 5,
+     "why": "Taproom with burgers and mountain views, minutes from the park.",
+     "beer_trail": false
+    },
+    {
+     "name": "Kimball Farm Jaffrey",
+     "kind": "Ice cream",
+     "choice": "sweet",
+     "cuisine": "ice_cream;seafood",
+     "address": "158 Turnpike Rd, Jaffrey, NH",
+     "drive_min": 10,
+     "why": "Huge ice cream cones, plus fried seafood and lobster rolls.",
+     "beer_trail": false
+    },
+    {
+     "name": "La Piñata Mexican Grill",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "mexican",
+     "address": "79 Hadley Rd, Jaffrey, NH",
+     "drive_min": 10,
+     "why": "Fresh Mexican food and margaritas in Jaffrey.",
+     "beer_trail": false
+    },
+    {
+     "name": "Harlow's Pub",
+     "kind": "Pub",
+     "choice": "beer",
+     "cuisine": "american",
+     "address": "3 School St, Peterborough, NH",
+     "drive_min": 15,
+     "why": "Friendly pub in downtown Peterborough with live music on weekends.",
+     "beer_trail": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Post & Beam Brewing",
+     "address": "40 Grove St, Peterborough, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Brewers of Nye Hill Farm",
+     "address": "250 Middletown Rd, Roxbury, NH",
+     "drive_min": 20,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Branch and Blade Brewing Company",
+     "address": "17 Bradco St, Keene, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "cardigan": {
+   "name": "Mount Cardigan",
+   "picks": [
+    {
+     "name": "Poor House Bar-B-Q",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "barbecue",
+     "address": "971 US-4, Canaan, NH",
+     "drive_min": 10,
+     "why": "Smoked meats and cornbread in Canaan.",
+     "beer_trail": false
+    },
+    {
+     "name": "Chappy's",
+     "kind": "Diner",
+     "choice": "meal",
+     "cuisine": "breakfast;burger",
+     "address": "1182 US-4, Canaan, NH",
+     "drive_min": 10,
+     "why": "Breakfast and lunch diner in Canaan; closes early afternoon.",
+     "beer_trail": false
+    },
+    {
+     "name": "Cardigan Country Store",
+     "kind": "Country store",
+     "choice": "sweet",
+     "cuisine": "barbecue;donut",
+     "address": "231 Lake St, Bristol, NH",
+     "drive_min": 25,
+     "why": "Apple cider donuts, pies and a small barbecue spot out back.",
+     "beer_trail": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "The Traveler's Rest Brewpub",
+     "address": "22 Hemp Hill Rd, Bristol, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Hoptimystic Brewing - Enfield",
+     "address": "59 Main St, Enfield, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Shacketts Brewing Company",
+     "address": "26 Central Square, Bristol, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Last Chair Brewery & Restaurant",
+     "address": "5 NH-25, Plymouth, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dark Nebula Brewing Company",
+     "address": "612 Tenney Mountain Hwy, Plymouth, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "White Mountain Brewing",
+     "address": "50 Winter St, Ashland, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Flying Goose Brew Pub",
+     "address": "40 Andover Rd, New London, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Hoptimystic Brewing",
+     "address": "31 River Rd, Sunapee, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Brewing Co - Franklin",
+     "address": "40 Canal St, Franklin, NH",
+     "drive_min": 45,
+     "beer_trail": false,
+     "on_the_way": true
+    },
+    {
+     "name": "Vulgar Brewing Company",
+     "address": "378 Central St, Franklin, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    }
+   ]
+  }
+ },
+ "hikes": {
+  "pierce": "crawford-notch",
+  "eisenhower": "crawford-notch",
+  "jackson": "crawford-notch",
+  "willard": "crawford-notch",
+  "washington": "pinkham-notch",
+  "franconia-ridge": "franconia-notch",
+  "cannon": "franconia-notch",
+  "lonesome-lake": "franconia-notch",
+  "pemigewasset": "franconia-notch",
+  "hancock": "kancamagus-west",
+  "greeley-ponds": "kancamagus-west",
+  "tecumseh": "waterville-campton",
+  "osceola": "waterville-campton",
+  "welch-dickey": "waterville-campton",
+  "chocorua": "conway",
+  "carrigain": "conway",
+  "moosilauke": "moosilauke",
+  "monadnock": "monadnock",
+  "cardigan": "cardigan"
+ }
+}

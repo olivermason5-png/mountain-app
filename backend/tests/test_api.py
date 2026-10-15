@@ -50,6 +50,17 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 502)
         self.assertIn("service down", response.json()["detail"])
 
+    def test_referrals_count_known_places_only(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
+            picks = json.loads(main.referrals.PICKS_FILE.read_text(encoding="utf-8"))
+            area, info = next(iter(picks["areas"].items()))
+            ok = self.client.post("/v1/referrals", json={"area": area, "place": info["picks"][0]["name"], "action": "directions"})
+            self.assertEqual(ok.status_code, 204)
+            unknown = self.client.post("/v1/referrals", json={"area": area, "place": "Made Up Bar", "action": "directions"})
+            self.assertEqual(unknown.status_code, 404)
+            bad_action = self.client.post("/v1/referrals", json={"area": area, "place": info["picks"][0]["name"], "action": "share"})
+            self.assertEqual(bad_action.status_code, 422)
+
     def test_health(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)

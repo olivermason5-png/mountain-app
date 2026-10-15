@@ -1,0 +1,1817 @@
+{
+ "id": "tecumseh",
+ "name": "Mount Tecumseh",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 3934,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "tecumseh",
+  "name": "Mount Tecumseh",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Mount Tecumseh Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.12,
+    "gain_ft": 2031,
+    "elev_low_ft": 1929,
+    "elev_high_ft": 3819
+   },
+   {
+    "id": "s2",
+    "name": "Ledges in thin woods on Mount Tecumseh Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.22,
+    "gain_ft": 115,
+    "elev_low_ft": 3809,
+    "elev_high_ft": 3934
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on Mount Tecumseh Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 82,
+    "elev_low_ft": 3839,
+    "elev_high_ft": 3921
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on Mount Tecumseh Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 135,
+    "elev_low_ft": 3839,
+    "elev_high_ft": 3934
+   },
+   {
+    "id": "s5",
+    "name": "Ledges in thin woods on Mount Tecumseh Trail, descending",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.22,
+    "gain_ft": 0,
+    "elev_low_ft": 3757,
+    "elev_high_ft": 3934
+   },
+   {
+    "id": "s6",
+    "name": "Woods on Mount Tecumseh Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.05,
+    "gain_ft": 141,
+    "elev_low_ft": 1929,
+    "elev_high_ft": 3757
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Tecumseh",
+    "mi": 2.46
+   },
+   {
+    "label": "Trailhead",
+    "mi": 4.92
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1929
+   ],
+   [
+    0.05,
+    1949
+   ],
+   [
+    0.11,
+    1969
+   ],
+   [
+    0.16,
+    2044
+   ],
+   [
+    0.22,
+    2054
+   ],
+   [
+    0.27,
+    2070
+   ],
+   [
+    0.32,
+    2090
+   ],
+   [
+    0.38,
+    2152
+   ],
+   [
+    0.43,
+    2185
+   ],
+   [
+    0.49,
+    2208
+   ],
+   [
+    0.54,
+    2221
+   ],
+   [
+    0.59,
+    2283
+   ],
+   [
+    0.65,
+    2333
+   ],
+   [
+    0.7,
+    2375
+   ],
+   [
+    0.76,
+    2398
+   ],
+   [
+    0.81,
+    2398
+   ],
+   [
+    0.86,
+    2500
+   ],
+   [
+    0.92,
+    2556
+   ],
+   [
+    0.97,
+    2562
+   ],
+   [
+    1.03,
+    2651
+   ],
+   [
+    1.08,
+    2566
+   ],
+   [
+    1.13,
+    2510
+   ],
+   [
+    1.19,
+    2592
+   ],
+   [
+    1.24,
+    2598
+   ],
+   [
+    1.3,
+    2730
+   ],
+   [
+    1.35,
+    2713
+   ],
+   [
+    1.4,
+    2831
+   ],
+   [
+    1.46,
+    2969
+   ],
+   [
+    1.51,
+    2963
+   ],
+   [
+    1.57,
+    2972
+   ],
+   [
+    1.62,
+    3153
+   ],
+   [
+    1.67,
+    3271
+   ],
+   [
+    1.73,
+    3255
+   ],
+   [
+    1.78,
+    3353
+   ],
+   [
+    1.84,
+    3432
+   ],
+   [
+    1.89,
+    3530
+   ],
+   [
+    1.94,
+    3609
+   ],
+   [
+    2.01,
+    3684
+   ],
+   [
+    2.06,
+    3757
+   ],
+   [
+    2.12,
+    3819
+   ],
+   [
+    2.17,
+    3809
+   ],
+   [
+    2.22,
+    3858
+   ],
+   [
+    2.28,
+    3934
+   ],
+   [
+    2.33,
+    3839
+   ],
+   [
+    2.39,
+    3921
+   ],
+   [
+    2.44,
+    3881
+   ],
+   [
+    2.49,
+    3881
+   ],
+   [
+    2.55,
+    3921
+   ],
+   [
+    2.6,
+    3839
+   ],
+   [
+    2.66,
+    3934
+   ],
+   [
+    2.71,
+    3858
+   ],
+   [
+    2.76,
+    3809
+   ],
+   [
+    2.82,
+    3819
+   ],
+   [
+    2.87,
+    3757
+   ],
+   [
+    2.93,
+    3684
+   ],
+   [
+    2.98,
+    3609
+   ],
+   [
+    3.03,
+    3530
+   ],
+   [
+    3.09,
+    3432
+   ],
+   [
+    3.14,
+    3353
+   ],
+   [
+    3.2,
+    3255
+   ],
+   [
+    3.25,
+    3271
+   ],
+   [
+    3.3,
+    3153
+   ],
+   [
+    3.36,
+    2972
+   ],
+   [
+    3.41,
+    2963
+   ],
+   [
+    3.47,
+    2969
+   ],
+   [
+    3.52,
+    2831
+   ],
+   [
+    3.57,
+    2713
+   ],
+   [
+    3.63,
+    2730
+   ],
+   [
+    3.68,
+    2598
+   ],
+   [
+    3.74,
+    2592
+   ],
+   [
+    3.79,
+    2510
+   ],
+   [
+    3.84,
+    2566
+   ],
+   [
+    3.9,
+    2651
+   ],
+   [
+    3.95,
+    2562
+   ],
+   [
+    4.01,
+    2556
+   ],
+   [
+    4.06,
+    2500
+   ],
+   [
+    4.11,
+    2398
+   ],
+   [
+    4.17,
+    2398
+   ],
+   [
+    4.22,
+    2375
+   ],
+   [
+    4.28,
+    2333
+   ],
+   [
+    4.33,
+    2283
+   ],
+   [
+    4.38,
+    2221
+   ],
+   [
+    4.44,
+    2208
+   ],
+   [
+    4.49,
+    2185
+   ],
+   [
+    4.55,
+    2152
+   ],
+   [
+    4.6,
+    2090
+   ],
+   [
+    4.65,
+    2070
+   ],
+   [
+    4.71,
+    2054
+   ],
+   [
+    4.76,
+    2044
+   ],
+   [
+    4.82,
+    1969
+   ],
+   [
+    4.87,
+    1949
+   ],
+   [
+    4.92,
+    1929
+   ]
+  ],
+  "path": [
+   [
+    43.96667,
+    -71.52681
+   ],
+   [
+    43.96712,
+    -71.52759
+   ],
+   [
+    43.96743,
+    -71.52845
+   ],
+   [
+    43.96751,
+    -71.52938
+   ],
+   [
+    43.96778,
+    -71.5303
+   ],
+   [
+    43.96793,
+    -71.53128
+   ],
+   [
+    43.96819,
+    -71.53215
+   ],
+   [
+    43.96877,
+    -71.53228
+   ],
+   [
+    43.96908,
+    -71.53301
+   ],
+   [
+    43.96915,
+    -71.53394
+   ],
+   [
+    43.96909,
+    -71.53495
+   ],
+   [
+    43.96903,
+    -71.53594
+   ],
+   [
+    43.96882,
+    -71.53681
+   ],
+   [
+    43.96849,
+    -71.5377
+   ],
+   [
+    43.96795,
+    -71.53838
+   ],
+   [
+    43.96757,
+    -71.53916
+   ],
+   [
+    43.96757,
+    -71.54017
+   ],
+   [
+    43.96751,
+    -71.54114
+   ],
+   [
+    43.96714,
+    -71.54188
+   ],
+   [
+    43.96681,
+    -71.54276
+   ],
+   [
+    43.96642,
+    -71.54258
+   ],
+   [
+    43.96598,
+    -71.54217
+   ],
+   [
+    43.96566,
+    -71.54271
+   ],
+   [
+    43.9652,
+    -71.5435
+   ],
+   [
+    43.96466,
+    -71.54417
+   ],
+   [
+    43.96417,
+    -71.54492
+   ],
+   [
+    43.96368,
+    -71.54565
+   ],
+   [
+    43.96318,
+    -71.54639
+   ],
+   [
+    43.96286,
+    -71.54729
+   ],
+   [
+    43.96256,
+    -71.54821
+   ],
+   [
+    43.96233,
+    -71.54916
+   ],
+   [
+    43.9624,
+    -71.55015
+   ],
+   [
+    43.96256,
+    -71.55113
+   ],
+   [
+    43.96277,
+    -71.55209
+   ],
+   [
+    43.9631,
+    -71.55297
+   ],
+   [
+    43.96365,
+    -71.55363
+   ],
+   [
+    43.96376,
+    -71.55461
+   ],
+   [
+    43.9635,
+    -71.55555
+   ],
+   [
+    43.9634,
+    -71.55653
+   ],
+   [
+    43.96355,
+    -71.5575
+   ],
+   [
+    43.96414,
+    -71.55758
+   ],
+   [
+    43.96482,
+    -71.55724
+   ],
+   [
+    43.96534,
+    -71.55654
+   ],
+   [
+    43.96582,
+    -71.55582
+   ],
+   [
+    43.9665,
+    -71.55565
+   ],
+   [
+    43.96691,
+    -71.55611
+   ],
+   [
+    43.96691,
+    -71.55611
+   ],
+   [
+    43.9665,
+    -71.55565
+   ],
+   [
+    43.96582,
+    -71.55582
+   ],
+   [
+    43.96534,
+    -71.55654
+   ],
+   [
+    43.96482,
+    -71.55724
+   ],
+   [
+    43.96414,
+    -71.55758
+   ],
+   [
+    43.96355,
+    -71.5575
+   ],
+   [
+    43.9634,
+    -71.55653
+   ],
+   [
+    43.9635,
+    -71.55555
+   ],
+   [
+    43.96376,
+    -71.55461
+   ],
+   [
+    43.96365,
+    -71.55363
+   ],
+   [
+    43.9631,
+    -71.55297
+   ],
+   [
+    43.96277,
+    -71.55209
+   ],
+   [
+    43.96256,
+    -71.55113
+   ],
+   [
+    43.9624,
+    -71.55015
+   ],
+   [
+    43.96233,
+    -71.54916
+   ],
+   [
+    43.96256,
+    -71.54821
+   ],
+   [
+    43.96286,
+    -71.54729
+   ],
+   [
+    43.96318,
+    -71.54639
+   ],
+   [
+    43.96368,
+    -71.54565
+   ],
+   [
+    43.96417,
+    -71.54492
+   ],
+   [
+    43.96466,
+    -71.54417
+   ],
+   [
+    43.9652,
+    -71.5435
+   ],
+   [
+    43.96566,
+    -71.54271
+   ],
+   [
+    43.96598,
+    -71.54217
+   ],
+   [
+    43.96642,
+    -71.54258
+   ],
+   [
+    43.96681,
+    -71.54276
+   ],
+   [
+    43.96714,
+    -71.54188
+   ],
+   [
+    43.96751,
+    -71.54114
+   ],
+   [
+    43.96757,
+    -71.54017
+   ],
+   [
+    43.96757,
+    -71.53916
+   ],
+   [
+    43.96795,
+    -71.53838
+   ],
+   [
+    43.96849,
+    -71.5377
+   ],
+   [
+    43.96882,
+    -71.53681
+   ],
+   [
+    43.96903,
+    -71.53594
+   ],
+   [
+    43.96909,
+    -71.53495
+   ],
+   [
+    43.96915,
+    -71.53394
+   ],
+   [
+    43.96908,
+    -71.53301
+   ],
+   [
+    43.96877,
+    -71.53228
+   ],
+   [
+    43.96819,
+    -71.53215
+   ],
+   [
+    43.96793,
+    -71.53128
+   ],
+   [
+    43.96778,
+    -71.5303
+   ],
+   [
+    43.96751,
+    -71.52938
+   ],
+   [
+    43.96743,
+    -71.52845
+   ],
+   [
+    43.96712,
+    -71.52759
+   ],
+   [
+    43.96667,
+    -71.52681
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Waffle Cabin",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 0.2,
+   "drive_min": 1,
+   "location": [
+    43.96456,
+    -71.52867
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "waffle",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sunnyside Timber Lodge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 0.7,
+   "drive_min": 2,
+   "location": [
+    43.9592,
+    -71.53757
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Schwendi H\u00fctte",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.2,
+   "drive_min": 3,
+   "location": [
+    43.95941,
+    -71.54912
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "hot_dog;burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Hacienda Mexicana",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    43.95081,
+    -71.50479
+   ],
+   "hours_text": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "mexican",
+   "website": "https://haciendawv.com",
+   "far": false
+  },
+  {
+   "name": "Jugtown Country Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    43.95087,
+    -71.50507
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Tasse Caf\u00e9",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    43.9505,
+    -71.5053
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "cafe",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Legends 1291 Sports Bar",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 4,
+   "location": [
+    43.95024,
+    -71.50494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Olde Waterville Pizza Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 3,
+   "location": [
+    43.95037,
+    -71.50528
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Village Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 3,
+   "location": [
+    43.95077,
+    -71.50461
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Coyote Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    43.9477,
+    -71.50167
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Summit Lodge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    44.03771,
+    -71.62817
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "J.L. Sullivan's Irish Pub & Restaurant:",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.88143,
+    -71.60644
+   ],
+   "hours_text": "Mo,Tu off; We-Su 15:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "irish",
+   "website": "https://jlsullivansnhpub.com",
+   "far": false
+  },
+  {
+   "name": "Camp III Lodge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    44.047,
+    -71.62232
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Camp Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.5,
+   "drive_min": 17,
+   "location": [
+    43.96979,
+    -71.67665
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Governor's Pavilion",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.1,
+   "drive_min": 18,
+   "location": [
+    44.05539,
+    -71.6347
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Honey's Convenience Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.04977,
+    -71.65916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Pub 32",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.04993,
+    -71.6592
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Black Mtn. Burger Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.04964,
+    -71.65927
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Vista Italian Cuisine",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.042,
+    -71.66768
+   ],
+   "hours_text": "Th-Tu 17:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "We": [],
+    "Th": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "italian",
+   "website": "https://lavistaitalian.com",
+   "far": false
+  },
+  {
+   "name": "Gordi's Fish and Steak House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.04911,
+    -71.6602
+   ],
+   "hours_text": "Sa,Su 12:00-24:00; Mo-Fr 16:00-24:00",
+   "hours": {
+    "Mo": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "steak_house",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "El Charro",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.04116,
+    -71.67042
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Brittany\u2019s Mountainside Food & Spirits",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.05055,
+    -71.65997
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "CJ\u2019S Penalty Box",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.05061,
+    -71.65983
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Basecamp Brewing",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.04313,
+    -71.66893
+   ],
+   "hours_text": "Mo 16:00-21:00; Th-Fr 16:00-21:00; Sa 12:00-21:00; Su 12:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [],
+    "We": [],
+    "Th": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "burger;american;sandwich",
+   "website": "https://basecampbrewing.com/",
+   "far": false
+  },
+  {
+   "name": "Common Man, Lincoln",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.05128,
+    -71.65957
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "regional",
+   "website": "https://www.thecman.com/",
+   "far": false
+  },
+  {
+   "name": "Enzo's Pizzeria and Restaurant",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.04571,
+    -71.66719
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Chieng's Garden",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.04576,
+    -71.66729
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Campton Cupboard",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    43.86364,
+    -71.63532
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "White Mountain Bagel",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.03811,
+    -71.67575
+   ],
+   "hours_text": "Mo-Fr 07:30-15:00; Sa-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:30",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:30",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:30",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:30",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:30",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "bagel",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "G&H Pizza",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.04071,
+    -71.67306
+   ],
+   "hours_text": "Th-Su 11:00-21:00; We 15:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 21.5,
+   "drive_min": 48,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  },
+  {
+   "name": "Hart's Turkey Farm Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 22.1,
+   "drive_min": 49,
+   "location": [
+    43.64746,
+    -71.49964
+   ],
+   "hours_text": "Su-Th 11:30-20:30; Fr-Sa 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ]
+   },
+   "cuisine": "american;turkey",
+   "website": "https://www.hartsturkeyfarm.com/",
+   "far": true
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""Downloads: trails from OpenStreetMap (Overpass API); elevations from Open-Meteo or USGS (EPQS);
+"""Downloads: trails and places to eat from OpenStreetMap (Overpass API); elevations from Open-Meteo or USGS (EPQS);
 and a disk cache for elevations and land cover."""
 from __future__ import annotations
 
@@ -53,15 +53,20 @@ def overpass_query(bbox: list[float]) -> str:
             ");out geom;")
 
 
-def fetch_osm(bbox: list[float], attempts_per_server: int = 2, wait_s: float = 10) -> dict:
-    """Map data from the first Overpass server that answers; busy servers are retried after a wait."""
-    body = urllib.parse.urlencode({"data": overpass_query(bbox)}).encode()
+def fetch_osm(bbox: list[float]) -> dict:
+    """The map data a hike's route is built from (see overpass_query)."""
+    return fetch_overpass(overpass_query(bbox))
+
+
+def fetch_overpass(query: str, attempts_per_server: int = 2, wait_s: float = 10, timeout_s: float = 180) -> dict:
+    """Answer to an Overpass query from the first server that answers; busy servers are retried after a wait."""
+    body = urllib.parse.urlencode({"data": query}).encode()
     errors = []
     for url in OVERPASS_URLS:
         for attempt in range(attempts_per_server):
             request = urllib.request.Request(url, data=body, headers={"User-Agent": USER_AGENT})
             try:
-                with urllib.request.urlopen(request, timeout=180) as response:
+                with urllib.request.urlopen(request, timeout=timeout_s) as response:
                     return json.load(response)
             except (*RETRYABLE, ValueError) as error:
                 errors.append(f"{urllib.parse.urlparse(url).netloc}: {error}")

@@ -10,7 +10,7 @@ from typing import Any
 
 from risk_engine import evaluate, evaluate_swim, swim_to_dict, to_dict
 from risk_engine.models import (
-    Activity, Forecast, ForecastHour, Ground, RecentHistory, Route, Segment,
+    Activity, Forecast, ForecastHour, Ground, RecentHistory, Route, Segment, Sun,
     Surface, SwimPlan, SwimProfile, SwimSpot, TrailReport, Traction, Tread, Trip,
     WaterAdvisory, WaterConditions, WaterKind,
 )
@@ -21,7 +21,8 @@ Data = dict[str, Any]
 def build_segment(s: Data) -> Segment:
     return Segment(id=s["id"], name=s["name"], length_mi=s["length_mi"], gain_ft=s["gain_ft"],
                    elev_low_ft=s["elev_low_ft"], elev_high_ft=s["elev_high_ft"],
-                   surface=Surface(s["surface"]), above_treeline=s["above_treeline"])
+                   surface=Surface(s["surface"]), above_treeline=s["above_treeline"],
+                   sun=Sun(s["sun"]) if s.get("sun") else None)
 
 
 def build_route(d: Data) -> Route:
@@ -50,7 +51,8 @@ def build_reports(items: list[Data]) -> tuple[TrailReport, ...]:
 def build_trip(d: Data) -> Trip:
     return Trip(start=d["start"], sunset=d["sunset"],
                 activity=Activity(d["activity"]), tread=Tread(d["tread"]),
-                traction=Traction(d["traction"]), pace_factor=d["pace_factor"])
+                traction=Traction(d["traction"]), pace_factor=d["pace_factor"],
+                weight_lb=d.get("weight_lb"), heat_sensitive=d.get("heat_sensitive", False))
 
 
 def build_swim_spot(d: Data) -> SwimSpot:

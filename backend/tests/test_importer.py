@@ -80,8 +80,13 @@ def land_cover(points, progress=None):
     return [[60] * 9 if lat > 44.004 else [10] * 9 for lat, _ in points]
 
 
-def no_land_cover(points, progress=None):
-    raise AssertionError("land cover is only needed for estimated sections")
+def no_tree_data(points, progress=None):
+    """Simulated tree height map with no data here, so the land cover decides."""
+    return [None] * len(points)
+
+
+def not_needed(points, progress=None):
+    raise AssertionError("land cover and tree height are only needed for estimated sections")
 
 
 CREDIT = "Simulated elevation."
@@ -167,21 +172,34 @@ class ClimbTests(unittest.TestCase):
 
 class BuildTests(unittest.TestCase):
     def setUp(self):
-        self.data, self.notes = build_hike(LOOP_HIKE, OSM, elevations, CREDIT, land_cover)
+        self.data, self.notes = build_hike(LOOP_HIKE, OSM, elevations, CREDIT, land_cover, no_tree_data)
 
     def test_sections_are_estimated_without_definitions(self):
         segments = self.data["route"]["segments"]
-        # woods up from the trailhead, open rock over the peaks (steep up to Peak A, gentler
-        # between the peaks), woods back down
+        # woods up from the trailhead, steep open rock over the peaks, woods back down; the
+        # sections split at each summit
         self.assertEqual([(s["surface"], s["sun"]) for s in segments],
-                         [("trail", "shade"), ("scramble", "open"), ("slab", "open"), ("scramble", "open"),
-                          ("trail", "shade")])
-        self.assertEqual(segments[-1]["name"], "Woods on Loop Trail, descending")
-        self.assertIn("near Peak A", segments[1]["name"])
+                         [("trail", "shade")] + [("scramble", "open")] * 3 + [("trail", "shade")])
+        self.assertEqual([s["name"] for s in segments[1:4]],
+                         ["Steep ledges on Loop Trail, climbing to Peak A",
+                          "Steep ledges on Loop Trail, climbing to Peak B",
+                          "Steep ledges on Loop Trail, descending from Peak B"])
         self.assertTrue(self.data["draft"])
         self.assertTrue(all(s["review"] for s in segments))
         self.assertTrue(any("estimated" in n for n in self.notes))
         self.assertIn("ESA WorldCover", self.data["attribution"])
+        self.assertIn("Canopy Height Maps", self.data["attribution"])
+
+    def test_miles_are_scaled_to_the_published_distance_or_by_the_usual_gap(self):
+        from importer import build
+        with mock.patch.object(build, "TRAIL_LENGTH_FACTOR", 1.0):
+            map_mi = build_hike(LOOP_HIKE, OSM, elevations, CREDIT, land_cover, no_tree_data)[0]["route"]["profile"][-1][0]
+        self.assertAlmostEqual(self.data["route"]["profile"][-1][0], map_mi * build.TRAIL_LENGTH_FACTOR, delta=0.01)
+        booked = build_hike({**LOOP_HIKE, "book_mi": 3.0}, OSM, elevations, CREDIT, land_cover, no_tree_data)[0]["route"]
+        self.assertEqual(booked["profile"][-1][0], 3.0)
+        self.assertEqual(booked["waypoints"][-1]["mi"], 3.0)
+        self.assertAlmostEqual(sum(s["length_mi"] for s in booked["segments"]), 3.0, delta=0.02)
+        self.assertEqual([ft for _, ft in booked["profile"]], [ft for _, ft in self.data["route"]["profile"]])
 
     def test_sections_match_the_profile(self):
         route = self.data["route"]
@@ -204,7 +222,7 @@ class BuildTests(unittest.TestCase):
             {"name": "Ledges", "until_mi": 0.35, "surface": "slab", "above_treeline": True, "sun": "open"},
             {"name": "Descent", "surface": "trail", "above_treeline": False, "sun": "shade"},
         ]}
-        data, notes = build_hike(hike, OSM, elevations, CREDIT, no_land_cover)
+        data, notes = build_hike(hike, OSM, elevations, CREDIT, not_needed, not_needed)
         segments = data["route"]["segments"]
         self.assertEqual([s["surface"] for s in segments], ["trail", "slab", "trail"])
         self.assertEqual([s["sun"] for s in segments], ["shade", "open", "shade"])
@@ -219,7 +237,7 @@ class BuildTests(unittest.TestCase):
                 {"name": "A", "until_mi": 0.3, "surface": "trail", "above_treeline": False, "sun": "shade"},
                 {"name": "B", "surface": "trail", "above_treeline": False, "sun": "shade", **typo}]}
             with self.assertRaisesRegex(RouteError, "B: surface must be one of"):
-                build_hike(hike, OSM, elevations, CREDIT, no_land_cover)
+                build_hike(hike, OSM, elevations, CREDIT, not_needed, not_needed)
 
     def test_sections_out_of_order_are_rejected(self):
         hike = {**LOOP_HIKE, "sections": [
@@ -228,7 +246,7 @@ class BuildTests(unittest.TestCase):
             {"name": "C", "surface": "trail", "above_treeline": False, "sun": "shade"},
         ]}
         with self.assertRaisesRegex(RouteError, "Section ends"):
-            build_hike(hike, OSM, elevations, CREDIT, no_land_cover)
+            build_hike(hike, OSM, elevations, CREDIT, not_needed, not_needed)
 
     def test_built_route_is_valid_engine_input(self):
         peak_file = Path(__file__).parents[2] / "frontend" / "data" / "sample-peak.json"
@@ -342,9 +360,9 @@ class CommandTests(unittest.TestCase):
 
         received = []
         data, _ = build_hike(LOOP_HIKE, OSM, recording(elevations), "Elevation from a test source.",
-                             recording(land_cover), progress=progress)
-        self.assertEqual(asked, ["elevations", "land cover"])
-        self.assertEqual(received, ["elevations", "land cover"])
+                             recording(land_cover), recording(no_tree_data), progress=progress)
+        self.assertEqual(asked, ["elevations", "land cover", "tree height"])
+        self.assertEqual(received, ["elevations", "land cover", "tree height"])
         self.assertIn("Elevation from a test source.", data["attribution"])
 
     def test_hike_list_is_written_even_when_nothing_was_built(self):
@@ -353,9 +371,33 @@ class CommandTests(unittest.TestCase):
             cli.write_index({"test-loop": LOOP_HIKE})
             self.assertEqual(json.loads((cli.OUTPUT_DIR / "index.json").read_text()), {"hikes": []})
 
+    def test_places_are_downloaded_once_with_a_short_try_or_skipped(self):
+        hike = {**LOOP_HIKE, "waypoints": [{"near": [44.0, -71.5]}]}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(cli, "CACHE_DIR", Path(folder)), \
+                mock.patch.object(cli.sources, "fetch_overpass", return_value={"elements": []}) as fetch, \
+                mock.patch("sys.stdout", io.StringIO()):
+            self.assertIsNone(cli.load_food(hike, refresh=False, download=False))
+            fetch.assert_not_called()
+            self.assertEqual(cli.load_food(hike, refresh=False), {"elements": []})
+            self.assertEqual(fetch.call_args.kwargs, {"attempts_per_server": 1, "timeout_s": cli.PLACES_TIMEOUT_S})
+            self.assertEqual(cli.load_food(hike, refresh=True, download=False), {"elements": []})   # saved copy kept
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_a_build_without_places_keeps_the_last_ones(self):
+        hike = {**LOOP_HIKE, "sections": [{"name": "All", "surface": "trail", "above_treeline": False, "sun": "shade"}]}
+        fetch = cli.Fetchers(mock.Mock(credit="Elevation from a test source."), mock.Mock(side_effect=elevations),
+                             mock.Mock(side_effect=land_cover), mock.Mock(side_effect=no_tree_data))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(cli, "OUTPUT_DIR", Path(folder)), \
+                mock.patch.object(cli, "load_osm", return_value=OSM), mock.patch("sys.stdout", io.StringIO()):
+            earlier = [{"name": "Near Café"}]
+            (Path(folder) / f"{hike['id']}.json").write_text(json.dumps({"food": earlier}))
+            with mock.patch.object(cli, "load_food", return_value=None):
+                self.assertTrue(cli.build(hike, refresh=False, fetch=fetch))
+            self.assertEqual(json.loads((Path(folder) / f"{hike['id']}.json").read_text())["food"], earlier)
+
 
 class HikeDefinitionTests(unittest.TestCase):
-    """Checks the five real hike definitions for mistakes before anything is downloaded."""
+    """Checks the real hike definitions for mistakes before anything is downloaded."""
 
     def test_definitions_are_consistent(self):
         path = Path(__file__).parents[1] / "importer" / "hikes.json"

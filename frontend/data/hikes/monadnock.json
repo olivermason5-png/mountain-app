@@ -1,0 +1,1372 @@
+{
+ "id": "monadnock",
+ "name": "Mount Monadnock",
+ "kind": "summit",
+ "region": "Monadnock Region",
+ "state": "NH",
+ "high_point_ft": 3130,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "monadnock",
+  "name": "Mount Monadnock",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on White Dot Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.93,
+    "gain_ft": 801,
+    "elev_low_ft": 1430,
+    "elev_high_ft": 2231
+   },
+   {
+    "id": "s2",
+    "name": "Steep ledges on White Dot Trail, climbing",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.4,
+    "gain_ft": 571,
+    "elev_low_ft": 2231,
+    "elev_high_ft": 2802
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on White Dot Trail, climbing to Mount Monadnock",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.6,
+    "gain_ft": 350,
+    "elev_low_ft": 2789,
+    "elev_high_ft": 3130
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on White Dot Trail, descending from Mount Monadnock",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.6,
+    "gain_ft": 22,
+    "elev_low_ft": 2723,
+    "elev_high_ft": 3130
+   },
+   {
+    "id": "s5",
+    "name": "Steep ledges on White Dot Trail, descending",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 0,
+    "elev_low_ft": 2175,
+    "elev_high_ft": 2723
+   },
+   {
+    "id": "s6",
+    "name": "Woods on White Dot Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.88,
+    "gain_ft": 0,
+    "elev_low_ft": 1430,
+    "elev_high_ft": 2175
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Monadnock",
+    "mi": 1.9
+   },
+   {
+    "label": "Trailhead",
+    "mi": 3.8
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1430
+   ],
+   [
+    0.05,
+    1437
+   ],
+   [
+    0.11,
+    1437
+   ],
+   [
+    0.16,
+    1493
+   ],
+   [
+    0.22,
+    1522
+   ],
+   [
+    0.27,
+    1581
+   ],
+   [
+    0.33,
+    1617
+   ],
+   [
+    0.38,
+    1637
+   ],
+   [
+    0.44,
+    1696
+   ],
+   [
+    0.49,
+    1729
+   ],
+   [
+    0.55,
+    1785
+   ],
+   [
+    0.6,
+    1785
+   ],
+   [
+    0.66,
+    1808
+   ],
+   [
+    0.71,
+    1873
+   ],
+   [
+    0.77,
+    1942
+   ],
+   [
+    0.82,
+    2008
+   ],
+   [
+    0.88,
+    2175
+   ],
+   [
+    0.93,
+    2231
+   ],
+   [
+    0.99,
+    2333
+   ],
+   [
+    1.04,
+    2382
+   ],
+   [
+    1.1,
+    2470
+   ],
+   [
+    1.15,
+    2503
+   ],
+   [
+    1.21,
+    2664
+   ],
+   [
+    1.26,
+    2723
+   ],
+   [
+    1.33,
+    2802
+   ],
+   [
+    1.38,
+    2789
+   ],
+   [
+    1.44,
+    2844
+   ],
+   [
+    1.49,
+    2828
+   ],
+   [
+    1.55,
+    2822
+   ],
+   [
+    1.6,
+    2881
+   ],
+   [
+    1.66,
+    2881
+   ],
+   [
+    1.71,
+    3038
+   ],
+   [
+    1.77,
+    3038
+   ],
+   [
+    1.82,
+    3077
+   ],
+   [
+    1.88,
+    3130
+   ],
+   [
+    1.93,
+    3130
+   ],
+   [
+    1.99,
+    3077
+   ],
+   [
+    2.04,
+    3038
+   ],
+   [
+    2.1,
+    3038
+   ],
+   [
+    2.15,
+    2881
+   ],
+   [
+    2.21,
+    2881
+   ],
+   [
+    2.26,
+    2822
+   ],
+   [
+    2.32,
+    2828
+   ],
+   [
+    2.37,
+    2844
+   ],
+   [
+    2.43,
+    2789
+   ],
+   [
+    2.48,
+    2802
+   ],
+   [
+    2.54,
+    2723
+   ],
+   [
+    2.59,
+    2664
+   ],
+   [
+    2.65,
+    2503
+   ],
+   [
+    2.7,
+    2470
+   ],
+   [
+    2.76,
+    2382
+   ],
+   [
+    2.81,
+    2333
+   ],
+   [
+    2.87,
+    2231
+   ],
+   [
+    2.92,
+    2175
+   ],
+   [
+    2.98,
+    2008
+   ],
+   [
+    3.03,
+    1942
+   ],
+   [
+    3.09,
+    1873
+   ],
+   [
+    3.14,
+    1808
+   ],
+   [
+    3.2,
+    1785
+   ],
+   [
+    3.25,
+    1785
+   ],
+   [
+    3.31,
+    1729
+   ],
+   [
+    3.36,
+    1696
+   ],
+   [
+    3.42,
+    1637
+   ],
+   [
+    3.47,
+    1617
+   ],
+   [
+    3.53,
+    1581
+   ],
+   [
+    3.58,
+    1522
+   ],
+   [
+    3.64,
+    1493
+   ],
+   [
+    3.69,
+    1437
+   ],
+   [
+    3.75,
+    1437
+   ],
+   [
+    3.8,
+    1430
+   ]
+  ],
+  "path": [
+   [
+    42.84549,
+    -72.08866
+   ],
+   [
+    42.84593,
+    -72.08939
+   ],
+   [
+    42.84642,
+    -72.08997
+   ],
+   [
+    42.84715,
+    -72.09006
+   ],
+   [
+    42.84786,
+    -72.09017
+   ],
+   [
+    42.84856,
+    -72.09026
+   ],
+   [
+    42.84921,
+    -72.08994
+   ],
+   [
+    42.84976,
+    -72.09055
+   ],
+   [
+    42.85041,
+    -72.09097
+   ],
+   [
+    42.85109,
+    -72.09128
+   ],
+   [
+    42.85173,
+    -72.09168
+   ],
+   [
+    42.85242,
+    -72.0919
+   ],
+   [
+    42.85312,
+    -72.09213
+   ],
+   [
+    42.85364,
+    -72.09276
+   ],
+   [
+    42.85427,
+    -72.09324
+   ],
+   [
+    42.85476,
+    -72.09393
+   ],
+   [
+    42.85519,
+    -72.09467
+   ],
+   [
+    42.85564,
+    -72.09541
+   ],
+   [
+    42.85628,
+    -72.0957
+   ],
+   [
+    42.85651,
+    -72.09652
+   ],
+   [
+    42.85684,
+    -72.09733
+   ],
+   [
+    42.85729,
+    -72.09804
+   ],
+   [
+    42.85785,
+    -72.09851
+   ],
+   [
+    42.85831,
+    -72.0992
+   ],
+   [
+    42.85845,
+    -72.10012
+   ],
+   [
+    42.85823,
+    -72.10105
+   ],
+   [
+    42.85834,
+    -72.10198
+   ],
+   [
+    42.85854,
+    -72.10291
+   ],
+   [
+    42.85906,
+    -72.10358
+   ],
+   [
+    42.85951,
+    -72.10434
+   ],
+   [
+    42.85997,
+    -72.10502
+   ],
+   [
+    42.86014,
+    -72.10585
+   ],
+   [
+    42.86035,
+    -72.10663
+   ],
+   [
+    42.86045,
+    -72.10742
+   ],
+   [
+    42.86109,
+    -72.10775
+   ],
+   [
+    42.86109,
+    -72.10775
+   ],
+   [
+    42.86045,
+    -72.10742
+   ],
+   [
+    42.86035,
+    -72.10663
+   ],
+   [
+    42.86014,
+    -72.10585
+   ],
+   [
+    42.85997,
+    -72.10502
+   ],
+   [
+    42.85951,
+    -72.10434
+   ],
+   [
+    42.85906,
+    -72.10358
+   ],
+   [
+    42.85854,
+    -72.10291
+   ],
+   [
+    42.85834,
+    -72.10198
+   ],
+   [
+    42.85823,
+    -72.10105
+   ],
+   [
+    42.85845,
+    -72.10012
+   ],
+   [
+    42.85831,
+    -72.0992
+   ],
+   [
+    42.85785,
+    -72.09851
+   ],
+   [
+    42.85729,
+    -72.09804
+   ],
+   [
+    42.85684,
+    -72.09733
+   ],
+   [
+    42.85651,
+    -72.09652
+   ],
+   [
+    42.85628,
+    -72.0957
+   ],
+   [
+    42.85564,
+    -72.09541
+   ],
+   [
+    42.85519,
+    -72.09467
+   ],
+   [
+    42.85476,
+    -72.09393
+   ],
+   [
+    42.85427,
+    -72.09324
+   ],
+   [
+    42.85364,
+    -72.09276
+   ],
+   [
+    42.85312,
+    -72.09213
+   ],
+   [
+    42.85242,
+    -72.0919
+   ],
+   [
+    42.85173,
+    -72.09168
+   ],
+   [
+    42.85109,
+    -72.09128
+   ],
+   [
+    42.85041,
+    -72.09097
+   ],
+   [
+    42.84976,
+    -72.09055
+   ],
+   [
+    42.84921,
+    -72.08994
+   ],
+   [
+    42.84856,
+    -72.09026
+   ],
+   [
+    42.84786,
+    -72.09017
+   ],
+   [
+    42.84715,
+    -72.09006
+   ],
+   [
+    42.84642,
+    -72.08997
+   ],
+   [
+    42.84593,
+    -72.08939
+   ],
+   [
+    42.84549,
+    -72.08866
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Monadnock State Park Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 0.1,
+   "drive_min": 1,
+   "location": [
+    42.84487,
+    -72.0875
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dublin Road Taproom and Eatery",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 4,
+   "location": [
+    42.8318,
+    -72.06219
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.8,
+   "drive_min": 9,
+   "location": [
+    42.8122,
+    -72.02798
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sunflowers Cafe and Catering",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    42.81499,
+    -72.02421
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Golden Wok",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.81451,
+    -72.0225
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.81608,
+    -72.02064
+   ],
+   "hours_text": "Mo-Fr 04:00-19:00; Sa, Su 05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/jaffrey/80-peterborough-st/336755",
+   "far": false
+  },
+  {
+   "name": "Jaffrey Pizza Barn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.81396,
+    -72.02275
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://jaffreypizzabarn.com/",
+   "far": false
+  },
+  {
+   "name": "Lab 'n Lager",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.81386,
+    -72.02238
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "regional",
+   "website": "http://www.labnlager.com/",
+   "far": false
+  },
+  {
+   "name": "Athens Pizza",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.81579,
+    -72.02104
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.1,
+   "drive_min": 9,
+   "location": [
+    42.81675,
+    -72.01739
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "donut;coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.1,
+   "drive_min": 9,
+   "location": [
+    42.81686,
+    -72.01711
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McDonald's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.1,
+   "drive_min": 9,
+   "location": [
+    42.81811,
+    -72.01656
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger",
+   "website": "https://www.mcdonalds.com/us/en-us/location/nh/jaffrey/85-peterborough-st/13943.html",
+   "far": false
+  },
+  {
+   "name": "Kimball's Ice Cream",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    42.80967,
+    -72.0079
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Kimball Farms",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    42.80962,
+    -72.00761
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://kimballfarm.com/location/jaffrey/",
+   "far": false
+  },
+  {
+   "name": "Cafe 532 Grille & Bar",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.9,
+   "drive_min": 11,
+   "location": [
+    42.8233,
+    -71.99664
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Troy Pizza Barn",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    42.83079,
+    -72.18481
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Minute Mart",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    42.83058,
+    -72.18493
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dragon Palace",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    42.83121,
+    -72.18474
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    42.78128,
+    -72.13977
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "donut;coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mexica Mexican Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    42.78056,
+    -72.13828
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "the Optimist Cafe",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    42.82316,
+    -71.99329
+   ],
+   "hours_text": "Th-Mo 08:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [],
+    "We": [],
+    "Th": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "american;coffee_shop",
+   "website": "https://theoptimistcafe.com/",
+   "far": false
+  },
+  {
+   "name": "Mr. Mike's",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    42.78123,
+    -72.13983
+   ],
+   "hours_text": "05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://locations.dunkindonuts.com/en/nh/fitzwilliam/12-nh-119/331840",
+   "far": false
+  },
+  {
+   "name": "Thai Bamboo",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    42.83532,
+    -72.18759
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "thai",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Granite Roots",
+   "kind": "Brewery",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    42.84439,
+    -72.19023
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Carousel Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    42.78042,
+    -72.14021
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Del Rossi\u2019s Trattoria",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    42.90676,
+    -72.02197
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "italian",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Domino's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.2,
+   "drive_min": 14,
+   "location": [
+    42.7632,
+    -72.03891
+   ],
+   "hours_text": "Su-Th 10:00-00:00, Fr-Sa 10:00-01:00",
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://pizza.dominos.com/new-hampshire/rindge/1448-route-119",
+   "far": false
+  },
+  {
+   "name": "Gourmet Donuts",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    42.76194,
+    -72.03919
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "donut",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hometown Market",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    42.76199,
+    -72.0392
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Charlie\u2019s Olde Tyme Creamery",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    42.85372,
+    -71.96389
+   ],
+   "hours_text": "Mo-Th 11:00-20:00; Fr-Sa 11:00-21:00; Su 14:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "14:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.facebook.com/p/Charlies-Olde-Tyme-Creamery-100057414072598/",
+   "far": false
+  }
+ ]
+}

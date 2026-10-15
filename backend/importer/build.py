@@ -4,25 +4,34 @@ from __future__ import annotations
 import bisect
 from typing import Callable
 
-from . import landcover
+from . import canopy, landcover
 from .estimate import estimate_sections, rock_outlines
+from .food import nearby_food
 from .route import (
     build_graph, build_sections, cumulative_miles, resample, resolve_waypoint, route_nodes,
 )
 
 STEP_MI = 0.05
+# Map lines cut across the small bends and switchbacks a measuring wheel follows, so trails
+# measure shorter on the map than in guidebooks. Hikes with a published round-trip distance
+# (book_mi in hikes.json) are scaled to match it; the rest by this factor, the typical gap
+# across those that have one (starting value).
+TRAIL_LENGTH_FACTOR = 1.08
 TRAIL_CREDIT = "Trail data © OpenStreetMap contributors, available under the Open Database License."
 
 
 def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]], elevation_credit: str,
-               land_cover: Callable[..., list[list[int]]], step_mi: float = STEP_MI,
+               land_cover: Callable[..., list[list[int]]], tree_cover: Callable[..., list[float | None]],
+               step_mi: float = STEP_MI, food: dict | None = None,
                progress: Callable[[str], Callable[[int, int], None]] | None = None) -> tuple[dict, list[str]]:
     """The hike file contents, plus notes about anything that needs a person to check.
 
-    elevations_ft and land_cover take a list of points and a progress callback, and return
-    feet, or the land cover classes around it, for each point. Land cover is only fetched
-    when the hike has no sections written down in hikes.json. progress, given what is being
-    fetched, returns that callback.
+    elevations_ft, land_cover and tree_cover take a list of points and a progress callback, and
+    return for each point its elevation in feet, the land cover classes around it, or its share
+    of trees overhead. Land cover and tree cover are only fetched when the hike has no sections
+    written down in hikes.json. food is the Overpass answer for places to eat near the trailhead
+    (see food.food_query), when it was downloaded. progress, given what is being fetched,
+    returns that callback.
     """
     elements = osm["elements"]
     graph = build_graph(elements, hike["trails"])
@@ -47,17 +56,23 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
     estimated = not hike.get("sections")
     if estimated:
         covers = land_cover(sample_points, progress and progress("land cover"))
+        tree_shares = tree_cover(sample_points, progress and progress("tree height"))
         # the trail each point is on: the route edge whose miles contain it
         edges = [min(bisect.bisect_right(miles, mi) - 1, len(route) - 2) for mi, _ in samples]
         tags = [graph.edge_tags[(route[j], route[j + 1])] for j in edges]
-        peaks = [(el["tags"]["name"], (el["lat"], el["lon"])) for el in elements
-                 if el["type"] == "node" and el.get("tags", {}).get("natural") == "peak" and "name" in el["tags"]]
-        definitions = estimate_sections(profile, sample_points, covers, tags, peaks, rock_outlines(elements))
-        notes.append("Sections are estimated from tree cover, mapped bare rock and steepness. To confirm them, "
+        definitions = estimate_sections(profile, sample_points, covers, tree_shares, tags,
+                                        rock_outlines(elements), waypoints)
+        notes.append("Sections are estimated from tree height, land cover, mapped bare rock and steepness. To confirm them, "
                      "write them into hikes.json; python -m importer compare shows the estimate next to yours.")
     else:
         definitions = hike["sections"]
     segments = build_sections(profile, definitions, review=estimated)
+
+    # Sections are found on the map's own miles; every mile figure is then scaled together.
+    scale = hike["book_mi"] / profile[-1][0] if hike.get("book_mi") else TRAIL_LENGTH_FACTOR
+    profile = [[round(mi * scale, 2), ft] for mi, ft in profile]
+    waypoints = [{**w, "mi": round(w["mi"] * scale, 2)} for w in waypoints]
+    segments = [{**seg, "length_mi": round(seg["length_mi"] * scale, 2)} for seg in segments]
 
     data = {
         "id": hike["id"],
@@ -67,7 +82,7 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
         "state": hike["state"],
         "high_point_ft": max(ft for _, ft in profile),
         "draft": estimated,
-        "attribution": " ".join([TRAIL_CREDIT, elevation_credit] + ([landcover.CREDIT] if estimated else [])),
+        "attribution": " ".join([TRAIL_CREDIT, elevation_credit] + ([landcover.CREDIT, canopy.CREDIT] if estimated else [])),
         "route": {
             "id": hike["id"],
             "name": hike["name"],
@@ -79,4 +94,6 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
             "path": [[round(lat, 5), round(lon, 5)] for _, (lat, lon) in samples],
         },
     }
+    if food is not None:
+        data["food"] = nearby_food(food["elements"], points[0])
     return data, notes

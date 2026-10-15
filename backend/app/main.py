@@ -3,13 +3,13 @@ import json
 import re
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import service, weather
-from .schemas import SwimAssessRequest, TripAssessRequest
+from . import referrals, service, weather
+from .schemas import ReferralRequest, SwimAssessRequest, TripAssessRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
@@ -57,6 +57,14 @@ def hike_weather(hike_id: str) -> dict:
         return weather.hike_weather(json.loads(path.read_text()))
     except (RuntimeError, ValueError, KeyError) as error:
         raise HTTPException(502, f"Live weather is unavailable: {error}") from error
+
+
+@app.post("/v1/referrals", status_code=204, include_in_schema=False)
+def count_referral(request: ReferralRequest) -> Response:
+    """Adds one to this month's count of hikers sent to a recommended place. No personal data is kept."""
+    if not referrals.record(request.area, request.place, request.action):
+        raise HTTPException(404, "That place isn't on the site's lists.")
+    return Response(status_code=204)
 
 
 # Mounted last so the API routes above take priority over the site's files.

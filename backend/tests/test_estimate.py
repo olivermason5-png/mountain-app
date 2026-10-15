@@ -12,24 +12,32 @@ LEDGE = [ROCK] * 7 + [TREES] * 2
 
 class ClassifyTests(unittest.TestCase):
     def test_woods_are_shaded_trail_even_when_steep(self):
-        self.assertEqual(classify(WOODS, 0.4, None), ("trail", "shade"))
+        self.assertEqual(classify(WOODS, None, 0.4, None), ("trail", "shade"))
 
     def test_open_rock_is_slab_or_scramble_by_steepness(self):
-        self.assertEqual(classify(LEDGE, SCRAMBLE_GRADE - 0.01, None), ("slab", "open"))
-        self.assertEqual(classify(LEDGE, SCRAMBLE_GRADE, None), ("scramble", "open"))
+        self.assertEqual(classify(LEDGE, None, SCRAMBLE_GRADE - 0.01, None), ("slab", "open"))
+        self.assertEqual(classify(LEDGE, None, SCRAMBLE_GRADE, None), ("scramble", "open"))
 
     def test_half_wooded_rock_is_partial(self):
-        self.assertEqual(classify([TREES] * 5 + [ROCK] * 4, 0.05, None), ("slab", "partial"))
+        self.assertEqual(classify([TREES] * 5 + [ROCK] * 4, None, 0.05, None), ("slab", "partial"))
 
     def test_open_wetland_is_ordinary_ground(self):
-        self.assertEqual(classify([WETLAND] * 9, 0.0, None), ("trail", "open"))
+        self.assertEqual(classify([WETLAND] * 9, None, 0.0, None), ("trail", "open"))
 
     def test_water_beside_the_trail_is_ignored(self):
-        self.assertEqual(classify([WATER] * 5 + [TREES] * 4, 0.0, None), ("trail", "shade"))
+        self.assertEqual(classify([WATER] * 5 + [TREES] * 4, None, 0.0, None), ("trail", "shade"))
+
+    def test_tree_height_decides_where_it_has_data(self):
+        # an opening the land cover map calls forest: a ledge in the woods
+        self.assertEqual(classify(WOODS, 0.1, 0.05, None), ("slab", "open"))
+        # tall trees over what the land cover map calls grass
+        self.assertEqual(classify([GRASS] * 9, 0.9, 0.05, None), ("trail", "shade"))
+        # an opening in wetland stays ordinary ground
+        self.assertEqual(classify([WETLAND] * 9, 0.0, 0.0, None), ("trail", "open"))
 
     def test_trail_mapped_as_needing_hands_is_a_scramble(self):
-        self.assertEqual(classify(WOODS, 0.0, "alpine_hiking"), ("scramble", "shade"))
-        self.assertEqual(classify(WOODS, 0.0, "mountain_hiking"), ("trail", "shade"))
+        self.assertEqual(classify(WOODS, None, 0.0, "alpine_hiking"), ("scramble", "shade"))
+        self.assertEqual(classify(WOODS, None, 0.0, "mountain_hiking"), ("trail", "shade"))
 
     def test_grade_is_measured_over_neighbors(self):
         profile = [[0.0, 1000], [0.05, 1000], [0.1, 1000], [0.15, 1132], [0.2, 1264]]
@@ -39,11 +47,19 @@ class ClassifyTests(unittest.TestCase):
 class SectionTests(unittest.TestCase):
     TAGS = {"name": "Ridge Trail", "highway": "path"}
 
-    def estimate(self, covers, rise_ft=0, peaks=(), rock=()):
+    def estimate(self, covers, rise_ft=0, rock=(), summit_at=None, tree_shares=None):
+        """Sections for a route of 0.05 mi steps; summit_at puts a summit stop at that point, where
+        the route turns from climbing to descending."""
         n = len(covers)
-        profile = [[round(i * 0.05, 2), 1000 + rise_ft * i / (n - 1)] for i in range(n)]
+        top = summit_at if summit_at is not None else n - 1
+        profile = [[round(i * 0.05, 2), 1000 + rise_ft * min(i, 2 * top - i) / top] for i in range(n)]
         points = [(44.0 + i * 0.0007, -71.5) for i in range(n)]
-        return estimate_sections(profile, points, covers, [self.TAGS] * n, list(peaks), list(rock))
+        stops = [{"label": "Trailhead", "mi": 0.0}]
+        if summit_at is not None:
+            stops.append({"label": "Test Peak", "mi": profile[summit_at][0]})
+        stops.append({"label": "Trailhead", "mi": profile[-1][0]})
+        shares = list(tree_shares) if tree_shares is not None else [None] * n
+        return estimate_sections(profile, points, covers, shares, [self.TAGS] * n, list(rock), stops)
 
     def test_one_point_flicker_is_smoothed_away(self):
         sections = self.estimate([WOODS] * 6 + [LEDGE] + [WOODS] * 6)
@@ -65,11 +81,21 @@ class SectionTests(unittest.TestCase):
         sections = self.estimate([WOODS] * 8 + [LEDGE] * 2 + [WOODS] * 8)
         self.assertEqual([s["surface"] for s in sections], ["trail", "slab", "trail"])
 
-    def test_names_mention_summits_and_climbs(self):
-        sections = self.estimate([WOODS] * 10 + [LEDGE] * 6, rise_ft=600,
-                                 peaks=[("Test Peak", (44.0 + 15 * 0.0007, -71.5))])
+    def test_names_mention_climbs(self):
+        sections = self.estimate([WOODS] * 10 + [LEDGE] * 6, rise_ft=600)
         self.assertEqual([s["name"] for s in sections],
-                         ["Woods on Ridge Trail, climbing", "Open ledges near Test Peak, climbing"])
+                         ["Woods on Ridge Trail, climbing", "Open ledges on Ridge Trail, climbing to Trailhead"])
+
+    def test_sections_split_at_a_summit_even_in_unbroken_woods(self):
+        sections = self.estimate([WOODS] * 21, rise_ft=500, summit_at=12)
+        self.assertEqual([s["name"] for s in sections],
+                         ["Woods on Ridge Trail, climbing to Test Peak", "Woods on Ridge Trail, descending from Test Peak"])
+        self.assertEqual(sections[0]["until_mi"], 0.6)
+
+    def test_short_pieces_never_join_across_a_summit(self):
+        # a ledge point either side of the summit: each is too short alone, and they may not join up
+        sections = self.estimate([WOODS] * 11 + [LEDGE] * 2 + [WOODS] * 8, rise_ft=500, summit_at=12)
+        self.assertEqual([(s["surface"], s["until_mi"]) for s in sections], [("trail", 0.6), ("trail", 1.0)])
 
 
     def test_mapped_rock_overrides_the_satellite_trees(self):
@@ -77,6 +103,12 @@ class SectionTests(unittest.TestCase):
         ledge = [(44.0 + 7.5 * 0.0007, -71.501), (44.0 + 7.5 * 0.0007, -71.499),
                  (44.0 + 12.5 * 0.0007, -71.499), (44.0 + 12.5 * 0.0007, -71.501), (44.0 + 7.5 * 0.0007, -71.501)]
         sections = self.estimate([WOODS] * 21, rock=[ledge])
+        self.assertEqual([(s["surface"], s["sun"]) for s in sections],
+                         [("trail", "shade"), ("slab", "open"), ("trail", "shade")])
+
+    def test_tree_height_finds_ledges_the_land_cover_map_misses(self):
+        shares = [1.0] * 8 + [0.1] * 5 + [1.0] * 8
+        sections = self.estimate([WOODS] * 21, tree_shares=shares)
         self.assertEqual([(s["surface"], s["sun"]) for s in sections],
                          [("trail", "shade"), ("slab", "open"), ("trail", "shade")])
 

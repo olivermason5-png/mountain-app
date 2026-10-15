@@ -178,7 +178,7 @@ def rank_swims(assessments: list[SwimAssessment]) -> list[SwimAssessment]:
 
 
 def swim_to_dict(assessment: SwimAssessment) -> dict:
-    """JSON-ready output shared by the website, public API and MCP server."""
+    """JSON-ready output shared by the website and the public API."""
     return {
         "rules_version": assessment.rules_version,
         "spot_id": assessment.spot_id,

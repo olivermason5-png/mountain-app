@@ -20,7 +20,7 @@
     "above_treeline": false,
     "sun": "shade",
     "review": false,
-    "length_mi": 0.96,
+    "length_mi": 1.05,
     "gain_ft": 555,
     "elev_low_ft": 1115,
     "elev_high_ft": 1683
@@ -32,7 +32,7 @@
     "above_treeline": true,
     "sun": "open",
     "review": false,
-    "length_mi": 0.4,
+    "length_mi": 0.44,
     "gain_ft": 279,
     "elev_low_ft": 1657,
     "elev_high_ft": 1936
@@ -44,7 +44,7 @@
     "above_treeline": true,
     "sun": "open",
     "review": false,
-    "length_mi": 0.5,
+    "length_mi": 0.55,
     "gain_ft": 591,
     "elev_low_ft": 1936,
     "elev_high_ft": 2487
@@ -56,7 +56,7 @@
     "above_treeline": false,
     "sun": "partial",
     "review": false,
-    "length_mi": 0.15,
+    "length_mi": 0.16,
     "gain_ft": 69,
     "elev_low_ft": 2484,
     "elev_high_ft": 2556
@@ -68,7 +68,7 @@
     "above_treeline": true,
     "sun": "open",
     "review": false,
-    "length_mi": 0.25,
+    "length_mi": 0.27,
     "gain_ft": 151,
     "elev_low_ft": 2556,
     "elev_high_ft": 2723
@@ -80,7 +80,7 @@
     "above_treeline": true,
     "sun": "open",
     "review": false,
-    "length_mi": 0.66,
+    "length_mi": 0.72,
     "gain_ft": 0,
     "elev_low_ft": 2267,
     "elev_high_ft": 2700
@@ -92,7 +92,7 @@
     "above_treeline": false,
     "sun": "shade",
     "review": false,
-    "length_mi": 1.1,
+    "length_mi": 1.2,
     "gain_ft": 0,
     "elev_low_ft": 1115,
     "elev_high_ft": 2267
@@ -105,15 +105,15 @@
    },
    {
     "label": "Welch Mountain",
-    "mi": 1.85
+    "mi": 2.02
    },
    {
     "label": "Dickey Mountain",
-    "mi": 2.22
+    "mi": 2.43
    },
    {
     "label": "Trailhead",
-    "mi": 4.02
+    "mi": 4.4
    }
   ],
   "profile": [
@@ -126,40 +126,36 @@
     1155
    ],
    [
-    0.1,
+    0.11,
     1152
    ],
    [
-    0.15,
+    0.16,
     1194
    ],
    [
-    0.2,
+    0.22,
     1217
    ],
    [
-    0.25,
+    0.27,
     1253
    ],
    [
-    0.3,
+    0.33,
     1253
    ],
    [
-    0.35,
+    0.38,
     1293
    ],
    [
-    0.4,
+    0.44,
     1312
    ],
    [
-    0.45,
+    0.49,
     1368
-   ],
-   [
-    0.5,
-    1414
    ],
    [
     0.55,
@@ -167,278 +163,282 @@
    ],
    [
     0.6,
+    1414
+   ],
+   [
+    0.66,
     1450
    ],
    [
-    0.65,
+    0.71,
     1486
    ],
    [
-    0.7,
+    0.77,
     1532
    ],
    [
-    0.75,
+    0.82,
     1545
    ],
    [
-    0.8,
+    0.88,
     1588
    ],
    [
-    0.86,
+    0.94,
     1670
    ],
    [
-    0.91,
+    1.0,
     1683
    ],
    [
-    0.96,
+    1.05,
     1657
    ],
    [
-    1.01,
+    1.11,
     1716
    ],
    [
-    1.06,
+    1.16,
     1781
    ],
    [
-    1.11,
+    1.21,
     1837
    ],
    [
-    1.16,
+    1.27,
     1831
    ],
    [
-    1.21,
+    1.32,
     1854
    ],
    [
-    1.26,
+    1.38,
     1854
    ],
    [
-    1.31,
+    1.43,
     1867
    ],
    [
-    1.36,
+    1.49,
     1936
    ],
    [
-    1.41,
+    1.54,
     1982
    ],
    [
-    1.46,
+    1.6,
     2080
    ],
    [
-    1.51,
+    1.65,
     2205
    ],
    [
-    1.56,
+    1.71,
     2165
    ],
    [
-    1.61,
+    1.76,
     2326
    ],
    [
-    1.66,
+    1.82,
     2359
    ],
    [
-    1.71,
+    1.87,
     2454
    ],
    [
-    1.76,
+    1.93,
     2461
    ],
    [
-    1.81,
+    1.98,
     2487
    ],
    [
-    1.86,
+    2.04,
     2487
    ],
    [
-    1.91,
+    2.09,
     2487
    ],
    [
-    1.96,
+    2.15,
     2484
    ],
    [
-    2.01,
+    2.2,
     2556
    ],
    [
-    2.06,
+    2.25,
     2651
-   ],
-   [
-    2.11,
-    2651
-   ],
-   [
-    2.16,
-    2707
-   ],
-   [
-    2.21,
-    2723
-   ],
-   [
-    2.26,
-    2700
    ],
    [
     2.31,
-    2625
+    2651
    ],
    [
     2.36,
+    2707
+   ],
+   [
+    2.42,
+    2723
+   ],
+   [
+    2.47,
+    2700
+   ],
+   [
+    2.53,
+    2625
+   ],
+   [
+    2.58,
     2638
    ],
    [
-    2.41,
+    2.64,
     2595
    ],
    [
-    2.46,
+    2.69,
     2592
    ],
    [
-    2.51,
+    2.75,
     2520
    ],
    [
-    2.57,
+    2.81,
     2497
    ],
    [
-    2.62,
+    2.87,
     2474
    ],
    [
-    2.67,
+    2.92,
     2385
    ],
    [
-    2.72,
+    2.98,
     2352
    ],
    [
-    2.77,
+    3.03,
     2333
    ],
    [
-    2.82,
+    3.09,
     2310
    ],
    [
-    2.87,
+    3.14,
     2267
    ],
    [
-    2.92,
+    3.2,
     2267
    ],
    [
-    2.97,
+    3.25,
     2198
    ],
    [
-    3.02,
+    3.31,
     2169
    ],
    [
-    3.07,
+    3.36,
     2073
    ],
    [
-    3.12,
+    3.41,
     2037
    ],
    [
-    3.17,
+    3.47,
     1975
    ],
    [
-    3.22,
+    3.52,
     1893
    ],
    [
-    3.27,
+    3.58,
     1821
    ],
    [
-    3.32,
+    3.63,
     1732
    ],
    [
-    3.37,
+    3.69,
     1739
    ],
    [
-    3.42,
+    3.74,
     1677
    ],
    [
-    3.47,
+    3.8,
     1608
    ],
    [
-    3.52,
+    3.85,
     1545
    ],
    [
-    3.57,
+    3.91,
     1470
    ],
    [
-    3.62,
+    3.96,
     1394
-   ],
-   [
-    3.67,
-    1394
-   ],
-   [
-    3.72,
-    1345
-   ],
-   [
-    3.77,
-    1312
-   ],
-   [
-    3.82,
-    1273
-   ],
-   [
-    3.87,
-    1198
-   ],
-   [
-    3.92,
-    1184
-   ],
-   [
-    3.97,
-    1148
    ],
    [
     4.02,
+    1394
+   ],
+   [
+    4.07,
+    1345
+   ],
+   [
+    4.13,
+    1312
+   ],
+   [
+    4.18,
+    1273
+   ],
+   [
+    4.24,
+    1198
+   ],
+   [
+    4.29,
+    1184
+   ],
+   [
+    4.35,
+    1148
+   ],
+   [
+    4.4,
     1115
    ]
   ],
@@ -768,5 +768,750 @@
     -71.58853
    ]
   ]
- }
+ },
+ "food": [
+  {
+   "name": "J.L. Sullivan's Irish Pub & Restaurant:",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    43.88143,
+    -71.60644
+   ],
+   "hours_text": "Mo,Tu off; We-Su 15:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "irish",
+   "website": "https://jlsullivansnhpub.com",
+   "far": false
+  },
+  {
+   "name": "Campton Cupboard",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    43.86364,
+    -71.63532
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mad River Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    43.8578,
+    -71.63567
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Schwendi H\u00fctte",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.3,
+   "drive_min": 10,
+   "location": [
+    43.95941,
+    -71.54912
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "hot_dog;burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sunnyside Timber Lodge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    43.9592,
+    -71.53757
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mad River Coffee House",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    43.85067,
+    -71.64078
+   ],
+   "hours_text": "Mo-Th 06:00-16:00; Fr-Sa 06:00-18:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "coffee_shop",
+   "website": "https://www.madrivercoffeeroasters.com/",
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.6,
+   "drive_min": 10,
+   "location": [
+    43.85141,
+    -71.64394
+   ],
+   "hours_text": "Mo-Su 05:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/campton/3-tower-rd/343803",
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    43.96456,
+    -71.52867
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "waffle",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Coyote Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    43.9477,
+    -71.50167
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Legends 1291 Sports Bar",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    43.95024,
+    -71.50494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Olde Waterville Pizza Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    43.95037,
+    -71.50528
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Hacienda Mexicana",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    43.95081,
+    -71.50479
+   ],
+   "hours_text": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "mexican",
+   "website": "https://haciendawv.com",
+   "far": false
+  },
+  {
+   "name": "Jugtown Country Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    43.95087,
+    -71.50507
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Tasse Caf\u00e9",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    43.9505,
+    -71.5053
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "cafe",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Village Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    43.95077,
+    -71.50461
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sunset Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.84833,
+    -71.66487
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Chesley's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.85012,
+    -71.666
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.chesleyspizza.com/",
+   "far": false
+  },
+  {
+   "name": "The Camp Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.96979,
+    -71.67665
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Covered Bridge Farm Table Restaurant & Bar",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.6,
+   "drive_min": 17,
+   "location": [
+    43.81068,
+    -71.66652
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.farmtablenh.com/",
+   "far": false
+  },
+  {
+   "name": "Papa Beans Ice Cream",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    43.85266,
+    -71.4188
+   ],
+   "hours_text": "09:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Young Maple Ridge Sugarhouse",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    43.85263,
+    -71.4188
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hart's Turkey Farm Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 18.3,
+   "drive_min": 41,
+   "location": [
+    43.64746,
+    -71.49964
+   ],
+   "hours_text": "Su-Th 11:30-20:30; Fr-Sa 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ]
+   },
+   "cuisine": "american;turkey",
+   "website": "https://www.hartsturkeyfarm.com/",
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 23.8,
+   "drive_min": 53,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
 }

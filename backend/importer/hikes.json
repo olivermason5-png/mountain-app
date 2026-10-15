@@ -6,6 +6,8 @@
       "kind": "summit",
       "region": "White Mountains",
       "state": "NH",
+      "book_mi": 4.4,
+      "book_source": "https://www.trailfinder.info/trails/trail/welch-dickey-loop-trail",
       "bbox": [43.885, -71.615, 43.945, -71.555],
       "trails": ["Welch-Dickey Loop Trail"],
       "waypoints": [
@@ -33,11 +35,11 @@
       "bbox": [43.955, -71.62, 44.03, -71.48],
       "trails": ["Mount Osceola Trail"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.560]},
+        {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.56]},
         {"label": "Mount Osceola", "peak": ["Mount Osceola"], "near": [44.0016, -71.5356]},
         {"label": "East Osceola", "peak": ["Mount Osceola East Peak", "East Osceola"], "near": [44.0068, -71.5197]},
         {"label": "Mount Osceola", "peak": ["Mount Osceola"], "near": [44.0016, -71.5356]},
-        {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.560]}
+        {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.56]}
       ]
     },
     {
@@ -46,13 +48,229 @@
       "kind": "summit",
       "region": "White Mountains",
       "state": "NH",
-      "bbox": [44.02, -71.56, 44.10, -71.44],
+      "bbox": [44.02, -71.56, 44.1, -71.44],
       "trails": ["Hancock Notch Trail", "Cedar Brook Trail", "Hancock Loop Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Hancock Notch Trail", "near": [44.041, -71.505]},
         {"label": "North Hancock", "peak": ["Mount Hancock", "North Hancock", "Hancock Mountain"], "near": [44.0834, -71.4936]},
-        {"label": "South Hancock", "peak": ["South Hancock"], "near": [44.070, -71.487]},
+        {"label": "South Hancock", "peak": ["South Hancock"], "near": [44.07, -71.487]},
         {"label": "Trailhead", "trail_end": "Hancock Notch Trail", "near": [44.041, -71.505]}
+      ]
+    },
+    {
+      "id": "franconia-ridge",
+      "name": "Franconia Ridge Loop",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 8.8,
+      "book_source": "https://eastcoasthiker.com/trails/lafayette/",
+      "bbox": [44.125, -71.696, 44.176, -71.629],
+      "trails": ["Falling Waters Trail", "Franconia Ridge Trail", "Greenleaf Trail", "Old Bridle Path"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Falling Waters Trail", "near": [44.1422, -71.6812]},
+        {"label": "Little Haystack", "peak": ["Little Haystack Mountain", "Little Haystack"], "near": [44.1404, -71.6457]},
+        {"label": "Mount Lincoln", "peak": ["Mount Lincoln"], "near": [44.1487, -71.6448]},
+        {"label": "Mount Lafayette", "peak": ["Mount Lafayette"], "near": [44.1608, -71.6444]},
+        {"label": "Trailhead", "trail_end": "Falling Waters Trail", "near": [44.1422, -71.6812]}
+      ]
+    },
+    {
+      "id": "moosilauke",
+      "name": "Mount Moosilauke",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 7.4,
+      "book_source": "https://www.trailfinder.info/trails/trail/mount-moosilauke",
+      "bbox": [43.979, -71.846, 44.039, -71.799],
+      "trails": ["Gorge Brook Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Gorge Brook Trail", "near": [43.9938, -71.8145]},
+        {"label": "Mount Moosilauke", "peak": ["Mount Moosilauke"], "near": [44.0244, -71.8312]},
+        {"label": "Trailhead", "trail_end": "Gorge Brook Trail", "near": [43.9938, -71.8145]}
+      ]
+    },
+    {
+      "id": "monadnock",
+      "name": "Mount Monadnock",
+      "kind": "summit",
+      "region": "Monadnock Region",
+      "state": "NH",
+      "book_mi": 3.8,
+      "book_source": "https://www.trailfinder.info/trails/trail/mount-monadnock-hiking-trails",
+      "bbox": [42.83, -72.123, 42.876, -72.072],
+      "trails": ["White Dot Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "White Dot Trail", "near": [42.8452, -72.087]},
+        {"label": "Mount Monadnock", "peak": ["Mount Monadnock"], "near": [42.8612, -72.1081]},
+        {"label": "Trailhead", "trail_end": "White Dot Trail", "near": [42.8452, -72.087]}
+      ]
+    },
+    {
+      "id": "washington",
+      "name": "Mount Washington",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 7.8,
+      "book_source": "https://www.trailfinder.info/trails/trail/mount-washington-pinkham-notch-trailhead",
+      "bbox": [44.242, -71.318, 44.286, -71.238],
+      "trails": ["Tuckerman Ravine Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]},
+        {"label": "Mount Washington", "peak": ["Mount Washington"], "near": [44.2706, -71.3033]},
+        {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]}
+      ]
+    },
+    {
+      "id": "pierce",
+      "name": "Mount Pierce",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 6.4,
+      "book_source": "https://hikenewengland.com/Pierce070929.php",
+      "bbox": [44.204, -71.426, 44.242, -71.35],
+      "trails": ["Crawford Path", "Webster Cliff Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Crawford Path", "near": [44.219, -71.4112]},
+        {"label": "Mount Pierce", "peak": ["Mount Pierce", "Mount Clinton"], "near": [44.2273, -71.3653]},
+        {"label": "Trailhead", "trail_end": "Crawford Path", "near": [44.219, -71.4112]}
+      ]
+    },
+    {
+      "id": "eisenhower",
+      "name": "Mount Eisenhower",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 6.6,
+      "book_source": "https://www.trailfinder.info/trails/trail/mount-eisenhower",
+      "bbox": [44.226, -71.425, 44.256, -71.335],
+      "trails": ["Edmands Path", "Crawford Path", "Mount Eisenhower Loop"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Edmands Path", "near": [44.2412, -71.4105]},
+        {"label": "Mount Eisenhower", "peak": ["Mount Eisenhower"], "near": [44.2406, -71.3502]},
+        {"label": "Trailhead", "trail_end": "Edmands Path", "near": [44.2412, -71.4105]}
+      ]
+    },
+    {
+      "id": "jackson",
+      "name": "Mount Jackson",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.188, -71.424, 44.228, -71.361],
+      "trails": ["Webster-Jackson Trail", "Webster-Jackson Trail (Mount Jackson Branch)", "Webster Cliff Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Webster-Jackson Trail", "near": [44.2131, -71.4085]},
+        {"label": "Mount Jackson", "peak": ["Mount Jackson"], "near": [44.2035, -71.3756]},
+        {"label": "Trailhead", "trail_end": "Webster-Jackson Trail", "near": [44.2131, -71.4085]}
+      ]
+    },
+    {
+      "id": "willard",
+      "name": "Mount Willard",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 3.2,
+      "book_source": "https://www.trailfinder.info/trails/trail/mt-willard",
+      "bbox": [44.19, -71.426, 44.233, -71.392],
+      "trails": ["Avalon Trail", "Mount Willard Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Avalon Trail", "near": [44.2183, -71.4113]},
+        {"label": "Mount Willard", "peak": ["Mount Willard"], "near": [44.205, -71.4072]},
+        {"label": "Trailhead", "trail_end": "Avalon Trail", "near": [44.2183, -71.4113]}
+      ]
+    },
+    {
+      "id": "carrigain",
+      "name": "Mount Carrigain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.056, -71.462, 44.109, -71.369],
+      "trails": ["Signal Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Signal Ridge Trail", "near": [44.0715, -71.3843]},
+        {"label": "Mount Carrigain", "peak": ["Mount Carrigain"], "near": [44.0937, -71.4466]},
+        {"label": "Trailhead", "trail_end": "Signal Ridge Trail", "near": [44.0715, -71.3843]}
+      ]
+    },
+    {
+      "id": "chocorua",
+      "name": "Mount Chocorua",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 7.2,
+      "book_source": "https://www.hikingproject.com/trail/7010619/mt-chocorua-champney-falls-route",
+      "bbox": [43.939, -71.309, 44.006, -71.258],
+      "trails": ["Champney Falls Trail", "Piper Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Champney Falls Trail", "near": [43.9907, -71.2939]},
+        {"label": "Mount Chocorua", "peak": ["Mount Chocorua"], "near": [43.9542, -71.2733]},
+        {"label": "Trailhead", "trail_end": "Champney Falls Trail", "near": [43.9907, -71.2939]}
+      ]
+    },
+    {
+      "id": "tecumseh",
+      "name": "Mount Tecumseh",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.95, -71.572, 43.982, -71.512],
+      "trails": ["Mount Tecumseh Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Tecumseh Trail", "near": [43.9654, -71.5271]},
+        {"label": "Mount Tecumseh", "peak": ["Mount Tecumseh"], "near": [43.9667, -71.5571]},
+        {"label": "Trailhead", "trail_end": "Mount Tecumseh Trail", "near": [43.9654, -71.5271]}
+      ]
+    },
+    {
+      "id": "cannon",
+      "name": "Cannon Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.142, -71.713, 44.183, -71.671],
+      "trails": ["Kinsman Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Kinsman Ridge Trail", "near": [44.1676, -71.6862]},
+        {"label": "Cannon Mountain", "peak": ["Cannon Mountain"], "near": [44.1565, -71.6981]},
+        {"label": "Trailhead", "trail_end": "Kinsman Ridge Trail", "near": [44.1676, -71.6862]}
+      ]
+    },
+    {
+      "id": "pemigewasset",
+      "name": "Mount Pemigewasset",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.082, -71.7, 44.136, -71.665],
+      "trails": ["Mount Pemigewasset Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Pemigewasset Trail", "near": [44.097, -71.68]},
+        {"label": "Mount Pemigewasset", "peak": ["Mount Pemigewasset", "Indian Head"], "near": [44.121, -71.6846]},
+        {"label": "Trailhead", "trail_end": "Mount Pemigewasset Trail", "near": [44.097, -71.68]}
+      ]
+    },
+    {
+      "id": "cardigan",
+      "name": "Mount Cardigan",
+      "kind": "summit",
+      "region": "Dartmouth-Lake Sunapee",
+      "state": "NH",
+      "book_mi": 3.0,
+      "book_source": "https://www.hikingproject.com/trail/7006134/west-ridge-trail",
+      "bbox": [43.63, -71.954, 43.665, -71.899],
+      "trails": ["West Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "West Ridge Trail", "near": [43.6448, -71.939]},
+        {"label": "Mount Cardigan", "peak": ["Mount Cardigan"], "near": [43.6497, -71.9143]},
+        {"label": "Trailhead", "trail_end": "West Ridge Trail", "near": [43.6448, -71.939]}
       ]
     },
     {
@@ -64,9 +282,9 @@
       "bbox": [43.97, -71.56, 44.05, -71.47],
       "trails": ["Greeley Ponds Trail"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "Greeley Ponds Trail", "near": [44.030, -71.520]},
+        {"label": "Trailhead", "trail_end": "Greeley Ponds Trail", "near": [44.03, -71.52]},
         {"label": "Lower Greeley Pond", "water": ["Lower Greeley Pond", "Greeley Ponds"], "near": [43.998, -71.507]},
-        {"label": "Trailhead", "trail_end": "Greeley Ponds Trail", "near": [44.030, -71.520]}
+        {"label": "Trailhead", "trail_end": "Greeley Ponds Trail", "near": [44.03, -71.52]}
       ]
     },
     {
@@ -79,7 +297,7 @@
       "trails": ["Lonesome Lake Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]},
-        {"label": "Lonesome Lake", "water": ["Lonesome Lake"], "near": [44.1385, -71.7030]},
+        {"label": "Lonesome Lake", "water": ["Lonesome Lake"], "near": [44.1385, -71.703]},
         {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]}
       ]
     }

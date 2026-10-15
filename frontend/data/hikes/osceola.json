@@ -6,7 +6,7 @@
  "state": "NH",
  "high_point_ft": 4314,
  "draft": true,
- "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.",
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
  "route": {
   "id": "osceola",
   "name": "Mount Osceola and East Osceola",
@@ -15,15 +15,267 @@
   "segments": [
    {
     "id": "s1",
-    "name": "Woods near Mount Osceola East Peak",
+    "name": "Woods on Mount Osceola Trail, climbing",
     "surface": "trail",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 7.43,
-    "gain_ft": 3168,
+    "length_mi": 1.3,
+    "gain_ft": 846,
     "elev_low_ft": 2320,
+    "elev_high_ft": 3166
+   },
+   {
+    "id": "s2",
+    "name": "Open ledges on Mount Osceola Trail, climbing",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 190,
+    "elev_low_ft": 3156,
+    "elev_high_ft": 3346
+   },
+   {
+    "id": "s3",
+    "name": "Ledges in thin woods on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 96,
+    "elev_low_ft": 3346,
+    "elev_high_ft": 3442
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 81,
+    "elev_low_ft": 3442,
+    "elev_high_ft": 3494
+   },
+   {
+    "id": "s5",
+    "name": "Woods on Mount Osceola Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.54,
+    "gain_ft": 567,
+    "elev_low_ft": 3455,
+    "elev_high_ft": 3927
+   },
+   {
+    "id": "s6",
+    "name": "Steep ledges on Mount Osceola Trail",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.15,
+    "gain_ft": 167,
+    "elev_low_ft": 3927,
+    "elev_high_ft": 4094
+   },
+   {
+    "id": "s7",
+    "name": "Woods on Mount Osceola Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.22,
+    "gain_ft": 134,
+    "elev_low_ft": 4049,
+    "elev_high_ft": 4183
+   },
+   {
+    "id": "s8",
+    "name": "Open ledges on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 131,
+    "elev_low_ft": 4183,
     "elev_high_ft": 4314
+   },
+   {
+    "id": "s9",
+    "name": "Open ledges on Mount Osceola Trail, descending from Mount Osceola",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 39,
+    "elev_low_ft": 4032,
+    "elev_high_ft": 4245
+   },
+   {
+    "id": "s10",
+    "name": "Woods on Mount Osceola Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.49,
+    "gain_ft": 125,
+    "elev_low_ft": 3786,
+    "elev_high_ft": 4032
+   },
+   {
+    "id": "s11",
+    "name": "Ledges in thin woods on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 75,
+    "elev_low_ft": 3911,
+    "elev_high_ft": 3986
+   },
+   {
+    "id": "s12",
+    "name": "Open ledges on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 3911,
+    "elev_high_ft": 3986
+   },
+   {
+    "id": "s13",
+    "name": "Woods on Mount Osceola Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.54,
+    "gain_ft": 312,
+    "elev_low_ft": 3786,
+    "elev_high_ft": 4098
+   },
+   {
+    "id": "s14",
+    "name": "Open ledges on Mount Osceola Trail, climbing to Mount Osceola",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 255,
+    "elev_low_ft": 4098,
+    "elev_high_ft": 4314
+   },
+   {
+    "id": "s15",
+    "name": "Open ledges on Mount Osceola Trail, descending from Mount Osceola",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 0,
+    "elev_low_ft": 4154,
+    "elev_high_ft": 4314
+   },
+   {
+    "id": "s16",
+    "name": "Woods on Mount Osceola Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 26,
+    "elev_low_ft": 3999,
+    "elev_high_ft": 4154
+   },
+   {
+    "id": "s17",
+    "name": "Steep ledges on Mount Osceola Trail, descending",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 3809,
+    "elev_high_ft": 3999
+   },
+   {
+    "id": "s18",
+    "name": "Woods on Mount Osceola Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.54,
+    "gain_ft": 134,
+    "elev_low_ft": 3455,
+    "elev_high_ft": 3904
+   },
+   {
+    "id": "s19",
+    "name": "Open ledges on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 0,
+    "elev_low_ft": 3376,
+    "elev_high_ft": 3471
+   },
+   {
+    "id": "s20",
+    "name": "Ledges in thin woods on Mount Osceola Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 3346,
+    "elev_high_ft": 3376
+   },
+   {
+    "id": "s21",
+    "name": "Open ledges on Mount Osceola Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 10,
+    "elev_low_ft": 3156,
+    "elev_high_ft": 3346
+   },
+   {
+    "id": "s22",
+    "name": "Woods on Mount Osceola Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.23,
+    "gain_ft": 0,
+    "elev_low_ft": 2320,
+    "elev_high_ft": 3166
    }
   ],
   "waypoints": [
@@ -33,19 +285,19 @@
    },
    {
     "label": "Mount Osceola",
-    "mi": 2.75
+    "mi": 2.97
    },
    {
     "label": "East Osceola",
-    "mi": 3.72
+    "mi": 4.02
    },
    {
     "label": "Mount Osceola",
-    "mi": 4.68
+    "mi": 5.05
    },
    {
     "label": "Trailhead",
-    "mi": 7.43
+    "mi": 8.02
    }
   ],
   "profile": [
@@ -58,595 +310,595 @@
     2320
    ],
    [
-    0.1,
+    0.11,
     2359
    ],
    [
-    0.15,
+    0.16,
     2362
    ],
    [
-    0.2,
+    0.22,
     2398
    ],
    [
-    0.25,
+    0.27,
     2467
    ],
    [
-    0.3,
+    0.32,
     2467
    ],
    [
-    0.35,
+    0.38,
     2575
    ],
    [
-    0.4,
+    0.43,
     2615
    ],
    [
-    0.45,
+    0.49,
     2641
    ],
    [
-    0.5,
+    0.54,
     2661
    ],
    [
-    0.55,
+    0.59,
     2700
-   ],
-   [
-    0.6,
-    2736
    ],
    [
     0.65,
-    2762
-   ],
-   [
-    0.7,
-    2779
-   ],
-   [
-    0.75,
-    2762
-   ],
-   [
-    0.8,
-    2844
-   ],
-   [
-    0.85,
-    2897
-   ],
-   [
-    0.9,
-    2959
-   ],
-   [
-    0.95,
-    3022
-   ],
-   [
-    1.0,
-    3077
-   ],
-   [
-    1.05,
-    3130
-   ],
-   [
-    1.1,
-    3130
-   ],
-   [
-    1.15,
-    3166
-   ],
-   [
-    1.2,
-    3156
-   ],
-   [
-    1.25,
-    3255
-   ],
-   [
-    1.3,
-    3346
-   ],
-   [
-    1.35,
-    3346
-   ],
-   [
-    1.4,
-    3376
-   ],
-   [
-    1.45,
-    3442
-   ],
-   [
-    1.5,
-    3471
-   ],
-   [
-    1.55,
-    3442
-   ],
-   [
-    1.6,
-    3471
-   ],
-   [
-    1.65,
-    3458
-   ],
-   [
-    1.7,
-    3494
-   ],
-   [
-    1.75,
-    3455
-   ],
-   [
-    1.8,
-    3533
-   ],
-   [
-    1.85,
-    3599
-   ],
-   [
-    1.9,
-    3720
-   ],
-   [
-    1.95,
-    3881
-   ],
-   [
-    2.0,
-    3904
-   ],
-   [
-    2.05,
-    3809
-   ],
-   [
-    2.1,
-    3822
-   ],
-   [
-    2.15,
-    3809
-   ],
-   [
-    2.2,
-    3927
-   ],
-   [
-    2.24,
-    3999
-   ],
-   [
-    2.29,
-    4094
-   ],
-   [
-    2.34,
-    4075
-   ],
-   [
-    2.39,
-    4049
-   ],
-   [
-    2.44,
-    4117
-   ],
-   [
-    2.49,
-    4154
-   ],
-   [
-    2.54,
-    4183
-   ],
-   [
-    2.59,
-    4203
-   ],
-   [
-    2.64,
-    4245
-   ],
-   [
-    2.69,
-    4288
-   ],
-   [
-    2.74,
-    4314
-   ],
-   [
-    2.79,
-    4245
-   ],
-   [
-    2.84,
-    4245
-   ],
-   [
-    2.89,
-    4203
-   ],
-   [
-    2.94,
-    4219
-   ],
-   [
-    2.99,
-    4160
-   ],
-   [
-    3.04,
-    4199
-   ],
-   [
-    3.09,
-    4098
-   ],
-   [
-    3.14,
-    4032
-   ],
-   [
-    3.19,
-    3999
-   ],
-   [
-    3.24,
-    3990
-   ],
-   [
-    3.29,
-    3944
-   ],
-   [
-    3.34,
-    3865
-   ],
-   [
-    3.39,
-    3786
-   ],
-   [
-    3.44,
-    3789
-   ],
-   [
-    3.49,
-    3806
-   ],
-   [
-    3.54,
-    3842
-   ],
-   [
-    3.59,
-    3911
-   ],
-   [
-    3.64,
-    3986
-   ],
-   [
-    3.69,
-    3980
-   ],
-   [
-    3.74,
-    3980
-   ],
-   [
-    3.79,
-    3986
-   ],
-   [
-    3.84,
-    3911
-   ],
-   [
-    3.89,
-    3842
-   ],
-   [
-    3.94,
-    3806
-   ],
-   [
-    3.99,
-    3789
-   ],
-   [
-    4.04,
-    3786
-   ],
-   [
-    4.09,
-    3865
-   ],
-   [
-    4.14,
-    3944
-   ],
-   [
-    4.19,
-    3990
-   ],
-   [
-    4.24,
-    3999
-   ],
-   [
-    4.29,
-    4032
-   ],
-   [
-    4.34,
-    4098
-   ],
-   [
-    4.39,
-    4199
-   ],
-   [
-    4.44,
-    4160
-   ],
-   [
-    4.49,
-    4219
-   ],
-   [
-    4.54,
-    4203
-   ],
-   [
-    4.59,
-    4245
-   ],
-   [
-    4.64,
-    4245
-   ],
-   [
-    4.69,
-    4314
-   ],
-   [
-    4.74,
-    4288
-   ],
-   [
-    4.79,
-    4245
-   ],
-   [
-    4.84,
-    4203
-   ],
-   [
-    4.89,
-    4183
-   ],
-   [
-    4.94,
-    4154
-   ],
-   [
-    4.99,
-    4117
-   ],
-   [
-    5.04,
-    4049
-   ],
-   [
-    5.09,
-    4075
-   ],
-   [
-    5.14,
-    4094
-   ],
-   [
-    5.19,
-    3999
-   ],
-   [
-    5.24,
-    3927
-   ],
-   [
-    5.29,
-    3809
-   ],
-   [
-    5.34,
-    3822
-   ],
-   [
-    5.39,
-    3809
-   ],
-   [
-    5.44,
-    3904
-   ],
-   [
-    5.49,
-    3881
-   ],
-   [
-    5.54,
-    3720
-   ],
-   [
-    5.59,
-    3599
-   ],
-   [
-    5.64,
-    3533
-   ],
-   [
-    5.69,
-    3455
-   ],
-   [
-    5.74,
-    3494
-   ],
-   [
-    5.79,
-    3458
-   ],
-   [
-    5.84,
-    3471
-   ],
-   [
-    5.89,
-    3442
-   ],
-   [
-    5.94,
-    3471
-   ],
-   [
-    5.99,
-    3442
-   ],
-   [
-    6.04,
-    3376
-   ],
-   [
-    6.09,
-    3346
-   ],
-   [
-    6.14,
-    3346
-   ],
-   [
-    6.19,
-    3255
-   ],
-   [
-    6.24,
-    3156
-   ],
-   [
-    6.29,
-    3166
-   ],
-   [
-    6.34,
-    3130
-   ],
-   [
-    6.39,
-    3130
-   ],
-   [
-    6.44,
-    3077
-   ],
-   [
-    6.49,
-    3022
-   ],
-   [
-    6.54,
-    2959
-   ],
-   [
-    6.59,
-    2897
-   ],
-   [
-    6.64,
-    2844
-   ],
-   [
-    6.69,
-    2762
-   ],
-   [
-    6.73,
-    2779
-   ],
-   [
-    6.78,
-    2762
-   ],
-   [
-    6.83,
     2736
    ],
    [
-    6.88,
-    2700
+    0.7,
+    2762
    ],
    [
-    6.93,
-    2661
+    0.76,
+    2779
    ],
    [
-    6.98,
-    2641
+    0.81,
+    2762
    ],
    [
-    7.03,
-    2615
+    0.86,
+    2844
    ],
    [
-    7.08,
-    2575
+    0.92,
+    2897
    ],
    [
-    7.13,
-    2467
+    0.97,
+    2959
    ],
    [
-    7.18,
-    2467
+    1.03,
+    3022
+   ],
+   [
+    1.08,
+    3077
+   ],
+   [
+    1.13,
+    3130
+   ],
+   [
+    1.19,
+    3130
+   ],
+   [
+    1.24,
+    3166
+   ],
+   [
+    1.3,
+    3156
+   ],
+   [
+    1.35,
+    3255
+   ],
+   [
+    1.4,
+    3346
+   ],
+   [
+    1.46,
+    3346
+   ],
+   [
+    1.51,
+    3376
+   ],
+   [
+    1.57,
+    3442
+   ],
+   [
+    1.62,
+    3471
+   ],
+   [
+    1.67,
+    3442
+   ],
+   [
+    1.73,
+    3471
+   ],
+   [
+    1.78,
+    3458
+   ],
+   [
+    1.84,
+    3494
+   ],
+   [
+    1.89,
+    3455
+   ],
+   [
+    1.94,
+    3533
+   ],
+   [
+    2.0,
+    3599
+   ],
+   [
+    2.05,
+    3720
+   ],
+   [
+    2.11,
+    3881
+   ],
+   [
+    2.16,
+    3904
+   ],
+   [
+    2.21,
+    3809
+   ],
+   [
+    2.27,
+    3822
+   ],
+   [
+    2.32,
+    3809
+   ],
+   [
+    2.38,
+    3927
+   ],
+   [
+    2.42,
+    3999
+   ],
+   [
+    2.47,
+    4094
+   ],
+   [
+    2.53,
+    4075
+   ],
+   [
+    2.58,
+    4049
+   ],
+   [
+    2.64,
+    4117
+   ],
+   [
+    2.69,
+    4154
+   ],
+   [
+    2.74,
+    4183
+   ],
+   [
+    2.8,
+    4203
+   ],
+   [
+    2.85,
+    4245
+   ],
+   [
+    2.91,
+    4288
+   ],
+   [
+    2.96,
+    4314
+   ],
+   [
+    3.01,
+    4245
+   ],
+   [
+    3.07,
+    4245
+   ],
+   [
+    3.12,
+    4203
+   ],
+   [
+    3.18,
+    4219
+   ],
+   [
+    3.23,
+    4160
+   ],
+   [
+    3.28,
+    4199
+   ],
+   [
+    3.34,
+    4098
+   ],
+   [
+    3.39,
+    4032
+   ],
+   [
+    3.45,
+    3999
+   ],
+   [
+    3.5,
+    3990
+   ],
+   [
+    3.55,
+    3944
+   ],
+   [
+    3.61,
+    3865
+   ],
+   [
+    3.66,
+    3786
+   ],
+   [
+    3.72,
+    3789
+   ],
+   [
+    3.77,
+    3806
+   ],
+   [
+    3.82,
+    3842
+   ],
+   [
+    3.88,
+    3911
+   ],
+   [
+    3.93,
+    3986
+   ],
+   [
+    3.99,
+    3980
+   ],
+   [
+    4.04,
+    3980
+   ],
+   [
+    4.09,
+    3986
+   ],
+   [
+    4.15,
+    3911
+   ],
+   [
+    4.2,
+    3842
+   ],
+   [
+    4.26,
+    3806
+   ],
+   [
+    4.31,
+    3789
+   ],
+   [
+    4.36,
+    3786
+   ],
+   [
+    4.42,
+    3865
+   ],
+   [
+    4.47,
+    3944
+   ],
+   [
+    4.53,
+    3990
+   ],
+   [
+    4.58,
+    3999
+   ],
+   [
+    4.63,
+    4032
+   ],
+   [
+    4.69,
+    4098
+   ],
+   [
+    4.74,
+    4199
+   ],
+   [
+    4.8,
+    4160
+   ],
+   [
+    4.85,
+    4219
+   ],
+   [
+    4.9,
+    4203
+   ],
+   [
+    4.96,
+    4245
+   ],
+   [
+    5.01,
+    4245
+   ],
+   [
+    5.07,
+    4314
+   ],
+   [
+    5.12,
+    4288
+   ],
+   [
+    5.17,
+    4245
+   ],
+   [
+    5.23,
+    4203
+   ],
+   [
+    5.28,
+    4183
+   ],
+   [
+    5.34,
+    4154
+   ],
+   [
+    5.39,
+    4117
+   ],
+   [
+    5.44,
+    4049
+   ],
+   [
+    5.5,
+    4075
+   ],
+   [
+    5.55,
+    4094
+   ],
+   [
+    5.61,
+    3999
+   ],
+   [
+    5.66,
+    3927
+   ],
+   [
+    5.71,
+    3809
+   ],
+   [
+    5.77,
+    3822
+   ],
+   [
+    5.82,
+    3809
+   ],
+   [
+    5.88,
+    3904
+   ],
+   [
+    5.93,
+    3881
+   ],
+   [
+    5.98,
+    3720
+   ],
+   [
+    6.04,
+    3599
+   ],
+   [
+    6.09,
+    3533
+   ],
+   [
+    6.15,
+    3455
+   ],
+   [
+    6.2,
+    3494
+   ],
+   [
+    6.25,
+    3458
+   ],
+   [
+    6.31,
+    3471
+   ],
+   [
+    6.36,
+    3442
+   ],
+   [
+    6.42,
+    3471
+   ],
+   [
+    6.47,
+    3442
+   ],
+   [
+    6.52,
+    3376
+   ],
+   [
+    6.58,
+    3346
+   ],
+   [
+    6.63,
+    3346
+   ],
+   [
+    6.69,
+    3255
+   ],
+   [
+    6.74,
+    3156
+   ],
+   [
+    6.79,
+    3166
+   ],
+   [
+    6.85,
+    3130
+   ],
+   [
+    6.9,
+    3130
+   ],
+   [
+    6.96,
+    3077
+   ],
+   [
+    7.01,
+    3022
+   ],
+   [
+    7.06,
+    2959
+   ],
+   [
+    7.12,
+    2897
+   ],
+   [
+    7.17,
+    2844
    ],
    [
     7.23,
-    2398
+    2762
    ],
    [
-    7.28,
-    2362
+    7.27,
+    2779
    ],
    [
-    7.33,
-    2359
+    7.32,
+    2762
    ],
    [
     7.38,
-    2320
+    2736
    ],
    [
     7.43,
+    2700
+   ],
+   [
+    7.48,
+    2661
+   ],
+   [
+    7.54,
+    2641
+   ],
+   [
+    7.59,
+    2615
+   ],
+   [
+    7.65,
+    2575
+   ],
+   [
+    7.7,
+    2467
+   ],
+   [
+    7.75,
+    2467
+   ],
+   [
+    7.81,
+    2398
+   ],
+   [
+    7.86,
+    2362
+   ],
+   [
+    7.92,
+    2359
+   ],
+   [
+    7.97,
+    2320
+   ],
+   [
+    8.02,
     2320
    ]
   ],

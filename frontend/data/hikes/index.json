@@ -16,6 +16,76 @@
    "kind": "summit"
   },
   {
+   "id": "franconia-ridge",
+   "name": "Franconia Ridge Loop",
+   "kind": "summit"
+  },
+  {
+   "id": "moosilauke",
+   "name": "Mount Moosilauke",
+   "kind": "summit"
+  },
+  {
+   "id": "monadnock",
+   "name": "Mount Monadnock",
+   "kind": "summit"
+  },
+  {
+   "id": "washington",
+   "name": "Mount Washington",
+   "kind": "summit"
+  },
+  {
+   "id": "pierce",
+   "name": "Mount Pierce",
+   "kind": "summit"
+  },
+  {
+   "id": "eisenhower",
+   "name": "Mount Eisenhower",
+   "kind": "summit"
+  },
+  {
+   "id": "jackson",
+   "name": "Mount Jackson",
+   "kind": "summit"
+  },
+  {
+   "id": "willard",
+   "name": "Mount Willard",
+   "kind": "summit"
+  },
+  {
+   "id": "carrigain",
+   "name": "Mount Carrigain",
+   "kind": "summit"
+  },
+  {
+   "id": "chocorua",
+   "name": "Mount Chocorua",
+   "kind": "summit"
+  },
+  {
+   "id": "tecumseh",
+   "name": "Mount Tecumseh",
+   "kind": "summit"
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon Mountain",
+   "kind": "summit"
+  },
+  {
+   "id": "pemigewasset",
+   "name": "Mount Pemigewasset",
+   "kind": "summit"
+  },
+  {
+   "id": "cardigan",
+   "name": "Mount Cardigan",
+   "kind": "summit"
+  },
+  {
    "id": "greeley-ponds",
    "name": "Greeley Ponds",
    "kind": "water"

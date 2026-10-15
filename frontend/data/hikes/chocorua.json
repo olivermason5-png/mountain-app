@@ -1,0 +1,2054 @@
+{
+ "id": "chocorua",
+ "name": "Mount Chocorua",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 3386,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "chocorua",
+  "name": "Mount Chocorua",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Champney Falls Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 3.34,
+    "gain_ft": 2145,
+    "elev_low_ft": 1283,
+    "elev_high_ft": 3245
+   },
+   {
+    "id": "s2",
+    "name": "Open ledges on Piper Trail, climbing to Mount Chocorua",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.26,
+    "gain_ft": 181,
+    "elev_low_ft": 3205,
+    "elev_high_ft": 3386
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on Piper Trail, descending from Mount Chocorua",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.31,
+    "gain_ft": 0,
+    "elev_low_ft": 3205,
+    "elev_high_ft": 3386
+   },
+   {
+    "id": "s4",
+    "name": "Woods on Champney Falls Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 3.29,
+    "gain_ft": 223,
+    "elev_low_ft": 1283,
+    "elev_high_ft": 3245
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Chocorua",
+    "mi": 3.6
+   },
+   {
+    "label": "Trailhead",
+    "mi": 7.2
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1283
+   ],
+   [
+    0.05,
+    1296
+   ],
+   [
+    0.1,
+    1296
+   ],
+   [
+    0.16,
+    1319
+   ],
+   [
+    0.21,
+    1332
+   ],
+   [
+    0.26,
+    1335
+   ],
+   [
+    0.31,
+    1362
+   ],
+   [
+    0.36,
+    1381
+   ],
+   [
+    0.42,
+    1388
+   ],
+   [
+    0.47,
+    1421
+   ],
+   [
+    0.52,
+    1424
+   ],
+   [
+    0.57,
+    1453
+   ],
+   [
+    0.62,
+    1480
+   ],
+   [
+    0.68,
+    1519
+   ],
+   [
+    0.73,
+    1499
+   ],
+   [
+    0.78,
+    1522
+   ],
+   [
+    0.83,
+    1532
+   ],
+   [
+    0.88,
+    1545
+   ],
+   [
+    0.94,
+    1598
+   ],
+   [
+    0.99,
+    1647
+   ],
+   [
+    1.04,
+    1686
+   ],
+   [
+    1.09,
+    1617
+   ],
+   [
+    1.14,
+    1663
+   ],
+   [
+    1.2,
+    1673
+   ],
+   [
+    1.25,
+    1729
+   ],
+   [
+    1.3,
+    1713
+   ],
+   [
+    1.35,
+    1732
+   ],
+   [
+    1.4,
+    1785
+   ],
+   [
+    1.46,
+    1857
+   ],
+   [
+    1.52,
+    1890
+   ],
+   [
+    1.57,
+    1886
+   ],
+   [
+    1.62,
+    1886
+   ],
+   [
+    1.68,
+    2001
+   ],
+   [
+    1.73,
+    2077
+   ],
+   [
+    1.78,
+    2077
+   ],
+   [
+    1.83,
+    2119
+   ],
+   [
+    1.88,
+    2119
+   ],
+   [
+    1.94,
+    2178
+   ],
+   [
+    1.99,
+    2195
+   ],
+   [
+    2.04,
+    2277
+   ],
+   [
+    2.09,
+    2277
+   ],
+   [
+    2.14,
+    2356
+   ],
+   [
+    2.2,
+    2428
+   ],
+   [
+    2.25,
+    2415
+   ],
+   [
+    2.3,
+    2516
+   ],
+   [
+    2.35,
+    2448
+   ],
+   [
+    2.4,
+    2556
+   ],
+   [
+    2.46,
+    2575
+   ],
+   [
+    2.51,
+    2713
+   ],
+   [
+    2.56,
+    2713
+   ],
+   [
+    2.61,
+    2687
+   ],
+   [
+    2.66,
+    2710
+   ],
+   [
+    2.72,
+    2772
+   ],
+   [
+    2.77,
+    2772
+   ],
+   [
+    2.82,
+    2920
+   ],
+   [
+    2.87,
+    2969
+   ],
+   [
+    2.92,
+    3038
+   ],
+   [
+    2.98,
+    3110
+   ],
+   [
+    3.03,
+    3163
+   ],
+   [
+    3.08,
+    3202
+   ],
+   [
+    3.13,
+    3202
+   ],
+   [
+    3.18,
+    3245
+   ],
+   [
+    3.24,
+    3219
+   ],
+   [
+    3.29,
+    3205
+   ],
+   [
+    3.34,
+    3205
+   ],
+   [
+    3.39,
+    3291
+   ],
+   [
+    3.44,
+    3291
+   ],
+   [
+    3.5,
+    3310
+   ],
+   [
+    3.55,
+    3304
+   ],
+   [
+    3.6,
+    3386
+   ],
+   [
+    3.65,
+    3304
+   ],
+   [
+    3.7,
+    3310
+   ],
+   [
+    3.76,
+    3291
+   ],
+   [
+    3.81,
+    3291
+   ],
+   [
+    3.86,
+    3205
+   ],
+   [
+    3.91,
+    3205
+   ],
+   [
+    3.96,
+    3219
+   ],
+   [
+    4.02,
+    3245
+   ],
+   [
+    4.07,
+    3202
+   ],
+   [
+    4.12,
+    3202
+   ],
+   [
+    4.17,
+    3163
+   ],
+   [
+    4.22,
+    3110
+   ],
+   [
+    4.28,
+    3038
+   ],
+   [
+    4.33,
+    2969
+   ],
+   [
+    4.38,
+    2920
+   ],
+   [
+    4.43,
+    2772
+   ],
+   [
+    4.49,
+    2772
+   ],
+   [
+    4.55,
+    2710
+   ],
+   [
+    4.6,
+    2687
+   ],
+   [
+    4.65,
+    2713
+   ],
+   [
+    4.7,
+    2713
+   ],
+   [
+    4.75,
+    2575
+   ],
+   [
+    4.81,
+    2556
+   ],
+   [
+    4.86,
+    2448
+   ],
+   [
+    4.91,
+    2516
+   ],
+   [
+    4.96,
+    2415
+   ],
+   [
+    5.02,
+    2428
+   ],
+   [
+    5.07,
+    2356
+   ],
+   [
+    5.12,
+    2277
+   ],
+   [
+    5.17,
+    2277
+   ],
+   [
+    5.22,
+    2195
+   ],
+   [
+    5.28,
+    2178
+   ],
+   [
+    5.33,
+    2119
+   ],
+   [
+    5.38,
+    2119
+   ],
+   [
+    5.43,
+    2077
+   ],
+   [
+    5.48,
+    2077
+   ],
+   [
+    5.54,
+    2001
+   ],
+   [
+    5.59,
+    1886
+   ],
+   [
+    5.64,
+    1886
+   ],
+   [
+    5.69,
+    1890
+   ],
+   [
+    5.74,
+    1857
+   ],
+   [
+    5.8,
+    1785
+   ],
+   [
+    5.85,
+    1732
+   ],
+   [
+    5.9,
+    1713
+   ],
+   [
+    5.95,
+    1729
+   ],
+   [
+    6.0,
+    1673
+   ],
+   [
+    6.06,
+    1663
+   ],
+   [
+    6.11,
+    1617
+   ],
+   [
+    6.16,
+    1686
+   ],
+   [
+    6.21,
+    1647
+   ],
+   [
+    6.26,
+    1598
+   ],
+   [
+    6.32,
+    1545
+   ],
+   [
+    6.37,
+    1532
+   ],
+   [
+    6.42,
+    1522
+   ],
+   [
+    6.47,
+    1499
+   ],
+   [
+    6.52,
+    1519
+   ],
+   [
+    6.58,
+    1480
+   ],
+   [
+    6.63,
+    1453
+   ],
+   [
+    6.68,
+    1424
+   ],
+   [
+    6.73,
+    1421
+   ],
+   [
+    6.78,
+    1388
+   ],
+   [
+    6.84,
+    1381
+   ],
+   [
+    6.89,
+    1362
+   ],
+   [
+    6.94,
+    1335
+   ],
+   [
+    6.99,
+    1332
+   ],
+   [
+    7.04,
+    1319
+   ],
+   [
+    7.1,
+    1296
+   ],
+   [
+    7.15,
+    1296
+   ],
+   [
+    7.2,
+    1283
+   ]
+  ],
+  "path": [
+   [
+    43.99004,
+    -71.29914
+   ],
+   [
+    43.98976,
+    -71.29829
+   ],
+   [
+    43.98924,
+    -71.29762
+   ],
+   [
+    43.98874,
+    -71.29688
+   ],
+   [
+    43.98823,
+    -71.29616
+   ],
+   [
+    43.98775,
+    -71.29541
+   ],
+   [
+    43.98718,
+    -71.29481
+   ],
+   [
+    43.98653,
+    -71.29436
+   ],
+   [
+    43.98608,
+    -71.2936
+   ],
+   [
+    43.98558,
+    -71.29287
+   ],
+   [
+    43.98505,
+    -71.29223
+   ],
+   [
+    43.9846,
+    -71.29159
+   ],
+   [
+    43.98396,
+    -71.29116
+   ],
+   [
+    43.9833,
+    -71.29088
+   ],
+   [
+    43.98271,
+    -71.29033
+   ],
+   [
+    43.98226,
+    -71.28956
+   ],
+   [
+    43.98185,
+    -71.28875
+   ],
+   [
+    43.98116,
+    -71.28876
+   ],
+   [
+    43.98044,
+    -71.2887
+   ],
+   [
+    43.97976,
+    -71.28841
+   ],
+   [
+    43.97904,
+    -71.28838
+   ],
+   [
+    43.97833,
+    -71.28819
+   ],
+   [
+    43.97766,
+    -71.28787
+   ],
+   [
+    43.97704,
+    -71.28739
+   ],
+   [
+    43.97644,
+    -71.28683
+   ],
+   [
+    43.97585,
+    -71.28625
+   ],
+   [
+    43.9752,
+    -71.2858
+   ],
+   [
+    43.9745,
+    -71.2856
+   ],
+   [
+    43.97379,
+    -71.28538
+   ],
+   [
+    43.97325,
+    -71.2848
+   ],
+   [
+    43.97311,
+    -71.28381
+   ],
+   [
+    43.97283,
+    -71.28288
+   ],
+   [
+    43.97234,
+    -71.28221
+   ],
+   [
+    43.97163,
+    -71.28205
+   ],
+   [
+    43.9709,
+    -71.28204
+   ],
+   [
+    43.9702,
+    -71.28182
+   ],
+   [
+    43.96953,
+    -71.28146
+   ],
+   [
+    43.96887,
+    -71.28102
+   ],
+   [
+    43.9682,
+    -71.28068
+   ],
+   [
+    43.96749,
+    -71.28047
+   ],
+   [
+    43.96677,
+    -71.28032
+   ],
+   [
+    43.96605,
+    -71.28025
+   ],
+   [
+    43.96534,
+    -71.28002
+   ],
+   [
+    43.96464,
+    -71.27979
+   ],
+   [
+    43.964,
+    -71.27931
+   ],
+   [
+    43.96344,
+    -71.2787
+   ],
+   [
+    43.96302,
+    -71.27791
+   ],
+   [
+    43.96255,
+    -71.27865
+   ],
+   [
+    43.96232,
+    -71.27959
+   ],
+   [
+    43.96204,
+    -71.27918
+   ],
+   [
+    43.96201,
+    -71.27818
+   ],
+   [
+    43.96199,
+    -71.27718
+   ],
+   [
+    43.96203,
+    -71.27618
+   ],
+   [
+    43.96171,
+    -71.27628
+   ],
+   [
+    43.96148,
+    -71.27628
+   ],
+   [
+    43.96158,
+    -71.2753
+   ],
+   [
+    43.96134,
+    -71.27469
+   ],
+   [
+    43.96106,
+    -71.2738
+   ],
+   [
+    43.96048,
+    -71.27342
+   ],
+   [
+    43.9598,
+    -71.27367
+   ],
+   [
+    43.95916,
+    -71.27415
+   ],
+   [
+    43.95847,
+    -71.27435
+   ],
+   [
+    43.95799,
+    -71.2747
+   ],
+   [
+    43.95733,
+    -71.27429
+   ],
+   [
+    43.95684,
+    -71.27418
+   ],
+   [
+    43.95632,
+    -71.27365
+   ],
+   [
+    43.95595,
+    -71.27384
+   ],
+   [
+    43.95529,
+    -71.27356
+   ],
+   [
+    43.9547,
+    -71.27351
+   ],
+   [
+    43.95428,
+    -71.27326
+   ],
+   [
+    43.9547,
+    -71.27351
+   ],
+   [
+    43.95529,
+    -71.27356
+   ],
+   [
+    43.95595,
+    -71.27384
+   ],
+   [
+    43.95632,
+    -71.27365
+   ],
+   [
+    43.95684,
+    -71.27418
+   ],
+   [
+    43.95733,
+    -71.27429
+   ],
+   [
+    43.95799,
+    -71.2747
+   ],
+   [
+    43.95847,
+    -71.27435
+   ],
+   [
+    43.95916,
+    -71.27415
+   ],
+   [
+    43.9598,
+    -71.27367
+   ],
+   [
+    43.96048,
+    -71.27342
+   ],
+   [
+    43.96106,
+    -71.2738
+   ],
+   [
+    43.96134,
+    -71.27469
+   ],
+   [
+    43.96158,
+    -71.2753
+   ],
+   [
+    43.96148,
+    -71.27628
+   ],
+   [
+    43.96171,
+    -71.27628
+   ],
+   [
+    43.96203,
+    -71.27618
+   ],
+   [
+    43.96199,
+    -71.27718
+   ],
+   [
+    43.96201,
+    -71.27818
+   ],
+   [
+    43.96204,
+    -71.27918
+   ],
+   [
+    43.96232,
+    -71.27959
+   ],
+   [
+    43.96255,
+    -71.27865
+   ],
+   [
+    43.96302,
+    -71.27791
+   ],
+   [
+    43.96344,
+    -71.2787
+   ],
+   [
+    43.964,
+    -71.27931
+   ],
+   [
+    43.96464,
+    -71.27979
+   ],
+   [
+    43.96534,
+    -71.28002
+   ],
+   [
+    43.96605,
+    -71.28025
+   ],
+   [
+    43.96677,
+    -71.28032
+   ],
+   [
+    43.96749,
+    -71.28047
+   ],
+   [
+    43.9682,
+    -71.28068
+   ],
+   [
+    43.96887,
+    -71.28102
+   ],
+   [
+    43.96953,
+    -71.28146
+   ],
+   [
+    43.9702,
+    -71.28182
+   ],
+   [
+    43.9709,
+    -71.28204
+   ],
+   [
+    43.97163,
+    -71.28205
+   ],
+   [
+    43.97234,
+    -71.28221
+   ],
+   [
+    43.97283,
+    -71.28288
+   ],
+   [
+    43.97311,
+    -71.28381
+   ],
+   [
+    43.97325,
+    -71.2848
+   ],
+   [
+    43.97379,
+    -71.28538
+   ],
+   [
+    43.9745,
+    -71.2856
+   ],
+   [
+    43.9752,
+    -71.2858
+   ],
+   [
+    43.97585,
+    -71.28625
+   ],
+   [
+    43.97644,
+    -71.28683
+   ],
+   [
+    43.97704,
+    -71.28739
+   ],
+   [
+    43.97766,
+    -71.28787
+   ],
+   [
+    43.97833,
+    -71.28819
+   ],
+   [
+    43.97904,
+    -71.28838
+   ],
+   [
+    43.97976,
+    -71.28841
+   ],
+   [
+    43.98044,
+    -71.2887
+   ],
+   [
+    43.98116,
+    -71.28876
+   ],
+   [
+    43.98185,
+    -71.28875
+   ],
+   [
+    43.98226,
+    -71.28956
+   ],
+   [
+    43.98271,
+    -71.29033
+   ],
+   [
+    43.9833,
+    -71.29088
+   ],
+   [
+    43.98396,
+    -71.29116
+   ],
+   [
+    43.9846,
+    -71.29159
+   ],
+   [
+    43.98505,
+    -71.29223
+   ],
+   [
+    43.98558,
+    -71.29287
+   ],
+   [
+    43.98608,
+    -71.2936
+   ],
+   [
+    43.98653,
+    -71.29436
+   ],
+   [
+    43.98718,
+    -71.29481
+   ],
+   [
+    43.98775,
+    -71.29541
+   ],
+   [
+    43.98823,
+    -71.29616
+   ],
+   [
+    43.98874,
+    -71.29688
+   ],
+   [
+    43.98924,
+    -71.29762
+   ],
+   [
+    43.98976,
+    -71.29829
+   ],
+   [
+    43.99004,
+    -71.29914
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Cabin Fever",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    44.07706,
+    -71.28702
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Matty B's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    44.0834,
+    -71.23118
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Almost There",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.8,
+   "drive_min": 17,
+   "location": [
+    43.97317,
+    -71.14331
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin' Donuts",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.9,
+   "drive_min": 18,
+   "location": [
+    43.97413,
+    -71.14087
+   ],
+   "hours_text": "Mo-Su 04:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "04:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/conway/402-w-main-st/346550",
+   "far": false
+  },
+  {
+   "name": "Discount II Plus Deli",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.9,
+   "drive_min": 18,
+   "location": [
+    43.97246,
+    -71.1428
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cheese Louise Commissary",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.1,
+   "drive_min": 18,
+   "location": [
+    43.98209,
+    -71.13726
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich",
+   "website": "https://www.eatcheeselouise.com",
+   "far": false
+  },
+  {
+   "name": "Community Market & Deli",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    43.93924,
+    -71.14958
+   ],
+   "hours_text": "Mo-Sa 05:00-20:00; Su 06:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.communitymarketanddeli.com/",
+   "far": false
+  },
+  {
+   "name": "Lobster Trap",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.3,
+   "drive_min": 19,
+   "location": [
+    44.05082,
+    -71.15494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Tuckerman Brewing Company",
+   "kind": "Brewery",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.5,
+   "drive_min": 19,
+   "location": [
+    43.97391,
+    -71.1305
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Joseph's Spaghetti Shed",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.09683,
+    -71.20196
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sweet Maple Cafe Bakery and Deli",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    43.97886,
+    -71.12205
+   ],
+   "hours_text": "Fr-Tu 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [],
+    "Th": [],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "breakfast;brunch;lunch",
+   "website": "https://www.sweetmaplecafenh.com",
+   "far": false
+  },
+  {
+   "name": "Circle-K Irving",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.1,
+   "drive_min": 20,
+   "location": [
+    43.97922,
+    -71.11624
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Tamworth Lyceum",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    43.85971,
+    -71.2655
+   ],
+   "hours_text": "07:30-17:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:30",
+      "17:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Black Cap Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.01843,
+    -71.11602
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sea Dog Brewing Company",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.03332,
+    -71.12177
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Blueberry Muffin Restraunt",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.02793,
+    -71.11865
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Leavitt's Bakery",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    43.99411,
+    -71.11156
+   ],
+   "hours_text": "04:00-17:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ],
+    "Su": [
+     [
+      "04:00",
+      "17:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Via Roma",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.03609,
+    -71.12252
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.02049,
+    -71.11673
+   ],
+   "hours_text": "08:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/north-conway/1500-white-mountain-highway",
+   "far": false
+  },
+  {
+   "name": "Starbucks",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.01934,
+    -71.11589
+   ],
+   "hours_text": "Mo-Th 06:00-21:00, Fr-Su 06:00-22:00",
+   "hours": null,
+   "cuisine": "coffee_shop",
+   "website": "https://www.starbucks.com/store-locator/store/10756/n-conway-white-mountain-hwy-1456-white-mountain-hwy-unit-d-10-north-conway-nh-",
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.02005,
+    -71.11646
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Merlino's Family Steakhouse",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.0262,
+    -71.11789
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "steak_house",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Ninety Nine",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.0317,
+    -71.1208
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.03253,
+    -71.12134
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/north-conway/1946-white-mountain-hwy/337608",
+   "far": false
+  },
+  {
+   "name": "Pizza Hut",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.03108,
+    -71.12062
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hillbilly's Southern BBQ",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.03131,
+    -71.11996
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "barbecue",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McDonald's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.02698,
+    -71.1191
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger",
+   "website": "https://www.mcdonalds.com/us/en-us/location/nh/north-conway/1750-white-mountain-hwy/1952.html",
+   "far": false
+  },
+  {
+   "name": "Taco Bell",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.0249,
+    -71.11809
+   ],
+   "hours_text": "09:00-24:00",
+   "hours": {
+    "Mo": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "tex-mex",
+   "website": "https://locations.tacobell.com/nh/north-conway/1672-white-mountain-hwy.html",
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 21.1,
+   "drive_min": 47,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  }
+ ]
+}

@@ -1,12 +1,17 @@
 :root {
   --ink: #1f2b24;
-  --ink-soft: #4d5a52;
-  --paper: #fbfcfa;
+  --ink-soft: #333d36;
+  --paper: #a3b18a;          /* sage: the page background */
   --panel: #ffffff;
   --line: #dde3dc;
   --sign: #4f3220;
   --sign-text: #f2d77e;
-  --link: #22577a;
+  --link: #173f59;
+  --ok-text: #174028;        /* green and red dark enough to read on the sage page */
+  --error-text: #6e1f11;
+  --water: #5b93b5;
+  --water-deep: #2f5d74;
+  --water-bg: #e6f0f5;
 
   --favorable: #2e7d4f;
   --favorable-bg: #e3f2e8;
@@ -70,7 +75,7 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .sign-elev { font: 500 1.6rem/1.2 var(--font-sign); margin: 0.35rem 0 0; }
 .sign-range { margin: 0.25rem 0 0; }
 
-/* Backdrop: the hike's ridgeline under the forecast sky, with the sign standing in front */
+/* Backdrop: the hike's ridgeline under the forecast sky */
 .scene {
   position: relative; overflow: hidden; border-radius: 10px;
   min-height: 23rem; padding: 1.25rem; display: flex; align-items: flex-start;
@@ -78,9 +83,21 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 }
 .scene-art { position: absolute; inset: 0; display: flex; align-items: flex-end; }
 .scene-art svg { display: block; width: 100%; height: auto; }
-.scene .sign { position: relative; max-width: 100%; padding: 1.1rem 1.5rem 1rem; }
-.scene .sign-name { font-size: clamp(2rem, 5vw, 3.25rem); }
-.scene .sign-elev { font-size: 1.35rem; }
+.timing {
+  display: flex; gap: 0.75rem; align-items: center;
+  margin: 0.6rem 0 0.25rem; padding: 0.65rem 0.9rem; border-left: 4px solid; border-radius: 10px; color: var(--ink);
+}
+.timing > .stat-icon { width: 2.1rem; height: 2.1rem; flex: none; margin: 0; }
+.timing-body { flex: 1; min-width: 0; }
+.timing-body p { margin: 0; max-width: none; }
+.timing strong { font: 600 1.2rem/1.2 var(--font-sign); }
+.timing[hidden] { display: none; }
+.timing-ok { background: var(--favorable-bg); border-color: var(--favorable); }
+.timing-tight { background: var(--caution-bg); border-color: var(--caution); }
+.timing-late { background: #e8eaf4; border-color: #3b4a7a; }
+.stat-icon { width: 1.6rem; height: 1.6rem; vertical-align: -0.35rem; margin-right: 0.3rem; }
+.stat-icon.thermometer { width: 1rem; height: 2.3rem; vertical-align: -0.6rem; }
+.scene-caption .stat-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }
 .scene-caption { margin: 0.25rem 0 0; font-weight: 500; color: var(--ink); }
 .scene-caption[hidden] { display: none; }
 .scene-note { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
@@ -100,17 +117,13 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .emergency h3 { font-size: 1rem; margin: 0 0 0.35rem; }
 .scene-time { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; font-size: 0.875rem; color: var(--ink-soft); }
 .scene-time input { flex: 1; accent-color: var(--sign); }
-.scene-time output { min-width: 4.5rem; color: var(--ink); font-weight: 500; }
+.scene-time output { min-width: 7rem; color: var(--ink); font-weight: 500; text-align: right; }
 @keyframes fall { from { transform: translateY(-3rem); } to { transform: translateY(22rem); } }
 .scene-art .drop { animation: fall linear infinite; }
 @media (prefers-reduced-motion: reduce) { .scene-art .drop { animation: none; } }
-.hike-picker { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.9rem; font-size: 0.9375rem; }
-.hike-picker a {
-  color: var(--ink-soft); text-decoration: none; padding: 0.3rem 0;
-  border-bottom: 3px solid transparent;
-}
-.hike-picker a:hover { color: var(--ink); }
-.hike-picker a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--sign); }
+.hike-picker { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.9rem; }
+.hike-picker label { font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; }
+.hike-picker select { min-width: 0; max-width: 100%; font-weight: 600; }
 .hike-picker[hidden] { display: none; }
 .credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-soft); }
 .sample-note { font-size: 0.875rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
@@ -118,16 +131,99 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 /* Right now */
 .now {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1rem 2rem; margin: 0 0 1rem;
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: 1rem 0;
+  gap: 1rem 2rem; margin: 0 0 1.25rem; padding: 0.25rem 0 0;
 }
+/* The hike's trail sign heads the summit bar. */
+.now-head {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 0.75rem;
+  padding-bottom: 1rem; border-bottom: 1px solid var(--line);   /* one line under the sign sets it off from the weather */
+}
+.now .sign { max-width: 100%; padding: 1.1rem 1.5rem 1rem; }
+.now .sign-name { font-size: clamp(2rem, 5vw, 3.25rem); }
+.now .sign-elev { font-size: 1.35rem; }
+/* Trail alerts: the plan's warnings one at a time, like a news ticker, right under the sign:
+   the blinking tag, the alert, and the count at the end of the line. */
+.alerts {
+  flex-basis: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline;
+  gap: 0.3rem 1.25rem; padding-top: 0.5rem;
+}
+.alerts[hidden] { display: none; }
+.alerts-head { display: contents; }   /* the tag and count take their own places in the line */
+.alerts-body { grid-area: 1 / 2; }
+.alerts-count { grid-area: 1 / 3; }
+.alerts-tag {
+  grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.6rem;
+  font: 700 0.9375rem/1.2 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase; color: var(--error-text);
+}
+.alerts-dot {
+  width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #c0321e;
+  animation: alert-blink 1.2s ease-in-out infinite;
+}
+@keyframes alert-blink {
+  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(192, 50, 30, 0.6); }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; box-shadow: 0 0 0 0.5rem rgba(192, 50, 30, 0); }
+}
+.alerts-text { margin: 0; font-size: 1.0625rem; line-height: 1.4; text-wrap: pretty; animation: alert-in 0.4s ease-out; }
+.alerts-text strong { color: var(--error-text); margin-right: 0.4rem; }
+@keyframes alert-in { from { opacity: 0; transform: translateY(0.4em); } }
+.alerts-count { font-size: 0.8125rem; color: var(--ink-soft); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .alerts-dot, .alerts-text { animation: none; } }
+@media (max-width: 30rem) {   /* on phones the alert goes under the tag, lined up with its words */
+  .alerts { grid-template-columns: 1fr auto; }
+  .alerts-count { grid-area: 1 / 2; }
+  .alerts-body { grid-area: 2 / 1 / 3 / 3; padding-left: 1.25rem; }
+}
+
 .now-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0; }
 .now-stats div { min-width: 5.5rem; }
 .now-stats dt { font-size: 0.8125rem; color: var(--ink-soft); }
 .now-stats dd { margin: 0; font: 500 1.5rem/1.2 var(--font-sign); }
-.now-rating { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.now-rating p { margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
+/* The weather and the rating share one row; the rating sits at its end, its words above the badge
+   like the weather's labels. */
+.now-row { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 2rem; }
+.now-row .now-stats { flex: 1 1 0; min-width: 0; }   /* the weather wraps first, so the rating keeps its place */
+.now-rating { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0.3rem; }
+.now-rating p { margin: 0; max-width: 11rem; font-size: 0.8125rem; line-height: 1.35; color: var(--ink-soft); }
+@media (max-width: 30rem) { .now-row .now-stats { flex-basis: 100%; } }
+/* Folded sections (the three-day forecast, the route) stay out of the way until asked for. */
+.fold summary {
+  display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none;
+  border: 1px solid var(--ink-soft); border-radius: var(--radius); padding: 0.3rem 0.75rem;
+  font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; color: var(--ink);
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after {
+  content: ""; width: 0.4rem; height: 0.4rem; margin-top: -0.2rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.fold[open] summary::after { margin-top: 0.2rem; transform: rotate(-135deg); }
+.fold summary:hover { background: rgba(255, 255, 255, 0.25); }
+.fold summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.fold-note { font: 500 0.875rem/1.2 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
+.fold-body { margin-top: 0.75rem; }
+.route-fold { margin-top: 0.75rem; }
+/* Live weather down: only the sign and a note show, so nothing looks rated. */
+.weather-note { display: none; }
+body.weather-down .weather-note { display: block; flex-basis: 100%; margin: 0; font-size: 1.0625rem; }
+body.weather-down main > :not(.hike-picker):not(.now),
+body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
+.outlook { flex-basis: 100%; min-width: 0; }   /* the forecast scrolls inside it on phones */
+/* One column per forecast period, day and night side by side */
+.forecast-days {
+  list-style: none; padding: 0 0 0.25rem; display: grid; grid-auto-flow: column; gap: 0.5rem;
+  grid-auto-columns: minmax(8.5rem, 1fr); overflow-x: auto;
+}
+.forecast-days li {
+  display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.75rem 0.8rem;
+  background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--sign); border-radius: 8px;
+  font-size: 0.875rem; color: var(--ink-soft);
+}
+.forecast-days .night { background: #eef1ec; border-top-color: var(--water-deep); }
+.forecast-days h3 { margin: 0; font: 600 1.05rem/1.2 var(--font-sign); color: var(--ink); }
+.forecast-days .stat-icon { width: 2rem; height: 2rem; margin: 0.15rem 0; }
+.forecast-days .temp { font: 500 1.35rem/1.1 var(--font-sign); color: var(--ink); }
+.forecast-days .sky { color: var(--ink); line-height: 1.35; flex: 1; }
 
 /* Rating badges */
 .badge {
@@ -141,11 +237,39 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .level-NOT_RECOMMENDED { background: var(--not-recommended-bg); color: var(--not-recommended); }
 .level-UNKNOWN { background: var(--unknown-bg); color: var(--unknown); }
 
+/* Water to bring: a row of drawn bottles, filled to what you'll drink */
+.water {
+  margin-top: 1.25rem; background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--water); border-radius: 10px; padding: 1rem 1.25rem;
+}
+.water-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.water-title { font: 600 1.35rem/1.2 var(--font-sign); margin: 0; }
+.water-amount { margin: 0; color: var(--ink-soft); }
+.water-amount strong { font: 600 2.5rem/1 var(--font-sign); color: var(--water-deep); margin-right: 0.2rem; }
+.bottles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.bottle {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  background: none; border: 0; border-radius: var(--radius); padding: 0.35rem 0.4rem;
+  font: inherit; font-size: 0.8125rem; color: var(--ink-soft); cursor: pointer;
+}
+.bottle:hover, .bottle:focus-visible { background: var(--water-bg); }
+.bottle-art { display: block; width: 2.6rem; height: auto; }
+.bottle-plastic { fill: #eef4f6; }
+.bottle-water { fill: var(--water); }
+.bottle-label { fill: var(--sign-text); opacity: 0.9; }
+.bottle-outline { fill: none; stroke: var(--water-deep); stroke-width: 1.5; }
+.bottle-cap { fill: var(--sign); }
+.water-when { margin: 0.5rem 0 0; min-height: 1.5em; }
+.water-size { margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; }
+.water-weight { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9375rem; }
+.water-size-note { margin: 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.bottle-reserve .bottle-outline { stroke-dasharray: 3 2.5; }
+.bottle-reserve .bottle-water { fill-opacity: 0.55; }
+.water-tip { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.water .water-heat { margin-top: 0.9rem; }
+.water .info-text, .water .heat-aid { margin-top: 0.75rem; }
+
 /* Your plan's rating, under the scene */
-.result { margin-top: 1.25rem; }
-.result-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
-.result-title { font: 600 1.4rem/1.2 var(--font-sign); margin: 0; }
-.result-meta { font-size: 0.875rem; color: var(--ink-soft); margin: 0.2rem 0 0; }
 
 .plan { margin: 1.25rem 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.25rem 1rem; }
 .plan-title { font: 600 1.35rem/1.2 var(--font-sign); margin: 0; }
@@ -153,30 +277,54 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .plan-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.25rem; }
 .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--ink-soft); border: 0; margin: 0; padding: 0; }
 .field legend { padding: 0; margin-bottom: 0.3rem; }
+.field-head { display: inline-flex; align-items: center; gap: 0.4rem; }
+.info {
+  width: 1.25rem; height: 1.25rem; padding: 0; border-radius: 50%;
+  border: 1px solid var(--ink-soft); background: transparent; color: var(--ink-soft);
+  font: italic 600 0.75rem/1 Georgia, serif; cursor: pointer;
+}
+.info[aria-expanded="true"] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
+.info-text {
+  margin-top: 0.9rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--sign);
+  background: var(--paper); font-size: 0.875rem; color: var(--ink);
+}
+.heat-aid {
+  margin-top: 0.9rem; padding: 0.8rem 1rem; border-left: 4px solid var(--serious);
+  background: var(--serious-bg); border-radius: var(--radius); font-size: 0.9375rem;
+}
+.heat-aid h3 { font: 600 1.15rem/1.2 var(--font-sign); margin: 0 0 0.4rem; }
+.heat-aid p { margin: 0 0 0.5rem; max-width: 75ch; }
+.heat-aid p:last-child { margin: 0; font-size: 0.8125rem; }
+.heat-aid[hidden] { display: none; }
+.info-text p { margin: 0 0 0.4rem; }
+.info-text p:last-child { margin: 0; }
 fieldset.field { flex-direction: row; gap: 1rem; }
+input[type="number"] { width: 6.5rem; }
 .choice { color: var(--ink); font-size: 1rem; display: inline-flex; align-items: center; gap: 0.35rem; }
-input[type="time"], select {
+input[type="time"], input[type="number"], select {
   font: inherit; color: var(--ink); font-size: 1rem;
   border: 1px solid #b9c3bb; border-radius: var(--radius); background: #fff;
   padding: 0.45rem 0.6rem; min-height: 2.5rem;
 }
 
-.reasons { list-style: none; padding: 0; margin: 1rem 0 0; }
-.reasons li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
-.reasons .fix { display: block; color: var(--favorable); font-size: 0.9375rem; margin-top: 0.15rem; }
-.reasons-none { margin: 1rem 0 0; color: var(--ink-soft); }
-.result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 2rem; margin-top: 1.25rem; }
-.result-grid h4 { margin: 0 0 0.35rem; font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); }
-.result-grid ul { margin: 0; padding-left: 1.1rem; }
+/* Hike Safe card: a small trail sign, like the one on the scene */
+.trail-tag {
+  margin-top: 1rem; padding: 0.8rem 1rem 0.85rem; border-radius: 8px; max-width: 30rem;
+  background: var(--sign); color: var(--sign-text); font-size: 0.875rem;
+  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6.5px var(--sign-text);
+}
+.trail-tag[hidden] { display: none; }
+.trail-tag p { margin: 0 0 0.4rem; }
+.trail-tag-name { font: 600 1.25rem/1.1 var(--font-sign); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55); }
+.trail-tag a { color: var(--sign-text); font-weight: 600; }
 .data-note { font-size: 0.8125rem; color: var(--ink-soft); margin: 1rem 0 0; }
-.error { color: var(--serious); font-weight: 500; }
+.error { color: var(--error-text); font-weight: 500; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; min-width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
-.forecast td.day { font-weight: 600; }
 
 /* Reports */
 .reports { list-style: none; padding: 0; margin: 0; }
@@ -186,13 +334,78 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .reports p { margin: 0.25rem 0 0; }
 
 /* Route and swim */
-.route-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0 0 0.75rem; }
-.route-stats div dt { font-size: 0.8125rem; color: var(--ink-soft); }
-.route-stats div dd { margin: 0; font: 500 1.35rem/1.2 var(--font-sign); }
 .route-sections { margin: 0; padding-left: 1.25rem; }
 .swim-card { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: flex-start; justify-content: space-between; }
 .swim-card h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
 .swim-card ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; }
+.chips[hidden] { display: none; }
+.chip {
+  font: inherit; font-size: 0.875rem; padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid #b9c3bb; background: var(--panel); color: var(--ink);
+}
+.chip[aria-pressed="true"] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
+/* Places to eat: small trail signs, like the Hike Safe card */
+.pick {
+  background: var(--sign); color: var(--sign-text); border-radius: 8px; padding: 0.85rem 1.1rem 0.9rem;
+  margin-bottom: 0.75rem; box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6.5px var(--sign-text);
+}
+.pick-label { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #e6d8b0; }
+.pick h3 { margin: 0.15rem 0 0.2rem; font: 600 1.45rem/1.15 var(--font-sign); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55); }
+.pick-line { margin: 0; color: #f6efdc; }
+.pick-why { margin: 0.3rem 0 0; color: #e6d8b0; font-size: 0.9375rem; }
+.pick-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
+.pick a, .pick .link-button { color: var(--sign-text); }
+.link-button { font: inherit; padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; cursor: pointer; }
+/* More places as a flowing set of trail markers: each lifts on hover, turns trail-sign brown, and
+   keeps a yellow ring once chosen. The beer list groups them by drive time, like trail-sign mileages. */
+.stops h3 { margin: 1rem 0 0.5rem; font: 600 1.15rem/1.2 var(--font-sign); }
+.stops-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.stop {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.05rem; padding: 0.45rem 0.85rem 0.5rem;
+  font: inherit; text-align: left; cursor: pointer; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-left: 4px solid var(--sign); border-radius: 4px 14px 14px 4px;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.stop-name { font: 600 1.1rem/1.2 var(--font-sign); }
+.stop-meta { font-size: 0.8125rem; color: var(--ink-soft); transition: color 0.18s ease; }
+.stop:hover, .stop:focus-visible, .stop[aria-pressed="true"] {
+  background: var(--sign); color: var(--sign-text); border-color: var(--sign);
+}
+.stop:hover, .stop:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31, 43, 36, 0.22); }
+.stop:hover .stop-meta, .stop:focus-visible .stop-meta, .stop[aria-pressed="true"] .stop-meta { color: #e6d8b0; }
+.stop[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--sign-text); }
+.stop[aria-pressed="true"]:hover, .stop[aria-pressed="true"]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--sign-text), 0 6px 14px rgba(31, 43, 36, 0.22);
+}
+.stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stops-hint { margin: 0.6rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+/* Brewers Association members off the Beer Trail: the same marker in forest green instead of sign brown. */
+.stop.member { --blaze: #2d4a34; border-left-color: var(--blaze); }
+.stop.member:hover, .stop.member:focus-visible, .stop.member[aria-pressed="true"] { background: var(--blaze); border-color: var(--blaze); }
+.pick.member { background: #2d4a34; box-shadow: inset 0 0 0 5px #2d4a34, inset 0 0 0 6.5px var(--sign-text); }
+.stops-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.stops-key span::before {
+  content: ""; display: inline-block; width: 4px; height: 0.9em; margin-right: 0.45rem; vertical-align: -0.1em;
+  border-radius: 1px; background: var(--sign);
+}
+.stops-key .key-member::before { background: #2d4a34; }
+.stops-by-time { margin-top: 0.25rem; }
+.stops-row { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.6rem 0; }
+.stops-row + .stops-row { border-top: 1px dashed rgba(31, 43, 36, 0.3); }
+.stops-time { margin: 0.35rem 0 0; text-align: right; color: var(--sign); font: 600 1.5rem/1 var(--font-sign); font-variant-numeric: tabular-nums; }
+.stops-time span { display: block; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.pick.swap { animation: swap-in 0.22s ease; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .stop, .stop-meta { transition: none; }
+  .stop:hover, .stop:focus-visible { transform: none; }
+  .pick.swap { animation: none; }
+}
+
+.beer[hidden] { display: none; }
+.beer-intro { margin: 0 0 0.75rem; max-width: 40rem; }
+.beer-support { margin: 1rem 0 0; max-width: 40rem; }
 
 @media (max-width: 40rem) {
   .sign { padding: 1.5rem 1.5rem 1.25rem; }

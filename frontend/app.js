@@ -91,7 +91,7 @@ function tripRequest(trip) {
     history: peak.history,
     reports: peak.reports,
     alerts: [],
-    trip: { pace_factor: 1.0, ...trip },
+    trip,
   };
 }
 
@@ -106,16 +106,90 @@ function renderHeader() {
   document.getElementById("credit").textContent = peak.attribution ?? "";
 }
 
+// EPA UV index levels.
+function uvLevel(uv) {
+  return uv < 3 ? "Low" : uv < 6 ? "Moderate" : uv < 8 ? "High" : uv < 11 ? "Very high" : "Extreme";
+}
+
+// ---------- weather icons
+
+const CLOUD = "M6.5 18h11a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.2 10.2 4 4 0 0 0 6.5 18z";
+const SUN_COLOR = "#f2b84b";
+
+function sunShape(cx, cy, r, rays) {
+  const parts = [svg("circle", { cx, cy, r, fill: SUN_COLOR })];
+  for (let k = 0; k < 8; k++) {
+    const a = (Math.PI / 4) * k;
+    parts.push(svg("line", { x1: cx + Math.cos(a) * (r + 2), y1: cy + Math.sin(a) * (r + 2),
+      x2: cx + Math.cos(a) * (r + 2 + rays), y2: cy + Math.sin(a) * (r + 2 + rays),
+      stroke: SUN_COLOR, "stroke-width": 1.8, "stroke-linecap": "round" }));
+  }
+  return parts;
+}
+
+// A small drawn weather icon: sun, moon, partly, cloud, rain, snow, fog, thunder or sunset.
+function weatherIcon(kind, label = kind) {
+  const icon = svg("svg", { viewBox: "0 0 24 24", class: "stat-icon", role: "img", "aria-label": label });
+  const cloud = (dy = 0, fill = "#d5dadd") => svg("path", { d: CLOUD, transform: `translate(0 ${dy})`, fill, stroke: "#8d979c", "stroke-width": 1.2 });
+  const parts = {
+    sun: () => sunShape(12, 12, 4.5, 3),
+    moon: () => [svg("path", { d: "M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z", fill: "#c7a740" })],
+    partly: () => [...sunShape(8.5, 8.5, 3.2, 2), cloud(1.5, "#eef1f2")],
+    cloud: () => [cloud()],
+    rain: () => [cloud(-3), ...[7, 12, 17].map((x) => svg("line", { x1: x, y1: 18, x2: x - 1.5, y2: 22, stroke: "#5b93b5", "stroke-width": 1.8, "stroke-linecap": "round" }))],
+    snow: () => [cloud(-3), ...[7, 12, 17].map((x, k) => svg("circle", { cx: x, cy: 19.5 + (k % 2), r: 1.4, fill: "#8fb6cf" }))],
+    fog: () => [5, 10, 15, 20].map((y, k) => svg("line", { x1: 3 + (k % 2) * 2, y1: y, x2: 21 - (k % 2) * 2, y2: y, stroke: "#9aa3a7", "stroke-width": 2, "stroke-linecap": "round" })),
+    thunder: () => [cloud(-3, "#b9c0c4"), svg("path", { d: "M12 14l-3 5h3l-1 4 4-6h-3l1-3z", fill: SUN_COLOR })],
+    sunset: () => [svg("path", { d: "M6 16a6 6 0 0 1 12 0z", fill: SUN_COLOR }),
+      svg("line", { x1: 2, y1: 16.5, x2: 22, y2: 16.5, stroke: "#c98a3c", "stroke-width": 1.8, "stroke-linecap": "round" }),
+      ...[[12, 6, 12, 8], [5.5, 9, 7, 10.5], [18.5, 9, 17, 10.5]].map(([x1, y1, x2, y2]) => svg("line", { x1, y1, x2, y2, stroke: SUN_COLOR, "stroke-width": 1.8, "stroke-linecap": "round" }))],
+  };
+  icon.append(...parts[kind]());
+  return icon;
+}
+
+// Which icon fits a sky description, such as the weather service's "Chance Rain Showers".
+function skyKind(text, isDay) {
+  const t = text.toLowerCase();
+  if (t.includes("thunder")) return "thunder";
+  if (/snow|flurr|sleet|ice/.test(t)) return "snow";
+  if (/rain|shower|drizzle/.test(t)) return "rain";
+  if (/fog|haze|smoke|mist/.test(t)) return "fog";
+  if (/partly|mostly sunny|mostly clear/.test(t)) return "partly";
+  if (/cloud|overcast/.test(t)) return "cloud";
+  return isDay ? "sun" : "moon";
+}
+
+// A thermometer filled to the temperature, from blue when cold through amber to red when hot.
+const THERMO_STOPS = [[20, [79, 141, 179]], [60, [226, 168, 64]], [90, [178, 58, 38]]];
+function thermometer(tempF) {
+  const i = THERMO_STOPS.findIndex(([t]) => tempF < t);
+  const color = i === 0 ? THERMO_STOPS[0][1] : i === -1 ? THERMO_STOPS.at(-1)[1]
+    : mixColor(THERMO_STOPS[i - 1][1], THERMO_STOPS[i][1], (tempF - THERMO_STOPS[i - 1][0]) / (THERMO_STOPS[i][0] - THERMO_STOPS[i - 1][0]));
+  const height = 27 * Math.min(Math.max((tempF + 10) / 110, 0.08), 1);
+  const icon = svg("svg", { viewBox: "0 0 16 40", class: "stat-icon thermometer", "aria-hidden": "true" });
+  icon.append(
+    svg("rect", { x: 5, y: 2, width: 6, height: 30, rx: 3, fill: "#ffffff", stroke: "#8d979c", "stroke-width": 1.2 }),
+    svg("rect", { x: 6.5, y: 31 - height, width: 3, height: height + 2, rx: 1.5, fill: `rgb(${color})` }),
+    svg("circle", { cx: 8, cy: 33, r: 5.5, fill: `rgb(${color})`, stroke: "#8d979c", "stroke-width": 1.2 }));
+  return icon;
+}
+
 function renderNow() {
   const c = peak.current;
+  const hour = hourCovering(peak.forecast.hours, peak.now, (h) => h.start);
+  const today = peak.days[0];
+  const isDay = hour?.sun_elevation_deg != null ? hour.sun_elevation_deg > 0
+    : today && Date.parse(today.sunrise) <= Date.parse(peak.now) && Date.parse(peak.now) < Date.parse(today.sunset);
   const stats = [
-    [peak.kind === "water" ? "High point" : "Summit", `${c.temp_f}°F`],
-    ["Feels like", `${c.feels_f}°F`],
-    ["Wind", `${c.wind_mph} mph ${c.wind_dir}`],
-    ["Sky", c.sky],
+    [peak.kind === "water" ? "High point" : "Summit", [thermometer(c.temp_f), `${c.temp_f}°F`]],
+    ["Feels like", [`${c.feels_f}°F`]],
+    ["Wind", [`${c.wind_mph} mph ${c.wind_dir}`]],
+    ["Sky", [weatherIcon(skyKind(c.sky, isDay), c.sky), c.sky]],
   ];
+  if (hour?.uv_index != null) stats.push(["UV index", [`${Math.round(hour.uv_index)} ${uvLevel(hour.uv_index)}`]]);
   document.getElementById("now-stats").replaceChildren(
-    ...stats.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value))),
+    ...stats.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, ...value))),
   );
 }
 
@@ -127,6 +201,8 @@ function renderBands() {
   document.querySelector("#bands tbody").replaceChildren(...rows);
 }
 
+const NETC_REPORTS_URL = "https://www.newenglandtrailconditions.com/nh/index.php";
+
 function renderReports() {
   const items = peak.reports.map((report) =>
     el("li", {},
@@ -136,36 +212,28 @@ function renderReports() {
         el("span", { class: "when" }, GROUND_LABELS[report.ground])),
       el("p", {}, report.note)));
   document.getElementById("reports").replaceChildren(
-    ...(items.length ? items : [el("li", { class: "muted" }, "No trail reports yet for this hike.")]));
+    ...(items.length ? items : [el("li", { class: "muted" }, "No reports here yet. For recent reports from hikers on the trail, see ",
+      el("a", { href: NETC_REPORTS_URL }, "New England Trail Conditions"), ".")]));
 }
 
 function renderForecast() {
-  const head = el("thead", {}, el("tr", {},
-    el("th", { scope: "col" }, "When"),
-    el("th", { scope: "col" }, "Sky"),
-    el("th", { scope: "col" }, "Temperature"),
-    el("th", { scope: "col" }, "Wind"),
-    el("th", { scope: "col" }, "Chance of rain")));
-  const rows = peak.periods.map((p) =>
-    el("tr", {},
-      el("td", { class: "day" }, p.name),
-      el("td", {}, p.sky),
-      el("td", {}, `${p.is_day ? "High" : "Low"} ${p.temp_f}°F`),
-      el("td", {}, p.wind),
-      el("td", {}, `${p.precip_pct}%`)));
-  document.getElementById("forecast").append(head, el("tbody", {}, rows));
+  document.getElementById("forecast").replaceChildren(...peak.periods.map((p) =>
+    el("li", { class: p.is_day ? "day" : "night" },
+      el("h3", {}, p.name),
+      weatherIcon(skyKind(p.sky, p.is_day), p.sky),
+      el("span", { class: "temp" }, `${p.is_day ? "High" : "Low"} ${p.temp_f}°F`),
+      el("span", { class: "sky" }, p.sky),
+      el("span", {}, `Wind ${p.wind}`),
+      el("span", {}, `Rain ${p.precip_pct}%`))));
 }
 
 function renderRoute() {
   const segments = peak.route.segments;
   const miles = segments.reduce((sum, s) => sum + s.length_mi, 0);
   const gain = segments.reduce((sum, s) => sum + s.gain_ft, 0);
+  document.getElementById("route-summary").textContent = `${miles.toFixed(1)} mi · ${feet(gain)} climb`;
   document.getElementById("route").append(
     el("p", {}, el("strong", {}, peak.route.name)),
-    el("dl", { class: "route-stats" },
-      el("div", {}, el("dt", {}, "Distance"), el("dd", {}, `${miles.toFixed(1)} mi`)),
-      el("div", {}, el("dt", {}, "Elevation gain"), el("dd", {}, feet(gain))),
-      el("div", {}, el("dt", {}, "Sections"), el("dd", {}, segments.length))),
     el("ol", { class: "route-sections" },
       segments.map((s) => el("li", {},
         `${s.name}: ${s.length_mi} mi, ${feet(s.elev_low_ft)} to ${feet(s.elev_high_ft)}` +
@@ -184,13 +252,14 @@ const FOG_BELOW_MI = 1.0;
 const SKY_STOPS = [[-0.1, [48, 54, 88]], [0, [234, 166, 128]], [0.12, [160, 200, 228]], [0.5, [124, 180, 222]],
                    [0.86, [150, 194, 224]], [1, [236, 158, 104]], [1.1, [58, 54, 92]]];
 const CLOUD_GREY = [170, 177, 182];
+const CLOUD_SLOTS = [70, 610, 250, 430, 160, 520, 340, 690];   // across the sky, spread out first
+const CLOUD_SUN_GAP = 90;   // no cloud closer to the sun than this, across
 
 // The plan currently shown: its day, section times and where the summit falls.
 let plan = null;
 // Until the user changes the plan, the scene shows the summit right now.
 let planChosen = false;
 // The day the slider moves through.
-let sceneDay = null;
 // Maps a (mile, feet) point onto the front ridge of the scene.
 let frontRidge = null;
 
@@ -215,7 +284,7 @@ function hourCovering(list, iso, startOf) {
 function conditionsAt(iso, elevFt) {
   const hour = hourCovering(peak.forecast.hours, iso, (h) => h.start);
   if (!hour) return null;
-  const cover = hourCovering(peak.sky_cover ?? [], iso, ([start]) => start)?.[1];
+  const cover = hour.sky_cover;
   const precip = hour.precip_prob < PRECIP_LIKELY ? null
     : hour.freezing_rain ? "freezing rain"
     : elevFt >= hour.freezing_level_ft - SNOW_BELOW_FREEZING_FT ? "snow" : "rain";
@@ -241,6 +310,8 @@ function showDefaultScene() {
 
 // What the scene shows for a point on the route: the section, its rating,
 // where and when the plan has you there, and the forecast conditions at that spot.
+const SUN_TEXT = { shade: " · shaded", partial: " · partly shaded", open: " · full sun" };
+
 function pointDetail(mi) {
   const i = sectionAt(plan.bounds, mi);
   const level = plan.assessments[i].level;
@@ -251,7 +322,9 @@ function pointDetail(mi) {
     el("strong", { class: "detail-label" }, `${i + 1} – ${peak.route.segments[i].name}`),
     el("span", {}, el("span", { class: `badge badge-small level-${level}` }, LEVEL_LABELS[level])),
     el("span", {}, `Mile ${mi.toFixed(1)} · ${feet(ft)} · about ${clock(iso)}`),
-    el("span", {}, conditions ? `${conditions.label}, ${Math.round(conditions.tempF)}°F` : "No forecast for this time"),
+    el("span", {}, conditions
+      ? `${conditions.label}, ${Math.round(conditions.tempF)}°F${SUN_TEXT[peak.route.segments[i].sun] ?? ""}`
+      : "No forecast for this time"),
   ];
 }
 
@@ -282,8 +355,8 @@ function buildScene() {
                            role: "img", id: "scene-svg" });
   art.append(
     svg("rect", { id: "scene-sky", width: SCENE.width, height: SCENE.height }),
-    svg("circle", { id: "scene-sun", r: 16, fill: "#fbe7a1" }),
     svg("g", { id: "scene-clouds" }),
+    svg("circle", { id: "scene-sun", r: 16, fill: "#fbe7a1" }),
     svg("path", { d: ridgePath(smooth, ridgeMapper(smooth, 190, 70)), fill: "#9aaeb0" }),
     svg("path", { d: ridgePath(mirrored, ridgeMapper(mirrored, 235, 80)), fill: "#6f8a78" }),
     svg("path", { d: ridgePath(profile, frontRidge), fill: "#3f5a45" }),
@@ -293,10 +366,12 @@ function buildScene() {
     svg("g", { id: "scene-precip", "data-kind": "" }),
     svg("rect", { id: "scene-night", width: SCENE.width, height: SCENE.height, fill: "#1d2440", opacity: 0 }));
   document.getElementById("scene-art").replaceChildren(art);
+  // The slider walks the route from start (0%) to finish (100%) by distance, so its middle is
+  // the middle of the map; the clock follows the plan's timing, across midnight if need be.
   document.getElementById("scene-time").addEventListener("input", (event) => {
-    const minutes = Number(event.target.value);
-    const hhmm = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-    drawScene(withClock(sceneDay.sunset, hhmm));
+    if (!plan) return;
+    const mi = (Number(event.target.value) / 100) * totalMi;
+    drawScene(timeAtMile(plan.assessments, plan.bounds, mi), mi);
   });
 
   // Moving along the ridge pops out the details of the nearest point on the route.
@@ -335,25 +410,15 @@ function mileAtTime(iso) {
   return plan.bounds[i].start + share * (plan.bounds[i].end - plan.bounds[i].start);
 }
 
-// The route along the front ridge in rating colors, with numbered section markers matching the strip.
+// The route along the front ridge, each section in its rating color.
 function drawRoute() {
   const profile = peak.route.profile;
-  const lines = plan.bounds.map((b, i) => svg("polyline", {
+  document.getElementById("scene-route").replaceChildren(...plan.bounds.map((b, i) => svg("polyline", {
     points: profile.filter(([mi]) => mi >= b.start - 1e-6 && mi <= b.end + 1e-6)
       .map((point) => frontRidge(point).map((v) => v.toFixed(1)).join(",")).join(" "),
     fill: "none", stroke: LEVEL_STROKES[plan.assessments[i].level],
     "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round",
-  }));
-  const markers = plan.bounds.map((b, i) => {
-    const mid = (b.start + b.end) / 2;
-    const [x, y] = frontRidge([mid, elevationAt(profile, mid)]);
-    const marker = svg("g", { transform: `translate(${x.toFixed(1)},${(y + 18).toFixed(1)})` });
-    marker.append(
-      svg("circle", { r: 9, fill: LEVEL_STROKES[plan.assessments[i].level], stroke: "#ffffff", "stroke-width": 1.5 }),
-      svg("text", { y: 4, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: "#ffffff" }, i + 1));
-    return marker;
-  });
-  document.getElementById("scene-route").replaceChildren(...lines, ...markers);
+  })));
 }
 
 function setPrecip(kind) {
@@ -378,7 +443,7 @@ function drawScene(iso, mi = mileAtTime(iso)) {
   const onTrail = mi !== null;
   const elevFt = onTrail ? elevationAt(peak.route.profile, mi) : peak.peak.elevation_ft;
   const conditions = conditionsAt(iso, elevFt);
-  sceneDay = dayOf(iso);
+  const sceneDay = dayOf(iso);
   const t = Date.parse(iso);
   const rise = Date.parse(sceneDay.sunrise);
   const share = (t - rise) / (Date.parse(sceneDay.sunset) - rise);
@@ -390,12 +455,16 @@ function drawScene(iso, mi = mileAtTime(iso)) {
   document.getElementById("scene-sky").setAttribute("fill", sky);
   document.querySelector(".scene").style.background = sky;
   const sun = document.getElementById("scene-sun");
-  sun.setAttribute("cx", 40 + share * (SCENE.width - 80));
+  const sunX = 40 + share * (SCENE.width - 80);
+  const sunShows = daylight && cover < 0.7 && !conditions?.precip && !conditions?.fog;
+  sun.setAttribute("cx", sunX);
   sun.setAttribute("cy", 200 - Math.sin(Math.PI * share) * 160);
-  sun.setAttribute("opacity", daylight && cover < 0.7 && !conditions?.precip && !conditions?.fog ? 1 : 0);
-  document.getElementById("scene-clouds").replaceChildren(...Array.from({ length: Math.round(cover * 8) }, (_, i) =>
-    svg("ellipse", { cx: 50 + i * 88, cy: 40 + (i % 3) * 26, rx: 72, ry: 20,
-                     fill: cover > 0.6 ? "#c9cfd3" : "#f4f6f7", opacity: 0.9 })));
+  sun.setAttribute("opacity", sunShows ? 1 : 0);
+  // A few soft clouds hint at the cloud cover, kept clear of the sun so it stays in view.
+  const clouds = CLOUD_SLOTS.filter((x) => !sunShows || Math.abs(x - sunX) > CLOUD_SUN_GAP).slice(0, Math.round(cover * CLOUD_SLOTS.length / 2));
+  document.getElementById("scene-clouds").replaceChildren(...clouds.map((x, i) =>
+    svg("ellipse", { cx: x, cy: 34 + (i % 2) * 20, rx: 52, ry: 13,
+                     fill: cover > 0.6 ? "#d3d8db" : "#f4f6f7", opacity: 0.6 })));
   document.getElementById("scene-fog").setAttribute("opacity", conditions?.fog ? 0.62 : 0);
   setPrecip(conditions?.precip === "snow" ? "snow" : conditions?.precip ? "rain" : "");
   document.getElementById("scene-night").setAttribute("opacity", daylight ? 0 : Math.min(0.5, Math.abs(share < 0 ? share : share - 1) * 6));
@@ -409,20 +478,19 @@ function drawScene(iso, mi = mileAtTime(iso)) {
   }
 
   const top = peak.kind === "water" ? "high point" : "summit";
-  const where = iso === nowIso() ? `At the ${top} now, ${clock(iso)}`
-    : iso === plan.summitIso ? `At the ${top} around ${clock(iso)}`
-    : onTrail ? `Mile ${mi.toFixed(1)}, ${feet(elevFt)}, around ${clock(iso)}`
-    : `At the ${top} at ${clock(iso)}`;
+  const where = onTrail
+    ? (iso === plan.summitIso ? `At the ${top} around ${clock(iso)}` : `Mile ${mi.toFixed(1)}, ${feet(elevFt)}, around ${clock(iso)}`)
+    : iso === nowIso() ? `At the ${top} now, ${clock(iso)}` : `At the ${top} at ${clock(iso)}`;
   const text = conditions
     ? `${where}: ${conditions.label}, ${Math.round(conditions.tempF)}°F`
     : `No forecast for ${clock(iso)}`;
   const caption = document.getElementById("scene-caption");
-  caption.textContent = text;
+  caption.replaceChildren(...(conditions ? [weatherIcon(skyKind(conditions.label, daylight), conditions.label)] : []), text);
   caption.hidden = false;
   document.getElementById("scene-svg").setAttribute("aria-label", `${peak.peak.name} ridgeline. ${text}.`);
-  document.getElementById("scene-time-out").textContent = clock(iso);
-  const [hh, mm] = iso.slice(11, 16).split(":").map(Number);
-  document.getElementById("scene-time").value = hh * 60 + mm;
+  const progress = onTrail ? Math.round((mi / peak.route.profile.at(-1)[0]) * 100) : 0;
+  document.getElementById("scene-time").value = progress;
+  document.getElementById("scene-time-out").textContent = onTrail ? `${progress}% · ${clock(iso)}` : `Now · ${clock(iso)}`;
 }
 
 // ---------- trip result
@@ -463,45 +531,476 @@ function dateLabel(day) {
   return new Date(`${day.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 }
 
-function renderTripResult(result, activity, day) {
+// ---------- heat first aid
+
+// Shown when the hiker says heat affects them more, or heat stress is forecast on the route.
+function renderHeatAid(result) {
+  const forecast = result.segments.some((s) => s.hazards.some((h) => h.code === "HEAT"));
+  document.getElementById("heat-aid").hidden = !(document.getElementById("plan-form").elements.heat.checked || forecast);
+}
+
+// ---------- daylight
+
+// When you'd be back and how that sits with sunset, right under the plan: an icon and a sentence.
+function renderTiming(result, day) {
+  const start = Date.parse(result.segments[0].enter);
+  const finish = Date.parse(result.est_finish);
+  const sunset = Date.parse(day.sunset);
+  const latest = Date.parse(result.latest_start);
+  const back = el("strong", {}, `Back by ${clock(result.est_finish)}`);
+  let kind, tone, words;
+  if (finish > sunset) {
+    [kind, tone] = ["moon", "late"];
+    words = latest < Date.parse(peak.now)
+      ? `, after dark (sunset is ${clock(day.sunset)}). It's too late today for a daylight finish; a morning start works better.`
+      : `, after dark (sunset is ${clock(day.sunset)}). Bring a headlamp, or start by ${clock(result.latest_start)} to finish with an hour of daylight to spare.`;
+  } else if (start > latest) {
+    [kind, tone] = ["sunset", "tight"];
+    words = `, cutting it close to sunset at ${clock(day.sunset)}. Starting by ${clock(result.latest_start)} leaves an hour to spare.`;
+  } else {
+    const spare = Math.round((sunset - finish) / 60000);
+    [kind, tone] = ["sun", "ok"];
+    words = ` with ${Math.floor(spare / 60)} h ${spare % 60} min of daylight to spare. Sunset is ${clock(day.sunset)}.`;
+  }
+
+  const timing = document.getElementById("timing");
+  timing.className = `timing timing-${tone}`;
+  timing.replaceChildren(weatherIcon(kind, { sun: "Daylight", sunset: "Near sunset", moon: "After dark" }[kind]),
+    el("div", { class: "timing-body" }, el("p", {}, back, words)));
+  timing.hidden = false;
+}
+
+// ---------- water
+
+const WATER_DEFAULT_NOTE = "Hover over or tap a bottle to see when you'd finish it.";
+
+// One drawn bottle, filled to the share of it you'll drink (0 to 1).
+function bottleArt(fill, index) {
+  const shape = "M12 8H24V14L29 20V82A6 6 0 0 1 23 88H13A6 6 0 0 1 7 82V20L12 14Z";
+  const clipId = `bottle-water-${index}`;
+  const art = svg("svg", { viewBox: "0 0 36 92", class: "bottle-art", "aria-hidden": "true" });
+  const defs = svg("defs");
+  const clip = svg("clipPath", { id: clipId });
+  clip.append(svg("path", { d: shape }));
+  defs.append(clip);
+  const top = 20 + (1 - fill) * 68;   // the body holds water from y 20 down to 88
+  art.append(defs,
+    svg("path", { d: shape, class: "bottle-plastic" }),
+    svg("rect", { x: 0, y: top, width: 36, height: 92 - top, class: "bottle-water", "clip-path": `url(#${clipId})` }),
+    svg("rect", { x: 7, y: 46, width: 22, height: 13, class: "bottle-label" }),
+    svg("path", { d: shape, class: "bottle-outline" }),
+    svg("rect", { x: 11, y: 2, width: 14, height: 6, rx: 1.5, class: "bottle-cap" }));
+  return art;
+}
+
+// When each bottle runs out, drinking each section's share steadily while you're on it.
+function bottleFinishes(result) {
+  const size = result.water.bottle_oz;
+  const finishes = [];
+  let drunk = 0;
+  result.segments.forEach((s, i) => {
+    const before = drunk;
+    drunk += s.water_oz;
+    while (s.water_oz > 0 && size * (finishes.length + 1) <= drunk) {
+      const share = (size * (finishes.length + 1) - before) / s.water_oz;
+      finishes.push({ iso: addMinutes(s.enter, share * (Date.parse(s.exit) - Date.parse(s.enter)) / 60000), section: i });
+    }
+  });
+  return finishes;
+}
+
+function renderWater(result) {
+  const card = document.querySelector(".water");
+  card.hidden = !result.water;
+  if (!result.water) return;
+  const { oz, bottles, bottle_oz: size, for_weight_lb: forLb, reserve_bottles: reserve } = result.water;
+  document.getElementById("water-amount").replaceChildren(
+    el("strong", {}, `${oz} oz`), ` · ${bottles} bottle${bottles === 1 ? "" : "s"} of ${size} oz`,
+    reserve ? ` + ${reserve} in reserve` : "");
+
+  const note = document.getElementById("water-when");
+  note.textContent = WATER_DEFAULT_NOTE;
+  const finishes = bottleFinishes(result);
+  const lastDrink = oz - size * (bottles - 1);   // what you'll drink from the last bottle
+  const reserveDetail = "Reserve: carry it, don't force it down. In heat, a slower pace or a long rest in the shade can stretch the day.";
+  const show = (cell, detail) => {
+    for (const event of ["pointerenter", "focus", "click"]) cell.addEventListener(event, () => { note.textContent = detail; });
+    for (const event of ["pointerleave", "blur"]) cell.addEventListener(event, () => { note.textContent = WATER_DEFAULT_NOTE; });
+    return cell;
+  };
+  const reserves = Array.from({ length: reserve }, (_, i) => show(
+    el("button", { type: "button", class: "bottle bottle-reserve", "aria-label": reserveDetail },
+      bottleArt(1, bottles + i), el("span", { class: "bottle-caption" }, "reserve")), reserveDetail));
+  document.getElementById("bottles").replaceChildren(...Array.from({ length: bottles }, (_, i) => {
+    const finish = finishes[i];
+    const fill = finish ? 1 : Math.max(lastDrink / size, 0);
+    const spare = Math.round(size - lastDrink);
+    const detail = finish
+      ? `Bottle ${i + 1}: finish it around ${clock(finish.iso)}, on section ${finish.section + 1}, ${peak.route.segments[finish.section].name}.`
+      : `Bottle ${i + 1}: you'll drink about ${Math.round(lastDrink)} oz of it by the end, with ${spare} oz to spare.`;
+    return show(el("button", { type: "button", class: "bottle", "aria-label": detail },
+      bottleArt(fill, i), el("span", { class: "bottle-caption" }, finish ? `by ${clock(finish.iso)}` : `${spare} oz spare`)), detail);
+  }), ...reserves);
+  document.getElementById("water-size-note").textContent = weightLb(document.getElementById("plan-form"))
+    ? `Sized for you at ${forLb} lb. Your weight stays on this device.`
+    : `Sized for a ${forLb} lb hiker until you add yours. Bigger bodies sweat more; your weight stays on this device.`;
+}
+
+// A small trail-sign tag after the water card, for New Hampshire hikes: the Hike Safe card
+// belongs in every pack there.
+function renderHikeSafe() {
+  const target = document.getElementById("hike-safe");
+  target.hidden = peak.peak.state !== "NH";
+  if (target.hidden) return;
+  target.replaceChildren(
+    el("p", { class: "trail-tag-name" }, "Hike Safe card"),
+    el("p", {}, "$25, or $35 for a family, good through Dec 31. It funds New Hampshire search and rescue, and "
+      + "you won't be billed for a rescue unless you're found reckless or caused the emergency on purpose. "
+      + "A NH hunting or fishing license covers you too."),
+    el("a", { href: "https://www.wildnh.com/safe" }, "Get one from NH Fish and Game"));
+}
+
+// ---------- trail alerts
+
+const ALERT_LABELS = {
+  FOOTING: "Slippery", WIND: "Wind", COLD: "Cold", HEAT: "Heat", THUNDER: "Thunderstorms",
+  VISIBILITY: "Low visibility", ALERT: "Weather alert", DAYLIGHT: "Daylight", CLOSED: "Closed",
+  LOW_CONFIDENCE: "Forecast",
+};
+const READ_MS_MIN = 6000, READ_MS_PER_CHAR = 70;   // time to read an alert: slower than average reading
+
+// An alert's main point in one line: the warning without its details in brackets. The wind
+// warning drops its first word, which the Wind label already says.
+function alertText(message) {
+  return message.replace(/\s*\([^)]*\)/g, "").replace(/^Wind /, "").replace(/\.$/, "");
+}
+
+let alerts = [];
+let alertAt = 0;
+let alertTimer = null;
+
+function renderAlerts(items) {
+  alerts = items;
+  alertAt = 0;
+  document.getElementById("now-alerts").hidden = !items.length;
+  if (items.length) showAlert();
+  else clearTimeout(alertTimer);
+}
+
+// Shows one alert; when there are several, the next follows once there's been time to read it.
+function showAlert() {
+  const { label, text } = alerts[alertAt];
+  clearTimeout(alertTimer);
+  document.getElementById("alerts-body").replaceChildren(el("p", { class: "alerts-text" }, el("strong", {}, label), text));
+  document.getElementById("alerts-count").textContent = alerts.length > 1 ? `${alertAt + 1} of ${alerts.length}` : "";
+  if (alerts.length > 1) {
+    alertTimer = setTimeout(() => {
+      alertAt = (alertAt + 1) % alerts.length;
+      showAlert();
+    }, Math.max(READ_MS_MIN, text.length * READ_MS_PER_CHAR));
+  }
+}
+
+function renderTripResult(result, day) {
   const bounds = sectionBounds(peak.route.segments);
-  document.getElementById("result-title").textContent = `Your ${activity === "trail_run" ? "run" : "hike"}`;
-  document.getElementById("result-when").textContent =
-    `${dateLabel(day)}, ${clock(result.segments[0].enter)} to ${clock(result.est_finish)}`;
-  document.getElementById("result-rating").replaceChildren(
-    badge(result.level, true),
-    el("p", { class: "result-meta" }, `${result.confidence.toLowerCase()} confidence, forecast ${result.forecast_age_min} min old`));
   const [summitMi] = peak.route.profile.reduce((best, p) => (p[1] > best[1] ? p : best));
   const atSummit = timeAtMile(result.segments, bounds, summitMi);
   plan = { day, assessments: result.segments, bounds,
            summitIso: withClock(atSummit, atSummit.slice(11, 16)) };   // whole minutes, like the slider
   drawRoute();
   showDefaultScene();
-
-  const reasons = result.top_reasons.length
-    ? el("ul", { class: "reasons" }, result.top_reasons.map((r) =>
-        el("li", {}, r.message, r.change_if ? el("span", { class: "fix" }, r.change_if) : null)))
-    : el("p", { class: "reasons-none" }, "No hazards found for your plan in the data available.");
+  renderAlerts(result.top_reasons.map((r) => ({ label: ALERT_LABELS[r.code] ?? "Heads up", text: alertText(r.message) })));
+  renderNowRating(result, day);
   const unknown = result.segments.find((s) => s.unknown_reason);
-  const parts = [
-    reasons,
-    el("div", { class: "result-grid" },
-      el("div", {}, el("h4", {}, "Bring"), el("ul", {}, result.gear.map((g) => el("li", {}, g)))),
-      el("div", {}, el("h4", {}, "Timing"), el("ul", {},
-        el("li", {}, `Back by ${clock(result.est_finish)}`),
-        el("li", {}, `Sunset ${clock(day.sunset)}`),
-        el("li", {}, `Latest start for an hour of daylight to spare: ${clock(result.latest_start)}`)))),
-    unknown ? el("p", { class: "data-note" }, unknown.unknown_reason) : null,
-    el("p", { class: "data-note" }, result.notice),
-  ];
-  document.getElementById("result-details").replaceChildren(...parts.filter(Boolean));
+  document.getElementById("plan-note").replaceChildren(
+    [unknown?.unknown_reason, result.notice].filter(Boolean).join(" "));
 }
 
 function renderNowRating(result, day) {
   const when = ["Today", "Tomorrow"].includes(day.label) ? day.label.toLowerCase() : day.label;
   document.getElementById("now-rating").replaceChildren(
     badge(result.level, true),
-    el("p", {}, "For a hiker with good shoes", el("br"), `starting ${when} at ${clock(result.segments[0].enter)}`));
+    el("p", {}, planChosen ? "For your plan," : "For a hiker with good shoes", el("br"),
+      `starting ${when} at ${clock(result.segments[0].enter)}`));
+}
+
+// ---------- calendar
+
+const DIRECTIONS_URL = "https://www.google.com/maps/dir/?api=1&destination=";
+
+// Directions by name and address for hand-picked places, by map position for the rest.
+function directionsUrl(place) {
+  return DIRECTIONS_URL + encodeURIComponent(place.address ? `${place.name}, ${place.address}` : place.location.join(","));
+}
+const STAY_MIN = 30;   // a place must stay open this long after you'd arrive
+
+function utcStamp(iso) {
+  return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+// Calendar files wrap lines longer than 75 characters onto lines starting with a space.
+function icsFold(line) {
+  const parts = [];
+  for (let i = 0; i < line.length; i += 60) parts.push(line.slice(i, i + 60));
+  return parts.join("\r\n ");
+}
+
+function icsText(value) {
+  return value.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+}
+
+// "Add to my calendar" (a calendar file phones and computers open) and a Google Calendar link,
+// for an event at the end of the hike that reminds you where you planned to go.
+function calendarLinks(title, startIso, minutes, place, details) {
+  const endIso = addMinutes(startIso, minutes);
+  const directions = directionsUrl(place);
+  const where = place.address ? `${place.name}, ${place.address}` : place.location.join(",");
+  const download = el("button", { type: "button", class: "link-button" }, "Add to my calendar");
+  download.addEventListener("click", () => {
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mountain-app//after-hike//EN", "BEGIN:VEVENT",
+      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@mountain-app`, `DTSTAMP:${utcStamp(new Date().toISOString())}`,
+      `DTSTART:${utcStamp(startIso)}`, `DTEND:${utcStamp(endIso)}`, `SUMMARY:${icsText(title)}`,
+      `LOCATION:${icsText(where)}`, ...(place.location ? [`GEO:${place.location.join(";")}`] : []), `URL:${directions}`,
+      `DESCRIPTION:${icsText(`${details}\nDirections: ${directions}`)}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(title)}`, "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"];
+    const url = URL.createObjectURL(new Blob([lines.map(icsFold).join("\r\n") + "\r\n"], { type: "text/calendar" }));
+    const a = el("a", { href: url, download: "after-your-hike.ics" });
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  const google = `https://calendar.google.com/calendar/render?${new URLSearchParams({
+    action: "TEMPLATE", text: title, dates: `${utcStamp(startIso)}/${utcStamp(endIso)}`,
+    details: `${details}\nDirections: ${directions}`, location: where,
+  })}`;
+  return [download, el("a", { href: google }, "Google Calendar")];
+}
+
+// ---------- food
+
+const FOOD_CHOICES = [["any", "Hiker favorites"], ["carbs", "Carbs"], ["sweet", "Something sweet"],
+  ["quick", "Grab and go"], ["mexican", "Mexican"], ["thai", "Thai"], ["sushi", "Sushi"], ["surprise", "Surprise me"]];
+// Choices by cuisine, as OpenStreetMap writes it (several are separated by semicolons), or by
+// name, since many places have no cuisine mapped.
+const CUISINES = {
+  carbs: ["pizza", "italian", "pasta", "burger", "sandwich", "bagel", "breakfast", "pancake", "diner", "noodle", "ramen"],
+  mexican: ["mexican", "tex-mex", "tacos", "burrito"],
+  thai: ["thai"],
+  sushi: ["sushi", "japanese"],
+};
+const NAME_HINTS = {
+  carbs: /pizz|pancake|bagel|pasta|noodle|ramen|bakery|bread|donut|doughnut|burger/i,
+  mexican: /mexic|taco|taquer|cantina|burrito/i,
+  thai: /\bthai\b/i,
+  sushi: /sushi/i,
+};
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+let foodChoice = "any";
+let lastFinish = null;   // the plan's finish time, for redrawing when the choice changes
+let lastSurprise = null; // so pressing Surprise me again always lands somewhere new
+
+function minutesOf(hhmm) {
+  return Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+}
+
+// Whether a place is open from iso until STAY_MIN later: true, false, or null when hours aren't mapped.
+function openAt(place, iso) {
+  if (!place.hours) return null;
+  const day = WEEKDAYS[new Date(`${iso.slice(0, 10)}T12:00:00`).getDay()];
+  const t = minutesOf(iso.slice(11, 16));
+  return place.hours[day].some(([s, e]) => minutesOf(s) <= t && t + STAY_MIN <= minutesOf(e));
+}
+
+function placeLine(place, arrive, open) {
+  const bits = [place.kind, place.beer_trail ? "on the NH Beer Trail" : place.member ? "NH Brewers Association member"
+    : place.landmark ? "a local landmark" : place.local ? "local" : null,
+    `${place.pick ? "about " : ""}${place.drive_min} min drive`,
+    place.pick ? "check hours before you go"
+      : open === null ? "hours not mapped, so check before you go" : `open when you'd get there, around ${clock(arrive)}`];
+  return bits.filter(Boolean).join(" · ");
+}
+
+function fitsChoice(place, choice) {
+  if (CUISINES[choice]) {
+    return (place.cuisine ?? "").toLowerCase().split(/\s*;\s*/).some((c) => CUISINES[choice].includes(c))
+      || NAME_HINTS[choice].test(place.name) || (choice === "carbs" && place.kind === "Bakery");
+  }
+  return choice === "any" ? place.choice !== "quick" : place.choice === choice;
+}
+
+// Lets the server count how many hikers the site sends to each recommended place, so we can tell the
+// places. Only the place, its trailhead area and which link was used are sent, once per visit.
+const counted = new Set();
+function countReferral(place, action) {
+  if (!place.pick || !peak.foodArea || counted.has(`${place.name}|${action}`)) return;
+  counted.add(`${place.name}|${action}`);
+  const body = JSON.stringify({ area: peak.foodArea, place: place.name, action });
+  if (!navigator.sendBeacon?.("/v1/referrals", new Blob([body], { type: "application/json" }))) {
+    fetch("/v1/referrals", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
+      .catch(() => {});
+  }
+}
+
+function counting(link, place, action) {
+  for (const type of ["click", "auxclick"]) link.addEventListener(type, () => countReferral(place, action));
+  return link;
+}
+
+function placeCard(place, label, finish) {
+  const arrive = addMinutes(finish, place.drive_min);
+  const open = openAt(place, arrive);
+  const calendar = calendarLinks(`After your hike: ${place.name} (${place.drive_min} min drive)`, finish, place.drive_min + 45,
+    place, `${place.kind}. ${open ? `Open when you'd get there, as mapped in OpenStreetMap; ` : ""}hours can change, so check before you go.`);
+  return el("div", { class: "pick" },
+    el("p", { class: "pick-label" }, label),
+    el("h3", {}, place.name),
+    el("p", { class: "pick-line" }, placeLine(place, arrive, open)),
+    place.why ? el("p", { class: "pick-why" }, place.why) : null,
+    el("p", { class: "pick-links" },
+      counting(el("a", { href: directionsUrl(place) }, "Directions"), place, "directions"),
+      ...calendar.map((link) => counting(link, place, "calendar")),
+      place.website ? el("a", { href: place.website }, "Website") : null));
+}
+
+// A row of choice chips; pressing one sets the choice and redraws.
+function renderChips(container, options, current, choose) {
+  container.hidden = options.length < 2;
+  container.replaceChildren(...options.map(([value, label]) => {
+    const chip = el("button", { type: "button", class: "chip", "aria-pressed": String(value === current) }, label);
+    chip.addEventListener("click", () => choose(value));
+    return chip;
+  }));
+}
+
+// Places as a flowing set of buttons. Pressing one shows it in the card above (swapped in place, so
+// focus stays on the button) and marks it as chosen. Returns a function that makes each item.
+function placeStops(chosen, showCard) {
+  const buttons = [];
+  return (place, meta, variant) => {
+    const button = el("button", { type: "button", class: variant ? `stop ${variant}` : "stop", "aria-pressed": String(place === chosen) },
+      el("span", { class: "stop-name" }, place.name),
+      el("span", { class: "stop-meta" }, meta, variant === "member" ? el("span", { class: "visually-hidden" }, ", Brewers Association member") : null));
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+      showCard(place);
+    });
+    buttons.push(button);
+    return el("li", {}, button);
+  };
+}
+
+// Replaces a featured card with another, with a short fade so the change is easy to follow.
+function swapCard(current, next) {
+  next.classList.add("swap");
+  current.replaceWith(next);
+  return next;
+}
+
+// One pick for after the hike, chosen for you, with choices for other moods and a local landmark
+// a little further away. Only places open when you'd arrive, or with unmapped hours, are offered.
+function renderFood(finish = lastFinish) {
+  lastFinish = finish;
+  const target = document.getElementById("food");
+  const choices = document.getElementById("food-choices");
+  if (!peak.food?.length || !("choice" in peak.food[0])) {
+    choices.hidden = true;
+    target.replaceChildren(el("p", { class: "muted" }, peak.food
+      ? "No places to eat are mapped near the trailhead." : "No places to eat are saved for this hike yet; they're added when the hike is built."));
+    return;
+  }
+  renderChips(choices, FOOD_CHOICES, foodChoice, (value) => { foodChoice = value; renderFood(); });
+  if (!finish) return;
+
+  const notClosed = (p) => openAt(p, addMinutes(finish, p.drive_min)) !== false;
+  const best = (a, b) => (b.pick === true) - (a.pick === true)
+    || (openAt(b, addMinutes(finish, b.drive_min)) === true) - (openAt(a, addMinutes(finish, a.drive_min)) === true)
+    || b.local - a.local || a.drive_min - b.drive_min;
+  const near = peak.food.filter((p) => !p.far && notClosed(p));
+  const pool = foodChoice === "surprise" ? near.filter((p) => p.local)
+    : near.filter((p) => fitsChoice(p, foodChoice)).sort(best);
+  const fresh = pool.filter((p) => p.name !== lastSurprise);
+  const pick = foodChoice === "surprise" ? (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))] : pool[0];
+  if (foodChoice === "surprise") lastSurprise = pick?.name ?? null;
+  const far = peak.food.filter((p) => p.far && notClosed(p) && (foodChoice === "surprise" || fitsChoice(p, foodChoice)))
+    .sort(best)[0];
+  const others = foodChoice === "surprise" ? [] : pool.filter((p) => p !== pick).slice(0, 5);
+
+  const label = foodChoice === "surprise" ? "Something different" : "Our pick for after your hike";
+  let card = pick ? placeCard(pick, label, finish)
+    : el("p", { class: "muted" }, "Nothing like that is open near the trailhead when you'd be back. Try another choice.");
+  const stop = placeStops(pick, (p) => { card = swapCard(card, placeCard(p, p === pick ? label : "Your choice", finish)); });
+  target.replaceChildren(...[
+    card,
+    far ? placeCard(far, "Worth the drive", finish) : null,
+    others.length ? el("div", { class: "stops" },
+      el("h3", {}, "More nearby"),
+      el("ul", { class: "stops-list" }, [pick, ...others].map((p) => stop(p, `${p.kind} · ${p.pick ? "about " : ""}${p.drive_min} min`))),
+      el("p", { class: "stops-hint" }, "Choose a place to see directions.")) : null,
+    el("p", { class: "data-note" }, peak.food.some((p) => p.pick)
+      ? "Our picks are chosen by hand for this trailhead area; more places come from OpenStreetMap. Hours change, so check before you go."
+      : "From OpenStreetMap, which has no ratings: local places come first, and landmarks are places notable enough for a Wikipedia entry. Hours change, so check before you go."),
+  ].filter(Boolean));
+}
+
+// ---------- beer
+
+const BEER_CHOICES = [["near", "Closest"], ["way", "On the drive home"], ["surprise", "Surprise me"]];
+const BEER_LABELS = { near: "Closest to the trailhead", way: "On your drive home", surprise: "Something different" };
+let beerChoice = "near";
+let lastBeerSurprise = null;
+
+// The NH Brewers Association breweries near the trailhead, grouped by drive time like the mileages on
+// a trail sign: Beer Trail stops, and other members marked apart (they have no guidebook coupon). One
+// is featured, with directions; pressing another features it instead. A brewery that's also one of our
+// food picks keeps its one-line reason.
+function renderBeer(finish = lastFinish) {
+  const section = document.getElementById("beer");
+  const nearby = peak.breweries ?? [];
+  section.hidden = !nearby.length || !finish;
+  if (section.hidden) return;
+  const key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const why = new Map(peak.food?.filter((p) => p.pick && p.why).map((p) => [key(p.name), p.why]));
+  const all = nearby.map((b) => ({ ...b, kind: "Brewery", member: !b.beer_trail, pick: true, hours: null, why: why.get(key(b.name)) }));
+  // "On the drive home" only when it narrows the list to something other than the closest alone.
+  const way = all.filter((b) => b.on_the_way);
+  const narrows = way.length && way.length < all.length && !(way.length === 1 && way[0] === all[0]);
+  const options = BEER_CHOICES.filter(([value]) => value !== "way" || narrows);
+  if (!options.some(([value]) => value === beerChoice)) beerChoice = "near";
+  renderChips(document.getElementById("beer-choices"), all.length > 1 ? options : [], beerChoice,
+    (value) => { beerChoice = value; renderBeer(); });
+
+  const shown = beerChoice === "way" ? way : all;
+  let featured = shown[0];
+  if (beerChoice === "surprise") {
+    const fresh = all.slice(1).filter((b) => b.name !== lastBeerSurprise);
+    const from = fresh.length ? fresh : all.slice(1);
+    featured = from[Math.floor(Math.random() * from.length)];
+    lastBeerSurprise = featured.name;
+  }
+  const label = BEER_LABELS[beerChoice];
+  const breweryCard = (b, text) => {
+    const made = placeCard(b, text, finish);
+    if (b.member) made.classList.add("member");
+    return made;
+  };
+  let card = breweryCard(featured, label);
+  const stop = placeStops(featured, (b) => { card = swapCard(card, breweryCard(b, b === featured ? label : "Your choice")); });
+  const rows = [];
+  for (const b of shown) {
+    if (rows.at(-1)?.minutes === b.drive_min) rows.at(-1).breweries.push(b);
+    else rows.push({ minutes: b.drive_min, breweries: [b] });
+  }
+  document.getElementById("beer-body").replaceChildren(card,
+    el("div", { class: "stops stops-by-time" },
+      ...rows.map(({ minutes, breweries }) => el("div", { class: "stops-row" },
+        el("p", { class: "stops-time", "aria-hidden": "true" }, `${minutes}`, el("span", {}, "min")),
+        el("ul", { class: "stops-list", "aria-label": `About ${minutes} minutes away` },
+          breweries.map((b) => stop(b, b.address.split(", ").at(-2), b.member ? "member" : "trail"))))),
+      el("p", { class: "stops-key" },
+        el("span", { class: "key-trail" }, "NH Beer Trail stop, with a guidebook coupon"),
+        all.some((b) => b.member) ? el("span", { class: "key-member" }, "Brewers Association member, not in the guidebook") : null),
+      el("p", { class: "stops-hint" }, "Choose a brewery to see directions.")));
 }
 
 // ---------- swim
@@ -531,6 +1030,10 @@ async function checkSwims(finishIso, day) {
             `About ${swim.drive_min} min drive, arriving around ${clock(arrive)}. ` +
             `${result.confidence[0]}${result.confidence.slice(1).toLowerCase()} confidence.`),
           el("p", {}, swim.details, " ", swim.source ? el("a", { href: swim.source }, "Source") : null),
+          el("p", { class: "pick-links" },
+            el("a", { href: directionsUrl(swim) }, "Directions"),
+            ...calendarLinks(`After your hike: swim at ${swim.spot.name} (${swim.drive_min} min drive)`, finishIso,
+              swim.drive_min + 45, swim, swim.details)),
           el("ul", {}, result.hazards.map((h) => el("li", {}, h.message, h.change_if ? ` ${h.change_if}` : "")))),
         badge(result.level, true));
     }));
@@ -553,10 +1056,56 @@ function renderSceneNote(values, day) {
     `in ${TREAD_TEXT[values.get("tread")]}, with ${TRACTION_TEXT[values.get("traction")]}`;
   document.getElementById("scene-note").textContent = planChosen
     ? `The route colors rate your plan: ${described}.`
-    : `The route colors rate a sample plan until you choose yours below: ${described}.`;
+    : `The route colors rate a sample plan until you choose yours above: ${described}.`;
 }
 
 // Rates the plan in the form and redraws the route; returns the result and day, or null on failure.
+// The (i) buttons in the plan each open an explanation under the form, one at a time.
+function setUpInfoButtons() {
+  const buttons = [...document.querySelectorAll(".info")];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const opening = button.getAttribute("aria-expanded") !== "true";
+      for (const other of buttons) {
+        const open = other === button && opening;
+        other.setAttribute("aria-expanded", String(open));
+        document.getElementById(other.getAttribute("aria-controls")).hidden = !open;
+      }
+    });
+  }
+}
+
+// Plan fields about the hiker, remembered in this browser so they're filled in next visit.
+const REMEMBERED = ["weight", "pace", "heat"];
+
+// The weight typed in, or null when it's blank or out of range.
+function weightLb(form) {
+  const input = form.elements.weight;
+  return input.value && input.checkValidity() ? Number(input.value) : null;
+}
+
+// Storage can be blocked (private windows, some settings); the page works the same without it.
+function rememberFields(form) {
+  try {
+    for (const name of REMEMBERED) {
+      const field = form.elements[name];
+      localStorage.setItem(`plan-${name}`, field.type === "checkbox" ? String(field.checked) : field.value);
+    }
+  } catch {}
+}
+
+function restoreFields(form) {
+  try {
+    for (const name of REMEMBERED) {
+      const field = form.elements[name];
+      const saved = localStorage.getItem(`plan-${name}`);
+      if (saved === null) continue;
+      if (field.type === "checkbox") field.checked = saved === "true";
+      else if (field.tagName !== "SELECT" || [...field.options].some((o) => o.value === saved)) field.value = saved;
+    }
+  } catch {}
+}
+
 async function checkTrip(form) {
   const values = new FormData(form);
   const activity = values.get("activity");
@@ -567,15 +1116,24 @@ async function checkTrip(form) {
     activity,
     tread: values.get("tread"),
     traction: values.get("traction"),
+    weight_lb: weightLb(form),
+    pace_factor: Number(values.get("pace")),
+    heat_sensitive: form.elements.heat.checked,
   };
   try {
     const result = await postJson("/v1/trips/assess", tripRequest(trip));
-    renderTripResult(result, activity, day);
+    renderTripResult(result, day);
+    renderTiming(result, day);
+    renderHeatAid(result);
+    renderWater(result);
     renderSceneNote(values, day);
+    renderFood(result.est_finish);
+    renderBeer(result.est_finish);
     await checkSwims(result.est_finish, day);
     return { result, day };
   } catch (error) {
-    document.getElementById("result-details").replaceChildren(el("p", { class: "error" },
+    renderAlerts([]);
+    document.getElementById("now-rating").replaceChildren(el("p", { class: "error" },
       `Couldn't check your hike. ${error.message} Make sure the server is running.`));
     return null;
   }
@@ -611,22 +1169,44 @@ function elevationBands(hike, tempAt) {
   ];
 }
 
-function hikeBasics(hike, swims) {
+// Hand-picked places for the hike's trailhead area, which go ahead of the mapped ones (without
+// repeats), and the NH Brewers Association breweries within a short drive, nearest first.
+async function foodPicks(hikeId) {
+  const data = await getJson("data/food-picks.json").catch(() => null);
+  const area = data?.areas[data.hikes[hikeId]];
+  return {
+    area: area ? data.hikes[hikeId] : null,
+    picks: (area?.picks ?? []).map((p) => ({ ...p, pick: true, local: true, landmark: false, far: false, hours: null })),
+    breweries: area?.breweries ?? [],
+  };
+}
+
+function withPicks(picks, mapped) {
+  if (!picks.length) return mapped;
+  const key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const chosen = new Set(picks.map((p) => key(p.name)));
+  return [...picks, ...(mapped ?? []).filter((p) => !chosen.has(key(p.name)))];
+}
+
+function hikeBasics(hike, swims, picks) {
   return {
     kind: hike.kind,
     peak: { name: hike.name, elevation_ft: hike.high_point_ft, range: hike.region, state: hike.state },
     route: hike.route,
     reports: [],
     swims,
+    food: withPicks(picks.picks, hike.food),
+    breweries: picks.breweries,
+    foodArea: picks.area,
   };
 }
 
-function withLiveWeather(hike, live, swims) {
+function withLiveWeather(hike, live, swims, picks) {
   const now = live.forecast.hours[0];
   const exact = (ft) => now.temp_f - (LAPSE_F_PER_1000_FT * (ft - now.ref_elev_ft)) / 1000;
   const summit = exact(hike.high_point_ft);
   return {
-    ...hikeBasics(hike, swims),
+    ...hikeBasics(hike, swims, picks),
     notice: hike.draft ? "Sections on this hike are estimated from tree cover, mapped rock and steepness, and haven't been checked on the trail yet." : "",
     now: live.now,
     days: live.days,
@@ -635,24 +1215,24 @@ function withLiveWeather(hike, live, swims) {
     elevation_bands: elevationBands(hike, (ft) => Math.round(exact(ft))),
     periods: live.periods,
     forecast: live.forecast,
-    sky_cover: live.sky_cover,
     history: live.history,
     attribution: `${hike.attribution} ${live.sources}`,
   };
 }
 
-// A real hike under the sample weather, shifted to the hike's elevations, for when live weather is down.
-function withSampleWeather(hike, sample, swims, reason) {
-  const base = sample.elevation_bands.at(-1);
-  const tempAt = (ft) => Math.round(base.temp_f - (LAPSE_F_PER_1000_FT * (ft - base.elev_ft)) / 1000);
-  return {
-    ...sample,
-    ...hikeBasics(hike, swims),
-    notice: `${reason.replace(/\.?$/, ".")} This page is showing sample weather instead, so ratings are not for today.`,
-    current: { ...sample.current, temp_f: tempAt(hike.high_point_ft), feels_f: tempAt(hike.high_point_ft) },
-    elevation_bands: elevationBands(hike, tempAt),
-    attribution: hike.attribution,
-  };
+// Without live weather the page can't rate anything, so it shows only the hike's sign and a note
+// (never sample weather, which could look like real conditions).
+function showWeatherDown(hike) {
+  document.title = `${hike.name} conditions`;
+  document.getElementById("peak-name").textContent = hike.name;
+  document.getElementById("peak-elev").textContent = feet(hike.high_point_ft);
+  document.getElementById("peak-range").textContent = `${hike.region}, ${hike.state}`;
+  const [lat, lon] = hike.route.path[0];
+  document.getElementById("weather-down").replaceChildren(
+    "Live weather isn't available right now, so this hike can't be rated. Please try again in a few minutes, and check the ",
+    el("a", { href: `https://forecast.weather.gov/MapClick.php?lat=${lat}&lon=${lon}` }, "National Weather Service forecast"),
+    " before you go.");
+  document.body.classList.add("weather-down");
 }
 
 // The hike named in the address (?hike=id), or the first built hike, or the sample peak if none are built.
@@ -669,11 +1249,12 @@ async function loadPeak() {
   const chosen = hikes.find((h) => h.id === wanted) ?? hikes[0];
   const hike = await getJson(`data/hikes/${chosen.id}.json`);
   const swims = (await getJson("data/swim-spots.json").catch(() => ({})))[chosen.id] ?? [];
+  const picks = await foodPicks(chosen.id);
   try {
     const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
-    return { data: withLiveWeather(hike, live, swims), hikes, current: chosen.id };
-  } catch (error) {
-    return { data: withSampleWeather(hike, sample, swims, error.message), hikes, current: chosen.id };
+    return { data: withLiveWeather(hike, live, swims, picks), hikes, current: chosen.id };
+  } catch {
+    return { down: hike, hikes, current: chosen.id };
   }
 }
 
@@ -692,14 +1273,13 @@ function isToday(date) {
   return date === peak.now.slice(0, 10);
 }
 
-// Today is offered only while a start before the latest start time is still ahead.
+// Today is offered only while a start before the latest start time is still ahead, and is the default.
 function renderDays() {
   const select = document.querySelector("select[name=day]");
   const lastStart = document.querySelector("input[name=start]").max;
   const days = peak.days.filter((d) => !isToday(d.date) || earliestToday() <= lastStart);
   select.replaceChildren(...days.map((d) => el("option", { value: d.date }, d.label)));
-  const next = days.find((d) => Date.parse(withClock(d.sunset, "08:00")) > Date.parse(peak.now));
-  select.value = (next ?? days.at(-1)).date;
+  select.value = days[0].date;   // today, while a start is still possible; otherwise tomorrow
 }
 
 // For today, moves the start time up to the next quarter hour if it has already passed.
@@ -709,12 +1289,18 @@ function limitStart(form) {
   if (input.value < input.min) input.value = input.min;
 }
 
+// One dropdown for every built hike, summits first, then ponds and lakes.
 function renderPicker(hikes, current) {
   const nav = document.getElementById("hike-picker");
   nav.hidden = hikes.length === 0;
-  nav.replaceChildren(...hikes.map((h) => el("a",
-    { href: `?hike=${encodeURIComponent(h.id)}`, ...(h.id === current ? { "aria-current": "page" } : {}) },
-    h.name)));
+  const group = (kind, label) => {
+    const list = hikes.filter((h) => h.kind === kind);
+    return list.length ? el("optgroup", { label }, list.map((h) =>
+      el("option", { value: h.id, ...(h.id === current ? { selected: "" } : {}) }, h.name))) : null;
+  };
+  const select = el("select", { id: "hike-select" }, group("summit", "Summits"), group("water", "Ponds and lakes"));
+  select.addEventListener("change", () => { location.search = `?hike=${encodeURIComponent(select.value)}`; });
+  nav.replaceChildren(el("label", { for: "hike-select" }, "Hike"), select);
 }
 
 async function start() {
@@ -726,33 +1312,49 @@ async function start() {
     document.getElementById("sample-note").textContent = error.message;
     return;
   }
-  peak = loaded.data;
   renderPicker(loaded.hikes, loaded.current);
+  if (loaded.down) {
+    showWeatherDown(loaded.down);
+    return;
+  }
+  peak = loaded.data;
   renderHeader();
   renderNow();
   renderBands();
   renderReports();
   renderForecast();
   renderRoute();
+  renderHikeSafe();
   renderDays();
   buildScene();
 
   const form = document.getElementById("plan-form");
-  // Any change to the plan re-rates it, and from then on the scene follows the plan.
-  form.addEventListener("change", () => {
+  restoreFields(form);
+  setUpInfoButtons();
+  // Any change to the plan re-rates it, and from then on the scene follows the plan. Weight and
+  // heat sit in the water card, outside the form, so their changes are caught separately.
+  const replan = () => {
     planChosen = true;
     limitStart(form);
+    rememberFields(form);
     checkTrip(form);
-  });
+  };
+  form.addEventListener("change", replan);
+  form.elements.weight.addEventListener("change", replan);
+  form.elements.heat.addEventListener("change", replan);
 
-  // The form opens on the typical plan, so its first result also rates the summit bar.
+  // The form opens on the typical plan. Today is the default only while the hike still fits in
+  // daylight; later in the day, the page opens on tomorrow morning instead of rating an evening
+  // start nobody is planning.
   limitStart(form);
-  const typical = await checkTrip(form);
-  if (typical) {
-    renderNowRating(typical.result, typical.day);
-  } else {
-    document.getElementById("now-rating").replaceChildren(
-      el("p", { class: "error" }, "Ratings are unavailable right now."));
+  let typical = await checkTrip(form);
+  const tomorrow = peak.days.find((d) => !isToday(d.date));
+  if (typical && tomorrow && isToday(typical.day.date)
+      && Date.parse(typical.result.segments[0].enter) > Date.parse(typical.result.latest_start)) {
+    form.elements.day.value = tomorrow.date;
+    form.elements.start.value = "08:00";
+    limitStart(form);
+    typical = await checkTrip(form);
   }
 }
 

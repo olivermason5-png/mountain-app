@@ -1,21 +1,24 @@
 """Estimated route sections, for hikes whose sections nobody has written down yet.
 
 Each point along the route is classed from:
-- tree cover in the 30 m around it, from the land cover map: woods mean shade and
-  shelter from the wind, open ground means sun and exposure. The satellite map can't see
-  ledges among New England's trees below treeline, so where OpenStreetMap volunteers
-  have mapped bare rock under or beside the trail, that wins;
+- the trees around it: woods mean shade and shelter from the wind, open ground means sun
+  and exposure. The 1 m tree height map decides where it has data, since the 10 m land
+  cover map can't see ledges among New England's trees below treeline; otherwise the land
+  cover map does. Where OpenStreetMap volunteers have mapped bare rock under or beside
+  the trail, that wins;
 - on open, rocky ground, how steep the route is there: steep pitches are taken as ledges
   that need hands, gentler ones as open slab;
 - OpenStreetMap's difficulty tag (sac_scale), where a trail is mapped as needing hands.
-Runs of points classed alike become sections, named from the trail and any summit nearby.
+Runs of points classed alike become sections, split at the hike's stops (summits, ponds) so
+each climb and descent is its own section, and named from the trail and the stops.
 """
 from __future__ import annotations
 
+import bisect
 import math
 from collections import Counter
 
-from .route import SAME_MILE, Point, haversine_m
+from .route import SAME_MILE, Point
 
 # Land cover classes (ESA WorldCover).
 TREES, BARE_ROCK, WATER = 10, 60, 80
@@ -33,7 +36,6 @@ NEAR_ROCK_M = 15         # a trail drawn this close to mapped rock is taken to b
 METERS_PER_DEGREE = 111_320
 HANDS_SAC_SCALES = {"alpine_hiking", "demanding_alpine_hiking", "difficult_alpine_hiking"}
 MIN_SECTION_MI = 0.1
-NEAR_SUMMIT_M = 250
 CLIMB_FT = 150           # a section rising or falling this much is named a climb or a descent
 FEET_PER_MILE = 5280
 
@@ -49,15 +51,20 @@ def grades(profile: list[list[float]]) -> list[float]:
     return out
 
 
-def classify(cover: list[int], grade: float, sac_scale: str | None) -> tuple[str, str]:
-    """(surface, sun) for one point."""
+def classify(cover: list[int], tree_share: float | None, grade: float, sac_scale: str | None) -> tuple[str, str]:
+    """(surface, sun) for one point, from its land cover classes and, where the tree height
+    map has data, its share of trees overhead."""
     land = [c for c in cover if c != WATER]
-    trees = land.count(TREES) / len(land) if land else 0.0
-    sun = "shade" if trees >= SHADE_TREES else "open" if trees <= OPEN_TREES else "partial"
+    if tree_share is None:
+        tree_share = land.count(TREES) / len(land) if land else 0.0
+    sun = "shade" if tree_share >= SHADE_TREES else "open" if tree_share <= OPEN_TREES else "partial"
     if sac_scale in HANDS_SAC_SCALES:
         return "scramble", sun
     open_ground = [c for c in land if c != TREES]
-    rocky = bool(open_ground) and 2 * sum(c in ROCKY_OPEN for c in open_ground) >= len(open_ground)
+    # An opening the land cover map calls forest is taken as rock: below treeline here, that's
+    # usually a ledge (starting value; a clearing would be rated too cautiously, not too kindly).
+    rocky = (2 * sum(c in ROCKY_OPEN for c in open_ground) >= len(open_ground) if open_ground
+             else bool(land))
     if sun != "shade" and rocky:
         return ("scramble" if grade >= SCRAMBLE_GRADE else "slab"), sun
     return "trail", sun
@@ -116,19 +123,25 @@ def _join(runs: list[list]) -> list[list]:
     return joined
 
 
+def _same_leg_neighbors(runs: list[list], k: int) -> list[int]:
+    return [j for j in (k - 1, k + 1) if 0 <= j < len(runs) and runs[j][2][0] == runs[k][2][0]]
+
+
 def _runs(labels: list, miles: list[float]) -> list[list]:
-    """Runs of equal labels, with any shorter than MIN_SECTION_MI folded into their longer neighbor."""
+    """Runs of equal labels (leg, surface, sun), with any shorter than MIN_SECTION_MI folded into
+    their longer neighbor on the same leg."""
     runs = _join([[i, i + 1, label] for i, label in enumerate(labels)])
     span = lambda run: miles[min(run[1], len(miles) - 1)] - miles[run[0]]
-    while len(runs) > 1:
-        short = min(range(len(runs)), key=lambda k: span(runs[k]))
-        if span(runs[short]) >= MIN_SECTION_MI - SAME_MILE:
-            break
-        neighbor = max((k for k in (short - 1, short + 1) if 0 <= k < len(runs)), key=lambda k: span(runs[k]))
-        lo, hi = sorted((short, neighbor))
+    while True:
+        short = [k for k in range(len(runs))
+                 if span(runs[k]) < MIN_SECTION_MI - SAME_MILE and _same_leg_neighbors(runs, k)]
+        if not short:
+            return runs
+        k = min(short, key=lambda k: span(runs[k]))
+        neighbor = max(_same_leg_neighbors(runs, k), key=lambda j: span(runs[j]))
+        lo, hi = sorted((k, neighbor))
         runs[lo:hi + 1] = [[runs[lo][0], runs[hi][1], runs[neighbor][2]]]
         runs = _join(runs)
-    return runs
 
 
 def _kind(surface: str, sun: str) -> str:
@@ -140,28 +153,36 @@ def _kind(surface: str, sun: str) -> str:
 
 
 def estimate_sections(profile: list[list[float]], points: list[Point], covers: list[list[int]],
-                      tags: list[dict], peaks: list[tuple[str, Point]], rock: list[list[Point]]) -> list[dict]:
+                      tree_shares: list[float | None], tags: list[dict], rock: list[list[Point]],
+                      waypoints: list[dict]) -> list[dict]:
     """Section definitions (as written in hikes.json) for the route's profile points.
 
-    points, covers and tags line up with the profile: each point's position, the land cover
-    classes around it, and the map tags of the trail it's on. peaks are named summits nearby,
-    and rock the outlines of mapped bare rock.
+    points, covers, tree_shares and tags line up with the profile: each point's position, the
+    land cover classes around it, its share of trees overhead (None without tree height data),
+    and the map tags of the trail it's on. rock holds the outlines of mapped bare rock, and
+    waypoints the hike's stops in order ({"label", "mi"}).
     """
     miles = [mi for mi, _ in profile]
-    covers = [[BARE_ROCK] * 9 if any(on_rock(p, outline) for outline in rock) else cover
-              for p, cover in zip(points, covers)]
-    labels = [classify(cover, grade, t.get("sac_scale"))
-              for cover, grade, t in zip(covers, grades(profile), tags)]
+    stops = [w["mi"] for w in waypoints[1:-1]]
+    legs = [bisect.bisect_right(stops, mi) for mi in miles]   # leg k runs from waypoint k to k + 1
+    mapped = [any(on_rock(p, outline) for outline in rock) for p in points]
+    labels = [classify([BARE_ROCK] * 9 if on else cover, 0.0 if on else share, grade, t.get("sac_scale"))
+              for on, cover, share, grade, t in zip(mapped, covers, tree_shares, grades(profile), tags)]
     sections = []
-    for start, end, (surface, sun) in _runs(_smooth(labels), miles):
+    for start, end, (leg, surface, sun) in _runs([(leg, *label) for leg, label in zip(legs, _smooth(labels))], miles):
         last = min(end, len(miles) - 1)
+        from_stop = start == 0 or legs[start - 1] != leg
+        to_stop = end == len(miles) or legs[end] != leg
+        here, there = waypoints[leg]["label"], waypoints[leg + 1]["label"]
         trail = Counter(t.get("name") for t in tags[start:end]).most_common(1)[0][0]
-        summit = next((name for name, peak in peaks
-                       if any(haversine_m(peak, p) <= NEAR_SUMMIT_M for p in points[start:end])), None)
-        name = f"{_kind(surface, sun)} {f'near {summit}' if summit else f'on {trail}'}"
+        name = f"{_kind(surface, sun)} on {trail}"
         rise = profile[last][1] - profile[start][1]
-        if abs(rise) >= CLIMB_FT:
-            name += ", climbing" if rise > 0 else ", descending"
+        if rise >= CLIMB_FT:
+            name += f", climbing to {there}" if to_stop else ", climbing"
+        elif rise <= -CLIMB_FT:
+            name += f", descending from {here}" if from_stop else ", descending"
+        elif from_stop and to_stop and here != there:
+            name += f", {here} to {there}"
         sections.append({"name": name, "until_mi": miles[last], "surface": surface,
                          "above_treeline": sun == "open", "sun": sun})
     return sections

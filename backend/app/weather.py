@@ -1,5 +1,6 @@
-"""Live weather for a hike: the National Weather Service forecast at its high point,
-plus the last two days of rain and the sunset times from Open-Meteo.
+"""Live weather for a hike: the National Weather Service forecast at its high point, plus
+the last two days of rain, sunrise and sunset, and the UV index from Open-Meteo, and the
+sun's height worked out for every forecast hour.
 
 Returned in the shapes the risk engine takes, so the page can send them straight
 to /v1/trips/assess and /v1/swims/assess.
@@ -8,6 +9,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import math
 import re
 import time
 import urllib.parse
@@ -85,8 +87,29 @@ def freezing_level_ft(temp_f: float, ref_elev_ft: float) -> float:
     return ref_elev_ft + (temp_f - FREEZING_F) / LAPSE_RATE_F_PER_1000FT * 1000
 
 
-def build_forecast(grid: dict, now: datetime) -> dict:
-    """Hourly forecast from the weather service's grid data, from the current hour on."""
+def sun_elevation_deg(lat: float, lon: float, when: datetime) -> float:
+    """The sun's height above the horizon (NOAA's general solar position equations)."""
+    utc = when.astimezone(ZoneInfo("UTC"))
+    hour = utc.hour + utc.minute / 60
+    g = 2 * math.pi / 365 * (utc.timetuple().tm_yday - 1 + (hour - 12) / 24)   # the year so far, as an angle
+    eq_time = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g)
+                        - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    decl = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+            + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    hour_angle = math.radians((hour * 60 + eq_time + 4 * lon) / 4 - 180)
+    lat_r = math.radians(lat)
+    cos_zenith = math.sin(lat_r) * math.sin(decl) + math.cos(lat_r) * math.cos(decl) * math.cos(hour_angle)
+    return 90 - math.degrees(math.acos(min(max(cos_zenith, -1.0), 1.0)))
+
+
+def build_uv(om: dict) -> dict[datetime, float]:
+    """UV index by hour from Open-Meteo."""
+    return {_local(t): uv for t, uv in zip(om["hourly"]["time"], om["hourly"]["uv_index"]) if uv is not None}
+
+
+def build_forecast(grid: dict, now: datetime, point: tuple[float, float], uv: dict[datetime, float]) -> dict:
+    """Hourly forecast from the weather service's grid data, from the current hour on, with
+    the sun's height at point (latitude, longitude) and the UV index for each hour."""
     props = grid["properties"]
     if props["elevation"]["unitCode"] != "wmoUnit:m":
         raise ValueError(f"unexpected elevation unit {props['elevation']['unitCode']}")
@@ -98,6 +121,8 @@ def build_forecast(grid: dict, now: datetime) -> dict:
     thunder = expand_hourly(props.get("probabilityOfThunder", {}))
     visibility = expand_hourly(props.get("visibility", {}))
     weather = expand_hourly(props.get("weather", {}))
+    dewpoints = expand_hourly(props.get("dewpoint", {}))
+    sky = expand_hourly(props.get("skyCover", {}))
 
     hours = []
     for start in sorted(temps):
@@ -115,6 +140,10 @@ def build_forecast(grid: dict, now: datetime) -> dict:
             "thunder_prob": (thunder.get(start) or 0) / 100,
             "visibility_mi": round(visibility.get(start) or 10.0, 2),
             "freezing_rain": any(w.get("weather") in FREEZING_RAIN for w in weather.get(start) or []),
+            "dewpoint_f": None if dewpoints.get(start) is None else round(dewpoints[start], 1),
+            "sky_cover": None if sky.get(start) is None else sky[start] / 100,
+            "sun_elevation_deg": round(sun_elevation_deg(*point, start + timedelta(minutes=30)), 1),
+            "uv_index": uv.get(start),
         })
     if not hours:
         raise ValueError("the forecast has no hours from now on")
@@ -166,13 +195,6 @@ def build_history(om: dict, now: datetime) -> dict:
     }
 
 
-def build_sky_cover(grid: dict, now: datetime) -> list[list]:
-    """Hourly cloud cover (0 to 1) from the current hour on, for drawing the sky."""
-    cover = expand_hourly(grid["properties"].get("skyCover", {}))
-    return [[start.astimezone(TRAIL_TZ).isoformat(), value / 100] for start, value in sorted(cover.items())
-            if value is not None and start + timedelta(hours=1) > now]
-
-
 def build_days(om: dict, now: datetime) -> list[dict]:
     """Each forecast day with a friendly label, its sunrise and its sunset."""
     days = []
@@ -198,7 +220,7 @@ def high_point(hike: dict) -> tuple[float, float]:
 def open_meteo_url(lat: float, lon: float) -> str:
     query = urllib.parse.urlencode({
         "latitude": f"{lat:.4f}", "longitude": f"{lon:.4f}",
-        "hourly": "precipitation,temperature_2m", "daily": "sunrise,sunset",
+        "hourly": "precipitation,temperature_2m,uv_index", "daily": "sunrise,sunset",
         "past_days": 2, "forecast_days": 4, "timezone": "America/New_York",
         "temperature_unit": "fahrenheit", "precipitation_unit": "inch",
     })
@@ -220,14 +242,13 @@ def hike_weather(hike: dict, now: datetime | None = None) -> dict:
     periods = build_periods(forecast)
     data = {
         "now": now.isoformat(),
-        "forecast": build_forecast(grid, now),
-        "sky_cover": build_sky_cover(grid, now),
+        "forecast": build_forecast(grid, now, (lat, lon), build_uv(om)),
         "history": build_history(om, now),
         "days": build_days(om, now),
         "periods": periods,
         "sky": periods[0]["sky"],
         "wind_dir": forecast["properties"]["periods"][0].get("windDirection", ""),
-        "sources": "Forecast from the National Weather Service. Recent rain, sunrise and sunset from Open-Meteo.",
+        "sources": "Forecast from the National Weather Service. Recent rain, sunrise, sunset and UV index from Open-Meteo.",
     }
     _cache[hike["id"]] = (time.monotonic(), data)
     return data

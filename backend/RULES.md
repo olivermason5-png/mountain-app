@@ -1,6 +1,6 @@
-# Risk Engine: Phase 1 Rules (v1.2.0)
+# Risk Engine Rules (v1.4.0)
 
-Scope: hiking, trail running, and swimming in the White Mountains. The engine rates a planned trip section by section, for the hours the user is expected to be on each section, then rates the trip as a whole. The website, the public API, and the MCP server all call this one engine, so people and AI agents always get the same answer.
+Scope: hiking, trail running, and swimming in the White Mountains. The engine rates a planned trip section by section, for the hours the user is expected to be on each section, then rates the trip as a whole. The website and the public API both call this one engine, so people and AI agents always get the same answer.
 
 All thresholds live in `risk_engine/config.py`. Each is labeled either **guidance** (from a published convention or formula) or **starting value** (an initial setting that has not been validated and should be tuned against trail reports and incident data).
 
@@ -20,11 +20,11 @@ The engine never outputs the word "safe."
 
 | Input | Contents |
 |---|---|
-| Route | Ordered segments, each with length, elevation gain, low and high elevation, surface (trail, slab, scramble), and whether it is above treeline. Route-level flags for official closure and radar coverage gaps. |
-| Forecast | Hourly temperature (at a reference elevation), wind and gusts at the route's high point, precipitation probability, freezing level, thunder probability, visibility, freezing rain flag. Issue time, source models, and how much the models disagree. |
+| Route | Ordered segments, each with length, elevation gain, low and high elevation, surface (trail, slab, scramble), whether it is above treeline, and how much sun reaches it (shade, partial, open; by default open above treeline and shade below). Route-level flags for official closure and radar coverage gaps. |
+| Forecast | Hourly temperature (at a reference elevation), wind and gusts at the route's high point, precipitation probability, freezing level, thunder probability, visibility, freezing rain flag; and, when available, dew point, cloud cover, the sun's height and the UV index. Issue time, source models, and how much the models disagree. |
 | Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, observed snow line if known. |
 | Trail reports | Time, elevation, and observed surface: dry, wet, snow, or ice. |
-| Trip | Start time, sunset, activity, shoe tread (good, worn, unknown), traction (none, microspikes, crampons, unknown), pace factor. |
+| Trip | Start time, sunset, activity, shoe tread (good, worn, unknown), traction (none, microspikes, crampons, unknown), pace factor, body weight (optional, for water), and whether heat affects the hiker more. |
 | Alerts | Active National Weather Service alerts for the area. |
 
 ## Timing
@@ -66,6 +66,15 @@ Unknown tread is treated as worn, and unknown traction as none. For trail runner
 
 Wind chill uses the National Weather Service formula (2001), which applies at 50°F or below with wind above 3 mph.
 
+**Heat** is rated as wet bulb globe temperature (WBGT), at each section's low end, whenever the forecast has a dew point:
+
+| | Caution | Serious | Not recommended |
+|---|---|---|---|
+| Typical hiker | Above 70°F | Above 80°F | Above 88°F |
+| Heat affects me more | | Above 70°F | Above 75°F |
+
+WBGT in shade is 0.7 × wet-bulb temperature + 0.3 × air temperature, with the wet bulb from Stull's formula (2011) and humidity from the dew point. Sun adds up to 11°F in full sun, half that in partial sun, scaled down for cloud and for a sun lower than 60° above the horizon.
+
 ## Route hazards
 
 | Hazard | Rating |
@@ -93,11 +102,15 @@ Each segment starts at High and drops one level for each of these: forecast olde
 
 ## Gear list
 
-Always a headlamp with spare batteries. Then, when the condition applies: a rain shell (precipitation expected); an insulating layer, hat, and gloves (any section above treeline, or wind chill of 40°F or below); footwear with good tread (wet, snow, or ice on slabs or ledges); microspikes (October through May, or snow or ice anywhere); crampons (ice on slabs or ledges).
+Always a headlamp with spare batteries. Then, when the condition applies: a rain shell (precipitation expected); an insulating layer, hat, and gloves (any section above treeline, or wind chill of 40°F or below); footwear with good tread (wet, snow, or ice on slabs or ledges); microspikes (October through May, or snow or ice anywhere); crampons (ice on slabs or ledges); sunscreen, sunglasses, and a hat (UV index 3 or more while on a section open to the sun).
+
+## Drinking water
+
+Each hour on each section, a hiker of 154 lb drinks 17 oz in mild conditions, rising steadily to 32 oz in the heat: from WBGT 65°F to 88°F when the forecast has a dew point, otherwise from air temperature 70°F to 90°F. The amount scales with body weight, is a third more for trail runners, and never goes past 32 oz an hour. The output gives the total in ounces, the number of 16.9 oz bottles (rounded up), and the amount for each section. When heat stress is forecast on the route, or heat affects the hiker more, it adds one reserve bottle: water to carry, not to drink, since heat can slow the day down.
 
 ## Output
 
-Every response includes the rules version, rating, confidence, forecast age, estimated finish, latest start, the top three reasons with what would change them, per-segment detail, the gear list, and a notice that the rating is informational. API and MCP terms should require agents to pass on the rating, confidence, and notice together.
+Every response includes the rules version, rating, confidence, forecast age, estimated finish, latest start, the top three reasons with what would change them, per-segment detail, the gear list, and a notice that the rating is informational. API terms should require agents to pass on the rating, confidence, and notice together.
 
 ## Swimming
 
@@ -139,11 +152,15 @@ Water quality at most wild spots is estimated from rain, not measured, so those 
 | Wind chill formula and the −18°F and −35°F levels | National Weather Service: frostbite in about 30 minutes and about 10 minutes of exposed skin |
 | Waiting a day or two after heavy rain before swimming | Common public-health guidance; the 0.5 in and 1.0 in levels are starting values |
 | Cold shock risk below about 60°F water | Cold-water safety guidance; the 50°F level is a starting value |
+| Heat limits by WBGT | WBGT activity table, MSD Manual: caution above 70°F for people used to heat, brief activity only if fit above 80°F, avoid above 88°F; for people not used to heat, avoid hiking above 70°F, stop above 75°F |
+| Sun adding up to 11°F (6°C) of WBGT | Shade lowers WBGT about 0.7°C per 10% of sun blocked ("Broad Scale Spatial Modelling of Wet Bulb Globe Temperature...", IJERPH 2023); the scaling for cloud and sun height is a starting value |
+| Sun protection from UV index 3 | EPA UV index scale |
+| Water: half a liter an hour, up to a quart in the heat; not past what you sweat | REI hydration guidance; heat work/rest tables (3/4 quart from WBGT 78°F, 1 quart from 88°F); sweat follows heat production, not sex (Gagnon and Kenny) |
 | All other thresholds | Starting values, not yet validated |
 
-## Not covered in v1
+## Not covered yet
 
-Heat illness, stream crossings on hiking routes, avalanche terrain (Phase 3 will display official forecasts only), user fitness or medical conditions, hunting seasons, closures missing from the input feed, and wildlife.
+Stream crossings on hiking routes, avalanche terrain, user fitness or medical conditions, hunting seasons, closures missing from the input feed, and wildlife.
 
 ## Running the tests
 
