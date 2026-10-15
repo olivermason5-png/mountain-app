@@ -59,6 +59,28 @@ python -m app.referrals 2026-11
 The counts are kept in `backend/data/referrals.sqlite`. On a host that wipes its files on each
 deploy, set `REFERRALS_DB` to a path on a disk that's kept, or the counts start over.
 
+## Trail reports
+
+Each hike links to its reports on New England Trail Conditions (`frontend/data/trail-reports.json`),
+with the site owner's OK. The page can also show the 5 latest reports as cards, but that is off until
+he agrees to it. To turn it on, set the environment variable `NETC_REPORTS=on` (in Render: the
+service's Environment page). Report lists are read at most once an hour and each report only once.
+When on, reports from the last 72 hours whose Peaks match the hike (`match` and `exclude` in
+`trail-reports.json`) also feed the ratings: their surface conditions become the engine's trail
+reports, the worst ground near the top and the best near the trailhead, and those cards are marked
+"In your rating".
+
+To preview it on your computer first:
+
+```
+cd backend
+.venv\Scripts\activate
+python -m app.netc washington
+$env:NETC_REPORTS="on"; uvicorn app.main:app --reload
+```
+
+The first command prints what the reader finds for a hike, to check it reads the reports correctly.
+
 ## Build hike data
 
 From the backend folder, with the environment active (needs internet):

@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import referrals, service, weather
+from . import netc, referrals, service, weather
 from .schemas import ReferralRequest, SwimAssessRequest, TripAssessRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -57,6 +57,21 @@ def hike_weather(hike_id: str) -> dict:
         return weather.hike_weather(json.loads(path.read_text()))
     except (RuntimeError, ValueError, KeyError) as error:
         raise HTTPException(502, f"Live weather is unavailable: {error}") from error
+
+
+@app.get("/v1/hikes/{hike_id}/reports")
+def hike_reports(hike_id: str) -> dict:
+    """Previews of the latest New England Trail Conditions reports for a hike, when turned on."""
+    if not netc.enabled():
+        raise HTTPException(404, "Trail report previews are turned off.")
+    if not re.fullmatch(r"[a-z0-9-]+", hike_id):
+        raise HTTPException(404, f"No hike named {hike_id}.")
+    try:
+        return netc.latest(hike_id)
+    except KeyError as error:
+        raise HTTPException(404, f"No trail reports are linked for {hike_id}.") from error
+    except OSError as error:
+        raise HTTPException(502, f"New England Trail Conditions is unavailable: {error}") from error
 
 
 @app.post("/v1/referrals", status_code=204, include_in_schema=False)

@@ -1,24 +1,148 @@
 {
- "note": "Where each hike's trail reports are on New England Trail Conditions (newenglandtrailconditions.com), linked with the owner's permission. page = the peak's own report list; search = the site's New Hampshire search, for hikes without a peak page.",
+ "note": "Where each hike's trail reports are on New England Trail Conditions (newenglandtrailconditions.com), linked with the owner's permission. page = the peak's own report list; search = the site's New Hampshire search, for hikes without a peak page. match/exclude: words a report's Peaks must (and must not) contain for it to count toward this hike's ratings.",
  "hikes": {
-  "welch-dickey": {"name": "Welch", "search": "welch"},
-  "osceola": {"name": "Mt. Osceola", "page": "peaks/nhmtosceola.php"},
-  "hancock": {"name": "Hancock", "search": "hancock"},
-  "franconia-ridge": {"name": "Mt. Lafayette", "page": "peaks/nhmtlafayette.php"},
-  "moosilauke": {"name": "Mt. Moosilauke", "page": "peaks/nhmtmoosilauke.php"},
-  "monadnock": {"name": "Monadnock", "search": "monadnock"},
-  "washington": {"name": "Mt. Washington", "page": "peaks/nhmtwashington.php"},
-  "pierce": {"name": "Mt. Pierce", "page": "peaks/nhmtpierce.php"},
-  "eisenhower": {"name": "Mt. Eisenhower", "page": "peaks/nhmteisenhower.php"},
-  "jackson": {"name": "Mt. Jackson", "page": "peaks/nhmtjackson.php"},
-  "willard": {"name": "Willard", "search": "willard"},
-  "carrigain": {"name": "Mt. Carrigain", "page": "peaks/nhmtcarrigain.php"},
-  "chocorua": {"name": "Chocorua", "search": "chocorua"},
-  "tecumseh": {"name": "Mt. Tecumseh", "page": "peaks/nhmttecumseh.php"},
-  "cannon": {"name": "Cannon Mtn.", "page": "peaks/nhcannonmtn.php"},
-  "pemigewasset": {"name": "Pemigewasset", "search": "pemigewasset"},
-  "cardigan": {"name": "Cardigan", "search": "cardigan"},
-  "greeley-ponds": {"name": "Greeley Ponds", "search": "greeley"},
-  "lonesome-lake": {"name": "Lonesome Lake", "search": "lonesome"}
+  "welch-dickey": {
+   "name": "Welch",
+   "search": "welch",
+   "match": [
+    "Welch",
+    "Dickey"
+   ]
+  },
+  "osceola": {
+   "name": "Mt. Osceola",
+   "page": "peaks/nhmtosceola.php",
+   "match": [
+    "Osceola"
+   ]
+  },
+  "hancock": {
+   "name": "Hancock",
+   "search": "hancock",
+   "match": [
+    "Hancock"
+   ]
+  },
+  "franconia-ridge": {
+   "name": "Mt. Lafayette",
+   "page": "peaks/nhmtlafayette.php",
+   "match": [
+    "Lafayette",
+    "Lincoln",
+    "Little Haystack"
+   ]
+  },
+  "moosilauke": {
+   "name": "Mt. Moosilauke",
+   "page": "peaks/nhmtmoosilauke.php",
+   "match": [
+    "Moosilauke"
+   ]
+  },
+  "monadnock": {
+   "name": "Monadnock",
+   "search": "monadnock",
+   "match": [
+    "Monadnock"
+   ],
+   "exclude": [
+    "Pack Monadnock",
+    "Little Monadnock"
+   ]
+  },
+  "washington": {
+   "name": "Mt. Washington",
+   "page": "peaks/nhmtwashington.php",
+   "match": [
+    "Washington"
+   ],
+   "exclude": [
+    "Oak Hill"
+   ]
+  },
+  "pierce": {
+   "name": "Mt. Pierce",
+   "page": "peaks/nhmtpierce.php",
+   "match": [
+    "Pierce"
+   ]
+  },
+  "eisenhower": {
+   "name": "Mt. Eisenhower",
+   "page": "peaks/nhmteisenhower.php",
+   "match": [
+    "Eisenhower"
+   ]
+  },
+  "jackson": {
+   "name": "Mt. Jackson",
+   "page": "peaks/nhmtjackson.php",
+   "match": [
+    "Jackson"
+   ]
+  },
+  "willard": {
+   "name": "Willard",
+   "search": "willard",
+   "match": [
+    "Willard"
+   ]
+  },
+  "carrigain": {
+   "name": "Mt. Carrigain",
+   "page": "peaks/nhmtcarrigain.php",
+   "match": [
+    "Carrigain"
+   ]
+  },
+  "chocorua": {
+   "name": "Chocorua",
+   "search": "chocorua",
+   "match": [
+    "Chocorua"
+   ]
+  },
+  "tecumseh": {
+   "name": "Mt. Tecumseh",
+   "page": "peaks/nhmttecumseh.php",
+   "match": [
+    "Tecumseh"
+   ]
+  },
+  "cannon": {
+   "name": "Cannon Mtn.",
+   "page": "peaks/nhcannonmtn.php",
+   "match": [
+    "Cannon"
+   ]
+  },
+  "pemigewasset": {
+   "name": "Pemigewasset",
+   "search": "pemigewasset",
+   "match": [
+    "Pemigewasset"
+   ]
+  },
+  "cardigan": {
+   "name": "Cardigan",
+   "search": "cardigan",
+   "match": [
+    "Cardigan"
+   ]
+  },
+  "greeley-ponds": {
+   "name": "Greeley Ponds",
+   "search": "greeley",
+   "match": [
+    "Greeley"
+   ]
+  },
+  "lonesome-lake": {
+   "name": "Lonesome Lake",
+   "search": "lonesome",
+   "match": [
+    "Lonesome"
+   ]
+  }
  }
 }

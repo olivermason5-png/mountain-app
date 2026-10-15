@@ -61,6 +61,19 @@ class ApiTests(unittest.TestCase):
             bad_action = self.client.post("/v1/referrals", json={"area": area, "place": info["picks"][0]["name"], "action": "share"})
             self.assertEqual(bad_action.status_code, 422)
 
+    def test_trail_report_previews_are_off_by_default(self):
+        with mock.patch.object(main.netc, "enabled", return_value=False):
+            self.assertEqual(self.client.get("/v1/hikes/washington/reports").status_code, 404)
+
+    def test_trail_report_previews_when_on(self):
+        found = {"source": "New England Trail Conditions", "link": "x", "reports": []}
+        with mock.patch.object(main.netc, "enabled", return_value=True), \
+                mock.patch.object(main.netc, "latest", return_value=found):
+            self.assertEqual(self.client.get("/v1/hikes/washington/reports").json(), found)
+        with mock.patch.object(main.netc, "enabled", return_value=True), \
+                mock.patch.object(main.netc, "latest", side_effect=OSError("timed out")):
+            self.assertEqual(self.client.get("/v1/hikes/washington/reports").status_code, 502)
+
     def test_health(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
