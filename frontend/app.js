@@ -1932,6 +1932,26 @@ function restoreFields(form) {
 // Each rating request gets a number, so an older answer that arrives late doesn't overwrite a newer one.
 let tripSeq = 0;
 
+// Before a plan is filled in, the alert line still warns about today's conditions: it rates a typical
+// outing (the first day offered, starting at 8 AM or the next start ahead, a standard pace, good shoes,
+// no traction) and shows only its alerts, with no rating. A plan, once complete, takes over the line.
+async function conditionAlerts(form) {
+  const seq = tripSeq;
+  const [date] = PLAN_CHOICES.day.options[0] ?? [];
+  const day = peak.days.find((d) => d.date === date);
+  if (!day) return;
+  const start = isToday(date) && earliestToday() > "08:00" ? earliestToday() : "08:00";
+  try {
+    const result = await postJson("/v1/trips/assess", tripRequest({
+      start: withClock(day.sunset, start), sunset: day.sunset, activity: "hike", tread: "good", traction: "none",
+      weight_lb: null, pace_factor: 1, heat_sensitive: false,
+    }));
+    if (seq === tripSeq && missingChoices(form).length) renderTripAlerts(result);
+  } catch {
+    // the alerts are a courtesy before there's a plan; without them the page is unchanged
+  }
+}
+
 async function checkTrip(form) {
   const seq = ++tripSeq;
   const values = new FormData(form);
@@ -2527,8 +2547,10 @@ async function start() {
     limitStart(form);
     rememberFields(form);
     const missing = missingChoices(form);
-    if (missing.length) renderPending(form, missing);
-    else checkTrip(form);
+    if (missing.length) {
+      renderPending(form, missing);
+      conditionAlerts(form);
+    } else checkTrip(form);
   };
   setUpPlanSentence(form, replan);
   form.elements.weight.addEventListener("change", replan);
