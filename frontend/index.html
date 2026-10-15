@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=81">
-  <script src="app.js?v=81" defer></script>
+  <link rel="stylesheet" href="styles.css?v=82">
+  <script src="app.js?v=82" defer></script>
 </head>
 <body>
   <main class="page">
     <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+    <nav class="blazes" id="blazes" aria-label="On this page"></nav>
     <section class="now" aria-labelledby="peak-name">
       <div class="now-head">
         <header class="sign">
@@ -59,6 +60,10 @@
           <input type="hidden" name="traction">
         </form>
         <p class="plan-problem" id="plan-problem" role="alert" hidden></p>
+        <p class="share-row" id="share-row" hidden>
+          <button type="button" class="share-plan" id="share-plan">Share my plan</button>
+          <span>A postcard of your plan, for whoever you leave it with.</span>
+        </p>
         <p class="plan-help">Pick each underlined part, or just type. What they mean:
           <button type="button" class="info info-link" aria-expanded="false" aria-controls="pace-info">pace</button>,
           <button type="button" class="info info-link" aria-expanded="false" aria-controls="tread-info">shoe grip</button>,
@@ -140,7 +145,7 @@
       <div id="rail-ticket"></div>
     </section>
 
-    <section aria-labelledby="today-title">
+    <section id="mountain" aria-labelledby="today-title">
       <h2 id="today-title">On the mountain now</h2>
       <div class="table-wrap">
         <table class="bands" id="bands">
@@ -151,20 +156,20 @@
       </div>
     </section>
 
-    <section aria-labelledby="reports-title">
+    <section id="trail-reports" aria-labelledby="reports-title">
       <h2 id="reports-title">Recent trail reports</h2>
       <ul class="reports" id="reports"></ul>
     </section>
 
 
-    <section aria-labelledby="swim-title">
+    <section id="swim-section" aria-labelledby="swim-title">
       <h2 id="swim-title">Cool off after</h2>
       <p class="section-intro">Rivers, lakes and ponds to cool off in on the way home, nearest first.</p>
       <div id="swim" aria-live="polite"></div>
     </section>
 
 
-    <section aria-labelledby="food-title">
+    <section id="food-section" aria-labelledby="food-title">
       <h2 id="food-title">Eat after</h2>
       <div class="chips" id="food-choices" role="group" aria-label="What you feel like" hidden></div>
       <div id="food" aria-live="polite"></div>
@@ -179,7 +184,7 @@
       <p class="data-note">Drive times are rough. Many small taprooms open only late in the week, so check hours before you go. Many sell cans to go too: take a four-pack home rather than one more for the road, and plan a sober ride.</p>
     </section>
 
-    <section class="emergency" aria-labelledby="emergency-title">
+    <section class="emergency" id="help" aria-labelledby="emergency-title">
       <h2 id="emergency-title">If something goes wrong</h2>
       <ul>
         <li><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911. Both need a cell signal, and coverage in the mountains is patchy, so open ground or a ridge may get through where a valley won't.</li>

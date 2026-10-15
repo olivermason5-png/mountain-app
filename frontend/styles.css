@@ -125,6 +125,36 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .hike-picker label { font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; }
 .hike-picker select { min-width: 0; max-width: 100%; font-weight: 600; }
 .hike-picker[hidden] { display: none; }
+/* Trail blazes: a bar that stays at the top, one painted blaze per part of the page */
+.blazes {
+  position: sticky; top: 0; z-index: 20; display: flex; gap: 0.25rem 1rem; margin: 0 -1.25rem 0.9rem; padding: 0.5rem 1.25rem;
+  overflow-x: auto; scrollbar-width: none; background: rgba(163, 177, 138, 0.97); border-bottom: 1px solid rgba(31, 43, 36, 0.18);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.blazes::-webkit-scrollbar { display: none; }
+.blaze {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex: none; padding: 0.15rem 0.1rem;
+  font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; color: var(--ink); text-decoration: none;
+}
+.blaze[hidden] { display: none; }
+/* a painted blaze: a slightly rough upright rectangle, like paint on bark */
+.blaze-mark {
+  width: 0.55rem; height: 0.95rem; border-radius: 2px 1px 2px 1px; background: var(--mark);
+  box-shadow: 0 0 0 1.5px rgba(31, 43, 36, 0.35); transform: rotate(-3deg); transition: transform 0.2s ease;
+}
+.blaze:hover .blaze-mark, .blaze[aria-current] .blaze-mark { transform: rotate(0) scale(1.18); }
+.blaze[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.blaze:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.blaze-plan { --mark: var(--sign-text); }
+.blaze-rail { --mark: var(--oxblood); }
+.blaze-mountain { --mark: #ffffff; }
+.blaze-reports { --mark: var(--sign); }
+.blaze-swim { --mark: var(--stream); }
+.blaze-food { --mark: #8b5a3c; }
+.blaze-beer { --mark: var(--amber); }
+.blaze-help { --mark: var(--serious); }
+main section, .verdict { scroll-margin-top: 3.5rem; }
+@media (prefers-reduced-motion: reduce) { .blaze-mark { transition: none; } }
 /* Data sources: required credits, tucked under a small toggle at the very bottom */
 .credits { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .credits summary { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -269,6 +299,16 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .plan-menu-times [role="option"][aria-selected="true"]::before { display: none; }
 .plan-problem { margin: 0.35rem 0 0; padding: 0.35rem 0.6rem; border-radius: 6px; background: var(--caution-bg); color: var(--caution); font-size: 0.875rem; }
 .plan-problem[hidden] { display: none; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--ink-soft); }
+.share-row[hidden] { display: none; }
+.share-plan {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 1rem; border: 0; border-radius: 999px;
+  font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.04em; color: var(--sign-text); background: var(--sign); cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.share-plan:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 43, 36, 0.2); }
+.share-plan:disabled { opacity: 0.6; cursor: progress; }
+.share-plan:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .plan-help { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .verdict .info-text { margin-top: 0.6rem; background: #f4f1e8; }
 @media (max-width: 40rem) {

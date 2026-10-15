@@ -738,6 +738,8 @@ function clearPlanViews() {
   document.getElementById("scene-note").textContent = "Fill in your plan above and the route takes on the colors of how each section rates.";
   lastFinish = null;
   renderPlanB(null);
+  sharePlan = null;
+  document.getElementById("share-row").hidden = true;
   renderFood(null);
   renderBeer(null);
   renderSwims();
@@ -924,6 +926,7 @@ function renderTripResult(result, day) {
   renderTripAlerts(result);
   renderVerdict(result, day);
   renderPlanB(result);
+  rememberShare(result, day);
   const unknown = result.segments.find((s) => s.unknown_reason);
   document.getElementById("plan-note").replaceChildren(
     [unknown?.unknown_reason, result.notice].filter(Boolean).join(" "));
@@ -1185,6 +1188,7 @@ function renderBeer(finish = lastFinish) {
   const section = document.getElementById("beer");
   const nearby = peak.breweries ?? [];
   section.hidden = !nearby.length;
+  refreshBlazes();
   if (section.hidden) return;
   const key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
   const why = new Map(peak.food?.filter((p) => p.pick && p.why).map((p) => [key(p.name), p.why]));
@@ -1231,6 +1235,212 @@ function renderBeer(finish = lastFinish) {
         el("span", { class: "key-trail" }, hopIcon(), "NH Beer Trail stop, with a guidebook coupon"),
         all.some((b) => b.member) ? el("span", { class: "key-member" }, "Brewers Association member, not in the guidebook") : null),
       el("p", { class: "stops-hint" }, "Choose a brewery to see directions.")));
+}
+
+// ---------- trail blazes
+
+// A bar of trail blazes that stays at the top while you scroll: one painted blaze per part of the
+// page, in that part's color, to jump straight to it. Parts that are hidden (no Plan B today, no
+// breweries near this hike) drop out, and the one you're reading is marked.
+const BLAZES = [
+  ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"], ["mountain", "Mountain", "mountain"],
+  ["trail-reports", "Reports", "reports"], ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
+  ["beer", "Pint", "beer"], ["help", "Help", "help"],
+];
+let blazeWatch = null;
+
+function setUpBlazes() {
+  const nav = document.getElementById("blazes");
+  nav.replaceChildren(...BLAZES.map(([id, label, kind]) => el("a", { href: `#${id}`, class: `blaze blaze-${kind}`, "data-for": id },
+    el("span", { class: "blaze-mark", "aria-hidden": "true" }), label)));
+  blazeWatch = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const link of nav.querySelectorAll(".blaze")) {
+        if (link.dataset.for === entry.target.id) {
+          link.setAttribute("aria-current", "location");
+          // on a narrow screen the bar scrolls sideways; keep the marked blaze in view
+          const bar = nav.getBoundingClientRect();
+          const at = link.getBoundingClientRect();
+          if (at.left < bar.left || at.right > bar.right) nav.scrollBy({ left: at.left - bar.left - 16, behavior: "smooth" });
+        } else link.removeAttribute("aria-current");
+      }
+    }
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  for (const [id] of BLAZES) blazeWatch.observe(document.getElementById(id));
+  refreshBlazes();
+}
+
+function refreshBlazes() {
+  for (const link of document.querySelectorAll("#blazes .blaze")) link.hidden = document.getElementById(link.dataset.for).hidden;
+}
+
+// ---------- share my plan
+
+// A postcard of the plan, in the site's own look, to text to whoever you leave your plan with: the
+// hike, the day, when you start and expect to be back, the rating, the day's light, and when to call
+// for help.
+let sharePlan = null;
+const CALL_AFTER_MIN = 60;   // when to call for help: an hour past the expected finish
+
+function rememberShare(result, day) {
+  const value = (key) => choiceInput(key).value;
+  sharePlan = {
+    hike: peak.peak.name, date: day.date, sunrise: day.sunrise, sunset: day.sunset,
+    start: result.segments[0].enter, finish: result.est_finish, level: result.level,
+    details: [value("activity"), `${value("pace")} pace`, value("traction")].join("  ·  "),
+  };
+  document.getElementById("share-row").hidden = false;
+}
+
+function sealImage() {
+  const art = oldManSeal(null);
+  art.setAttribute("xmlns", SVG_NS);
+  art.setAttribute("width", "400");
+  art.setAttribute("height", "400");
+  const image = new Image();
+  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(art))}`;
+  return image.decode().then(() => image);
+}
+
+// Lines of text no wider than width, breaking between words.
+function wrapLines(c, text, width) {
+  const lines = [""];
+  for (const word of text.split(" ")) {
+    const next = lines.at(-1) ? `${lines.at(-1)} ${word}` : word;
+    if (c.measureText(next).width > width && lines.at(-1)) lines.push(word);
+    else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+
+async function postcard(plan) {
+  const W = 1080, H = 1350, X = 80;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const c = canvas.getContext("2d");
+  const css = getComputedStyle(document.documentElement);
+  const token = (name) => css.getPropertyValue(name).trim();
+  await Promise.all(['600 120px "Barlow Condensed"', '400 40px "Public Sans"', '600 40px "Public Sans"']
+    .map((font) => document.fonts.load(font).catch(() => null)));
+  const sign = '"Barlow Condensed", "Arial Narrow", sans-serif';
+  const body = '"Public Sans", "Segoe UI", sans-serif';
+  const text = (words, x, y, font, color, { align = "left", spacing = 0 } = {}) => {
+    c.font = font;
+    c.fillStyle = color;
+    c.textAlign = align;
+    c.letterSpacing = `${spacing}px`;
+    c.fillText(words, x, y);
+    c.letterSpacing = "0px";
+  };
+  const card = (x, y, w, h, fill, r = 28) => {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    c.fill();
+  };
+  const level = plan.level.toLowerCase().replace("_", "-");
+  const tone = token(`--${level === "not-recommended" ? "not-recommended-bg" : level}`);
+
+  // sage, with faint contour lines in the corner like the plan card
+  c.fillStyle = token("--paper");
+  c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(31, 43, 36, 0.09)";
+  c.lineWidth = 3;
+  for (let i = 0; i < 7; i++) {
+    c.beginPath();
+    c.moveTo(W, 40 + i * 70);
+    c.bezierCurveTo(W - 160 - i * 30, 70 + i * 70, W - 260 - i * 40, 230 + i * 60, W - 520 - i * 50, 260 + i * 80);
+    c.stroke();
+  }
+
+  text("LIVE FREE OR HIKE", X, 118, `600 34px ${sign}`, token("--ink"), { spacing: 5 });
+  c.drawImage(await sealImage(), W - X - 130, 52, 130, 130);
+  text("MY HIKE PLAN", X, 262, `600 24px ${body}`, token("--ink-soft"), { spacing: 4 });
+  let size = 124;
+  let lines;
+  do {
+    c.font = `600 ${size}px ${sign}`;
+    lines = wrapLines(c, plan.hike, W - 2 * X);
+    size -= 6;
+  } while (lines.length > 2 && size > 60);
+  size += 6;
+  lines.forEach((line, i) => text(line, X, 370 + i * size * 0.95, `600 ${size}px ${sign}`, token("--ink")));
+  let y = 370 + (lines.length - 1) * size * 0.95 + 66;
+  const date = new Date(`${plan.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  text(date, X, y, `500 40px ${body}`, token("--ink"));
+
+  // the times, on a white card edged in the rating's color
+  y += 50;
+  card(X, y, W - 2 * X, 400, "#ffffff");
+  card(X, y, 14, 400, tone, 7);
+  const col = (W - 2 * X) / 2;
+  // both times the same size, the largest at which the longer one fits its half
+  let px = 114;
+  do { px -= 4; c.font = `600 ${px}px ${sign}`; }
+  while (Math.max(c.measureText(clock(plan.start)).width, c.measureText(clock(plan.finish)).width) > col - 100);
+  for (const [i, label, iso] of [[0, "START", plan.start], [1, "BACK BY", plan.finish]]) {
+    const cx = X + 60 + i * col;
+    text(label, cx, y + 80, `600 24px ${body}`, token("--ink-soft"), { spacing: 4 });
+    text(clock(iso), cx, y + 190, `600 ${px}px ${sign}`, token("--ink"));
+  }
+  c.fillStyle = token("--line");
+  c.fillRect(X + col, y + 50, 2, 150);
+  // the day's light, with the hike on it, as on the plan card
+  const from = Date.parse(plan.sunrise) - 3600000, to = Date.parse(plan.sunset) + 3600000;
+  const at = (iso) => X + 60 + ((W - 2 * X - 120) * (Date.parse(iso) - from)) / (to - from);
+  const sky = c.createLinearGradient(X + 60, 0, W - X - 60, 0);
+  sky.addColorStop(0, "#3b4a6a"); sky.addColorStop(0.07, "#f2c27b"); sky.addColorStop(0.2, "#f6dfa0");
+  sky.addColorStop(0.8, "#f6dfa0"); sky.addColorStop(0.93, "#eea36f"); sky.addColorStop(1, "#3b4a6a");
+  card(X + 60, y + 245, W - 2 * X - 120, 18, sky, 9);
+  card(at(plan.start), y + 241, Math.max(14, at(plan.finish) - at(plan.start)), 26, tone, 13);
+  c.font = `700 28px ${body}`;
+  const rated = `Rated ${LEVEL_LABELS[plan.level]}`;
+  const pill = c.measureText(rated).width + 48;
+  card(X + 60, y + 300, pill, 60, token(`--${level}-bg`), 30);
+  text(rated, X + 84, y + 341, `700 28px ${body}`, token(`--${level}`));
+  text(plan.details, X + 60 + pill + 28, y + 341, `400 28px ${body}`, token("--ink-soft"));
+
+  // when to call for help, on a trail-sign card
+  y += 440;
+  card(X, y, W - 2 * X, 170, token("--sign"));
+  text(`If you haven't heard from me by ${clock(addMinutes(plan.finish, CALL_AFTER_MIN))},`, X + 50, y + 74,
+    `600 36px ${body}`, token("--sign-text"));
+  text("call 911 and say where I was hiking.", X + 50, y + 124, `400 36px ${body}`, "#f6efdc");
+
+  text(window.location.host, X, H - 70, `600 26px ${body}`, token("--ink-soft"));
+  // a row of trail blazes, the site's colors
+  ["--sign-text", "#ffffff", "--stream", "#8b5a3c", "--amber"].forEach((color, i) => {
+    c.save();
+    c.translate(W - X - 22 - i * 34, H - 96);
+    c.rotate(-0.05);
+    card(-9, 0, 18, 32, color.startsWith("--") ? token(color) : color, 3);
+    c.restore();
+  });
+  return new Promise((done) => canvas.toBlob(done, "image/png"));
+}
+
+async function shareMyPlan() {
+  if (!sharePlan) return;
+  const button = document.getElementById("share-plan");
+  button.disabled = true;
+  try {
+    const blob = await postcard(sharePlan);
+    const name = `${sharePlan.hike.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-plan.png`;
+    const file = new File([blob], name, { type: "image/png" });
+    const text = `My plan: ${sharePlan.hike}, starting ${clock(sharePlan.start)}, back by ${clock(sharePlan.finish)}. ` +
+      `If you haven't heard from me by ${clock(addMinutes(sharePlan.finish, CALL_AFTER_MIN))}, call 911. ${window.location.href}`;
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title: `${sharePlan.hike} plan`, text }).catch(() => null);
+    } else {
+      const url = URL.createObjectURL(blob);
+      el("a", { href: url, download: name }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  } finally {
+    button.disabled = false;
+  }
 }
 
 // ---------- plan B
@@ -1342,6 +1552,7 @@ function renderPlanB(result) {
   const trails = planBTrails();
   const show = PLAN_B_LEVELS.includes(result?.level) && trails.length > 0;
   chit.hidden = section.hidden = !show;
+  refreshBlazes();
   if (!show) return;
   railChoice = Math.min(railChoice, trails.length - 1);
   const trail = trails[0];
@@ -2251,6 +2462,8 @@ async function start() {
   renderDays();
   buildScene();
 
+  setUpBlazes();
+  document.getElementById("share-plan").addEventListener("click", shareMyPlan);
   document.getElementById("tribute-seal").replaceChildren(oldManSeal("LIVE FREE OR HIKE · NEW HAMPSHIRE ·"));
   const form = document.getElementById("plan-form");
   restoreFields(form);
