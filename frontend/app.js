@@ -286,7 +286,7 @@ function hikerAlerts(result) {
     const theirs = GROUND_RANK[report.ground_worst];
     const verdict = theirs === ours ? "matches" : theirs <= ours ? "better" : theirs === GROUND_RANK.WET ? "wetter" : "worse";
     tag.textContent = VERDICTS[verdict];
-    tag.className = `verdict ${verdict}`;
+    tag.className = `report-verdict ${verdict}`;
     const word = GROUND_WORDS[report.ground_worst];
     if (verdict === "matches" && theirs > 0) {
       alerts.matches ??= { label: "Hikers confirm", text: `${word} reported ${hikedDay(report)}, as we forecast.` };
@@ -315,7 +315,7 @@ async function showNetcReports(where) {
   if (!found.reports?.length || peak.netc !== where) return;
   hikerReports = [];
   const cards = found.reports.map((r) => {
-    const tag = isRecent(r) ? el("span", { class: "verdict" }) : null;
+    const tag = isRecent(r) ? el("span", { class: "report-verdict" }) : null;
     if (tag) hikerReports.push({ report: r, tag });
     return el("li", { class: "report-card" },
       el("p", { class: "report-when" }, hikedWhen(r), tag),
@@ -663,32 +663,80 @@ function renderHeatAid(result) {
 // ---------- daylight
 
 // When you'd be back and how that sits with sunset, right under the plan: an icon and a sentence.
-function renderTiming(result, day) {
+// The answer at the top of the page: the plan's rating and when you'd be back, then a strip of the
+// day from sunrise to sunset with your hike laid on it, all in a band edged in the rating's color.
+// The plan itself sits under it as a sentence.
+function renderVerdict(result, day) {
   const start = Date.parse(result.segments[0].enter);
   const finish = Date.parse(result.est_finish);
+  const sunrise = Date.parse(day.sunrise);
   const sunset = Date.parse(day.sunset);
   const latest = Date.parse(result.latest_start);
-  const back = el("strong", {}, `Back by ${clock(result.est_finish)}`);
-  let kind, tone, words;
+  let kind, note;
   if (finish > sunset) {
-    [kind, tone] = ["moon", "late"];
-    words = latest < Date.parse(peak.now)
-      ? `, after dark (sunset is ${clock(day.sunset)}). It's too late today for a daylight finish; a morning start works better.`
-      : `, after dark (sunset is ${clock(day.sunset)}). Bring a headlamp, or start by ${clock(result.latest_start)} to finish with an hour of daylight to spare.`;
+    kind = "moon";
+    note = latest < Date.parse(peak.now)
+      ? "That's after dark, and it's too late today for a daylight finish; a morning start works better."
+      : `That's after dark. Bring a headlamp, or start by ${clock(result.latest_start)} to finish with an hour of daylight to spare.`;
   } else if (start > latest) {
-    [kind, tone] = ["sunset", "tight"];
-    words = `, cutting it close to sunset at ${clock(day.sunset)}. Starting by ${clock(result.latest_start)} leaves an hour to spare.`;
+    kind = "sunset";
+    note = `That's close to sunset. Starting by ${clock(result.latest_start)} leaves an hour to spare.`;
   } else {
     const spare = Math.round((sunset - finish) / 60000);
-    [kind, tone] = ["sun", "ok"];
-    words = ` with ${Math.floor(spare / 60)} h ${spare % 60} min of daylight to spare. Sunset is ${clock(day.sunset)}.`;
+    kind = "sun";
+    note = `${Math.floor(spare / 60)} h ${spare % 60} min of daylight to spare.`;
   }
+  const band = document.getElementById("verdict");
+  band.dataset.level = result.level;
+  band.dataset.light = kind;
+  document.getElementById("verdict-head").replaceChildren(
+    el("div", { class: "verdict-stat" },
+      el("span", { class: "verdict-label" }, planChosen ? "Your plan" : "Sample plan"),
+      badge(result.level, true)),
+    el("div", { class: "verdict-stat verdict-back" },
+      el("span", { class: "verdict-label" }, "Back by"),
+      el("span", { class: "verdict-time" }, weatherIcon(kind, { sun: "Daylight", sunset: "Near sunset", moon: "After dark" }[kind]),
+        clock(result.est_finish)),
+      el("span", { class: "verdict-spare" }, note)),
+    daylightStrip(start, finish, sunrise, sunset));
+}
 
-  const timing = document.getElementById("timing");
-  timing.className = `timing timing-${tone}`;
-  timing.replaceChildren(weatherIcon(kind, { sun: "Daylight", sunset: "Near sunset", moon: "After dark" }[kind]),
-    el("div", { class: "timing-body" }, el("p", {}, back, words)));
-  timing.hidden = false;
+// The day as a strip: night at either end, daylight between sunrise and sunset, and the hike on top,
+// so a finish that runs past sunset shows at a glance.
+function daylightStrip(start, finish, sunrise, sunset) {
+  const from = Math.min(start, sunrise) - 3600000;
+  const to = Math.max(finish, sunset) + 3600000;
+  const at = (t) => `${(100 * (t - from)) / (to - from)}%`;
+  const width = (a, b) => `${(100 * (b - a)) / (to - from)}%`;
+  return el("div", { class: "daylight", role: "img",
+      "aria-label": `Your hike runs ${clock(isoAt(start))} to ${clock(isoAt(finish))}; daylight is ${clock(isoAt(sunrise))} to ${clock(isoAt(sunset))}.` },
+    el("div", { class: "daylight-track" },
+      el("span", { class: "daylight-day", style: `left:${at(sunrise)};width:${width(sunrise, sunset)}` }),
+      el("span", { class: "daylight-hike", style: `left:${at(start)};width:${width(start, finish)}` })),
+    el("div", { class: "daylight-labels", "aria-hidden": "true" },
+      el("span", { style: `left:${at(sunrise)}` }, `Sunrise ${clock(isoAt(sunrise))}`),
+      el("span", { style: `left:${at(sunset)}` }, `Sunset ${clock(isoAt(sunset))}`)));
+}
+
+// A time in milliseconds as an ISO string in the page's own UTC offset, so clock() reads trail time.
+function isoAt(ms) {
+  const offset = peak.now.slice(-6);
+  const minutes = (offset[0] === "-" ? -1 : 1) * (Number(offset.slice(1, 3)) * 60 + Number(offset.slice(4, 6)));
+  return `${new Date(ms + minutes * 60000).toISOString().slice(0, 19)}${offset}`;
+}
+
+// Sizes each choice in the plan sentence to the words it shows, so the sentence reads naturally.
+const measure = document.createElement("canvas").getContext("2d");
+function fitChoice(select) {
+  const style = getComputedStyle(select);
+  measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const text = select.selectedOptions[0]?.textContent ?? "";
+  const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+  select.style.width = `${Math.ceil(measure.measureText(text).width + padding + 2)}px`;
+}
+
+function fitPlanChoices(form) {
+  for (const select of form.querySelectorAll("select")) fitChoice(select);
 }
 
 // ---------- water
@@ -831,18 +879,10 @@ function renderTripResult(result, day) {
   drawRoute();
   showDefaultScene();
   renderTripAlerts(result);
-  renderNowRating(result, day);
+  renderVerdict(result, day);
   const unknown = result.segments.find((s) => s.unknown_reason);
   document.getElementById("plan-note").replaceChildren(
     [unknown?.unknown_reason, result.notice].filter(Boolean).join(" "));
-}
-
-function renderNowRating(result, day) {
-  const when = ["Today", "Tomorrow"].includes(day.label) ? day.label.toLowerCase() : day.label;
-  document.getElementById("now-rating").replaceChildren(
-    badge(result.level, true),
-    el("p", {}, planChosen ? "For your plan," : "For a hiker with good shoes", el("br"),
-      `starting ${when} at ${clock(result.segments[0].enter)}`));
 }
 
 // ---------- calendar
@@ -1249,7 +1289,6 @@ async function checkTrip(form) {
     const result = await postJson("/v1/trips/assess", tripRequest(trip));
     if (seq !== tripSeq) return null;
     renderTripResult(result, day);
-    renderTiming(result, day);
     renderHeatAid(result);
     renderWater(result);
     renderSceneNote(values, day);
@@ -1260,7 +1299,8 @@ async function checkTrip(form) {
   } catch (error) {
     if (seq !== tripSeq) return null;
     renderAlerts([]);
-    document.getElementById("now-rating").replaceChildren(el("p", { class: "error" },
+    delete document.getElementById("verdict").dataset.level;
+    document.getElementById("verdict-head").replaceChildren(el("p", { class: "error" },
       `Couldn't check your hike. ${error.message} Make sure the server is running.`));
     return null;
   }
@@ -1408,7 +1448,8 @@ function renderDays() {
   const select = document.querySelector("select[name=day]");
   const lastStart = document.querySelector("input[name=start]").max;
   const days = peak.days.filter((d) => !isToday(d.date) || earliestToday() <= lastStart);
-  select.replaceChildren(...days.map((d) => el("option", { value: d.date }, d.label)));
+  const words = (d) => (["Today", "Tomorrow"].includes(d.label) ? d.label.toLowerCase() : `on ${d.label}`);
+  select.replaceChildren(...days.map((d) => el("option", { value: d.date }, words(d))));
   select.value = days[0].date;   // today, while a start is still possible; otherwise tomorrow
 }
 
@@ -1486,11 +1527,14 @@ async function start() {
 
   const form = document.getElementById("plan-form");
   restoreFields(form);
+  fitPlanChoices(form);
+  document.fonts?.ready.then(() => fitPlanChoices(form));   // widths change once the web fonts arrive
   setUpInfoButtons();
   // Any change to the plan re-rates it, and from then on the scene follows the plan. Weight and
   // heat sit in the water card, outside the form, so their changes are caught separately.
   const replan = () => {
     planChosen = true;
+    fitPlanChoices(form);
     limitStart(form);
     rememberFields(form);
     checkTrip(form);
@@ -1510,6 +1554,7 @@ async function start() {
     form.elements.day.value = tomorrow.date;
     form.elements.start.value = "08:00";
     limitStart(form);
+    fitPlanChoices(form);
     typical = await checkTrip(form);
   }
 }

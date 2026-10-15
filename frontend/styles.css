@@ -83,18 +83,6 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 }
 .scene-art { position: absolute; inset: 0; display: flex; align-items: flex-end; }
 .scene-art svg { display: block; width: 100%; height: auto; }
-.timing {
-  display: flex; gap: 0.75rem; align-items: center;
-  margin: 0.6rem 0 0.25rem; padding: 0.65rem 0.9rem; border-left: 4px solid; border-radius: 10px; color: var(--ink);
-}
-.timing > .stat-icon { width: 2.1rem; height: 2.1rem; flex: none; margin: 0; }
-.timing-body { flex: 1; min-width: 0; }
-.timing-body p { margin: 0; max-width: none; }
-.timing strong { font: 600 1.2rem/1.2 var(--font-sign); }
-.timing[hidden] { display: none; }
-.timing-ok { background: var(--favorable-bg); border-color: var(--favorable); }
-.timing-tight { background: var(--caution-bg); border-color: var(--caution); }
-.timing-late { background: #e8eaf4; border-color: #3b4a7a; }
 .stat-icon { width: 1.6rem; height: 1.6rem; vertical-align: -0.35rem; margin-right: 0.3rem; }
 .stat-icon.thermometer { width: 1rem; height: 2.3rem; vertical-align: -0.6rem; }
 .scene-caption .stat-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }
@@ -175,17 +163,85 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
   .alerts-body { grid-area: 2 / 1 / 3 / 3; padding-left: 1.25rem; }
 }
 
+/* The answer: the plan's rating and finish time, in a band colored by the rating, with the plan
+   itself under it as a sentence whose underlined words are the choices. */
+.verdict {
+  --tone: var(--unknown); --tone-soft: var(--unknown-bg);
+  margin: 1rem 0 1.1rem; padding: 1.1rem 1.35rem 1.15rem; border: 1px solid var(--line);
+  border-left: 6px solid var(--tone); border-radius: 12px;
+  /* faint contour lines in the corner, like a topo map, over a wash of the rating's color */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140' fill='none' stroke='%231f2b24' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M200 6c-30 4-52 22-70 40s-40 30-70 30'/%3E%3Cpath d='M200 26c-24 4-40 18-56 34s-36 28-62 28'/%3E%3Cpath d='M200 46c-18 4-30 14-42 27s-30 24-52 24'/%3E%3Cpath d='M200 66c-12 3-20 10-29 20s-22 19-40 19'/%3E%3Cpath d='M200 86c-8 2-13 7-19 14s-14 13-26 13'/%3E%3C/svg%3E") no-repeat right top / 18rem auto,
+    linear-gradient(105deg, var(--tone-soft) 0%, var(--panel) 42%);
+  box-shadow: 0 1px 0 rgba(31, 43, 36, 0.04), 0 8px 24px -14px rgba(31, 43, 36, 0.35);
+  transition: border-color 0.3s ease;
+}
+.verdict[data-level="FAVORABLE"] { --tone: var(--favorable); --tone-soft: var(--favorable-bg); }
+.verdict[data-level="CAUTION"] { --tone: var(--caution); --tone-soft: var(--caution-bg); }
+.verdict[data-level="SERIOUS"] { --tone: var(--serious); --tone-soft: var(--serious-bg); }
+.verdict[data-level="NOT_RECOMMENDED"] { --tone: var(--not-recommended-bg); --tone-soft: var(--serious-bg); }
+.verdict-head {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 0.9rem 1.75rem;
+  padding-bottom: 1rem; border-bottom: 1px dashed rgba(31, 43, 36, 0.18);
+}
+.verdict-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+.verdict-label { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.verdict-head .badge-large {
+  font: 600 1.65rem/1 var(--font-sign); padding: 0.5rem 1.05rem; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(31, 43, 36, 0.06);
+}
+.verdict-time { display: flex; align-items: center; gap: 0.45rem; font: 600 2.1rem/1 var(--font-sign); color: var(--ink); white-space: nowrap; }
+.verdict-time .stat-icon { width: 1.75rem; height: 1.75rem; margin: 0; vertical-align: 0; }
+.verdict-spare { font-size: 0.9375rem; color: var(--ink-soft); }
+.verdict[data-light="sunset"] .verdict-spare { color: var(--caution); font-weight: 500; }
+.verdict[data-light="moon"] .verdict-spare { color: #3b4a7a; font-weight: 500; }
+/* The day from sunrise to sunset, with the hike laid on it */
+.daylight { grid-column: 1 / -1; padding-bottom: 1.1rem; }
+.daylight-track { position: relative; height: 0.7rem; border-radius: 999px; background: #3b4a6a; overflow: hidden; }
+.daylight-day {
+  position: absolute; top: 0; bottom: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #f2c27b, #f6dd9a 18%, #f6dd9a 82%, #e9a46b);
+}
+.daylight-hike {
+  position: absolute; top: 0.12rem; bottom: 0.12rem; min-width: 0.5rem; border-radius: 999px;
+  background: var(--tone); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+.daylight-labels { position: relative; height: 0; font-size: 0.6875rem; color: var(--ink-soft); }
+.daylight-labels span { position: absolute; top: 0.3rem; transform: translateX(-50%); white-space: nowrap; }
+.daylight-labels span:first-child { transform: none; }
+.daylight-labels span:last-child { transform: translateX(-100%); }
+.verdict .error { margin: 0; }
+.plan-sentence { margin: 0.75rem 0 0; font-size: 1.1875rem; line-height: 2.15; color: var(--ink); }
+.plan-sentence select, .plan-sentence input[type="time"] {
+  -webkit-appearance: none; appearance: none; min-height: 0; margin: 0 0.1em; padding: 0 1em 0 0.15em;
+  font: inherit; font-weight: 600; line-height: 1.35; color: var(--sign); cursor: pointer;
+  border: 0; border-bottom: 2px dashed var(--sign); border-radius: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234f3220' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.15em center / 0.6em;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.plan-sentence input[type="time"] { padding-right: 0.15em; background-image: none; width: auto; min-width: 7.5em; }
+.plan-sentence select:hover, .plan-sentence input[type="time"]:hover,
+.plan-sentence select:focus-visible, .plan-sentence input[type="time"]:focus-visible {
+  background-color: #f3eee2; border-bottom-style: solid; outline: none;
+}
+.plan-sentence select:focus-visible, .plan-sentence input[type="time"]:focus-visible { box-shadow: 0 2px 0 var(--sign); }
+.plan-help { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.verdict .info-text { margin-top: 0.6rem; background: #f4f1e8; }
+@media (max-width: 40rem) {
+  .verdict { padding: 0.9rem 1rem 1rem; background-size: 12rem auto, auto; }
+  .verdict-head { gap: 0.75rem 1.25rem; }
+  .verdict-head .badge-large { font-size: 1.4rem; }
+  .verdict-time { font-size: 1.55rem; }
+  .verdict-time .stat-icon { width: 1.4rem; height: 1.4rem; }
+  .plan-sentence { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .verdict, .plan-sentence select { transition: none; } }
+
+.verdict, .now-stats { flex-basis: 100%; min-width: 0; }
 .now-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0; }
 .now-stats div { min-width: 5.5rem; }
 .now-stats dt { font-size: 0.8125rem; color: var(--ink-soft); }
 .now-stats dd { margin: 0; font: 500 1.5rem/1.2 var(--font-sign); }
-/* The weather and the rating share one row; the rating sits at its end, its words above the badge
-   like the weather's labels. */
-.now-row { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 2rem; }
-.now-row .now-stats { flex: 1 1 0; min-width: 0; }   /* the weather wraps first, so the rating keeps its place */
-.now-rating { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0.3rem; }
-.now-rating p { margin: 0; max-width: 11rem; font-size: 0.8125rem; line-height: 1.35; color: var(--ink-soft); }
-@media (max-width: 30rem) { .now-row .now-stats { flex-basis: 100%; } }
 /* Folded sections (the three-day forecast, the route) stay out of the way until asked for. */
 .fold summary {
   display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none;
@@ -269,14 +325,7 @@ body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
 .water .water-heat { margin-top: 0.9rem; }
 .water .info-text, .water .heat-aid { margin-top: 0.75rem; }
 
-/* Your plan's rating, under the scene */
-
-.plan { margin: 1.25rem 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.25rem 1rem; }
-.plan-title { font: 600 1.35rem/1.2 var(--font-sign); margin: 0; }
-.plan-prompt { font-size: 0.875rem; color: var(--ink-soft); margin: 0.15rem 0 0.75rem; }
-.plan-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.25rem; }
 .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--ink-soft); border: 0; margin: 0; padding: 0; }
-.field legend { padding: 0; margin-bottom: 0.3rem; }
 .field-head { display: inline-flex; align-items: center; gap: 0.4rem; }
 .info {
   width: 1.25rem; height: 1.25rem; padding: 0; border-radius: 50%;
@@ -284,6 +333,11 @@ body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
   font: italic 600 0.75rem/1 Georgia, serif; cursor: pointer;
 }
 .info[aria-expanded="true"] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
+.info.info-link {
+  width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none;
+  font: inherit; color: var(--link); text-decoration: underline; cursor: pointer;
+}
+.info.info-link[aria-expanded="true"] { background: none; color: var(--sign); font-weight: 600; }
 .info-text {
   margin-top: 0.9rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--sign);
   background: var(--paper); font-size: 0.875rem; color: var(--ink);
@@ -298,7 +352,6 @@ body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
 .heat-aid[hidden] { display: none; }
 .info-text p { margin: 0 0 0.4rem; }
 .info-text p:last-child { margin: 0; }
-fieldset.field { flex-direction: row; gap: 1rem; }
 input[type="number"] { width: 6.5rem; }
 .choice { color: var(--ink); font-size: 1rem; display: inline-flex; align-items: center; gap: 0.35rem; }
 input[type="time"], input[type="number"], select {
@@ -348,13 +401,13 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .surfaces .surface.wet { background: var(--caution-bg); color: var(--caution); }
 .report-foot { margin: auto 0 0; padding-top: 0.25rem; display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; color: var(--ink-soft); }
 .report-when { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
-.verdict {
+.report-verdict {
   display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.6875rem;
   letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; background: var(--unknown-bg); color: var(--unknown);
 }
-.verdict.matches { background: var(--favorable-bg); color: var(--ok-text); }
-.verdict.worse { background: var(--serious-bg); color: var(--error-text); }
-.verdict.wetter { background: var(--caution-bg); color: var(--caution); }
+.report-verdict.matches { background: var(--favorable-bg); color: var(--ok-text); }
+.report-verdict.worse { background: var(--serious-bg); color: var(--error-text); }
+.report-verdict.wetter { background: var(--caution-bg); color: var(--caution); }
 .report-counted { margin: 0 0 0.75rem; max-width: 44rem; font-size: 0.9375rem; }
 .report-summary { margin: 0.1rem 0 0; font-size: 0.9375rem; line-height: 1.45; }
 .report-credit { margin: 0 0 0.6rem; font-size: 0.8125rem; color: var(--ink-soft); }

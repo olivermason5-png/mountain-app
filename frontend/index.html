@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70">
-  <script src="app.js?v=70" defer></script>
+  <link rel="stylesheet" href="styles.css?v=72">
+  <script src="app.js?v=72" defer></script>
 </head>
 <body>
   <main class="page">
@@ -29,10 +29,60 @@
         </div>
       </div>
       <p class="weather-note" id="weather-down"></p>
-      <div class="now-row">
-        <dl class="now-stats" id="now-stats"></dl>
-        <div class="now-rating" id="now-rating" aria-live="polite"></div>
+      <div class="verdict" id="verdict" role="region" aria-labelledby="plan-title">
+        <h2 id="plan-title" class="visually-hidden">Your plan and its rating</h2>
+        <div class="verdict-head" id="verdict-head" aria-live="polite">
+          <p class="verdict-spare">Checking your hike…</p>
+        </div>
+        <form id="plan-form" class="plan-sentence" aria-label="Your plan" autocomplete="off">
+          <span>I'm</span>
+          <select name="activity" aria-label="Activity">
+            <option value="hike" selected>hiking</option>
+            <option value="trail_run">trail running</option>
+          </select>
+          <select name="day" aria-label="Day"></select>
+          <span>starting at</span>
+          <input type="time" name="start" value="08:00" max="18:00" step="900" required aria-label="Start time">
+          <span>at a</span>
+          <select id="pace" name="pace" aria-label="Pace">
+            <option value="0.8">tenacious</option>
+            <option value="1" selected>standard</option>
+            <option value="1.25">easygoing</option>
+          </select>
+          <span>pace, in</span>
+          <select id="tread" name="tread" aria-label="Shoe grip">
+            <option value="good">shoes with good tread</option>
+            <option value="worn">worn shoes</option>
+            <option value="unknown">shoes of unknown tread</option>
+          </select>
+          <span>with</span>
+          <select id="traction" name="traction" aria-label="Traction for ice">
+            <option value="none">no traction</option>
+            <option value="microspikes">microspikes</option>
+            <option value="crampons">crampons</option>
+            <option value="unknown">unknown traction</option>
+          </select>
+          <span>for ice.</span>
+        </form>
+        <p class="plan-help">Tap any underlined word to change your plan. What they mean:
+          <button type="button" class="info info-link" aria-expanded="false" aria-controls="pace-info">pace</button>,
+          <button type="button" class="info info-link" aria-expanded="false" aria-controls="tread-info">shoe grip</button>,
+          <button type="button" class="info info-link" aria-expanded="false" aria-controls="traction-info">traction</button>.
+        </p>
+        <div class="info-text" id="pace-info" hidden>
+          <p><strong>Book time</strong> is the AMC White Mountain Guide's rule for how long a hike takes: 30 minutes per mile, plus 30 minutes for every 1,000 ft of climbing, not counting breaks. It's the standard estimate for White Mountain hikes.</p>
+          <p><strong>Tenacious</strong> is faster than book time, for hikers who usually beat guidebook times. <strong>Standard</strong> is book time. <strong>Easygoing</strong> takes a quarter longer, for a relaxed pace with photo stops. Your pace moves your finish time, your latest safe start, and how much water to bring.</p>
+        </div>
+        <div class="info-text" id="tread-info" hidden>
+          <p><strong>Shoe grip</strong> is how much bite your soles have on rock. <strong>Good tread</strong> means deep, sharp lugs, like most hiking boots and trail runners in good shape. <strong>Worn tread</strong> means the lugs are worn flat or there are smooth patches, or the shoes were never made for trails, like everyday sneakers.</p>
+          <p>It matters because worn soles slip on wet rock, open slabs and roots, so they raise the rating on those sections.</p>
+        </div>
+        <div class="info-text" id="traction-info" hidden>
+          <p><strong>Traction for ice</strong> is anything you strap over your shoes for ice and packed snow. <strong>Microspikes</strong> are a rubber harness with short chains and spikes, and are what most hikers here carry from late fall to spring. <strong>Crampons</strong> have long steel points and are for steep, hard snow and ice above treeline, usually with stiff boots.</p>
+          <p>In the White Mountains, ice can linger on trails and slabs from October into May, often under a dusting of snow. Snowshoes are for deep snow, not ice, so they don't count here.</p>
+        </div>
       </div>
+      <dl class="now-stats" id="now-stats"></dl>
       <details class="fold outlook">
         <summary>Three-day forecast</summary>
         <ol class="fold-body forecast-days" id="forecast" aria-label="National Weather Service forecast for the high point"></ol>
@@ -52,70 +102,6 @@
       <summary>Route <span class="fold-note" id="route-summary"></span></summary>
       <div class="fold-body" id="route"></div>
     </details>
-    <section class="plan" aria-labelledby="plan-title">
-      <h2 id="plan-title" class="plan-title">Your plan</h2>
-      <p class="plan-prompt">Choose your activity, day, start time, pace and gear. Everything on this page is rated for your choices.</p>
-      <form id="plan-form" class="plan-form" aria-label="Your plan" autocomplete="off">
-        <fieldset class="field">
-          <legend>Activity</legend>
-          <label class="choice"><input type="radio" name="activity" value="hike" checked> Hike</label>
-          <label class="choice"><input type="radio" name="activity" value="trail_run"> Trail run</label>
-        </fieldset>
-        <label class="field">Day
-          <select name="day"></select>
-        </label>
-        <label class="field">Start time
-          <input type="time" name="start" value="08:00" max="18:00" step="900" required>
-        </label>
-        <div class="field">
-          <span class="field-head">
-            <label for="pace">Pace</label>
-            <button type="button" class="info" aria-label="What the paces mean" aria-expanded="false" aria-controls="pace-info">i</button>
-          </span>
-          <select id="pace" name="pace">
-            <option value="0.8">Tenacious</option>
-            <option value="1" selected>Standard</option>
-            <option value="1.25">Easygoing</option>
-          </select>
-        </div>
-        <div class="field">
-          <span class="field-head">
-            <label for="tread">Shoe grip</label>
-            <button type="button" class="info" aria-label="What shoe grip means" aria-expanded="false" aria-controls="tread-info">i</button>
-          </span>
-          <select id="tread" name="tread">
-            <option value="good">Good tread</option>
-            <option value="worn">Worn tread</option>
-            <option value="unknown">Not sure</option>
-          </select>
-        </div>
-        <div class="field">
-          <span class="field-head">
-            <label for="traction">Traction for ice</label>
-            <button type="button" class="info" aria-label="What traction for ice means" aria-expanded="false" aria-controls="traction-info">i</button>
-          </span>
-          <select id="traction" name="traction">
-            <option value="none">None</option>
-            <option value="microspikes">Microspikes</option>
-            <option value="crampons">Crampons</option>
-            <option value="unknown">Not sure</option>
-          </select>
-        </div>
-      </form>
-      <div class="info-text" id="pace-info" hidden>
-        <p><strong>Book time</strong> is the AMC White Mountain Guide's rule for how long a hike takes: 30 minutes per mile, plus 30 minutes for every 1,000 ft of climbing, not counting breaks. It's the standard estimate for White Mountain hikes.</p>
-        <p><strong>Tenacious</strong> is faster than book time, for hikers who usually beat guidebook times. <strong>Standard</strong> is book time. <strong>Easygoing</strong> takes a quarter longer, for a relaxed pace with photo stops. Your pace moves your finish time, your latest safe start, and how much water to bring.</p>
-      </div>
-      <div class="info-text" id="tread-info" hidden>
-        <p><strong>Shoe grip</strong> is how much bite your soles have on rock. <strong>Good tread</strong> means deep, sharp lugs, like most hiking boots and trail runners in good shape. <strong>Worn tread</strong> means the lugs are worn flat or there are smooth patches, or the shoes were never made for trails, like everyday sneakers.</p>
-        <p>It matters because worn soles slip on wet rock, open slabs and roots, so they raise the rating on those sections.</p>
-      </div>
-      <div class="info-text" id="traction-info" hidden>
-        <p><strong>Traction for ice</strong> is anything you strap over your shoes for ice and packed snow. <strong>Microspikes</strong> are a rubber harness with short chains and spikes, and are what most hikers here carry from late fall to spring. <strong>Crampons</strong> have long steel points and are for steep, hard snow and ice above treeline, usually with stiff boots.</p>
-        <p>In the White Mountains, ice can linger on trails and slabs from October into May, often under a dusting of snow. Snowshoes are for deep snow, not ice, so they don't count here.</p>
-      </div>
-    </section>
-    <div class="timing" id="timing" aria-live="polite" hidden></div>
     <p class="scene-note" id="scene-note"></p>
     <section class="water" aria-labelledby="water-title" hidden>
       <div class="water-head">
