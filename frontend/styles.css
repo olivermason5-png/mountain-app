@@ -6,6 +6,9 @@
   --line: #dde3dc;
   --sign: #4f3220;
   --sign-text: #f2d77e;
+  --stream: #509cbf;         /* swim spots: the water on the way down */
+  --stream-deep: #2a6380;    /* its text color, dark enough to read */
+  --stream-mist: #eaf4f8;
   --amber: #c7892b;          /* NH Beer Trail stops */
   --amber-text: #94600f;
   --amber-deep: #7a4c0f;
@@ -457,14 +460,74 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 
 /* Route and swim */
 .route-sections { margin: 0; padding-left: 1.25rem; }
-.swim-card { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: flex-start; justify-content: space-between; }
-.swim-card h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
-.swim-card ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
 .swim-unchecked {
   display: inline-block; margin: 0.3rem 0 0.1rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8125rem;
   background: var(--caution-bg); color: var(--caution);
 }
-.swim-gauge { margin: 0.35rem 0 0; padding-left: 0.6rem; border-left: 3px solid var(--water); color: var(--ink); font-size: 0.9375rem; }
+.swim-gauge { margin: 0.45rem 0 0; padding-left: 0.6rem; border-left: 3px solid var(--stream); color: var(--ink); }
+/* Swim spots as pools along a stream in the hike's water blue: the river is drawn through each pool,
+   ripples faster when a gauge says it's running high, and a chosen pool opens out beside it. */
+.stream { position: relative; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.stream-river { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.stream-river path { fill: none; stroke-linecap: round; }
+.stream-bank { stroke: var(--stream); stroke-opacity: 0.2; stroke-width: 20; }
+.stream-water { stroke: var(--stream); stroke-width: 5; transition: stroke-width 0.4s ease; }
+.stream-ripple { --dash: 16px; stroke: #eef8fc; stroke-width: 1.6; stroke-dasharray: 2 14; animation: stream-flow 3.2s linear infinite; }
+.stream[data-flow="calm"] .stream-ripple { animation-duration: 5.5s; }
+.stream[data-flow="high"] .stream-water { stroke-width: 8; }
+.stream[data-flow="high"] .stream-ripple { --dash: 12px; stroke-dasharray: 4 8; stroke-width: 2; animation-duration: 1.3s; }
+@keyframes stream-flow { to { stroke-dashoffset: calc(var(--dash) * -2); } }
+.pool-row { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; padding: 0.3rem 0; }
+.pool {
+  position: relative; z-index: 1; grid-column: 1; justify-self: center; width: 1.45rem; height: 1.45rem; margin-top: 0.6rem;
+  border: 3px solid var(--stream); border-radius: 50%; background: var(--stream-mist); transition: transform 0.25s ease;
+}
+.pool-lake { width: 2.3rem; border-radius: 52% 46% 50% 48% / 60% 54% 46% 40%; }
+.pool.unchecked { border-color: rgba(80, 156, 191, 0.45); }
+.pool[data-temp="cold"] { background: #e2f1f8; }
+.pool[data-temp="cool"] { background: #a6d1e4; }
+.pool[data-temp="mild"] { background: var(--stream); border-color: var(--stream-deep); }
+.pool-row:hover .pool, .pool-row.open .pool { transform: scale(1.15); }
+.pool-row.open .pool::after {
+  content: ""; position: absolute; inset: -7px; border: 2px solid var(--stream); border-radius: inherit;
+  animation: pool-ring 2.8s ease-out infinite;
+}
+@keyframes pool-ring { from { opacity: 0.75; transform: scale(0.75); } to { opacity: 0; transform: scale(1.7); } }
+.pool-body { grid-column: 2; min-width: 0; padding: 0.35rem 0.8rem; border-radius: 18px 18px 18px 6px; transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+.pool-row.open .pool-body { padding: 0.6rem 0.95rem 0.85rem; background: var(--stream-mist); box-shadow: 0 6px 18px rgba(31, 43, 36, 0.12); }
+.pool-head {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; width: 100%; padding: 0; border: 0;
+  font: inherit; text-align: left; color: var(--ink); background: none; cursor: pointer;
+}
+.pool-name { font: 600 1.3rem/1.15 var(--font-sign); text-decoration: underline wavy transparent 1.5px; text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
+.pool-head:hover .pool-name, .pool-head:focus-visible .pool-name { text-decoration-color: var(--stream-deep); }
+.pool-head:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+.pool-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.45rem; font-size: 0.8125rem; color: var(--ink-soft); }
+.water-tag { padding: 0.08rem 0.55rem; border-radius: 999px; background: rgba(255, 255, 255, 0.8); color: var(--stream-deep); font-weight: 600; }
+.pool-row.open .water-tag { background: #fff; }
+.water-high { background: var(--caution-bg); color: var(--caution); }
+.pool-row.open .water-high { background: var(--caution-bg); }
+.water-unknown { color: var(--ink-soft); font-weight: 500; }
+.pool-meta .badge { font-size: 0.75rem; padding: 0.08rem 0.5rem; }
+.pool-detail { margin-top: 0.35rem; font-size: 0.9375rem; }
+.pool-detail p { margin: 0.45rem 0 0; }
+.pool-note { color: var(--stream-deep); font-weight: 500; }
+.pool-hazards { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.stream-headline { margin: 0 0 0.6rem; font-size: 1.0625rem; }
+.stream-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.6rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.stream-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.stream-key span::before { content: ""; width: 0.8rem; height: 0.8rem; border: 2px solid var(--stream); border-radius: 50%; background: var(--stream-mist); }
+.stream-key .key-lake::before { width: 1.25rem; border-radius: 52% 46% 50% 48% / 60% 54% 46% 40%; }
+.stream-key .key-unchecked::before { border-color: rgba(80, 156, 191, 0.45); }
+.stream-key .key-temp::before { width: 1.6rem; border: 0; border-radius: 999px; background: linear-gradient(90deg, #e2f1f8, #a6d1e4, var(--stream)); }
+@media (max-width: 40rem) {
+  .pool-row { grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .pool-body { padding-inline: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stream-ripple, .pool-row.open .pool::after { animation: none; }
+  .pool, .pool-body, .stream-water { transition: none; }
+}
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; }
 .chips[hidden] { display: none; }
 .chip {
@@ -549,7 +612,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 }
 
 .beer[hidden] { display: none; }
-.beer-intro { margin: 0 0 0.75rem; max-width: 40rem; }
+.beer-intro, .section-intro { margin: 0 0 0.75rem; max-width: 40rem; }
 .beer-support { margin: 1rem 0 0; max-width: 40rem; }
 
 @media (max-width: 40rem) {

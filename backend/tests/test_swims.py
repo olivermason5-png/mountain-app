@@ -30,10 +30,27 @@ class FindTests(unittest.TestCase):
         found = swims.found_spots([
             spot(2, 43.95, -71.55, leisure="swimming_area"),                        # unnamed, not on a river
             spot(3, 43.95, -71.55, leisure="swimming_area", name="Club", access="private"),
-            spot(4, 43.91, -71.58, leisure="swimming_area", name="Town Beach"),
-            spot(5, 43.92, -71.58, natural="beach", name="Town Beach"),
+            spot(4, 43.91, -71.58, leisure="swimming_area", name="Mill Pond Beach"),
+            spot(5, 43.92, -71.58, natural="beach", name="Mill Pond Beach"),
         ], TRAILHEAD)
-        self.assertEqual([s["spot"]["name"] for s in found], ["Town Beach"])
+        self.assertEqual([s["spot"]["name"] for s in found], ["Mill Pond Beach"])
+
+    def test_generic_names_take_the_rivers_and_close_repeats_are_one_spot(self):
+        found = swims.found_spots([
+            MAD_RIVER,
+            spot(2, 43.8801, -71.5998, leisure="swimming_area", name="Beach Area #1"),
+            spot(3, 43.8803, -71.5996, leisure="swimming_area", name="Beach Area #2"),   # 30 m away
+            spot(4, 43.96, -71.50, leisure="swimming_area", name="Swimming Area"),       # generic, no river
+        ], TRAILHEAD)
+        self.assertEqual([s["spot"]["name"] for s in found], ["Beach on the Mad River"])
+
+    def test_lake_spots_name_their_lake(self):
+        lake = {"type": "way", "id": 9, "center": {"lat": 43.95, "lon": -71.551},
+                "tags": {"natural": "water", "water": "lake", "name": "Echo Lake"}}
+        found = swims.found_spots([lake, spot(3, 43.95, -71.55, leisure="bathing_place", name="Echo Lake Beach")], TRAILHEAD)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["lake"], "Echo Lake")
+        self.assertIn("on Echo Lake", found[0]["details"])
 
     def test_closest_first_and_limited(self):
         found = swims.found_spots([spot(i, 43.9 + i / 100, -71.59, leisure="swimming_area", name=f"Spot {i}")

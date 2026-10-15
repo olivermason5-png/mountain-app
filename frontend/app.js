@@ -739,7 +739,7 @@ function clearPlanViews() {
   lastFinish = null;
   renderFood(null);
   renderBeer(null);
-  document.getElementById("swim").replaceChildren(el("p", { class: "muted" }, "Fill in your plan to see swim spots rated for when you'd arrive."));
+  renderSwims();
 }
 
 // The day as a strip: night at either end, daylight between sunrise and sunset, and the hike on top,
@@ -1239,63 +1239,198 @@ function gaugeName(name) {
     .replace(/\b(Near|At|Above|Below|In|Of|And)\b/g, (w) => w.toLowerCase()).replace(/\b([A-Z][a-z])$/, (s) => s.toUpperCase());
 }
 
-// What the river's gauge says now: its flow against the usual for the month, and the water temperature.
-function gaugeLine(gauge, reading, usual, arrive) {
-  const month = new Date(`${arrive.slice(0, 10)}T12:00:00`).toLocaleDateString("en-US", { month: "long" });
-  const ratio = reading.flow_cfs !== null && usual ? reading.flow_cfs / usual : null;
-  const flow = ratio === null ? (reading.flow_cfs !== null ? `flowing ${Math.round(reading.flow_cfs)} cubic feet a second` : null)
-    : ratio >= 1.5 ? `running high, ${ratio.toFixed(1)} times its usual ${month} flow`
-    : ratio <= 0.5 ? `running low for ${month}` : `flow about normal for ${month}`;
-  const temp = reading.water_temp_f !== null ? `water ${Math.round(reading.water_temp_f)}°F` : null;
-  const ago = reading.observed_at ? Math.round((Date.parse(peak.now) - Date.parse(reading.observed_at)) / 60000) : null;
-  const when = ago === null ? "" : ago < 90 ? ` (measured ${Math.max(ago, 1)} min ago)` : ` (measured ${Math.round(ago / 60)} h ago)`;
-  const said = [flow, temp].filter(Boolean).join(", ");
-  return said ? el("p", { class: "swim-gauge" }, `Live: ${said}${when}, at the USGS gauge on the ${gaugeName(gauge.name)}.`) : null;
+// Live gauge readings, one request per gauge while the page is open; null when a gauge can't be read.
+const gaugeReadings = new Map();
+function readGauge(gauge) {
+  if (!gaugeReadings.has(gauge.id)) {
+    gaugeReadings.set(gauge.id, getJson(`/v1/gauges/${encodeURIComponent(gauge.id)}`).catch(() => null));
+  }
+  return gaugeReadings.get(gauge.id);
 }
 
-async function checkSwims(finishIso, day) {
+// How a spot's water looks now, for its label and the stream's ripples: high, low, normal, still
+// (a lake or pond), or unknown (a river with no gauge, or no reading).
+function waterState(swim, reading, usual) {
+  if (swim.spot.kind === "lake") return "still";
+  if (!reading || reading.flow_cfs === null || !usual) return "unknown";
+  const ratio = reading.flow_cfs / usual;
+  return ratio >= 1.5 ? "high" : ratio <= 0.5 ? "low" : "normal";
+}
+const WATER_LABELS = { high: "Running high", low: "Low and gentle", normal: "Calm", still: "Still water", unknown: "No gauge" };
+const WATER_NOTES = {
+  high: "Running high, with stronger current than it looks. Swim it another day, or stay in the shallows.",
+  low: "Running low and gentle for the season.",
+  normal: "Flowing about as usual for the season.",
+  still: "Still water, so no current to speak of.",
+  unknown: "There's no gauge on this water, so look at the current yourself before you go in.",
+};
+
+// Water temperature as a shade of the stream's blue: paler is colder.
+function tempShade(f) {
+  if (f === null || f === undefined) return null;
+  return f < 55 ? "cold" : f < 65 ? "cool" : "mild";
+}
+
+// What the gauge says now: flow against the usual for the month, and the water temperature.
+function gaugeLine(gauge, reading, usual, when) {
+  const month = new Date(`${when.slice(0, 10)}T12:00:00`).toLocaleDateString("en-US", { month: "long" });
+  const ratio = reading.flow_cfs !== null && usual ? reading.flow_cfs / usual : null;
+  const flow = ratio === null ? (reading.flow_cfs !== null ? `flowing ${Math.round(reading.flow_cfs)} cubic feet a second` : null)
+    : ratio >= 1.5 ? `${ratio.toFixed(1)} times its usual ${month} flow`
+    : ratio <= 0.5 ? `low for ${month}` : `about normal for ${month}`;
+  const temp = reading.water_temp_f !== null ? `water ${Math.round(reading.water_temp_f)}°F` : null;
+  const ago = reading.observed_at ? Math.round((Date.parse(peak.now) - Date.parse(reading.observed_at)) / 60000) : null;
+  const measured = ago === null ? "" : ago < 90 ? `, ${Math.max(ago, 1)} min ago` : `, ${Math.round(ago / 60)} h ago`;
+  const said = [flow, temp].filter(Boolean).join(", ");
+  return said ? el("p", { class: "swim-gauge" }, el("strong", {}, "Live: "), `${said}, at the USGS gauge on the ${gaugeName(gauge.name)}${measured}.`)
+    : null;
+}
+
+// The swim spots as pools along a stream, nearest first: you follow the water down from the trail.
+// Each pool is a river spot, or a wider pond for a lake; a dotted edge means we haven't checked it,
+// and its shade of blue is the water temperature where a gauge measures it. The stream ripples
+// faster when a river is running high. Choosing a spot opens it out beside the stream. Spots show
+// before there's a plan; once there is, each is rated for when you'd get there.
+let swimRun = 0;
+let openSwim = 0;
+
+async function renderSwims(finish = null, day = null) {
+  const run = ++swimRun;
   const target = document.getElementById("swim");
   if (!peak.swims.length) {
-    target.replaceChildren(el("p", { class: "muted" }, "No swim spot has been added for this hike yet."));
+    target.replaceChildren(el("p", { class: "muted" }, "No swim spot is listed near this hike yet."));
     return;
   }
-  try {
-    const cards = await Promise.all(peak.swims.map(async (swim) => {
-      const arrive = addMinutes(finishIso, swim.drive_min);
-      // A river spot's gauge, read live, against its usual flow for the month you'd swim. Without a
-      // reading the rating goes on without one, at lower confidence.
-      const reading = swim.gauge ? await getJson(`/v1/gauges/${encodeURIComponent(swim.gauge.id)}`).catch(() => null) : null;
-      const usual = swim.gauge?.median_flow_cfs?.[Number(arrive.slice(5, 7))] ?? swim.spot.median_flow_cfs;
-      const result = await postJson("/v1/swims/assess", {
+  const swims = [...peak.swims].sort((a, b) => a.drive_min - b.drive_min || (b.checked !== false) - (a.checked !== false));
+  const when = (swim) => (finish ? addMinutes(finish, swim.drive_min) : peak.now);
+  const spots = await Promise.all(swims.map(async (swim) => {
+    const reading = swim.gauge ? await readGauge(swim.gauge) : null;
+    const usual = swim.gauge?.median_flow_cfs?.[Number(when(swim).slice(5, 7))] ?? swim.spot.median_flow_cfs;
+    let result = null;
+    if (finish) {
+      result = await postJson("/v1/swims/assess", {
         now: peak.now,
         spot: { ...swim.spot, median_flow_cfs: usual },
         conditions: reading ? { ...swim.conditions, observed_at: reading.observed_at, flow_cfs: reading.flow_cfs,
           water_temp_f: reading.water_temp_f } : swim.conditions,
         forecast: peak.forecast,
         history: peak.history,
-        plan: { arrive, sunset: day.sunset, profile: "dip", alone: true, after_activity: true, duration_min: 45 },
+        plan: { arrive: when(swim), sunset: day.sunset, profile: "dip", alone: true, after_activity: true, duration_min: 45 },
         travel_min: swim.drive_min,
-      });
-      return el("div", { class: "swim-card" },
-        el("div", {},
-          el("h3", {}, swim.spot.name),
-          swim.checked === false ? el("p", { class: "swim-unchecked" }, "Mapped swim spot, not checked by us") : null,
-          reading ? gaugeLine(swim.gauge, reading, usual, arrive) : null,
-          el("p", { class: "muted" },
-            `About ${swim.drive_min} min drive, arriving around ${clock(arrive)}. ` +
-            `${result.confidence[0]}${result.confidence.slice(1).toLowerCase()} confidence.`),
-          el("p", {}, swim.details, " ", swim.source ? el("a", { href: swim.source }, "Source") : null),
-          el("p", { class: "pick-links" },
-            el("a", { href: directionsUrl(swim) }, "Directions"),
-            ...calendarLinks(`After your hike: swim at ${swim.spot.name} (${swim.drive_min} min drive)`, finishIso,
-              swim.drive_min + 45, swim, swim.details)),
-          el("ul", {}, result.hazards.map((h) => el("li", {}, h.message, h.change_if ? ` ${h.change_if}` : "")))),
-        badge(result.level, true));
-    }));
-    target.replaceChildren(...cards);
-  } catch (error) {
-    target.replaceChildren(el("p", { class: "error" }, `Couldn't rate swim spots. ${error.message}`));
+      }).catch((error) => ({ error: error.message }));
+    }
+    return { swim, reading, usual, result, state: waterState(swim, reading, usual) };
+  }));
+  if (run !== swimRun) return;
+  openSwim = Math.min(openSwim, spots.length - 1);
+
+  const rows = spots.map((spot, i) => swimRow(spot, i, finish, when(spot.swim)));
+  const list = el("ol", { class: "stream", "data-flow": spots.some((s) => s.state === "high") ? "high"
+    : spots.some((s) => s.state === "normal" || s.state === "low") ? "normal" : "calm" }, streamSvg(), ...rows);
+  const live = spots.find((s) => s.reading && s.state !== "unknown");
+  target.replaceChildren(...[
+    live ? el("p", { class: "stream-headline" }, `The ${gaugeName(live.swim.gauge.name).split(" near ")[0].split(" at ")[0]} is `,
+      el("strong", {}, WATER_LABELS[live.state].toLowerCase()), live.reading.water_temp_f !== null
+        ? ` today, and ${Math.round(live.reading.water_temp_f)}°F at the gauge.` : " today.") : null,
+    finish ? null : planNudge("each spot rated for when you'd get there"),
+    list,
+    el("p", { class: "stream-key" },
+      el("span", { class: "key-river" }, "River spot"), el("span", { class: "key-lake" }, "Lake or pond"),
+      spots.some((s) => s.swim.checked === false) ? el("span", { class: "key-unchecked" }, "Faint edge: not checked by us") : null,
+      spots.some((s) => s.reading?.water_temp_f != null) ? el("span", { class: "key-temp" }, "Paler is colder") : null),
+  ].filter(Boolean));
+  const redraw = () => drawStream(list);
+  new ResizeObserver(redraw).observe(list);
+  redraw();
+}
+
+function streamSvg() {
+  const bed = svg("svg", { class: "stream-river", "aria-hidden": "true", focusable: "false" });
+  for (const part of ["bank", "water", "ripple"]) bed.append(svg("path", { class: `stream-${part}` }));
+  return bed;
+}
+
+// Runs the river through the middle of each pool as one smooth curve, swinging gently to one side
+// and back along any long stretch (beside an open spot) so it never runs straight.
+function drawStream(list) {
+  const river = list.querySelector(".stream-river");
+  const box = list.getBoundingClientRect();
+  const pools = [...list.querySelectorAll(".pool")].map((p) => {
+    const r = p.getBoundingClientRect();
+    return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
+  });
+  if (!pools.length || !box.height) return;
+  const x = pools[0][0];
+  const bend = Math.min(18, x - 12);
+  const points = [];
+  let side = 1;
+  for (const [px, py] of [[x, -8], ...pools, [x, box.height + 8]]) {
+    const oy = points.at(-1)?.[1] ?? py;
+    const bends = Math.floor((py - oy) / 170);
+    for (let i = 1; i <= bends; i++) {
+      points.push([x + side * bend, oy + ((py - oy) * i) / (bends + 1)]);
+      side = -side;
+    }
+    points.push([px, py]);
   }
+  // A Catmull-Rom curve through the points, as cubic Béziers.
+  let d = `M${points[0][0]},${points[0][1]}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [p0, p1, p2, p3] = [points[i - 1] ?? points[i], points[i], points[i + 1], points[i + 2] ?? points[i + 1]];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  river.setAttribute("viewBox", `0 0 ${x * 2} ${box.height}`);
+  river.setAttribute("width", x * 2);
+  river.setAttribute("height", box.height);
+  for (const path of river.querySelectorAll("path")) path.setAttribute("d", d);
+}
+
+function swimRow({ swim, reading, usual, result, state }, index, finish, arrive) {
+  const id = `swim-spot-${index}`;
+  const open = index === openSwim;
+  const temp = reading?.water_temp_f ?? null;
+  const head = el("button", { type: "button", class: "pool-head", "aria-expanded": String(open), "aria-controls": id },
+    el("span", { class: "pool-name" }, swim.spot.name),
+    el("span", { class: "pool-meta" },
+      el("span", {}, `${swim.drive_min} min`),
+      el("span", { class: `water-tag water-${state}` }, WATER_LABELS[state]),
+      temp !== null ? el("span", { class: "water-tag water-temp" }, `${Math.round(temp)}°F`) : null,
+      result?.level ? badge(result.level) : null));
+  const detail = el("div", { class: "pool-detail", id, ...(open ? {} : { hidden: "" }) },
+    swim.checked === false ? el("p", { class: "swim-unchecked" }, "Mapped swim spot, not checked by us") : null,
+    el("p", { class: "pool-note" }, WATER_NOTES[state]),
+    reading ? gaugeLine(swim.gauge, reading, usual, arrive) : null,
+    el("p", {}, finish ? `About ${swim.drive_min} min drive, arriving around ${clock(arrive)}.` : `About ${swim.drive_min} min drive from the trailhead.`,
+      result?.confidence ? ` ${result.confidence[0]}${result.confidence.slice(1).toLowerCase()} confidence.` : ""),
+    el("p", {}, swim.details, " ", swim.source ? el("a", { href: swim.source }, "Source") : null),
+    el("p", { class: "pick-links" },
+      el("a", { href: directionsUrl(swim) }, "Directions"),
+      ...(finish ? calendarLinks(`After your hike: swim at ${swim.spot.name} (${swim.drive_min} min drive)`, finish,
+        swim.drive_min + 45, swim, swim.details) : [])),
+    result?.error ? el("p", { class: "error" }, `Couldn't rate this spot. ${result.error}`) : null,
+    result?.hazards?.length ? el("ul", { class: "pool-hazards" },
+      result.hazards.map((h) => el("li", {}, h.message, h.change_if ? ` ${h.change_if}` : ""))) : null);
+  head.addEventListener("click", () => {
+    const list = head.closest(".stream");
+    const opening = head.getAttribute("aria-expanded") !== "true";
+    for (const other of list.querySelectorAll(".pool-head")) {
+      other.setAttribute("aria-expanded", "false");
+      document.getElementById(other.getAttribute("aria-controls")).hidden = true;
+      other.closest(".pool-row").classList.remove("open");
+    }
+    if (opening) {
+      head.setAttribute("aria-expanded", "true");
+      detail.hidden = false;
+      head.closest(".pool-row").classList.add("open");
+      openSwim = index;
+    }
+  });
+  return el("li", { class: `pool-row${open ? " open" : ""}` },
+    el("span", { class: `pool pool-${swim.spot.kind === "lake" ? "lake" : "river"}${swim.checked === false ? " unchecked" : ""}`,
+      ...(tempShade(temp) ? { "data-temp": tempShade(temp) } : {}), "aria-hidden": "true" }),
+    el("div", { class: "pool-body" }, head, detail));
 }
 
 // ---------- form
@@ -1386,7 +1521,7 @@ async function checkTrip(form) {
     renderSceneNote(values, day);
     renderFood(result.est_finish);
     renderBeer(result.est_finish);
-    await checkSwims(result.est_finish, day);
+    await renderSwims(result.est_finish, day);
     return { result, day };
   } catch (error) {
     if (seq !== tripSeq) return null;

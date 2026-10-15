@@ -46,6 +46,9 @@ SEARCH_M = 25_000         # spots this close to the trailhead are offered (start
 SPOTS_PER_HIKE = 4
 RIVER_NEAR_M = 120        # a spot this close to a mapped river or stream is on moving water
 SAME_SPOT_M = 400         # a found spot this close to one already listed is the same place
+LAKE_NEAR_M = 2_000       # a spot this close to the middle of a named lake is on it
+# Names that only say what a place is ("Beach Area #1", "Swimming Area"), not which one it is.
+GENERIC_NAME = re.compile(r"^(public |town )?(beach|swimming|swim|bathing)( area| beach| place| spot| hole)?( ?#? ?\d+)?$", re.I)
 GAUGE_MAX_M = 40_000      # a gauge further along the river than this says little about the spot
 MEDIAN_YEARS = 10
 MIN_DAYS_PER_MONTH = 60   # fewer daily flows than this for a month and its median isn't saved
@@ -61,6 +64,7 @@ def swim_query(point: Point, radius_m: int = SEARCH_M) -> str:
     return ("[out:json][timeout:120];("
             f'nwr["leisure"~"^(swimming_area|bathing_place)$"]{around};'
             f'nwr["natural"="beach"]["name"]{around};'
+            f'nwr["natural"="water"]["water"~"^(lake|pond|reservoir)$"]["name"]{around};'
             ");out center tags;("
             f'way["waterway"~"^(river|stream)$"]["name"]{around};'
             ");out geom;")
@@ -108,41 +112,61 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def nearest_lake(point: Point, lakes: list[dict]) -> str | None:
+    """The name of the closest named lake or pond whose middle is within LAKE_NEAR_M."""
+    near = [(haversine_m(point, _center(e)), e["tags"]["name"]) for e in lakes if _center(e)]
+    near = [pair for pair in near if pair[0] <= LAKE_NEAR_M]
+    return min(near)[1] if near else None
+
+
 def found_spots(elements: list[dict], trailhead: Point, limit: int = SPOTS_PER_HIKE) -> list[dict]:
-    """The closest mapped swim spots to the trailhead, as swim-spots.json entries without gauges."""
+    """The closest mapped swim spots to the trailhead, as swim-spots.json entries without gauges.
+
+    A spot with no name, or a name that only says what it is ("Beach Area #1"), is named for its river
+    ("Beach on the Saco River"); one that can't be is left out. Spots that share a name, or sit within
+    SAME_SPOT_M of a closer one, are the same place listed twice, so only the closest is kept.
+    """
     rivers = [e for e in elements if e.get("tags", {}).get("waterway") in ("river", "stream")]
-    spots, seen = [], set()
+    lakes = [e for e in elements if e.get("tags", {}).get("natural") == "water"]
+    candidates = []
     for element in elements:
         tags = element.get("tags", {})
-        if tags.get("waterway") or tags.get("access") in ("private", "no") or tags.get("indoor") == "yes":
+        if (tags.get("waterway") or tags.get("natural") == "water" or tags.get("access") in ("private", "no")
+                or tags.get("indoor") == "yes"):
             continue
         where = _center(element)
         if where is None:
             continue
         river = nearest_river(where, rivers)
-        on_river = river is not None and river[1] <= RIVER_NEAR_M
-        name = tags.get("name") or (f"Swimming hole on the {river[0]}" if on_river else None)
-        if not name or name.lower() in seen:
+        river = river[0] if river is not None and river[1] <= RIVER_NEAR_M else None
+        lake = None if river else nearest_lake(where, lakes)
+        name = tags.get("name", "").strip()
+        if not name or GENERIC_NAME.match(name):
+            if not river:
+                continue
+            name = f"{'Beach' if 'beach' in name.lower() or tags.get('natural') == 'beach' else 'Swimming hole'} on the {river}"
+        candidates.append((haversine_m(trailhead, where), name, where, river, lake, element))
+
+    spots, kept = [], []
+    for meters, name, where, river, lake, element in sorted(candidates, key=lambda c: c[0]):
+        if name.lower() in {s["spot"]["name"].lower() for s in spots} or any(haversine_m(where, k) <= SAME_SPOT_M for k in kept):
             continue
-        seen.add(name.lower())
-        meters = haversine_m(trailhead, where)
-        kind = "river" if on_river else "lake"
-        about = f"on the {river[0]}" if on_river else "on a lake or pond"
+        kept.append(where)
+        about = f"on the {river}" if river else f"on {lake}" if lake else "on a lake or pond"
         spots.append({
-            "spot": {"id": slug(name), "name": name, "kind": kind, "swimming_allowed": True,
+            "spot": {"id": slug(name), "name": name, "kind": "river" if river else "lake", "swimming_allowed": True,
                      "median_flow_cfs": None, "depth_verified": False},
             "conditions": {"advisories": []},
             "drive_min": drive_min(meters),
             "details": f"Mapped in OpenStreetMap as a place to swim, {about}. "
-                       f"{'Has a fee. ' if tags.get('fee') == 'yes' else ''}"
+                       f"{'Has a fee. ' if element.get('tags', {}).get('fee') == 'yes' else ''}"
                        "Not checked by us: look at the current, the depth and any posted rules before you go in.",
             "location": [round(where[0], 6), round(where[1], 6)],
             "source": f"https://www.openstreetmap.org/{element['type']}/{element['id']}",
             "checked": False,
-            "river": river[0] if on_river else None,
-            "_m": meters,
+            "river": river,
+            "lake": lake,
         })
-    spots.sort(key=lambda s: s.pop("_m"))
     return spots[:limit]
 
 
@@ -244,11 +268,13 @@ def build(hike: dict, existing: list[dict]) -> list[dict]:
     # they name their river.
     needing = [s for s in spots if s.get("river") and not s.get("gauge")]
     if needing:
-        gauges = gauges_near(trailhead)
+        gauges, medians = gauges_near(trailhead), {}
         for spot in needing:
             gauge = pick_gauge(spot, gauges)
             if gauge:
-                spot["gauge"] = {**gauge, "median_flow_cfs": monthly_medians(daily_flows(gauge["id"]))}
+                if gauge["id"] not in medians:   # spots on the same river share one download
+                    medians[gauge["id"]] = monthly_medians(daily_flows(gauge["id"]))
+                spot["gauge"] = {**gauge, "median_flow_cfs": medians[gauge["id"]]}
     return spots
 
 
@@ -258,11 +284,21 @@ def main(argv: list[str]) -> None:
     if argv and len(chosen) != len(argv):
         sys.exit(f"No hike named {', '.join(set(argv) - {h['id'] for h in hikes})} in hikes.json.")
     spots = json.loads(SPOTS_FILE.read_text(encoding="utf-8")) if SPOTS_FILE.exists() else {}
+    failed = []
     for hike in chosen:
-        spots[hike["id"]] = build(hike, spots.get(hike["id"], []))
-        names = [f"{s['spot']['name']} ({s['drive_min']} min{', gauge ' + s['gauge']['id'] if s.get('gauge') else ''})" for s in spots[hike["id"]]]
+        # A busy map or gauge server skips this hike, keeping what it had, rather than stopping the run.
+        try:
+            spots[hike["id"]] = build(hike, spots.get(hike["id"], []))
+        except (RuntimeError, OSError, ValueError) as error:
+            failed.append(hike["id"])
+            print(f"{hike['id']}: skipped, {str(error).split(' (')[0]}")
+            continue
+        names = [f"{s['spot']['name']} ({s['drive_min']} min{', gauge ' + s['gauge']['id'] if s.get('gauge') else ''})"
+                 for s in spots[hike["id"]]]
         print(f"{hike['id']}: {', '.join(names) or 'none found'}")
         SPOTS_FILE.write_text(json.dumps(spots, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if failed:
+        print(f"\nTry these again in a few minutes: python -m importer.swims {' '.join(failed)}")
 
 
 if __name__ == "__main__":
