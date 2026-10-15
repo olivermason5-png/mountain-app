@@ -332,6 +332,20 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .reports .report-head { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: baseline; }
 .reports .when { font-size: 0.875rem; color: var(--ink-soft); }
 .reports p { margin: 0.25rem 0 0; }
+.reports li.netc { padding: 0.25rem 0 0.75rem; }
+.reports .netc p { margin: 0 0 0.6rem; max-width: 40rem; }
+/* A trail-marker style link, like the place markers further down */
+.netc-link {
+  display: inline-block; padding: 0.5rem 0.95rem; border-radius: 4px 14px 14px 4px; text-decoration: none;
+  color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--sign);
+  font: 600 1.1rem/1.2 var(--font-sign); transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.netc-link::after { content: " \2192"; }
+.netc-link:hover, .netc-link:focus-visible {
+  background: var(--sign); color: var(--sign-text); border-color: var(--sign);
+  transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31, 43, 36, 0.22);
+}
+@media (prefers-reduced-motion: reduce) { .netc-link { transition: none; } .netc-link:hover, .netc-link:focus-visible { transform: none; } }
 
 /* Route and swim */
 .route-sections { margin: 0; padding-left: 1.25rem; }

@@ -201,7 +201,14 @@ function renderBands() {
   document.querySelector("#bands tbody").replaceChildren(...rows);
 }
 
-const NETC_REPORTS_URL = "https://www.newenglandtrailconditions.com/nh/index.php";
+const NETC = "https://www.newenglandtrailconditions.com/";
+const NETC_REPORTS_URL = `${NETC}nh/index.php`;
+
+// The hike's reports on New England Trail Conditions: its peak page, or a search for hikes without one.
+function netcLink(where) {
+  return where.page ? `${NETC}${where.page}`
+    : `${NETC}inputsearchlist.php?${new URLSearchParams({ searchstate: "nh", searchstring: where.search })}`;
+}
 
 function renderReports() {
   const items = peak.reports.map((report) =>
@@ -211,9 +218,14 @@ function renderReports() {
         el("span", { class: "when" }, `${report.observed_at.slice(5, 10).replace("-", "/")}, ${clock(report.observed_at)}`),
         el("span", { class: "when" }, GROUND_LABELS[report.ground])),
       el("p", {}, report.note)));
+  const where = peak.netc;
   document.getElementById("reports").replaceChildren(
-    ...(items.length ? items : [el("li", { class: "muted" }, "No reports here yet. For recent reports from hikers on the trail, see ",
-      el("a", { href: NETC_REPORTS_URL }, "New England Trail Conditions"), ".")]));
+    ...(items.length ? items : where ? [el("li", { class: "netc" },
+      el("p", {}, `Hikers post what they found on the trail, from ice and mud to blowdowns and water crossings, on New England Trail Conditions.`),
+      el("a", { class: "netc-link", href: netcLink(where) },
+        where.page ? `Read the latest reports for ${where.name}` : `See reports mentioning ${where.name}`))]
+      : [el("li", { class: "muted" }, "No reports here yet. For recent reports from hikers on the trail, see ",
+        el("a", { href: NETC_REPORTS_URL }, "New England Trail Conditions"), ".")]));
 }
 
 function renderForecast() {
@@ -1188,7 +1200,7 @@ function withPicks(picks, mapped) {
   return [...picks, ...(mapped ?? []).filter((p) => !chosen.has(key(p.name)))];
 }
 
-function hikeBasics(hike, swims, picks) {
+function hikeBasics(hike, swims, picks, netc) {
   return {
     kind: hike.kind,
     peak: { name: hike.name, elevation_ft: hike.high_point_ft, range: hike.region, state: hike.state },
@@ -1198,15 +1210,16 @@ function hikeBasics(hike, swims, picks) {
     food: withPicks(picks.picks, hike.food),
     breweries: picks.breweries,
     foodArea: picks.area,
+    netc,
   };
 }
 
-function withLiveWeather(hike, live, swims, picks) {
+function withLiveWeather(hike, live, swims, picks, netc) {
   const now = live.forecast.hours[0];
   const exact = (ft) => now.temp_f - (LAPSE_F_PER_1000_FT * (ft - now.ref_elev_ft)) / 1000;
   const summit = exact(hike.high_point_ft);
   return {
-    ...hikeBasics(hike, swims, picks),
+    ...hikeBasics(hike, swims, picks, netc),
     notice: hike.draft ? "Sections on this hike are estimated from tree cover, mapped rock and steepness, and haven't been checked on the trail yet." : "",
     now: live.now,
     days: live.days,
@@ -1249,10 +1262,11 @@ async function loadPeak() {
   const chosen = hikes.find((h) => h.id === wanted) ?? hikes[0];
   const hike = await getJson(`data/hikes/${chosen.id}.json`);
   const swims = (await getJson("data/swim-spots.json").catch(() => ({})))[chosen.id] ?? [];
+  const netc = (await getJson("data/trail-reports.json").catch(() => null))?.hikes[chosen.id] ?? null;
   const picks = await foodPicks(chosen.id);
   try {
     const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
-    return { data: withLiveWeather(hike, live, swims, picks), hikes, current: chosen.id };
+    return { data: withLiveWeather(hike, live, swims, picks, netc), hikes, current: chosen.id };
   } catch {
     return { down: hike, hikes, current: chosen.id };
   }
