@@ -89,7 +89,7 @@ function tripRequest(trip) {
     route: peak.route,
     forecast: peak.forecast,
     history: peak.history,
-    reports: [...peak.reports, ...(peak.trailReports ?? [])],
+    reports: peak.reports,
     alerts: [],
     trip,
   };
@@ -243,46 +243,68 @@ function hikedWhen(report) {
   return ago <= 0 ? `${label} · today` : `${label} · ${ago === 1 ? "yesterday" : `${ago} days ago`}`;
 }
 
-// Surface conditions as small chips, tinted for snow and ice, and for water and mud.
-function surfaceChip(text) {
-  const kind = /ice|snow|posthol|verglas/i.test(text) ? " cold" : /mud|wet|slipp|flood|water/i.test(text) ? " wet" : "";
-  return el("li", { class: `surface${kind}` }, text);
+// A report's condition tags as small chips, tinted for snow and ice, and for wet footing.
+function tagChip(tag) {
+  const kind = { ICE: " cold", SNOW: " cold", WET: " wet" }[tag.ground] ?? "";
+  return el("li", { class: `surface${kind}` }, tag.label);
 }
 
-const REPORT_WINDOW_H = 72;  // the rating engine counts reports this recent
+// Our ratings come from the forecast. Hiker reports from the last 72 hours about this hike's peaks
+// are checked against it: one that agrees is called out as confirmation, one that found worse
+// footing is flagged, and neither changes the rating.
+const REPORT_WINDOW_H = 72;
+const GROUND_RANK = { DRY: 0, WET: 1, SNOW: 2, ICE: 3 };
+const GROUND_WORDS = { DRY: "Dry trail", WET: "Wet, slippery footing", SNOW: "Snow", ICE: "Ice" };
+const VERDICTS = { matches: "Matches our forecast", wetter: "Wetter than our forecast", worse: "Worse than our forecast",
+  better: "Better than our forecast" };
+let hikerReports = [];      // recent reports about this hike, each with its card's verdict tag
+let lastTripResult = null;  // so the alerts can be redrawn when the reports arrive
 
-// NETC reports give a hike date, not a time, so a report counts as noon that day (or now, if that's
-// still ahead). Only reports about this hike's peaks, from the last 72 hours, that name a ground.
-function recentReport(r) {
-  if (!r.about_hike || !r.ground_worst || !r.hiked_on) return null;
+// NETC reports give a hike date, not a time, so a report counts as noon that day.
+function isRecent(r) {
+  if (!r.about_hike || !r.ground_worst || !r.hiked_on) return false;
   const now = Date.parse(peak.now);
-  const observed = Math.min(Date.parse(`${r.hiked_on}T12:00:00${peak.now.slice(-6)}`), now - 60000);
-  return now - observed <= REPORT_WINDOW_H * 3600000 ? observed : null;
+  const observed = Math.min(Date.parse(`${r.hiked_on}T12:00:00${peak.now.slice(-6)}`), now);
+  return now - observed <= REPORT_WINDOW_H * 3600000;
 }
 
-// A report as the rating engine reads it: one surface for the whole route when the hiker found one
-// kind of ground, or the worst near the top and the best near the trailhead when it was mixed.
-function engineReports(r, observed) {
-  const at = isoWithOffset(observed);
-  const segments = peak.route.segments;
-  if (r.ground_best === r.ground_worst) {
-    return segments.map((s) => ({ observed_at: at, elev_ft: (s.elev_low_ft + s.elev_high_ft) / 2, ground: r.ground_worst }));
+// "today", "yesterday" or the weekday, for alerts.
+function hikedDay(r) {
+  const day = new Date(`${r.hiked_on}T12:00:00`);
+  const ago = Math.round((new Date(`${peak.now.slice(0, 10)}T12:00:00`) - day) / 86400000);
+  return ago <= 0 ? "today" : ago === 1 ? "yesterday" : `on ${day.toLocaleDateString("en-US", { weekday: "long" })}`;
+}
+
+// Compares each recent report's worst footing with the worst our forecast expects on the plan,
+// marks its card, and returns the alerts worth showing: the newest confirmation of slippery, snowy or
+// icy footing, and the newest report of snow or ice where we forecast none. A wet trail we didn't
+// forecast is marked on its card only.
+function hikerAlerts(result) {
+  const ours = Math.max(...result.segments.map((s) => GROUND_RANK[s.ground] ?? 0));
+  const alerts = {};
+  for (const { report, tag } of hikerReports) {
+    const theirs = GROUND_RANK[report.ground_worst];
+    const verdict = theirs === ours ? "matches" : theirs <= ours ? "better" : theirs === GROUND_RANK.WET ? "wetter" : "worse";
+    tag.textContent = VERDICTS[verdict];
+    tag.className = `verdict ${verdict}`;
+    const word = GROUND_WORDS[report.ground_worst];
+    if (verdict === "matches" && theirs > 0) {
+      alerts.matches ??= { label: "Hikers confirm", text: `${word} reported ${hikedDay(report)}, as we forecast.` };
+    } else if (verdict === "worse") {
+      alerts.worse ??= { label: "Hiker report", text: `${word} reported ${hikedDay(report)}, worse than we forecast. Read the report before you go.` };
+    }
   }
-  return [
-    { observed_at: at, elev_ft: Math.max(...segments.map((s) => s.elev_high_ft)), ground: r.ground_worst },
-    { observed_at: at, elev_ft: Math.min(...segments.map((s) => s.elev_low_ft)), ground: r.ground_best },
-  ];
+  return [alerts.matches, alerts.worse].filter(Boolean);
 }
 
-// A time in milliseconds as an ISO string in the page's own UTC offset, e.g. 2026-10-14T12:00:00-04:00.
-function isoWithOffset(ms) {
-  const offset = peak.now.slice(-6);
-  const minutes = (offset[0] === "-" ? -1 : 1) * (Number(offset.slice(1, 3)) * 60 + Number(offset.slice(4, 6)));
-  return `${new Date(ms + minutes * 60000).toISOString().slice(0, 19)}${offset}`;
+function renderTripAlerts(result) {
+  lastTripResult = result;
+  renderAlerts([...result.top_reasons.map((r) => ({ label: ALERT_LABELS[r.code] ?? "Heads up", text: alertText(r.message) })),
+    ...hikerAlerts(result)]);
 }
 
-// When the server has report previews turned on, the latest reports replace the intro as cards, and
-// the recent ones feed the ratings: what hikers found on the trail beats what the weather suggests.
+// When the server has report previews turned on, the latest reports replace the intro as cards. Each
+// card shows our summary and tags, not the hiker's words, and links to the full report.
 async function showNetcReports(where) {
   let found;
   try {
@@ -291,29 +313,28 @@ async function showNetcReports(where) {
     return;  // previews off or the site unreachable: the link stays
   }
   if (!found.reports?.length || peak.netc !== where) return;
-  const counted = new Set();
-  peak.trailReports = found.reports.flatMap((r) => {
-    const observed = recentReport(r);
-    if (observed === null) return [];
-    counted.add(r);
-    return engineReports(r, observed);
-  });
-  document.getElementById("reports").replaceChildren(el("li", { class: "netc" },
-    counted.size ? el("p", { class: "report-counted" }, `${counted.size === 1 ? "The report" : `The ${counted.size} reports`} marked `,
-      el("span", { class: "counted-tag" }, "In your rating"),
-      ` ${counted.size === 1 ? "is" : "are"} from the last ${REPORT_WINDOW_H} hours, so the trail ratings above use what ${counted.size === 1 ? "that hiker" : "those hikers"} found instead of guessing from the weather.`) : null,
-    el("ul", { class: "report-cards" }, found.reports.map((r) => el("li", { class: "report-card" },
-      el("p", { class: "report-when" }, hikedWhen(r), counted.has(r) ? el("span", { class: "counted-tag" }, "In your rating") : null),
+  hikerReports = [];
+  const cards = found.reports.map((r) => {
+    const tag = isRecent(r) ? el("span", { class: "verdict" }) : null;
+    if (tag) hikerReports.push({ report: r, tag });
+    return el("li", { class: "report-card" },
+      el("p", { class: "report-when" }, hikedWhen(r), tag),
       el("h3", {}, r.peaks || where.name),
       r.trails ? el("p", { class: "report-trails" }, r.trails) : null,
-      r.surface.length ? el("ul", { class: "surfaces", "aria-label": "Surface conditions" }, r.surface.map(surfaceChip)) : null,
-      r.excerpt ? el("blockquote", {}, r.excerpt) : null,
+      el("p", { class: "report-summary" }, r.summary),
+      r.tags.length ? el("ul", { class: "surfaces", "aria-label": "Conditions" }, r.tags.map(tagChip)) : null,
       el("p", { class: "report-foot" },
         r.name ? el("span", {}, `by ${r.name}`) : null,
-        el("a", { href: r.url, "aria-label": `Full report: ${r.peaks || where.name}, ${r.hiked}` }, "Full report"))))),
-    el("p", { class: "report-credit" }, "Written by hikers on New England Trail Conditions, shared with permission."),
+        el("a", { href: r.url, "aria-label": `Full report: ${r.peaks || where.name}, ${r.hiked}` }, "Full report")));
+  });
+  const recent = hikerReports.length;
+  document.getElementById("reports").replaceChildren(el("li", { class: "netc" },
+    recent ? el("p", { class: "report-counted" }, `${recent === 1 ? "One report is" : `${recent} reports are`} from the last ${REPORT_WINDOW_H} hours. `
+      + "Our ratings come from the forecast; we check them against what hikers found and call it out when they agree or found worse.") : null,
+    el("ul", { class: "report-cards" }, cards),
+    el("p", { class: "report-credit" }, "Summarized from hiker reports on New England Trail Conditions, shared with permission."),
     netcButton(where, true)));
-  if (counted.size) checkTrip(document.getElementById("plan-form"));
+  if (recent && lastTripResult) renderTripAlerts(lastTripResult);
 }
 
 function renderForecast() {
@@ -809,7 +830,7 @@ function renderTripResult(result, day) {
            summitIso: withClock(atSummit, atSummit.slice(11, 16)) };   // whole minutes, like the slider
   drawRoute();
   showDefaultScene();
-  renderAlerts(result.top_reasons.map((r) => ({ label: ALERT_LABELS[r.code] ?? "Heads up", text: alertText(r.message) })));
+  renderTripAlerts(result);
   renderNowRating(result, day);
   const unknown = result.segments.find((s) => s.unknown_reason);
   document.getElementById("plan-note").replaceChildren(
@@ -1412,7 +1433,33 @@ function renderPicker(hikes, current) {
   nav.replaceChildren(el("label", { for: "hike-select" }, "Hike"), select);
 }
 
+// Counts this visit as new or returning, at most once a day per browser. The browser keeps only the
+// date of its last visit: no ID and no cookie. Opening the site once with ?count=off stops counting
+// that browser (for your own visits); ?count=on starts again.
+const LAST_VISIT_KEY = "last-visit";
+const NO_COUNT_KEY = "no-count";
+
+function countVisit() {
+  try {
+    const choice = new URLSearchParams(location.search).get("count");
+    if (choice === "off") localStorage.setItem(NO_COUNT_KEY, "1");
+    if (choice === "on") localStorage.removeItem(NO_COUNT_KEY);
+    if (localStorage.getItem(NO_COUNT_KEY)) return;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const last = localStorage.getItem(LAST_VISIT_KEY);
+    if (last === today) return;
+    localStorage.setItem(LAST_VISIT_KEY, today);
+    const body = JSON.stringify({ kind: last ? "returning" : "new" });
+    if (!navigator.sendBeacon?.("/v1/visits", new Blob([body], { type: "application/json" }))) {
+      fetch("/v1/visits", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
+        .catch(() => {});
+    }
+  } catch {}  // storage blocked (private mode, strict settings): don't count rather than guess
+}
+
 async function start() {
+  countVisit();
   let loaded;
   try {
     loaded = await loadPeak();

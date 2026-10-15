@@ -8,8 +8,8 @@ from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import netc, referrals, service, weather
-from .schemas import ReferralRequest, SwimAssessRequest, TripAssessRequest
+from . import netc, referrals, service, visits, weather
+from .schemas import ReferralRequest, SwimAssessRequest, TripAssessRequest, VisitRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
@@ -79,6 +79,13 @@ def count_referral(request: ReferralRequest) -> Response:
     """Adds one to this month's count of hikers sent to a recommended place. No personal data is kept."""
     if not referrals.record(request.area, request.place, request.action):
         raise HTTPException(404, "That place isn't on the site's lists.")
+    return Response(status_code=204)
+
+
+@app.post("/v1/visits", status_code=204, include_in_schema=False)
+def count_visit(request: VisitRequest) -> Response:
+    """Adds one to this week's count of first or returning visits. No personal data is kept."""
+    visits.record(request.kind)
     return Response(status_code=204)
 
 

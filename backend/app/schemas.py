@@ -138,3 +138,7 @@ class ReferralRequest(BaseModel):
     area: str = Field(max_length=64, description="Trailhead area key from data/food-picks.json")
     place: str = Field(max_length=120, description="Place name, exactly as it appears in data/food-picks.json")
     action: Literal["directions", "calendar"]
+
+
+class VisitRequest(BaseModel):
+    kind: Literal["new", "returning"]

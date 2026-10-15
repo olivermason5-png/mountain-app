@@ -33,18 +33,14 @@ class ParseTests(unittest.TestCase):
                          "The ascent up Welch includes long slabs & great views.\nTraction would be essential if there is any ice.")
         self.assertEqual(fields["name"], "johni")
 
-    def test_preview_keeps_a_short_excerpt_and_a_real_date(self):
+    def test_preview_has_our_summary_not_the_hikers_words(self):
         card = netc.preview("u", netc.parse_report(REPORT))
         self.assertEqual(card["hiked_on"], "2026-10-14")
-        self.assertEqual(card["surface"], ["Dry Trail", "Wet/Slippery Rock"])
-        self.assertTrue(card["excerpt"].startswith("The ascent up Welch"))
-        self.assertNotIn("\n", card["excerpt"])
-
-    def test_long_comments_are_cut_at_a_word(self):
-        cut = netc.excerpt("word " * 200, limit=40)
-        self.assertLessEqual(len(cut), 41)
-        self.assertTrue(cut.endswith("word…"))
         self.assertEqual(netc.hiked_date("sometime last week"), None)
+        self.assertNotIn("comments", card)
+        self.assertNotIn("slabs & great views", card["summary"])
+        self.assertLess(len(card["summary"]), 100)
+        self.assertEqual((card["ground_best"], card["ground_worst"]), ("DRY", "WET"))
 
     def test_report_links_keep_page_order_without_repeats(self):
         self.assertEqual(netc.report_urls(LISTING), [
@@ -60,23 +56,7 @@ class ParseTests(unittest.TestCase):
                          "https://www.newenglandtrailconditions.com/inputsearchlist.php?searchstate=nh&searchstring=mt+chocorua")
 
 
-class GroundTests(unittest.TestCase):
-    def test_surface_conditions_sort_into_ground_types(self):
-        self.assertEqual(netc.ground("Dry Trail"), "DRY")
-        self.assertEqual(netc.ground("Wet/Slippery Rock"), "WET")
-        self.assertEqual(netc.ground("Mud - Minor/Avoidable"), "WET")
-        self.assertEqual(netc.ground("Snow - Trace/Minimal Depth"), "SNOW")
-        self.assertEqual(netc.ground("Ice - Black"), "ICE")
-        self.assertEqual(netc.ground("Snow - Ice Crust"), "ICE")
-        self.assertEqual(netc.ground("Leaves"), None)
-
-    def test_a_report_spans_its_best_to_worst_ground(self):
-        self.assertEqual(netc.ground_range(["Dry Trail", "Ice - Black", "Wet Trail"]), ("DRY", "ICE"))
-        self.assertEqual(netc.ground_range(["Wet/Slippery Rock"]), ("WET", "WET"))
-        self.assertEqual(netc.ground_range(["Leaves"]), (None, None))
-        card = netc.preview("u", netc.parse_report(REPORT))
-        self.assertEqual((card["ground_best"], card["ground_worst"]), ("DRY", "WET"))
-
+class AboutTests(unittest.TestCase):
     def test_only_reports_about_the_hike_count(self):
         monadnock = {"match": ["Monadnock"], "exclude": ["Pack Monadnock", "Little Monadnock"]}
         self.assertTrue(netc.about("Mt. Monadnock, NH", monadnock))

@@ -59,16 +59,32 @@ python -m app.referrals 2026-11
 The counts are kept in `backend/data/referrals.sqlite`. On a host that wipes its files on each
 deploy, set `REFERRALS_DB` to a path on a disk that's kept, or the counts start over.
 
+## Visits
+
+The page also counts visits each week as new or returning, at most once a day per browser. The
+browser keeps only the date of its last visit (no ID, no cookie), and the server keeps only weekly
+totals, in the same database as the place counts. Open the site once with `?count=off` on each of
+your own browsers so your visits aren't counted (`?count=on` undoes it). To print the last 8 weeks:
+
+```
+cd backend
+python -m app.visits
+```
+
 ## Trail reports
 
 Each hike links to its reports on New England Trail Conditions (`frontend/data/trail-reports.json`),
 with the site owner's OK. The page can also show the 5 latest reports as cards, but that is off until
 he agrees to it. To turn it on, set the environment variable `NETC_REPORTS=on` (in Render: the
 service's Environment page). Report lists are read at most once an hour and each report only once.
-When on, reports from the last 72 hours whose Peaks match the hike (`match` and `exclude` in
-`trail-reports.json`) also feed the ratings: their surface conditions become the engine's trail
-reports, the worst ground near the top and the best near the trailhead, and those cards are marked
-"In your rating".
+Cards never show the hiker's own words: `backend/app/conditions.py` reads each report sentence by
+sentence and writes our own tags and a summary under 100 characters. A mention only counts when the
+hiker reports it, not when they suppose, advise or deny it ("spikes would be essential if there's
+ice" is advice, not ice). Ratings still come from the forecast alone. Reports from the last 72 hours
+whose Peaks match the hike (`match` and `exclude` in `trail-reports.json`) are checked against it:
+each card is marked as matching, wetter, worse or better than our forecast, and the trail alert calls
+out a report that confirms slippery, snowy or icy footing, or one that found snow or ice we didn't
+forecast.
 
 To preview it on your computer first:
 

@@ -74,6 +74,12 @@ class ApiTests(unittest.TestCase):
                 mock.patch.object(main.netc, "latest", side_effect=OSError("timed out")):
             self.assertEqual(self.client.get("/v1/hikes/washington/reports").status_code, 502)
 
+    def test_visits_are_counted(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
+            self.assertEqual(self.client.post("/v1/visits", json={"kind": "returning"}).status_code, 204)
+            self.assertEqual(self.client.post("/v1/visits", json={"kind": "bot"}).status_code, 422)
+            self.assertEqual(main.visits.report(1)[0]["returning"], 1)
+
     def test_health(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)

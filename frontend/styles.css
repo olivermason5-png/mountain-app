@@ -346,15 +346,17 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .surfaces .surface { border: 0; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; background: #eef1ea; color: var(--ink); }
 .surfaces .surface.cold { background: var(--water-bg); color: var(--water-deep); }
 .surfaces .surface.wet { background: var(--caution-bg); color: var(--caution); }
-.report-card blockquote { margin: 0.15rem 0 0; padding: 0 0 0 0.6rem; border-left: 2px solid var(--line); font-size: 0.9375rem; line-height: 1.45; }
 .report-foot { margin: auto 0 0; padding-top: 0.25rem; display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; color: var(--ink-soft); }
 .report-when { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
-.counted-tag {
-  display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--sign); color: var(--sign-text);
-  font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+.verdict {
+  display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.6875rem;
+  letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; background: var(--unknown-bg); color: var(--unknown);
 }
+.verdict.matches { background: var(--favorable-bg); color: var(--ok-text); }
+.verdict.worse { background: var(--serious-bg); color: var(--error-text); }
+.verdict.wetter { background: var(--caution-bg); color: var(--caution); }
 .report-counted { margin: 0 0 0.75rem; max-width: 44rem; font-size: 0.9375rem; }
-.report-counted .counted-tag { text-transform: none; font-size: 0.75rem; letter-spacing: 0; }
+.report-summary { margin: 0.1rem 0 0; font-size: 0.9375rem; line-height: 1.45; }
 .report-credit { margin: 0 0 0.6rem; font-size: 0.8125rem; color: var(--ink-soft); }
 .reports .netc p { margin: 0 0 0.6rem; max-width: 40rem; }
 /* A trail-marker style link, like the place markers further down */

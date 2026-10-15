@@ -2,10 +2,10 @@
 
 Off unless NETC_REPORTS=on, so it only runs once the site's owner has agreed. When on, a hike's
 report list is read at most once an hour, and each report page only once, since reports don't change.
-Each preview keeps the date, peaks, trails, surface conditions, the first lines of the comments and
-the reporter's name, and links to the full report on NETC. It also sorts the surface conditions into
-the rating engine's ground types (dry, wet, snow, ice) and says whether the report is about this
-hike's peaks, so the page can rate the trail from what hikers found there in the last 72 hours.
+Each preview keeps the date, peaks, trails and the reporter's name, with condition tags and a short
+summary that we write from the report (see conditions.py), and links to the full report on NETC. None
+of the hiker's own text is passed on. It also says whether the report is about this hike's peaks, so
+the page can check our forecast against what hikers found there in the last 72 hours.
 
 Check what the reader finds for a hike, from the backend folder: python -m app.netc washington
 """
@@ -21,26 +21,18 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode
 
+from . import conditions
 from .weather import USER_AGENT
 
 SITE = "https://www.newenglandtrailconditions.com/"
 LINKS_FILE = Path(__file__).resolve().parents[2] / "frontend" / "data" / "trail-reports.json"
 LATEST = 5
 LIST_CACHE_S = 3600
-EXCERPT_CHARS = 280
 MAX_CACHED_REPORTS = 500
 FIELDS = {"peaks": "Peaks", "trails": "Trails", "hiked": "Date of Hike", "surface": "Surface Conditions",
-          "comments": "Comments", "name": "Name"}
-
-# Surface conditions as NETC hikers pick them, sorted into the rating engine's ground types. Checked
-# in order, so "Snow - Ice Crust" counts as ice. Words like "Leaves" or "Rock" say nothing either way.
-GROUNDS = (
-    ("ICE", re.compile(r"\bice\b|\bicy\b|verglas|rime", re.I)),
-    ("SNOW", re.compile(r"snow|posthol|monorail|slush", re.I)),
-    ("WET", re.compile(r"wet|mud|slipp|flood|high water|water", re.I)),
-    ("DRY", re.compile(r"\bdry\b", re.I)),
-)
-GROUND_ORDER = ("DRY", "WET", "SNOW", "ICE")
+          "comments": "Comments", "name": "Name", "parking": "Parking/Access Road Notes",
+          "equipment": "Recommended Equipment", "water": "Water Crossing Notes",
+          "maintenance": "Trail Maintenance Notes"}
 
 _lists: dict[str, tuple[float, list[str]]] = {}
 _reports: dict[str, dict] = {}
@@ -117,28 +109,11 @@ def parse_report(html: str) -> dict:
     return found
 
 
-def ground(term: str) -> str | None:
-    return next((kind for kind, pattern in GROUNDS if pattern.search(term)), None)
-
-
-def ground_range(surface: list[str]) -> tuple[str | None, str | None]:
-    """The best and worst ground a report describes, or (None, None) when it names none."""
-    kinds = sorted({k for k in map(ground, surface) if k}, key=GROUND_ORDER.index)
-    return (kinds[0], kinds[-1]) if kinds else (None, None)
-
-
 def about(peaks: str, where: dict) -> bool:
     """Whether a report's peaks are this hike's: any of its match words, none of its exclude words."""
     text = peaks.lower()
     return (any(w.lower() in text for w in where.get("match", []))
             and not any(w.lower() in text for w in where.get("exclude", [])))
-
-
-def excerpt(text: str, limit: int = EXCERPT_CHARS) -> str:
-    text = " ".join(text.split())
-    if len(text) <= limit:
-        return text
-    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
 
 
 def hiked_date(text: str) -> str | None:
@@ -150,19 +125,14 @@ def hiked_date(text: str) -> str | None:
 
 
 def preview(url: str, fields: dict) -> dict:
-    surface = [s.strip() for s in fields.get("surface", "").split(",") if s.strip()]
-    best, worst = ground_range(surface)
     return {
         "url": url,
         "peaks": fields.get("peaks", ""),
         "trails": fields.get("trails", ""),
         "hiked": fields.get("hiked", ""),
         "hiked_on": hiked_date(fields.get("hiked", "")),
-        "surface": surface,
-        "ground_best": best,
-        "ground_worst": worst,
-        "excerpt": excerpt(fields.get("comments", "")),
         "name": fields.get("name", ""),
+        **conditions.read(fields),
     }
 
 
@@ -203,8 +173,8 @@ def main(argv):
     for r in result["reports"]:
         print(f"{r['hiked'] or '(no date)'} · {r['peaks']} · by {r['name'] or '(no name)'}")
         print(f"  Trails: {r['trails']}")
-        print(f"  Surface: {', '.join(r['surface']) or '(none)'}")
-        print(f"  {r['excerpt'] or '(no comments)'}")
+        print(f"  Tags: {', '.join(t['label'] for t in r['tags']) or '(none)'}")
+        print(f"  Summary: {r['summary']}")
         print(f"  {r['url']}\n")
 
 
