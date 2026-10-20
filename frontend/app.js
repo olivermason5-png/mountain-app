@@ -457,6 +457,128 @@ function ridgePath(points, toXY) {
   return `M0,${SCENE.height} L${xy.join(" L")} L${SCENE.width},${SCENE.height} Z`;
 }
 
+// Scenery colors. Each ridge takes on more of the sky's color the farther away it is (aerial
+// perspective), so an overcast day greys the whole view and a clear one gives blue distance.
+const RIDGE_COLORS = { far: [178, 196, 204], back: [154, 174, 176], mid: [111, 138, 120], front: [63, 90, 69], trees: [42, 66, 50] };
+const RIDGE_HAZE = { far: 0.55, back: 0.35, mid: 0.15, front: 0, trees: 0 };
+const WARM_HORIZON = [250, 190, 132];   // the horizon near sunrise and sunset
+const SUN_COLORS = [[251, 231, 161], [248, 172, 108]];   // midday, and low on the horizon
+const DECK_TOP_PX = 46;   // a cloud deck's thickness in the scene, at least
+
+// A steady pseudo-random number in [0, 1) for n, so the scenery looks the same on every visit.
+function seeded(n) {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function hashOf(text) {
+  return [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100003, 7);
+}
+
+const rgb = (color) => `rgb(${color.join(",")})`;
+
+// A distant range behind the hike, shaped from its name, so each hike has its own skyline.
+function farRangePath(seed) {
+  const points = [];
+  for (let x = 0; x <= SCENE.width; x += 8) {
+    const y = 172 - 46 * (0.5 + 0.28 * Math.sin(x / 97 + seed) + 0.14 * Math.sin(x / 41 + seed * 1.7)
+                          + 0.08 * Math.sin(x / 17 + seed * 2.3));
+    points.push(`${x},${y.toFixed(1)}`);
+  }
+  return `M0,${SCENE.height} L${points.join(" L")} L${SCENE.width},${SCENE.height} Z`;
+}
+
+// A ridge with a spruce fringe on its lower slopes and a bare crest, as in the Whites.
+function forestedRidgePath(points, toXY) {
+  const xy = points.map(toXY);
+  const top = Math.min(...xy.map(([, y]) => y));
+  const bottom = Math.max(...xy.map(([, y]) => y));
+  const outline = [];
+  for (let x = 0, k = 0; x <= SCENE.width; x += 4, k += 1) {
+    const found = xy.findIndex(([px]) => px >= x);
+    const j = found < 1 ? (found === 0 ? 1 : xy.length - 1) : found;
+    const [x0, y0] = xy[j - 1];
+    const [x1, y1] = xy[j];
+    const y = y0 + (y1 - y0) * Math.min(Math.max((x - x0) / (x1 - x0 || 1), 0), 1);
+    const wooded = (y - top) / (bottom - top || 1) > 0.3;
+    outline.push(`${x},${(y - (wooded && k % 2 ? 2.5 + seeded(k) * 2.5 : 0)).toFixed(1)}`);
+  }
+  return `M0,${SCENE.height} L${outline.join(" L")} L${SCENE.width},${SCENE.height} Z`;
+}
+
+// One spruce, h tall, standing at (x, y): three tiers of boughs.
+function sprucePath(x, y, h) {
+  const p = (dx, dy) => `${(x + dx * h).toFixed(1)},${(y + dy * h).toFixed(1)}`;
+  return `M${p(0, -1)} L${p(0.22, -0.58)} L${p(0.12, -0.58)} L${p(0.32, -0.2)} L${p(0.16, -0.2)} L${p(0.4, 0.25)}`
+    + ` L${p(-0.4, 0.25)} L${p(-0.16, -0.2)} L${p(-0.32, -0.2)} L${p(-0.12, -0.58)} L${p(-0.22, -0.58)} Z`;
+}
+
+// Spruce along the front ridge where the hike is shaded, and granite where it crosses slab or
+// scramble, from each section's mapped tree cover and surface.
+function ridgeTexture(profile) {
+  const bounds = sectionBounds(peak.route.segments);
+  const totalMi = profile.at(-1)[0];
+  let trees = "";
+  const runs = [[]];
+  for (let x = 2, k = 0; x <= SCENE.width - 2; x += 6, k += 1) {
+    const mi = (x / SCENE.width) * totalMi;
+    const segment = peak.route.segments[sectionAt(bounds, mi)];
+    const [, y] = frontRidge([mi, elevationAt(profile, mi)]);
+    if (segment.surface === "slab" || segment.surface === "scramble") {
+      runs.at(-1).push([x, y]);
+      continue;
+    }
+    if (runs.at(-1).length) runs.push([]);
+    if (segment.sun === "shade" || (segment.sun === "partial" && k % 2)) {
+      trees += sprucePath(x + seeded(k) * 3, y + 4, 9 + seeded(k + 99) * 7);
+    }
+  }
+  const rock = runs.filter((run) => run.length > 1).map((run) => {
+    const top = run.map(([x, y]) => `${x},${(y - 0.5).toFixed(1)}`);
+    const under = run.map(([x, y], i) => `${x},${(y + 9 + seeded(i + x) * 6).toFixed(1)}`).reverse();
+    const cracks = run.filter((_, i) => i % 3 === 1).map(([x, y]) => `M${x},${(y + 2).toFixed(1)} l3,7`).join(" ");
+    return [svg("path", { d: `M${top.join(" L")} L${under.join(" L")} Z`, class: "scene-rock" }),
+            svg("path", { d: cracks, class: "scene-crack" })];
+  }).flat();
+  return [svg("path", { d: trees, "data-ridge": "trees" }), ...rock];
+}
+
+// A cumulus cloud centered at (x, y), about 3.3 sizes wide with a flat base.
+function cumulus(x, y, size, fill) {
+  const cloud = svg("g", { class: "cloud", fill, opacity: 0.9 });
+  for (const [dx, dy, r] of [[-1.1, 0.25, 0.55], [-0.45, -0.2, 0.75], [0.35, -0.35, 0.9], [1.05, 0.15, 0.6]]) {
+    cloud.append(svg("circle", { cx: x + dx * size, cy: y + dy * size, r: r * size }));
+  }
+  cloud.append(svg("rect", { x: x - 1.65 * size, y: y + 0.15 * size, width: 3.3 * size, height: 0.65 * size, rx: 0.3 * size }));
+  return cloud;
+}
+
+// A grey sheet of cloud along the top of an overcast sky.
+function overcastSheet(fill) {
+  const sheet = svg("g", { fill, opacity: 0.6 });
+  sheet.append(...Array.from({ length: 12 }, (_, k) => svg("ellipse", { cx: k * 66, cy: 8 + seeded(k + 20) * 14, rx: 64, ry: 30 })));
+  return sheet;
+}
+
+// When the forecast puts the summit in cloud at iso, a cloud deck from the estimated cloud base
+// up over the summit (the same test as the hidden-mountain line on the sign).
+function cloudDeck(iso, fill) {
+  const hour = hourCovering(peak.forecast.hours, iso, (h) => h.start);
+  if (!hour || !inCloud(hour, peak.peak.elevation_ft)) return [];
+  const baseFt = hour.visibility_mi < FOG_BELOW_MI ? -Infinity
+    : hour.ref_elev_ft + Math.max(0, hour.temp_f - hour.dewpoint_f) * CLOUD_BASE_FT_PER_F;
+  const base = Math.min(frontRidge([0, baseFt])[1], SCENE.height - 10);
+  const summitY = Math.min(...peak.route.profile.map((point) => frontRidge(point)[1]));
+  const top = Math.min(base - DECK_TOP_PX, summitY - 22);
+  const deck = svg("g", { class: "scene-deck", fill, opacity: 0.86 });
+  deck.append(svg("rect", { x: -20, y: top + 12, width: SCENE.width + 40, height: Math.max(base - top - 18, 0) }));
+  for (let x = -20, k = 0; x <= SCENE.width + 20; x += 46, k += 1) {
+    deck.append(svg("ellipse", { cx: x, cy: top + 14 + seeded(k) * 8, rx: 40 + seeded(k + 7) * 14, ry: 14 + seeded(k + 3) * 6 }),
+                svg("ellipse", { cx: x + 23, cy: base - 8 + seeded(k + 5) * 4, rx: 36, ry: 9 }));
+  }
+  return [deck];
+}
+
 function buildScene() {
   const profile = peak.route.profile;
   const totalMi = profile.at(-1)[0];
@@ -468,18 +590,46 @@ function buildScene() {
   frontRidge = ridgeMapper(profile, 290, 150);
   const art = svg("svg", { viewBox: `0 0 ${SCENE.width} ${SCENE.height}`, preserveAspectRatio: "xMidYMax meet",
                            role: "img", id: "scene-svg" });
+  // The sky's gradient reaches its horizon color behind the far ridges.
+  const group = (tag, attrs, children) => {
+    const node = svg(tag, attrs);
+    node.append(...children);
+    return node;
+  };
+  const gradient = (id, stops, attrs = { x1: 0, y1: 0, x2: 0, y2: 1 }) => group("linearGradient", { id, ...attrs },
+    stops.map(([offset, cls]) => svg("stop", { offset, class: cls })));
+  const glow = group("radialGradient", { id: "sun-glow" }, [
+    svg("stop", { offset: 0, "stop-color": "#fff2c4", "stop-opacity": 0.75 }),
+    svg("stop", { offset: 1, "stop-color": "#fff2c4", "stop-opacity": 0 })]);
+  const stars = Array.from({ length: 36 }, (_, k) => svg("circle", {
+    cx: (seeded(k) * SCENE.width).toFixed(1), cy: (seeded(k + 50) * 100).toFixed(1), r: 0.6 + seeded(k + 90) * 0.9 }));
   art.append(
-    svg("rect", { id: "scene-sky", width: SCENE.width, height: SCENE.height }),
+    group("defs", {}, [gradient("sky-grad", [[0, "sky-top"], [1, "sky-horizon"]], { x1: 0, y1: 0, x2: 0, y2: 0.45 }),
+      gradient("haze-grad", [[0, "haze-clear"], [1, "haze-thick"]]), glow,
+      // light on the upper slopes, shadow toward the valley, over the front ridge
+      group("linearGradient", { id: "slope-shade", x1: 0, y1: 0, x2: 0, y2: 1 }, [
+        svg("stop", { offset: 0, "stop-color": "#ffffff", "stop-opacity": 0.1 }),
+        svg("stop", { offset: 1, "stop-color": "#0c1a12", "stop-opacity": 0.3 })])]),
+    svg("rect", { id: "scene-sky", width: SCENE.width, height: SCENE.height, fill: "url(#sky-grad)" }),
+    svg("circle", { id: "scene-glow", r: 62, fill: "url(#sun-glow)" }),
+    svg("circle", { id: "scene-sun", r: 16, fill: rgb(SUN_COLORS[0]) }),
     svg("g", { id: "scene-clouds" }),
-    svg("circle", { id: "scene-sun", r: 16, fill: "#fbe7a1" }),
-    svg("path", { d: ridgePath(smooth, ridgeMapper(smooth, 190, 70)), fill: "#9aaeb0" }),
-    svg("path", { d: ridgePath(mirrored, ridgeMapper(mirrored, 235, 80)), fill: "#6f8a78" }),
-    svg("path", { d: ridgePath(profile, frontRidge), fill: "#3f5a45" }),
+    svg("path", { d: farRangePath(hashOf(peak.peak.name) % 628 / 100), "data-ridge": "far" }),
+    svg("path", { d: ridgePath(smooth, ridgeMapper(smooth, 190, 70)), "data-ridge": "back" }),
+    svg("rect", { y: 110, width: SCENE.width, height: SCENE.height - 110, fill: "url(#haze-grad)" }),
+    svg("path", { d: forestedRidgePath(mirrored, ridgeMapper(mirrored, 235, 80)), "data-ridge": "mid" }),
+    svg("path", { d: ridgePath(profile, frontRidge), "data-ridge": "front" }),
+    svg("path", { d: ridgePath(profile, frontRidge), fill: "url(#slope-shade)" }),
+    ...ridgeTexture(profile),
+    svg("g", { id: "scene-deck" }),
     svg("g", { id: "scene-route" }),
+    svg("circle", { id: "scene-hiker-halo", r: 11, fill: "#ffffff", opacity: 0 }),
     svg("circle", { id: "scene-hiker", r: 6, fill: "#ffffff", stroke: "#1f2b24", "stroke-width": 2.5, opacity: 0 }),
     svg("rect", { id: "scene-fog", width: SCENE.width, height: SCENE.height, fill: "#e9ecea", opacity: 0 }),
     svg("g", { id: "scene-precip", "data-kind": "" }),
-    svg("rect", { id: "scene-night", width: SCENE.width, height: SCENE.height, fill: "#1d2440", opacity: 0 }));
+    svg("rect", { id: "scene-night", width: SCENE.width, height: SCENE.height, fill: "#1d2440", opacity: 0 }),
+    // over the night shade, so they shine; they sit high enough to stay above every ridge
+    group("g", { id: "scene-stars", fill: "#ffffff", opacity: 0 }, stars));
   document.getElementById("scene-art").replaceChildren(art);
   // The slider walks the route from start (0%) to finish (100%) by distance, so its middle is
   // the middle of the map; the clock follows the plan's timing, across midnight if need be.
@@ -566,31 +716,61 @@ function drawScene(iso, mi = mileAtTime(iso)) {
   const cover = conditions ? conditions.cover : 0.5;
   const daylight = share > 0 && share < 1;
 
-  // The whole ridge always fits the width; the sky color also fills the space above it.
-  const sky = `rgb(${mixColor(skyColor(share), CLOUD_GREY, cover * 0.85)})`;
-  document.getElementById("scene-sky").setAttribute("fill", sky);
-  document.querySelector(".scene").style.background = sky;
+  // The sky darkens overhead and pales (or warms, near sunrise and sunset) toward the horizon. The
+  // whole ridge always fits the width; the sky's top color also fills the space above it.
+  const sky = mixColor(skyColor(share), CLOUD_GREY, cover * 0.85);
+  const warmth = daylight ? Math.max(0, 1 - Math.min(share, 1 - share) / 0.15) * (1 - cover) : 0;
+  const zenith = daylight ? mixColor(sky, [92, 136, 196], 0.3 + warmth * 0.35) : mixColor(sky, [24, 30, 60], 0.4);
+  const horizon = mixColor(mixColor(sky, [255, 255, 255], 0.3), WARM_HORIZON, warmth * 0.75);
+  const svgRoot = document.getElementById("scene-svg");
+  svgRoot.querySelectorAll(".sky-top").forEach((s) => s.setAttribute("stop-color", rgb(zenith)));
+  svgRoot.querySelectorAll(".sky-horizon").forEach((s) => s.setAttribute("stop-color", rgb(horizon)));
+  svgRoot.querySelectorAll(".haze-clear, .haze-thick").forEach((s) => {
+    s.setAttribute("stop-color", rgb(horizon));
+    s.setAttribute("stop-opacity", s.classList.contains("haze-thick") ? 0.3 + cover * 0.2 : 0);
+  });
+  svgRoot.querySelectorAll("[data-ridge]").forEach((ridge) => {
+    const name = ridge.dataset.ridge;
+    ridge.setAttribute("fill", rgb(mixColor(RIDGE_COLORS[name], horizon, RIDGE_HAZE[name] * (1 + cover * 0.3))));
+  });
   const sun = document.getElementById("scene-sun");
+  const glow = document.getElementById("scene-glow");
   const sunX = 40 + share * (SCENE.width - 80);
+  const sunY = 200 - Math.sin(Math.PI * share) * 160;
   const sunShows = daylight && cover < 0.7 && !conditions?.precip && !conditions?.fog;
-  sun.setAttribute("cx", sunX);
-  sun.setAttribute("cy", 200 - Math.sin(Math.PI * share) * 160);
-  sun.setAttribute("opacity", sunShows ? 1 : 0);
-  // A few soft clouds hint at the cloud cover, kept clear of the sun so it stays in view.
+  for (const disc of [sun, glow]) {
+    disc.setAttribute("cx", sunX);
+    disc.setAttribute("cy", sunY);
+    disc.setAttribute("opacity", sunShows ? 1 : 0);
+  }
+  sun.setAttribute("fill", rgb(mixColor(...SUN_COLORS, Math.max(0, 1 - Math.sin(Math.PI * share) * 2.5))));
+  const night = daylight ? 0 : Math.min(1, Math.abs(share < 0 ? share : share - 1) * 8);
+  document.getElementById("scene-stars").setAttribute("opacity", (night * (1 - cover) * 0.9).toFixed(2));
+  // A few clouds hint at the cloud cover, kept clear of the sun so it stays in view; an overcast
+  // sky adds a grey sheet up high.
+  const cloudColor = mixColor(cover > 0.6 ? [213, 218, 221] : [247, 248, 248], WARM_HORIZON, warmth * 0.45);
+  const cloudFill = rgb(cloudColor);
+  // Above the picture (on narrow screens), the color at its top edge: the sky, or the overcast sheet.
+  document.querySelector(".scene").style.background = rgb(cover >= 0.85 ? mixColor(zenith, cloudColor, 0.6) : zenith);
   const clouds = CLOUD_SLOTS.filter((x) => !sunShows || Math.abs(x - sunX) > CLOUD_SUN_GAP).slice(0, Math.round(cover * CLOUD_SLOTS.length / 2));
-  document.getElementById("scene-clouds").replaceChildren(...clouds.map((x, i) =>
-    svg("ellipse", { cx: x, cy: 34 + (i % 2) * 20, rx: 52, ry: 13,
-                     fill: cover > 0.6 ? "#d3d8db" : "#f4f6f7", opacity: 0.6 })));
+  document.getElementById("scene-clouds").replaceChildren(
+    ...(cover >= 0.85 ? [overcastSheet(cloudFill)] : []),
+    ...clouds.map((x, i) => cumulus(x, 38 + (i % 3) * 15, 15 + seeded(i) * 7, cloudFill)));
+  document.getElementById("scene-deck").replaceChildren(...cloudDeck(iso, rgb(mixColor([236, 239, 240], CLOUD_GREY, cover * 0.4))));
   document.getElementById("scene-fog").setAttribute("opacity", conditions?.fog ? 0.62 : 0);
   setPrecip(conditions?.precip === "snow" ? "snow" : conditions?.precip ? "rain" : "");
   document.getElementById("scene-night").setAttribute("opacity", daylight ? 0 : Math.min(0.5, Math.abs(share < 0 ? share : share - 1) * 6));
 
   const hiker = document.getElementById("scene-hiker");
+  const halo = document.getElementById("scene-hiker-halo");
   hiker.setAttribute("opacity", onTrail ? 1 : 0);
+  halo.setAttribute("opacity", onTrail ? 0.4 : 0);
   if (onTrail) {
     const [x, y] = frontRidge([mi, elevFt]);
-    hiker.setAttribute("cx", x);
-    hiker.setAttribute("cy", y);
+    for (const dot of [hiker, halo]) {
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+    }
   }
 
   const top = peak.kind === "water" ? "high point" : "summit";
