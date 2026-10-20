@@ -4,21 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peak conditions</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f3220">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=90">
-  <script src="app.js?v=90" defer></script>
+  <link rel="stylesheet" href="styles.css?v=91">
+  <script src="app.js?v=91" defer></script>
 </head>
 <body>
   <main class="page">
     <header class="masthead">
       <a class="brand" href="/" aria-label="Live Free or Hike, home">
-        <span class="brand-logo" id="brand-logo"></span>
+        <img class="brand-logo" src="img/logo.svg" alt="" width="58" height="58">
         <span class="brand-text"><span class="brand-name">Live Free or Hike</span>
           <span class="brand-tag">New Hampshire hiking conditions</span></span>
       </a>
-      <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+      <div class="masthead-tools">
+        <a class="saved-link" id="saved-link" href="trail.html" hidden></a>
+        <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
+      </div>
     </header>
     <nav class="blazes" id="blazes" aria-label="On this page"></nav>
     <section class="now" aria-labelledby="peak-name">
@@ -69,7 +76,8 @@
         <p class="plan-problem" id="plan-problem" role="alert" hidden></p>
         <p class="share-row" id="share-row" hidden>
           <button type="button" class="share-plan" id="share-plan">Share my plan</button>
-          <span>A postcard of your plan, for whoever you leave it with.</span>
+          <button type="button" class="share-plan save-plan" id="save-plan">Save for the trail</button>
+          <span id="share-note">Send your plan to whoever you leave it with, or save it to open with no signal.</span>
         </p>
         <p class="report-line" id="report-line" hidden></p>
         <p class="plan-help">Pick each underlined part, or just type. What they mean:
@@ -187,11 +195,9 @@
 
     <section class="emergency" id="help" aria-labelledby="emergency-title">
       <h2 id="emergency-title">If something goes wrong</h2>
-      <ul>
-        <li><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911. Both need a cell signal, and coverage in the mountains is patchy, so open ground or a ridge may get through where a valley won't.</li>
-        <li><strong>Say where you are:</strong> the trail name, the section you were on from this page (like "Welch summit cone"), and any landmark. If your phone's map shows coordinates, read them out.</li>
-        <li><strong>Who comes:</strong> New Hampshire Fish and Game conservation officers lead search and rescue in the state, usually with volunteer rescue teams. A rescue in the mountains can take hours, so stay warm and stay where you are once help is on the way.</li>
-      </ul>
+      <div class="kit" id="kit">
+        <p><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911.</p>
+      </div>
       <h3>Before you go</h3>
       <p>Leave your plan and your turnaround time with someone who will call for help if you're late. A <a href="https://www.wildnh.com/safe">Hike Safe card</a> ($25, or $35 for a family, valid through December 31) supports New Hampshire's search and rescue fund, and holders aren't billed for a rescue unless they're found reckless or caused the emergency on purpose.</p>
       <p>The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>

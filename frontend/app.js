@@ -685,6 +685,7 @@ function clearPlanViews() {
   renderPlanB(null);
   renderReportLine();
   sharePlan = null;
+  lastRated = null;
   document.getElementById("share-row").hidden = true;
   renderFood(null);
   renderBeer(null);
@@ -874,6 +875,8 @@ function renderTripResult(result, day) {
   renderReportLine(result);
   renderPlanB(result);
   rememberShare(result, day);
+  lastRated = { result, day };
+  document.getElementById("save-plan").textContent = "Save for the trail";
   const unknown = result.segments.find((s) => s.unknown_reason);
   document.getElementById("plan-note").replaceChildren(
     [unknown?.unknown_reason, result.notice].filter(Boolean).join(" "));
@@ -1252,13 +1255,10 @@ function rememberShare(result, day) {
   document.getElementById("share-row").hidden = false;
 }
 
+// The logo (img/logo.svg), for drawing on the postcard.
 function logoImage() {
-  const art = logo();
-  art.setAttribute("xmlns", SVG_NS);
-  art.setAttribute("width", "400");
-  art.setAttribute("height", "400");
-  const image = new Image();
-  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(art))}`;
+  const image = new Image(400, 400);
+  image.src = "img/logo.svg";
   return image.decode().then(() => image);
 }
 
@@ -1400,6 +1400,100 @@ async function shareMyPlan() {
   } finally {
     button.disabled = false;
   }
+}
+
+// ---------- take it on the trail
+
+// Most of the mountains have no signal past the trailhead, so a rated plan can be saved on the phone:
+// its times, each section with what to expect, water, Plan B and the hike's report links. The saved
+// hikes page (trail.html) shows them with the first-aid guide, and the site's files are kept by the
+// service worker (sw.js) so both open with no signal. Saved hikes stay in this browser only.
+const SAVED_KEY = "saved-hikes";
+const SAVED_MAX = 6;
+const GROUND_WORDS = { DRY: "Dry", WET: "Wet, slippery footing", SNOW: "Snow", ICE: "Ice" };
+let lastRated = null;   // the plan just rated, ready to save
+
+function readSaved() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+function renderSavedLink() {
+  const count = readSaved().length;
+  const link = document.getElementById("saved-link");
+  link.hidden = !count;
+  link.textContent = `Saved hikes (${count})`;
+}
+
+// Everything the trail page shows, already in words, so it needs nothing else to draw it.
+function trailSnapshot({ result, day }) {
+  const segments = new Map(peak.route.segments.map((s) => [s.id, s]));
+  const date = new Date(`${day.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const trail = PLAN_B_LEVELS.includes(result.level) ? planBTrails()[0] : null;
+  const water = result.water;
+  return {
+    id: peak.id,
+    hike: peak.peak.name,
+    url: window.location.href,
+    saved_at: new Date().toISOString(),
+    date,
+    level: result.level,
+    rating: LEVEL_LABELS[result.level],
+    reasons: result.top_reasons.map((r) => alertText(r.message)),
+    start: clock(result.segments[0].enter),
+    back_by: clock(result.est_finish),
+    call_by: clock(addMinutes(result.est_finish, CALL_AFTER_MIN)),
+    latest_start: clock(result.latest_start),
+    sunset: clock(day.sunset),
+    plan: [choiceInput("activity").value, `${choiceInput("pace").value} pace`, choiceInput("tread").value, choiceInput("traction").value].join(" · "),
+    sections: result.segments.map((s) => ({
+      name: segments.get(s.segment_id)?.name ?? s.segment_id,
+      miles: segments.get(s.segment_id)?.length_mi ?? null,
+      reach: clock(s.enter),
+      rating: s.level ? LEVEL_LABELS[s.level] : "Unknown",
+      level: s.level ?? "UNKNOWN",
+      footing: GROUND_WORDS[s.ground] ?? null,
+      note: s.hazards[0] ? alertText(s.hazards[0].message) : null,
+    })),
+    water: water ? `${water.oz} oz: ${water.bottles} bottle${water.bottles === 1 ? "" : "s"} of ${water.bottle_oz} oz`
+      + (water.reserve_bottles ? `, plus ${water.reserve_bottles} in reserve` : "") : null,
+    plan_b: trail ? { name: trail.name, drive_min: trail.drive_min, directions: directionsUrl({ name: trail.name, location: trail.access }) } : null,
+    reports: peak.netc ? netcLink(peak.netc) : null,
+  };
+}
+
+function saveForTrail() {
+  if (!lastRated) return;
+  const snapshot = trailSnapshot(lastRated);
+  const saved = [snapshot, ...readSaved().filter((s) => s.id !== snapshot.id)].slice(0, SAVED_MAX);
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+  } catch {
+    document.getElementById("share-note").textContent = "This browser won't keep saved hikes (private browsing can block it).";
+    return;
+  }
+  renderSavedLink();
+  const button = document.getElementById("save-plan");
+  button.textContent = "Saved ✓";
+  document.getElementById("share-note").replaceChildren("Saved on this phone. Open it with no signal from ",
+    el("a", { href: "trail.html" }, "Saved hikes"), ".");
+}
+
+// The what-to-do and first-aid guide, shared with the trail page.
+async function loadKit() {
+  try {
+    const response = await fetch("first-aid.html");
+    if (response.ok) document.getElementById("kit").innerHTML = await response.text();
+  } catch {
+    // the short line already on the page stays
+  }
+}
+
+function registerOffline() {
+  navigator.serviceWorker?.register("sw.js").catch(() => {});
 }
 
 // ---------- plan B
@@ -2015,7 +2109,8 @@ function showWeatherDown(hike) {
   document.getElementById("weather-down").replaceChildren(
     "Live weather isn't available right now, so this hike can't be rated. Please try again in a few minutes, and check the ",
     el("a", { href: `https://forecast.weather.gov/MapClick.php?lat=${lat}&lon=${lon}` }, "National Weather Service forecast"),
-    " before you go.");
+    " before you go.",
+    ...(readSaved().length ? [el("br"), "Your saved hikes open without signal: ", el("a", { href: "trail.html" }, "Saved hikes"), "."] : []));
   document.body.classList.add("weather-down");
 }
 
@@ -2419,28 +2514,10 @@ function countVisit() {
   } catch {}  // storage blocked (private mode, strict settings): don't count rather than guess
 }
 
-// The logo: a White Mountain trail marker pointing the way, with two peaks on it, the higher one
-// capped with snow.
-const LOGO = `<path d="M4 14 H50 L61 32 L50 50 H4 Q2 50 2 48 V16 Q2 14 4 14Z" fill="#4f3220"/>
-  <path d="M8.5 18.5 H47.6 L56 32 L47.6 45.5 H8.5Z" fill="none" stroke="#f2d77e" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M12 41 L22 28 L27 34 L34 24 L45 41Z" fill="#f2d77e"/>
-  <path d="M34 24 L37.8 29.8 L35.4 28.8 L33.6 30.6 L31.4 29.2Z" fill="#ffffff"/>`;
-function logo() {
-  return drawing(LOGO, { viewBox: "0 0 64 64", class: "logo" });
-}
-
-// The logo in the corner of every page, and as the browser tab's icon.
-function renderBrand() {
-  document.getElementById("brand-logo").replaceChildren(logo());
-  const icon = logo();
-  icon.setAttribute("xmlns", SVG_NS);
-  const link = document.querySelector("link[rel=icon]") ?? document.head.appendChild(el("link", { rel: "icon" }));
-  link.setAttribute("type", "image/svg+xml");
-  link.setAttribute("href", `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(icon))}`);
-}
-
 async function start() {
-  renderBrand();
+  registerOffline();
+  renderSavedLink();
+  loadKit();
   countVisit();
   let loaded;
   try {
@@ -2455,7 +2532,7 @@ async function start() {
     showWeatherDown(loaded.down);
     return;
   }
-  peak = loaded.data;
+  peak = { ...loaded.data, id: loaded.current ?? "sample" };
   renderHeader();
   renderNow();
   renderBands();
@@ -2469,6 +2546,7 @@ async function start() {
   setUpBlazes();
   setUpDrawers();
   document.getElementById("share-plan").addEventListener("click", shareMyPlan);
+  document.getElementById("save-plan").addEventListener("click", saveForTrail);
   document.getElementById("tribute-seal").replaceChildren(oldManSeal("LIVE FREE OR HIKE · NEW HAMPSHIRE ·"));
   const form = document.getElementById("plan-form");
   restoreFields(form);

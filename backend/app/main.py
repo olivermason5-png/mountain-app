@@ -25,7 +25,8 @@ app = FastAPI(
 async def revalidate_pages(request, call_next):
     """Browsers check for a newer page on every visit, so updates show up after a plain refresh."""
     response = await call_next(request)
-    if response.headers.get("content-type", "").startswith("text/html"):
+    # the offline worker too, so a new version of the site reaches phones that keep a copy of it
+    if response.headers.get("content-type", "").startswith("text/html") or request.url.path == "/sw.js":
         response.headers["Cache-Control"] = "no-cache"
     return response
 

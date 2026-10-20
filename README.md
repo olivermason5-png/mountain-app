@@ -127,6 +127,19 @@ python -m importer.railtrails
 Name hikes to do only those (`python -m importer.railtrails cannon washington`). If the map servers are
 busy, it skips those hikes and prints the line to run again for them.
 
+## Take it on the trail (works with no signal)
+
+"Save for the trail", under a rated plan, keeps that plan on the phone: start, back-by and call-911
+times, sunset, each section with its footing, water, and Plan B when there is one. Saved hikes
+(up to 6) open from "Saved hikes" at the top of the page, or at `/trail.html`, along with the
+emergency steps and the first-aid guide (`frontend/first-aid.html`, shared by both pages).
+
+The site is an installable web app (`frontend/manifest.json`, icons in `frontend/img/`). The
+offline worker (`frontend/sw.js`) loads everything fresh when there's signal and keeps a copy
+for when there isn't; forecasts (`/v1/`) are never kept, so an old forecast is never shown as a
+live one. Saved hikes live only in that phone's browser; nothing is sent to the server. After
+changing the list of files in `sw.js`, raise the number in `CACHE` so phones drop the old copy.
+
 ## Build hike data
 
 From the backend folder, with the environment active (needs internet):
