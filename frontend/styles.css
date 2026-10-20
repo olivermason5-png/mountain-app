@@ -95,13 +95,16 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .sign-old-source { margin-left: 0.2rem; font-size: 0.8125rem; color: inherit; opacity: 0.85; }
 
 /* Backdrop: the hike's ridgeline under the forecast sky */
+/* The picture clips to the rounded corners; the scene itself doesn't, so the details popup that
+   follows your finger along the ridge can reach past the edge of a short (phone-sized) picture. */
 .scene {
-  position: relative; overflow: hidden; border-radius: 10px;
+  position: relative; border-radius: 10px;
   min-height: 23rem; padding: 1.25rem; display: flex; align-items: flex-start;
   background: #a9c6dc;
 }
-.scene-art { position: absolute; inset: 0; display: flex; align-items: flex-end; }
-.scene-art svg { display: block; width: 100%; height: auto; }
+.scene-art { position: absolute; inset: 0; display: flex; align-items: flex-end; overflow: hidden; border-radius: inherit; }
+/* a sideways drag traces the route; an up-and-down one still scrolls the page */
+.scene-art svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .stat-icon { width: 1.6rem; height: 1.6rem; vertical-align: -0.35rem; margin-right: 0.3rem; }
 .stat-icon.thermometer { width: 1rem; height: 2.3rem; vertical-align: -0.6rem; }
 .scene-caption .stat-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }
@@ -115,6 +118,7 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
   padding: 0.5rem 0.75rem; font-size: 0.8125rem; line-height: 1.4; white-space: nowrap; pointer-events: none;
 }
 .scene-tip.below { transform: translate(-50%, 14px); }
+@media (max-width: 40rem) { .scene-tip { white-space: normal; width: max-content; max-width: min(18rem, calc(100vw - 2.5rem)); } }
 .scene-tip[hidden] { display: none; }
 .detail-label { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .badge-small { font-size: 0.75rem; padding: 0.05rem 0.45rem; }
@@ -128,29 +132,19 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 @keyframes fall { from { transform: translateY(-3rem); } to { transform: translateY(22rem); } }
 .scene-art .drop { animation: fall linear infinite; }
 .scene-rock { fill: #a5a39a; opacity: 0.8; }
-/* A story's sign on the hike's picture, like the trail sign at the top, and its card below */
-.scene-story-marker { cursor: pointer; }
-.scene-story-marker .story-post { stroke: var(--sign); stroke-width: 2.5; stroke-linecap: round; }
-.scene-story-marker .story-plate { fill: var(--sign); stroke: var(--sign-text); stroke-width: 1; }
-.scene-story-marker .story-label { font: 700 10px var(--font-sign); letter-spacing: 0.12em; fill: var(--sign-text); text-anchor: middle; }
-.scene-story-marker:hover .story-plate, .scene-story-marker:focus-visible .story-plate { stroke-width: 2; }
-.scene-story-marker:focus { outline: none; }
-.scene-story {
-  position: relative; margin: 0.6rem 0 0; padding: 0.9rem 1.1rem 0.85rem; max-width: 44rem;
-  background: var(--sign); color: var(--sign-text); border-radius: 10px;
+/* Local lore: small trail-sign cards, in their own section */
+.lore { margin-top: 2rem; }
+.lore[hidden] { display: none; }
+.lore-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0.9rem; }
+.lore-card {
+  padding: 0.9rem 1.1rem 0.85rem; background: var(--sign); color: var(--sign-text); border-radius: 10px;
   box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5px var(--sign-text);
 }
-.scene-story[hidden] { display: none; }
-.story-kind { margin: 0; padding-right: 4.5rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.story-kind { margin: 0; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
 .story-title { margin: 0.15rem 0 0.35rem; font: 600 1.35rem/1.2 var(--font-sign); }
 .story-text { margin: 0; color: #f6efd9; line-height: 1.5; }
 .story-sources { margin: 0.5rem 0 0; font-size: 0.8125rem; opacity: 0.9; }
-.story-sources a, .story-close { color: inherit; }
-.story-close {
-  position: absolute; top: 0.6rem; right: 0.75rem; padding: 0.15rem 0.5rem; border: 1px solid currentColor; border-radius: 999px;
-  background: transparent; font: 600 0.8125rem/1.2 var(--font-sign); cursor: pointer;
-}
-.story-close:focus-visible { outline: 2px solid var(--sign-text); outline-offset: 2px; }
+.story-sources a { color: inherit; }
 .scene-shore { fill: #34503c; opacity: 0.55; }
 .scene-ripple { fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: round; opacity: 0.55; }
 .scene-falls { fill: none; stroke: #eef7fb; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 12 3; opacity: 0.92; animation: flow 0.8s linear infinite; }
@@ -215,6 +209,7 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .blaze-swim { --mark: var(--stream); }
 .blaze-food { --mark: #8b5a3c; }
 .blaze-beer { --mark: var(--amber); }
+.blaze-lore { --mark: #9caa5a; }
 .blaze-help { --mark: var(--serious); }
 main section, .verdict, .drawers { scroll-margin-top: 3.5rem; }
 html { scroll-behavior: smooth; }

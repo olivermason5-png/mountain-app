@@ -45,7 +45,8 @@
    },
    {
     "label": "Diana's Baths",
-    "mi": 0.6
+    "mi": 0.6,
+    "feature": "falls"
    },
    {
     "label": "Trailhead",

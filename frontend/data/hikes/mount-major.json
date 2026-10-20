@@ -105,7 +105,8 @@
    },
    {
     "label": "Mount Major",
-    "mi": 1.5
+    "mi": 1.5,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",

@@ -45,7 +45,8 @@
    },
    {
     "label": "Lower Greeley Pond",
-    "mi": 2.18
+    "mi": 2.18,
+    "feature": "water"
    },
    {
     "label": "Trailhead",

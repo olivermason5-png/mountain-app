@@ -137,12 +137,12 @@ sky is at least 70% covered and the cloud base, estimated from the temperature a
 is below the summit, or when the forecast has fog. Spellings vary between sources, so check new
 names with Abenaki partners before adding them.
 
-## Stories of the ground
+## Local lore
 
-`frontend/data/stories.json` holds a short story for each hike's own ground: Abenaki history,
-legend, and local or natural history, each with its sources, and legends told as legends. A small
-"Story" sign is planted on the hike's picture where it happened (`at`: the summit, the hike's
-destination, or the trailhead); choosing it opens the story under the picture.
+`frontend/data/stories.json` holds a short, family-friendly blurb of local lore for each hike
+(Abenaki history, legend, or local history, with a play-on-words title), each with its sources. It
+is written so a kid can read it: no violence or tragedy. The page shows it in its own Local lore
+section, near the end, with its own blaze in the bar at the top.
 
 ## Take it on the trail (works with no signal)
 

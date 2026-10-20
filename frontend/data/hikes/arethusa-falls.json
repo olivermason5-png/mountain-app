@@ -45,7 +45,8 @@
    },
    {
     "label": "Arethusa Falls",
-    "mi": 1.5
+    "mi": 1.5,
+    "feature": "falls"
    },
    {
     "label": "Trailhead",

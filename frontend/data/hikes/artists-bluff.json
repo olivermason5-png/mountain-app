@@ -81,11 +81,13 @@
    },
    {
     "label": "Bald Mountain",
-    "mi": 0.55
+    "mi": 0.55,
+    "feature": "peak"
    },
    {
     "label": "Artist's Bluff",
-    "mi": 1.18
+    "mi": 1.18,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",

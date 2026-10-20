@@ -69,7 +69,8 @@
    },
    {
     "label": "Mount Shaw",
-    "mi": 3.3
+    "mi": 3.3,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",

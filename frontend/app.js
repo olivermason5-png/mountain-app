@@ -577,77 +577,6 @@ function destinations(profile) {
   return drawn;
 }
 
-// ---------- stories of the hike's ground (data/stories.json)
-
-const STORY_PLATE = { width: 54, height: 18, post: 24 };
-
-// Where a story happened, as a mile on the route: the high point, the destination or the start.
-function storyMile(story, profile) {
-  if (story.at === "trailhead") return 0;
-  const stop = story.at === "stop" && peak.route.waypoints?.length > 2
-    ? peak.route.waypoints[Math.floor((peak.route.waypoints.length - 1) / 2)] : null;
-  if (stop) return stop.mi;
-  return profile.reduce((best, point) => (point[1] > best[1] ? point : best))[0];
-}
-
-// A small trail sign on a post, planted where each story happened; choosing it opens the story.
-function storyMarkers(profile) {
-  return (peak.stories ?? []).map((story, i) => {
-    const [x, y] = frontRidge([storyMile(story, profile), elevationAt(profile, storyMile(story, profile))]);
-    const plateX = Math.min(Math.max(x - STORY_PLATE.width / 2, 4), SCENE.width - STORY_PLATE.width - 4);
-    const top = y - STORY_PLATE.post - STORY_PLATE.height;
-    const marker = svg("g", { class: "scene-story-marker", role: "button", tabindex: 0, "data-x": x, "data-y": y,
-                              "aria-label": `Local lore: ${story.title}`, "aria-controls": "scene-story" });
-    marker.append(
-      svg("line", { x1: x, y1: y - 2, x2: x, y2: top + STORY_PLATE.height, class: "story-post" }),
-      svg("rect", { x: plateX, y: top, width: STORY_PLATE.width, height: STORY_PLATE.height, rx: 3, class: "story-plate" }),
-      svg("text", { x: plateX + STORY_PLATE.width / 2, y: top + 12.5, class: "story-label" }, "LORE"));
-    const open = (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      showStory(i);
-    };
-    marker.addEventListener("click", open);
-    marker.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") open(event); });
-    // the scene's own pointer tracking (the route details) stays off the sign
-    for (const type of ["pointerdown", "pointermove"]) marker.addEventListener(type, (event) => event.stopPropagation());
-    return marker;
-  });
-}
-
-// On a narrow screen the picture shrinks, so the signs grow back to a readable, tappable size,
-// planted at the same spot.
-function sizeStoryMarkers() {
-  const svgEl = document.getElementById("scene-svg");
-  if (!svgEl) return;
-  const scale = Math.min(2.2, Math.max(1, SCENE.width / (svgEl.clientWidth || SCENE.width)));
-  svgEl.querySelectorAll(".scene-story-marker").forEach((m) => {
-    const { x, y } = m.dataset;
-    m.setAttribute("transform", `translate(${x} ${y}) scale(${scale.toFixed(2)}) translate(${-x} ${-y})`);
-  });
-}
-
-// The story card under the picture, with its sources; choosing the same sign again closes it.
-function showStory(i) {
-  const card = document.getElementById("scene-story");
-  if (!card.hidden && card.dataset.story === String(i)) {
-    card.hidden = true;
-    return;
-  }
-  const story = peak.stories[i];
-  const close = el("button", { type: "button", class: "story-close", "aria-label": "Close the story" }, "Close");
-  close.addEventListener("click", () => { card.hidden = true; });
-  card.dataset.story = String(i);
-  card.replaceChildren(
-    el("p", { class: "story-kind" }, story.kind),
-    el("h3", { class: "story-title" }, story.title),
-    el("p", { class: "story-text" }, story.text),
-    el("p", { class: "story-sources" }, story.sources.length > 1 ? "Sources: " : "Source: ",
-      ...story.sources.flatMap((s, k) => [k ? ", " : "", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)])),
-    close);
-  card.hidden = false;
-}
-
 // A cumulus cloud centered at (x, y), about 3.3 sizes wide with a flat base.
 function cumulus(x, y, size, fill) {
   const cloud = svg("g", { class: "cloud", fill, opacity: 0.9 });
@@ -739,14 +668,8 @@ function buildScene() {
     svg("g", { id: "scene-precip", "data-kind": "" }),
     svg("rect", { id: "scene-night", width: SCENE.width, height: SCENE.height, fill: "#1d2440", opacity: 0 }),
     // over the night shade, so they shine; they sit high enough to stay above every ridge
-    group("g", { id: "scene-stars", fill: "#ffffff", opacity: 0 }, stars),
-    ...storyMarkers(profile));
+    group("g", { id: "scene-stars", fill: "#ffffff", opacity: 0 }, stars));
   document.getElementById("scene-art").replaceChildren(art);
-  sizeStoryMarkers();
-  if (!buildScene.resizing) {
-    buildScene.resizing = true;
-    window.addEventListener("resize", sizeStoryMarkers);
-  }
   // The slider walks the route from start (0%) to finish (100%) by distance, so its middle is
   // the middle of the map; the clock follows the plan's timing, across midnight if need be.
   document.getElementById("scene-time").addEventListener("input", (event) => {
@@ -771,14 +694,20 @@ function buildScene() {
     const half = tip.offsetWidth / 2;
     tip.style.left = `${Math.min(Math.max(box.left - scene.left + x * scale, half + 8), scene.width - half - 8)}px`;
     tip.style.top = `${top}px`;
-    tip.classList.toggle("below", top < tip.offsetHeight + 20);
+    // above the point, clear of the ridge you're tracing, unless that would run under the blaze bar
+    const ceiling = document.getElementById("blazes").getBoundingClientRect().bottom;
+    tip.classList.toggle("below", scene.top + top - tip.offsetHeight - 20 < ceiling);
+  };
+  const hide = () => {
+    tip.hidden = true;
+    showDefaultScene();
   };
   art.addEventListener("pointermove", show);
   art.addEventListener("pointerdown", show);
-  art.addEventListener("pointerleave", () => {
-    tip.hidden = true;
-    showDefaultScene();
-  });
+  // A mouse leaving the picture closes the details. A finger "leaves" as soon as it lifts, so on a
+  // touch screen they stay up until you tap somewhere else.
+  art.addEventListener("pointerleave", (event) => { if (event.pointerType !== "touch") hide(); });
+  document.addEventListener("pointerdown", (event) => { if (!tip.hidden && !art.contains(event.target)) hide(); });
 }
 
 // Mile the plan reaches at a time, or null before the start, after the finish or with no plan yet.
@@ -1150,6 +1079,21 @@ function renderWater(result) {
   document.getElementById("water-size-note").textContent = weightLb(document.getElementById("plan-form"))
     ? `Sized for you at ${forLb} lb. Your weight stays on this device.`
     : `Sized for a ${forLb} lb hiker until you add yours. Bigger bodies sweat more; your weight stays on this device.`;
+}
+
+// ---------- local lore (data/stories.json)
+
+// The hike's local lore in its own section: a short, family-friendly blurb with its sources.
+function renderLore() {
+  const stories = peak.stories ?? [];
+  const section = document.getElementById("lore");
+  section.hidden = !stories.length;
+  document.getElementById("lore-cards").replaceChildren(...stories.map((story) => el("article", { class: "lore-card" },
+    el("p", { class: "story-kind" }, story.kind),
+    el("h3", { class: "story-title" }, story.title),
+    el("p", { class: "story-text" }, story.text),
+    el("p", { class: "story-sources" }, story.sources.length > 1 ? "Sources: " : "Source: ",
+      ...story.sources.flatMap((s, k) => [k ? ", " : "", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)])))));
 }
 
 // A small trail-sign tag in the Help section, for New Hampshire hikes: the Hike Safe card belongs in
@@ -1570,7 +1514,7 @@ function beerToggle(count) {
 const BLAZES = [
   ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"], ["mountain", "Mountain", "mountain"],
 ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
-  ["beer", "Pint", "beer"], ["help", "Help", "help"],
+  ["beer", "Pint", "beer"], ["lore", "Lore", "lore"], ["help", "Help", "help"],
 ];
 
 function setUpBlazes() {
@@ -2923,6 +2867,7 @@ async function start() {
   renderForecast();
   renderRoute();
   renderHikeSafe();
+  renderLore();
   renderDays();
   buildScene();
 

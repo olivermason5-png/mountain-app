@@ -45,7 +45,8 @@
    },
    {
     "label": "Table Mountain",
-    "mi": 1.89
+    "mi": 1.89,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",

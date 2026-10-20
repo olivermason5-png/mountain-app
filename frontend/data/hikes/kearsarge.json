@@ -69,7 +69,8 @@
    },
    {
     "label": "Mount Kearsarge",
-    "mi": 1.1
+    "mi": 1.1,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
