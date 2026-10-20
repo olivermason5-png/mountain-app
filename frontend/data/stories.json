@@ -1,0 +1,349 @@
+{
+ "note": "Local lore for each hike's own ground: a short blurb with a play-on-words title, marked on the hike's picture where it happened. at: summit (the hike's high point), stop (its destination) or trailhead. kind says what it is (Abenaki history, legend, local lore or history), and every blurb has its sources. Wordplay stays out of tragedies and Abenaki history.",
+ "hikes": {
+  "washington": [
+   {
+    "kind": "Abenaki history",
+    "at": "summit",
+    "title": "Where the guides turned back",
+    "text": "In 1642 Darby Field's Abenaki guides are said to have stopped short of Agiocochook's summit, a place they held sacred. He climbed on, and the climb is often told as a show for Passaconaway that the summit's powers couldn't stop the English.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Washington",
+      "url": "https://en.wikipedia.org/wiki/Mount_Washington"
+     },
+     {
+      "name": "CNHI News",
+      "url": "https://www.cnhi.com/?p=51511"
+     }
+    ]
+   }
+  ],
+  "pierce": [
+   {
+    "kind": "Local lore",
+    "at": "trailhead",
+    "title": "Trailblazers, est. 1819",
+    "text": "Ethan Allen Crawford and his father cut this path to Mount Washington in 1819. It's considered the oldest continuously maintained hiking trail in the country, so you're in good, old company.",
+    "sources": [
+     {
+      "name": "Wikipedia: Crawford Path",
+      "url": "https://en.wikipedia.org/wiki/Crawford_Path"
+     }
+    ]
+   }
+  ],
+  "eisenhower": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Trailblazers, est. 1819",
+    "text": "Up top you join the Crawford Path, cut by Ethan Allen Crawford and his father in 1819: considered the oldest continuously maintained hiking trail in the country.",
+    "sources": [
+     {
+      "name": "Wikipedia: Crawford Path",
+      "url": "https://en.wikipedia.org/wiki/Crawford_Path"
+     }
+    ]
+   }
+  ],
+  "willard": [
+   {
+    "kind": "Local history",
+    "at": "summit",
+    "title": "The house the slide spared",
+    "text": "In August 1826 a landslide off Mount Willey, across the notch below, killed the Willey family and two hired men as they fled. The story, and the house left standing, drew tourists to these mountains.",
+    "sources": [
+     {
+      "name": "Appalachian Mountain Club: The Willey Family Tragedy",
+      "url": "https://www.outdoors.org/resources/amc-outdoors/history/the-willey-family-tragedy/"
+     }
+    ]
+   }
+  ],
+  "carrigain": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Granite State of mind",
+    "text": "Philip Carrigain mapped New Hampshire in 1816 and is credited with first calling it \"the Granite State.\" Fitting that he got a mountain.",
+    "sources": [
+     {
+      "name": "Cow Hampshire: How the Granite State got its name",
+      "url": "https://www.cowhampshireblog.com/2007/05/19/new-hampshire-how-the-granite-state-got-its-name/"
+     }
+    ]
+   }
+  ],
+  "franconia-ridge": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Vive Lafayette",
+    "text": "The French hero of the Revolution toured America in 1824 and 1825 and was cheered everywhere he went. New Hampshire gave him its finest ridge.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Lafayette",
+      "url": "https://en.wikipedia.org/wiki/Mount_Lafayette"
+     }
+    ]
+   }
+  ],
+  "chocorua": [
+   {
+    "kind": "Legend",
+    "at": "summit",
+    "title": "A curse, fact-checked",
+    "text": "The tale of the chief who leapt from this summit cursing the settlers was mostly written in the 1830s, and no leader by that name appears in Abenaki tradition. The record is darker: 1720s colonists were paid bounties for Native scalps.",
+    "sources": [
+     {
+      "name": "Chocorua Lake Conservancy: Chocorua Redux",
+      "url": "https://chocorualake.org/news/chocorua-redux-revisionist-history-of-a-name"
+     }
+    ]
+   }
+  ],
+  "cannon": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Face value",
+    "text": "The mountain is named for a cannon-shaped rock up top, but its cliffs were famous for a face: the Old Man of the Mountain kept watch over the notch until May 2003.",
+    "sources": [
+     {
+      "name": "Wikipedia: Franconia Notch State Park",
+      "url": "https://en.wikipedia.org/wiki/Franconia_Notch_State_Park"
+     }
+    ]
+   }
+  ],
+  "artists-bluff": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Will paint for room and board",
+    "text": "The grand Profile House on Echo Lake put up painters for free, betting their canvases would sell the White Mountains. This bluff was their favorite easel.",
+    "sources": [
+     {
+      "name": "AOL: Artists' Bluff, an easy hike with amazing views",
+      "url": "https://www.aol.com/artists-bluff-easy-hike-amazing-224700537.html"
+     }
+    ]
+   }
+  ],
+  "pemigewasset": [
+   {
+    "kind": "Legend",
+    "at": "summit",
+    "title": "On watch",
+    "text": "Pemigewasset is Abenaki for \"rapidly moving,\" like the river below. Legend says Chief Pemigewasset kept watch for enemies from this summit.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Pemigewasset",
+      "url": "https://en.wikipedia.org/wiki/Mount_Pemigewasset"
+     }
+    ]
+   }
+  ],
+  "moosilauke": [
+   {
+    "kind": "Abenaki history",
+    "at": "summit",
+    "title": "Bald is beautiful",
+    "text": "Moosilauke is an Abenaki name, usually translated \"bald place.\" It wears it well, and in 1933 it hosted the first U.S. downhill ski championship sanctioned by the National Ski Association.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Moosilauke",
+      "url": "https://en.wikipedia.org/wiki/Mount_Moosilauke"
+     }
+    ]
+   }
+  ],
+  "monadnock": [
+   {
+    "kind": "Legend",
+    "at": "summit",
+    "title": "Crying wolf",
+    "text": "Settlers burned these slopes for pasture in the early 1800s. Legend says wolves then denned in the fallen trees, so shepherds torched the summit again, and it has stayed bald ever since.",
+    "sources": [
+     {
+      "name": "Harris Center: Fire, Wind, and... Wolves?",
+      "url": "https://harriscenter.org/story/fire-wind-andwolves"
+     }
+    ]
+   }
+  ],
+  "cardigan": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "The bare facts",
+    "text": "Cardigan's big open summit isn't natural tundra: forest fires in 1855 burned it bare, and it has stayed open since.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Cardigan",
+      "url": "https://en.wikipedia.org/wiki/Mount_Cardigan"
+     }
+    ]
+   }
+  ],
+  "osceola": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "A long way from Florida",
+    "text": "Osceola is named for the Seminole leader of 1800s Florida, who never came anywhere near these ledges.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Osceola",
+      "url": "https://en.wikipedia.org/wiki/Mount_Osceola"
+     }
+    ]
+   }
+  ],
+  "tecumseh": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "So close: 3,997",
+    "text": "For decades Tecumseh was listed at 4,003 feet, the runt of New Hampshire's 4,000-footers. A newer survey marker says 3,997. Count it anyway.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Tecumseh",
+      "url": "https://en.wikipedia.org/wiki/Mount_Tecumseh"
+     }
+    ]
+   }
+  ],
+  "hancock": [
+   {
+    "kind": "Abenaki history",
+    "at": "trailhead",
+    "title": "The last sagamore",
+    "text": "The highway at this trailhead carries the name of Kancamagus, grandson of Passaconaway and the last sagamore of the Penacook. Weary of fighting the English, he moved north in 1691.",
+    "sources": [
+     {
+      "name": "Wikipedia: Kancamagus",
+      "url": "https://en.wikipedia.org/wiki/Kancamagus"
+     }
+    ]
+   }
+  ],
+  "greeley-ponds": [
+   {
+    "kind": "Abenaki history",
+    "at": "stop",
+    "title": "Under the sagamore's mountain",
+    "text": "The ponds sit beneath Mount Kancamagus, named for the last sagamore of the Penacook, grandson of Passaconaway, who moved north in 1691 rather than keep fighting the English.",
+    "sources": [
+     {
+      "name": "Scenic NH: Greeley Ponds Scenic Area",
+      "url": "https://www.scenicnh.com/blog/2012/02/greeley-ponds-scenic-area/"
+     },
+     {
+      "name": "Wikipedia: Kancamagus",
+      "url": "https://en.wikipedia.org/wiki/Kancamagus"
+     }
+    ]
+   }
+  ],
+  "welch-dickey": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "A rare jack",
+    "text": "Keep an eye on the ledges: Dickey is one of only five places in New Hampshire where jack pine grows.",
+    "sources": [
+     {
+      "name": "Wikipedia: Dickey Mountain",
+      "url": "https://en.wikipedia.org/wiki/Dickey_Mountain"
+     }
+    ]
+   }
+  ],
+  "mount-major": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Major fixer-upper",
+    "text": "The stone walls on top are what's left of Mr. Phippen's Hut. No roof these days, great views, and since 2015 the slopes below are protected for good.",
+    "sources": [
+     {
+      "name": "Forest Society: Mount Major",
+      "url": "https://forestsociety.org/mtmajor"
+     }
+    ]
+   }
+  ],
+  "arethusa-falls": [
+   {
+    "kind": "Local lore",
+    "at": "stop",
+    "title": "Shrinkflation",
+    "text": "Measured at 176 feet when Edward Tuckerman found them in 1875, the falls are now put at about 140. Still the real thing.",
+    "sources": [
+     {
+      "name": "Wikipedia: Arethusa Falls",
+      "url": "https://en.wikipedia.org/wiki/Arethusa_Falls"
+     }
+    ]
+   }
+  ],
+  "dianas-baths": [
+   {
+    "kind": "Local lore",
+    "at": "stop",
+    "title": "Fairy tale tubs",
+    "text": "These pools were first called the Home of the Water Fairies, until a Boston hotel guest renamed them for the goddess Diana before 1859. The Lucy family later ran a sawmill right in the falls.",
+    "sources": [
+     {
+      "name": "Wikipedia: Diana's Baths",
+      "url": "https://en.wikipedia.org/wiki/Diana%27s_Baths"
+     }
+    ]
+   }
+  ],
+  "kearsarge": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "This mountain went to sea",
+    "text": "The Civil War sloop USS Kearsarge carried this summit's name, and on June 19, 1864, off Cherbourg, France, she sank the Confederate raider CSS Alabama.",
+    "sources": [
+     {
+      "name": "Wikipedia: USS Kearsarge (1861)",
+      "url": "https://en.wikipedia.org/wiki/USS_Kearsarge_(1861)"
+     }
+    ]
+   }
+  ],
+  "shaw": [
+   {
+    "kind": "Abenaki history",
+    "at": "summit",
+    "title": "The village on the lake",
+    "text": "East of these mountains, on Ossipee Lake, stood an Abenaki village with a palisaded fort, burned by the English in 1676. Its site now lies partly under a golf course.",
+    "sources": [
+     {
+      "name": "Indigenous NH: An Abenaki archaeoastronomic site in Ossipee",
+      "url": "https://indigenousnh.com/2025/09/22/an-abenaki-archaeoastronomic-site-in-ossipee-nh/"
+     }
+    ]
+   }
+  ],
+  "table": [
+   {
+    "kind": "Local lore",
+    "at": "summit",
+    "title": "Table for 107 acres",
+    "text": "A 1984 fire burned 107 acres here, the biggest since the national forest began in 1911. Charred pines still lean by the ledges.",
+    "sources": [
+     {
+      "name": "Conway Daily Sun",
+      "url": "https://www.conwaydailysun.com/outdoors/time-has-changed-table-mountain/article_02705f2a-40c1-575c-8560-d37e36ba6ab9.html"
+     }
+    ]
+   }
+  ]
+ }
+}

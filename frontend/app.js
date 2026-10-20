@@ -459,11 +459,18 @@ function ridgePath(points, toXY) {
 
 // Scenery colors. Each ridge takes on more of the sky's color the farther away it is (aerial
 // perspective), so an overcast day greys the whole view and a clear one gives blue distance.
-const RIDGE_COLORS = { far: [178, 196, 204], back: [154, 174, 176], mid: [111, 138, 120], front: [63, 90, 69], trees: [42, 66, 50] };
-const RIDGE_HAZE = { far: 0.55, back: 0.35, mid: 0.15, front: 0, trees: 0 };
+const RIDGE_COLORS = { far: [178, 196, 204], back: [154, 174, 176], mid: [111, 138, 120], front: [63, 90, 69], trees: [42, 66, 50],
+                       water: [80, 156, 191] };
+// (water takes on the sky's color too, as a reflection)
+const RIDGE_HAZE = { far: 0.55, back: 0.35, mid: 0.15, front: 0, trees: 0, water: 0.3 };
 const WARM_HORIZON = [250, 190, 132];   // the horizon near sunrise and sunset
 const SUN_COLORS = [[251, 231, 161], [248, 172, 108]];   // midday, and low on the horizon
 const DECK_TOP_PX = 46;   // a cloud deck's thickness in the scene, at least
+// The front ridge is drawn to its real relief: a hike climbing this much or more fills the full
+// height, and flatter walks (to a pond, along a river) are drawn lower and gentler, down to a floor.
+const FULL_RELIEF_FT = 1200;
+const FRONT_HEIGHT_PX = 150;
+const MIN_RELIEF_SHARE = 0.18;
 
 // A steady pseudo-random number in [0, 1) for n, so the scenery looks the same on every visit.
 function seeded(n) {
@@ -543,6 +550,104 @@ function ridgeTexture(profile) {
   return [svg("path", { d: trees, "data-ridge": "trees" }), ...rock];
 }
 
+// The hike's stops that aren't summits, drawn where the trail reaches them: a pond or lake just in
+// front of the trail, or a waterfall dropping below it into its pool. Hikes built before stops
+// were marked show a pond at each middle stop of a water hike.
+function destinations(profile) {
+  const stops = peak.route.waypoints ?? [];
+  const marked = stops.some((w) => w.feature);
+  const drawn = [];
+  stops.forEach((w, i) => {
+    const feature = marked ? w.feature : peak.kind === "water" && i > 0 && i < stops.length - 1 ? "water" : null;
+    if (feature !== "water" && feature !== "falls") return;
+    const [x, y] = frontRidge([w.mi, elevationAt(profile, w.mi)]);
+    if (feature === "water") {
+      drawn.push(svg("ellipse", { cx: x, cy: y + 15, rx: 74, ry: 10, class: "scene-shore" }),
+                 svg("ellipse", { cx: x, cy: y + 14, rx: 70, ry: 8, "data-ridge": "water" }),
+                 svg("path", { d: `M${x - 44},${y + 12} h30 M${x + 6},${y + 16} h34 M${x - 20},${y + 18} h18`, class: "scene-ripple" }));
+    } else {
+      const flow = [-7, -1, 5].map((dx, k) => svg("path", {
+        d: `M${x + dx},${y + 1} q${k - 1},18 ${(k - 1) * 2},36`, class: "scene-falls" }));
+      drawn.push(svg("path", { d: `M${x - 20},${y - 2} L${x + 17},${y - 4} L${x + 22},${y + 38} L${x - 24},${y + 40} Z`, class: "scene-rock" }),
+                 ...flow,
+                 svg("ellipse", { cx: x, cy: y + 41, rx: 28, ry: 5, "data-ridge": "water" }),
+                 svg("path", { d: `M${x - 14},${y + 40} h9 M${x + 6},${y + 42} h10`, class: "scene-ripple" }));
+    }
+  });
+  return drawn;
+}
+
+// ---------- stories of the hike's ground (data/stories.json)
+
+const STORY_PLATE = { width: 54, height: 18, post: 24 };
+
+// Where a story happened, as a mile on the route: the high point, the destination or the start.
+function storyMile(story, profile) {
+  if (story.at === "trailhead") return 0;
+  const stop = story.at === "stop" && peak.route.waypoints?.length > 2
+    ? peak.route.waypoints[Math.floor((peak.route.waypoints.length - 1) / 2)] : null;
+  if (stop) return stop.mi;
+  return profile.reduce((best, point) => (point[1] > best[1] ? point : best))[0];
+}
+
+// A small trail sign on a post, planted where each story happened; choosing it opens the story.
+function storyMarkers(profile) {
+  return (peak.stories ?? []).map((story, i) => {
+    const [x, y] = frontRidge([storyMile(story, profile), elevationAt(profile, storyMile(story, profile))]);
+    const plateX = Math.min(Math.max(x - STORY_PLATE.width / 2, 4), SCENE.width - STORY_PLATE.width - 4);
+    const top = y - STORY_PLATE.post - STORY_PLATE.height;
+    const marker = svg("g", { class: "scene-story-marker", role: "button", tabindex: 0, "data-x": x, "data-y": y,
+                              "aria-label": `Local lore: ${story.title}`, "aria-controls": "scene-story" });
+    marker.append(
+      svg("line", { x1: x, y1: y - 2, x2: x, y2: top + STORY_PLATE.height, class: "story-post" }),
+      svg("rect", { x: plateX, y: top, width: STORY_PLATE.width, height: STORY_PLATE.height, rx: 3, class: "story-plate" }),
+      svg("text", { x: plateX + STORY_PLATE.width / 2, y: top + 12.5, class: "story-label" }, "LORE"));
+    const open = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showStory(i);
+    };
+    marker.addEventListener("click", open);
+    marker.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") open(event); });
+    // the scene's own pointer tracking (the route details) stays off the sign
+    for (const type of ["pointerdown", "pointermove"]) marker.addEventListener(type, (event) => event.stopPropagation());
+    return marker;
+  });
+}
+
+// On a narrow screen the picture shrinks, so the signs grow back to a readable, tappable size,
+// planted at the same spot.
+function sizeStoryMarkers() {
+  const svgEl = document.getElementById("scene-svg");
+  if (!svgEl) return;
+  const scale = Math.min(2.2, Math.max(1, SCENE.width / (svgEl.clientWidth || SCENE.width)));
+  svgEl.querySelectorAll(".scene-story-marker").forEach((m) => {
+    const { x, y } = m.dataset;
+    m.setAttribute("transform", `translate(${x} ${y}) scale(${scale.toFixed(2)}) translate(${-x} ${-y})`);
+  });
+}
+
+// The story card under the picture, with its sources; choosing the same sign again closes it.
+function showStory(i) {
+  const card = document.getElementById("scene-story");
+  if (!card.hidden && card.dataset.story === String(i)) {
+    card.hidden = true;
+    return;
+  }
+  const story = peak.stories[i];
+  const close = el("button", { type: "button", class: "story-close", "aria-label": "Close the story" }, "Close");
+  close.addEventListener("click", () => { card.hidden = true; });
+  card.dataset.story = String(i);
+  card.replaceChildren(
+    el("p", { class: "story-kind" }, story.kind),
+    el("h3", { class: "story-title" }, story.title),
+    el("p", { class: "story-text" }, story.text),
+    el("p", { class: "story-sources" }, story.sources.length > 1 ? "Sources: " : "Source: ",
+      ...story.sources.flatMap((s, k) => [k ? ", " : "", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)])),
+    close);
+  card.hidden = false;
+}
+
 // A cumulus cloud centered at (x, y), about 3.3 sizes wide with a flat base.
 function cumulus(x, y, size, fill) {
   const cloud = svg("g", { class: "cloud", fill, opacity: 0.9 });
@@ -587,7 +692,11 @@ function buildScene() {
     const near = profile.slice(Math.max(i - 6, 0), i + 7);
     return [mi, near.reduce((sum, [, ft]) => sum + ft, 0) / near.length];
   });
-  frontRidge = ridgeMapper(profile, 290, 150);
+  const fts = profile.map(([, ft]) => ft);
+  const relief = Math.min(1, Math.max(MIN_RELIEF_SHARE, (Math.max(...fts) - Math.min(...fts)) / FULL_RELIEF_FT));
+  const height = FRONT_HEIGHT_PX * relief;
+  frontRidge = ridgeMapper(profile, 290 - (FRONT_HEIGHT_PX - height) * 0.55, height);
+  // the ridges behind, shaped from the same profile, flatten with it (but less: hills remain around)
   const art = svg("svg", { viewBox: `0 0 ${SCENE.width} ${SCENE.height}`, preserveAspectRatio: "xMidYMax meet",
                            role: "img", id: "scene-svg" });
   // The sky's gradient reaches its horizon color behind the far ridges.
@@ -615,12 +724,13 @@ function buildScene() {
     svg("circle", { id: "scene-sun", r: 16, fill: rgb(SUN_COLORS[0]) }),
     svg("g", { id: "scene-clouds" }),
     svg("path", { d: farRangePath(hashOf(peak.peak.name) % 628 / 100), "data-ridge": "far" }),
-    svg("path", { d: ridgePath(smooth, ridgeMapper(smooth, 190, 70)), "data-ridge": "back" }),
+    svg("path", { d: ridgePath(smooth, ridgeMapper(smooth, 190, 70 * (0.5 + 0.5 * relief))), "data-ridge": "back" }),
     svg("rect", { y: 110, width: SCENE.width, height: SCENE.height - 110, fill: "url(#haze-grad)" }),
-    svg("path", { d: forestedRidgePath(mirrored, ridgeMapper(mirrored, 235, 80)), "data-ridge": "mid" }),
+    svg("path", { d: forestedRidgePath(mirrored, ridgeMapper(mirrored, 235, 80 * (0.45 + 0.55 * relief))), "data-ridge": "mid" }),
     svg("path", { d: ridgePath(profile, frontRidge), "data-ridge": "front" }),
     svg("path", { d: ridgePath(profile, frontRidge), fill: "url(#slope-shade)" }),
     ...ridgeTexture(profile),
+    ...destinations(profile),
     svg("g", { id: "scene-deck" }),
     svg("g", { id: "scene-route" }),
     svg("circle", { id: "scene-hiker-halo", r: 11, fill: "#ffffff", opacity: 0 }),
@@ -629,8 +739,14 @@ function buildScene() {
     svg("g", { id: "scene-precip", "data-kind": "" }),
     svg("rect", { id: "scene-night", width: SCENE.width, height: SCENE.height, fill: "#1d2440", opacity: 0 }),
     // over the night shade, so they shine; they sit high enough to stay above every ridge
-    group("g", { id: "scene-stars", fill: "#ffffff", opacity: 0 }, stars));
+    group("g", { id: "scene-stars", fill: "#ffffff", opacity: 0 }, stars),
+    ...storyMarkers(profile));
   document.getElementById("scene-art").replaceChildren(art);
+  sizeStoryMarkers();
+  if (!buildScene.resizing) {
+    buildScene.resizing = true;
+    window.addEventListener("resize", sizeStoryMarkers);
+  }
   // The slider walks the route from start (0%) to finish (100%) by distance, so its middle is
   // the middle of the map; the clock follows the plan's timing, across midnight if need be.
   document.getElementById("scene-time").addEventListener("input", (event) => {
@@ -1036,8 +1152,8 @@ function renderWater(result) {
     : `Sized for a ${forLb} lb hiker until you add yours. Bigger bodies sweat more; your weight stays on this device.`;
 }
 
-// A small trail-sign tag after the water card, for New Hampshire hikes: the Hike Safe card
-// belongs in every pack there.
+// A small trail-sign tag in the Help section, for New Hampshire hikes: the Hike Safe card belongs in
+// every pack there.
 function renderHikeSafe() {
   const target = document.getElementById("hike-safe");
   target.hidden = peak.peak.state !== "NH";
@@ -1198,7 +1314,13 @@ function arriveAt(place, finish) {
 // Whether a place is open from iso until STAY_MIN later: true, false, or null when hours aren't mapped
 // or there's no time yet.
 function openAt(place, iso) {
-  if (!place.hours || !iso) return null;
+  if (!iso) return null;
+  // a hand pick with only its posted opening or closing time
+  if (!place.hours && (place.opens || place.closes)) {
+    const t = minutesOf(iso.slice(11, 16));
+    return (!place.opens || minutesOf(place.opens) <= t) && (!place.closes || t + STAY_MIN <= minutesOf(place.closes));
+  }
+  if (!place.hours) return null;
   const day = WEEKDAYS[new Date(`${iso.slice(0, 10)}T12:00:00`).getDay()];
   const t = minutesOf(iso.slice(11, 16));
   return place.hours[day].some(([s, e]) => minutesOf(s) <= t && t + STAY_MIN <= minutesOf(e));
@@ -1365,6 +1487,8 @@ const BEER_CHOICES = [["near", "Closest"], ["way", "On the drive home"], ["surpr
 const BEER_LABELS = { near: "Closest to the trailhead", way: "On your drive home", surprise: "Something different" };
 let beerChoice = "near";
 let lastBeerSurprise = null;
+const BEER_SHORT_LIST = 4;   // breweries listed on a phone before "See all"
+let beerExpanded = false;
 
 // The NH Brewers Association breweries near the trailhead, grouped by drive time like the mileages on
 // a trail sign: Beer Trail stops, and other members marked apart (they have no guidebook coupon). One
@@ -1405,22 +1529,36 @@ function renderBeer(finish = lastFinish) {
   };
   let card = breweryCard(featured, label);
   const stop = placeStops(featured, (b) => { card = swapCard(card, breweryCard(b, b === featured ? label : "Your choice")); });
+  // On a phone the list shows the nearest few, with a button for the rest.
+  const extra = new Set(shown.slice(BEER_SHORT_LIST));
   const rows = [];
   for (const b of shown) {
     if (rows.at(-1)?.minutes === b.drive_min) rows.at(-1).breweries.push(b);
     else rows.push({ minutes: b.drive_min, breweries: [b] });
   }
   document.getElementById("beer-body").replaceChildren(...[finish ? null : planNudge("when you'd get there, with a calendar link"), card].filter(Boolean),
-    el("div", { class: "stops stops-by-time" },
-      ...rows.map(({ minutes, breweries }) => el("div", { class: "stops-row" },
+    el("div", { class: `stops stops-by-time${beerExpanded ? "" : " collapsed"}` },
+      ...rows.map(({ minutes, breweries }) => el("div", { class: `stops-row${breweries.every((b) => extra.has(b)) ? " beer-more" : ""}` },
         el("p", { class: "stops-time", "aria-hidden": "true" }, `${minutes}`, el("span", {}, "min")),
         el("ul", { class: "stops-list", "aria-label": `About ${minutes} minutes away` },
-          breweries.map((b) => stop(b, b.member ? b.address.split(", ").at(-2) : `${b.address.split(", ").at(-2)} · Beer Trail`,
-            b.member ? "member" : "trail"))))),
+          breweries.map((b) => {
+            const item = stop(b, b.member ? b.address.split(", ").at(-2) : `${b.address.split(", ").at(-2)} · Beer Trail`,
+              b.member ? "member" : "trail");
+            if (extra.has(b)) item.classList.add("beer-more");
+            return item;
+          })))),
+      extra.size ? beerToggle(shown.length) : null,
       el("p", { class: "stops-key" },
         el("span", { class: "key-trail" }, hopIcon(), "NH Beer Trail stop, with a guidebook coupon"),
         all.some((b) => b.member) ? el("span", { class: "key-member" }, "Brewers Association member, not in the guidebook") : null),
       el("p", { class: "stops-hint" }, "Choose a brewery to see directions.")));
+}
+
+function beerToggle(count) {
+  const button = el("button", { type: "button", class: "beer-all", "aria-expanded": String(beerExpanded) },
+    beerExpanded ? "Show the nearest few" : `See all ${count} breweries`);
+  button.addEventListener("click", () => { beerExpanded = !beerExpanded; renderBeer(); });
+  return button;
 }
 
 // ---------- trail blazes
@@ -1462,9 +1600,15 @@ function setUpBlazes() {
     if (at.left < bar.left || at.right > bar.right) nav.scrollBy({ left: at.left - bar.left - 16, behavior: "smooth" });
   };
   const soon = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  // when the bar runs off the screen, its edges fade, so there's clearly more to scroll to
+  const edges = () => {
+    nav.classList.toggle("more-left", nav.scrollLeft > 2);
+    nav.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+  };
   window.addEventListener("scroll", soon, { passive: true });
-  window.addEventListener("resize", () => { current = null; soon(); });
-  nav.addEventListener("refresh", () => { current = null; soon(); });
+  window.addEventListener("resize", () => { current = null; soon(); edges(); });
+  nav.addEventListener("scroll", edges, { passive: true });
+  nav.addEventListener("refresh", () => { current = null; soon(); edges(); });
   refreshBlazes();
 }
 
@@ -2368,11 +2512,12 @@ async function loadPeak() {
   const netc = reportsAt ? { ...reportsAt, hike: chosen.id } : null;
   const picks = await foodPicks(chosen.id);
   const oldNames = await getJson("data/old-names.json").catch(() => null);
+  const stories = (await getJson("data/stories.json").catch(() => null))?.hikes[chosen.id] ?? [];
   try {
     const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
     const railTrails = (await getJson("data/rail-trails.json").catch(() => null))?.hikes[chosen.id] ?? [];
     const names = oldNames && { hike: oldNames.hikes[chosen.id], region: oldNames.regions[hike.region] };
-    return { data: { ...withLiveWeather(hike, live, swims, picks, netc), railTrails, oldNames: names }, hikes, current: chosen.id };
+    return { data: { ...withLiveWeather(hike, live, swims, picks, netc), railTrails, oldNames: names, stories }, hikes, current: chosen.id };
   } catch {
     return { down: hike, hikes, current: chosen.id };
   }

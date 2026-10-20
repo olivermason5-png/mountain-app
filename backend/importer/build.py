@@ -50,7 +50,9 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
     sample_points = [point for _, point in samples]
     feet = elevations_ft(sample_points, progress and progress("elevations"))
     profile = [[round(mi, 2), round(ft)] for (mi, _), ft in zip(samples, feet)]
-    waypoints = [{"label": spec["label"], "mi": round(miles[i], 2)}
+    # feature: what the stop is (a summit, a pond or lake, or a waterfall), so the page can draw it
+    waypoints = [{"label": spec["label"], "mi": round(miles[i], 2),
+                  **{"feature": kind for kind in ("peak", "water", "falls") if kind in spec}}
                  for spec, i in zip(hike["waypoints"], indexes)]
 
     estimated = not hike.get("sections")

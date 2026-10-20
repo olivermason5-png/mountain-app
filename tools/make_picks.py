@@ -36,12 +36,18 @@ AREAS = {
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
      "Casual pub in a restored 1800s train station across from Bretton Woods: burgers and local beer."),
+    ("Munroe's Family Restaurant", "Restaurant", "meal", "breakfast;sandwich", "633 US-3, Twin Mountain, NH", (44.2785, -71.5428),
+     "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM."),
     ("YaYa's Market and Deli", "Deli", "quick", "sandwich;pizza", "130 Route 3 North, Twin Mountain, NH", (44.2745, -71.5402),
      "Huge subs, pizza and homemade treats; a long-time favorite of hikers and skiers."),
     ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
      "Brewery with a big menu, outdoor seating and live music most nights."),
   ]),
   "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington"], [
+    ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
+     "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
+    ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
+     "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
     ("Wildcat Inn & Tavern", "Tavern", "beer", "american", "94 Main St, Jackson, NH", (44.1449, -71.1805),
      "Cozy ski-lodge tavern in Jackson village, often with live music."),
     ("Shovel Handle Pub", "Pub", "beer", "burger", "357 Black Mountain Rd, Jackson, NH", (44.1656, -71.1656),
@@ -62,6 +68,8 @@ AREAS = {
      "Creative burgers and local beer; expect a wait on weekends."),
   ]),
   "kancamagus-west": ("the Kancamagus, Lincoln side", (44.0410, -71.5050), ["hancock", "greeley-ponds"], [
+    ("Gordi's Fish & Steak House", "Restaurant", "meal", "seafood;steak", "260 Main St, Lincoln, NH", (44.0457, -71.6740),
+     "Family-owned seafood and steak house; half its owners are former Olympic skiers, and the walls are full of ski history."),
     ("Basecamp Brewing Co.", "Brewpub", "beer", "burger", "25 S Mountain Dr, Lincoln, NH", (44.0430, -71.6689),
      "Roomy brewpub at the Lincoln end of the Kancamagus with comfort food."),
     ("El Charro", "Restaurant", "meal", "mexican", "Paper Mill Dr, Lincoln, NH", (44.0412, -71.6705),
@@ -72,6 +80,8 @@ AREAS = {
      "Vegetarian café and bakery: coffee, breakfast sandwiches and baked goods. Closes early afternoon."),
   ]),
   "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey"], [
+    ("Benton's Sugar Shack", "Breakfast", "meal", "breakfast;pancake", "2010 Route 175, Thornton, NH", (43.8850, -71.6730),
+     "Six generations of the Benton family making maple syrup, poured over pancakes and fresh bread. Breakfast Thursday to Sunday, until noon or 2 PM."),
     ("Dam Brewhouse", "Brewery", "beer", None, "1323 NH Route 175, Campton, NH", (43.8640, -71.6356),
      "Small local brewery with outdoor seating and a food truck."),
     ("Mad River Coffee House", "Café", "quick", "coffee;sandwich", "18 Six Flags Rd, Campton, NH", (43.8503, -71.6406),
@@ -82,6 +92,8 @@ AREAS = {
      "Cozy bistro in Plymouth for a sit-down dinner on the way home."),
   ]),
   "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain", "dianas-baths", "table"], [
+    ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
+     "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
     ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
      "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays."),
     ("Tuckerman Brewing", "Brewery", "beer", "pizza", "66 Hobbs St, Conway, NH", (43.9739, -71.1305),
@@ -155,9 +167,15 @@ TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
 # Picks confirmed as family-owned (from each place's own site or its town's visitor guide), which
 # the page says so and puts first.
 FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun 'N Bowl", "Pop's Clam Shell",
-                "Lydia's Cafe", "Yum Yum Shop", "Almost There"}
+                "Lydia's Cafe", "Yum Yum Shop", "Almost There", "Munroe's Family Restaurant", "Eastern Depot Restaurant",
+                "Nonna's Kitchen", "Gordi's Fish & Steak House", "Benton's Sugar Shack", "Peach's Restaurant"}
 # Picks open only part of the year: first and last month open. The page leaves them out otherwise.
 SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
+# Picks open only part of the day, from each place's own posted hours: the latest they close, and
+# for dinner-only places the time they open. The page leaves them out when you'd get there outside it.
+CLOSES = {"Karen's Bun 'N Bowl": "15:00", "Benton's Sugar Shack": "14:00", "Peach's Restaurant": "14:00",
+          "Munroe's Family Restaurant": "14:00", "Blue Loon Bakery": "14:00"}
+OPENS = {"Nonna's Kitchen": "16:00"}
 areas, hikes = {}, {}
 for key, (name, trailhead, hike_ids, places) in AREAS.items():
     # Nearest first by exact distance, so breweries that round to the same drive time keep their true order.
@@ -168,7 +186,8 @@ for key, (name, trailhead, hike_ids, places) in AREAS.items():
     areas[key] = {"name": name, "picks": [
         {"name": n, "kind": k, "choice": c, "cuisine": cu, "address": a, "drive_min": drive_min(trailhead, at), "why": w,
          "beer_trail": n in TRAIL_NAMES, "family_owned": n in FAMILY_OWNED,
-         **({"season": SEASONS[n]} if n in SEASONS else {})}
+         **({"season": SEASONS[n]} if n in SEASONS else {}),
+         **({"closes": CLOSES[n]} if n in CLOSES else {}), **({"opens": OPENS[n]} if n in OPENS else {})}
         for n, k, c, cu, a, at, w in places],
         "breweries": [b for b in breweries if b["drive_min"] <= TRAIL_MAX_MIN]}
     for h in hike_ids:

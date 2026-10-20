@@ -130,12 +130,19 @@ busy, it skips those hikes and prints the line to run again for them.
 ## Abenaki names
 
 `frontend/data/old-names.json` holds the Abenaki names for the mountains, each with its meaning and
-source, shown on the hike's sign: the hike's own names, or else its region's (Wobanadenok for the
-White Mountains). A name marked `clouds` (Kodaak Wadjo, "the hidden mountain", on Mount Washington)
+source, shown on the hike's sign (a region can carry names too, shown on its hikes that have none
+of their own). A name marked `clouds` (Kodaak Wadjo, "the hidden mountain", on Mount Washington)
 also says whether the summit is forecast to be in cloud for the rest of the day: in cloud when the
 sky is at least 70% covered and the cloud base, estimated from the temperature and dew point,
 is below the summit, or when the forecast has fog. Spellings vary between sources, so check new
 names with Abenaki partners before adding them.
+
+## Stories of the ground
+
+`frontend/data/stories.json` holds a short story for each hike's own ground: Abenaki history,
+legend, and local or natural history, each with its sources, and legends told as legends. A small
+"Story" sign is planted on the hike's picture where it happened (`at`: the summit, the hike's
+destination, or the trailhead); choosing it opens the story under the picture.
 
 ## Take it on the trail (works with no signal)
 

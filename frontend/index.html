@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=94">
-  <script src="app.js?v=94" defer></script>
+  <link rel="stylesheet" href="styles.css?v=98">
+  <script src="app.js?v=98" defer></script>
 </head>
 <body>
   <main class="page">
@@ -115,6 +115,7 @@
       <output id="scene-time-out" for="scene-time"></output>
     </label>
     <p class="scene-caption" id="scene-caption" aria-live="polite" hidden></p>
+    <div class="scene-story" id="scene-story" role="region" aria-label="Local lore" hidden></div>
     <div class="drawers" id="mountain">
       <div class="drawer-tabs">
         <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="temps-drawer">
@@ -163,9 +164,6 @@
         <p class="muted">From the CDC's guidance on heat-related illness. A bandana or buff to soak is worth packing.</p>
       </section>
     </section>
-    <div class="trail-tag" id="hike-safe" hidden></div>
-    <p class="data-note" id="plan-note"></p>
-    <p class="sample-note" id="sample-note"></p>
 
     <section class="rail" id="rail" aria-labelledby="rail-title" hidden>
       <h2 id="rail-title">Plan B: a rail trail</h2>
@@ -179,6 +177,7 @@
     </section>
 
 
+    <div class="eat-drink">
     <section id="food-section" aria-labelledby="food-title">
       <h2 id="food-title">Eat after</h2>
       <div class="chips" id="food-choices" role="group" aria-label="What you feel like" hidden></div>
@@ -193,6 +192,7 @@
       <p class="beer-support">Got the NH Beer Trail guidebook? Bring it: each participating brewery has a coupon in it. Get one from the <a href="https://www.nhbrewerassociationshop.com/">NH Brewers Association shop</a>, and see the association's <a href="https://nhbrewers.org/events/">events</a>.</p>
       <p class="data-note">Drive times are rough. Many small taprooms open only late in the week, so check hours before you go. Many sell cans to go too: take a four-pack home rather than one more for the road, and plan a sober ride.</p>
     </section>
+    </div>
 
     <section class="emergency" id="help" aria-labelledby="emergency-title">
       <h2 id="emergency-title">If something goes wrong</h2>
@@ -200,8 +200,13 @@
         <p><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911.</p>
       </div>
       <h3>Before you go</h3>
-      <p>Leave your plan and your turnaround time with someone who will call for help if you're late. A <a href="https://www.wildnh.com/safe">Hike Safe card</a> ($25, or $35 for a family, valid through December 31) supports New Hampshire's search and rescue fund, and holders aren't billed for a rescue unless they're found reckless or caused the emergency on purpose.</p>
+      <p>Leave your plan and your turnaround time with someone who will call for help if you're late.</p>
+      <div class="trail-tag" id="hike-safe" hidden></div>
       <p>The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
+      <div class="fine-print">
+        <p class="data-note" id="plan-note"></p>
+        <p class="sample-note" id="sample-note"></p>
+      </div>
     </section>
 
     <footer class="tribute">

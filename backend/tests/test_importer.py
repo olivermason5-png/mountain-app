@@ -207,6 +207,7 @@ class BuildTests(unittest.TestCase):
         booked = build_hike({**LOOP_HIKE, "book_mi": 3.0}, OSM, elevations, CREDIT, land_cover, no_tree_data)[0]["route"]
         self.assertEqual(booked["profile"][-1][0], 3.0)
         self.assertEqual(booked["waypoints"][-1]["mi"], 3.0)
+        self.assertEqual([w.get("feature") for w in booked["waypoints"]], [None, "peak", "peak", None])
         self.assertAlmostEqual(sum(s["length_mi"] for s in booked["segments"]), 3.0, delta=0.02)
         self.assertEqual([ft for _, ft in booked["profile"]], [ft for _, ft in self.data["route"]["profile"]])
 

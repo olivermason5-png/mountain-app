@@ -27,6 +27,18 @@
      "family_owned": false
     },
     {
+     "name": "Munroe's Family Restaurant",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;sandwich",
+     "address": "633 US-3, Twin Mountain, NH",
+     "drive_min": 15,
+     "why": "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM.",
+     "beer_trail": false,
+     "family_owned": true,
+     "closes": "14:00"
+    },
+    {
      "name": "YaYa's Market and Deli",
      "kind": "Deli",
      "choice": "quick",
@@ -139,6 +151,29 @@
   "pinkham-notch": {
    "name": "Pinkham Notch",
    "picks": [
+    {
+     "name": "Eastern Depot Restaurant",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "443 Main St, Gorham, NH",
+     "drive_min": 20,
+     "why": "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Nonna's Kitchen",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "italian",
+     "address": "19 Exchange St, Gorham, NH",
+     "drive_min": 20,
+     "why": "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter).",
+     "beer_trail": false,
+     "family_owned": true,
+     "opens": "16:00"
+    },
     {
      "name": "Wildcat Inn & Tavern",
      "kind": "Tavern",
@@ -333,6 +368,17 @@
    "name": "the Kancamagus, Lincoln side",
    "picks": [
     {
+     "name": "Gordi's Fish & Steak House",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "seafood;steak",
+     "address": "260 Main St, Lincoln, NH",
+     "drive_min": 20,
+     "why": "Family-owned seafood and steak house; half its owners are former Olympic skiers, and the walls are full of ski history.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
      "name": "Basecamp Brewing Co.",
      "kind": "Brewpub",
      "choice": "beer",
@@ -467,6 +513,18 @@
   "waterville-campton": {
    "name": "Waterville Valley and Campton",
    "picks": [
+    {
+     "name": "Benton's Sugar Shack",
+     "kind": "Breakfast",
+     "choice": "meal",
+     "cuisine": "breakfast;pancake",
+     "address": "2010 Route 175, Thornton, NH",
+     "drive_min": 20,
+     "why": "Six generations of the Benton family making maple syrup, poured over pancakes and fresh bread. Breakfast Thursday to Sunday, until noon or 2 PM.",
+     "beer_trail": false,
+     "family_owned": true,
+     "closes": "14:00"
+    },
     {
      "name": "Dam Brewhouse",
      "kind": "Brewery",
@@ -609,6 +667,18 @@
   "conway": {
    "name": "Conway and the Kancamagus east",
    "picks": [
+    {
+     "name": "Peach's Restaurant",
+     "kind": "Breakfast",
+     "choice": "meal",
+     "cuisine": "breakfast;coffee",
+     "address": "2506 White Mountain Hwy, North Conway, NH",
+     "drive_min": 25,
+     "why": "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays.",
+     "beer_trail": false,
+     "family_owned": true,
+     "closes": "14:00"
+    },
     {
      "name": "Almost There",
      "kind": "Restaurant",
@@ -1039,7 +1109,8 @@
      "drive_min": 10,
      "why": "Family-owned spot in Alton village for breakfast, burgers and sandwiches. Closes at 3 PM (11:30 AM Sundays), closed Mondays.",
      "beer_trail": false,
-     "family_owned": true
+     "family_owned": true,
+     "closes": "15:00"
     },
     {
      "name": "Pop's Clam Shell",
@@ -1175,7 +1246,8 @@
      "drive_min": 15,
      "why": "Independent bakery making its bread and pastries from scratch, plus breakfast and lunch. 7 AM to 2 PM, closed Mondays and Tuesdays.",
      "beer_trail": false,
-     "family_owned": false
+     "family_owned": false,
+     "closes": "14:00"
     },
     {
      "name": "Cafe One East",
