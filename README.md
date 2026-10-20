@@ -79,28 +79,11 @@ python -m app.visits
 ## Trail reports
 
 Each hike links to its reports on New England Trail Conditions (`frontend/data/trail-reports.json`),
-with the site owner's OK. The page can also show the 5 latest reports as cards, but that is off until
-he agrees to it. To turn it on, set the environment variable `NETC_REPORTS=on` (in Render: the
-service's Environment page). Report lists are read at most once an hour and each report only once.
-Cards never show the hiker's own words: `backend/app/conditions.py` reads each report sentence by
-sentence and writes our own tags and a summary under 100 characters. A mention only counts when the
-hiker reports it, not when they suppose, advise or deny it ("spikes would be essential if there's
-ice" is advice, not ice). Ratings still come from the forecast alone. Reports from the last 72 hours
-whose Peaks match the hike (`match` and `exclude` in `trail-reports.json`) are checked against it:
-each card is marked as matching, wetter, worse or better than our forecast, and the trail alert calls
-out a report that confirms slippery, snowy or icy footing, or one that found snow or ice we didn't
-forecast.
-
-To preview it on your computer first:
-
-```
-cd backend
-.venv\Scripts\activate
-python -m app.netc washington
-$env:NETC_REPORTS="on"; uvicorn app.main:app --reload
-```
-
-The first command prints what the reader finds for a hike, to check it reads the reports correctly.
+with the site owner's OK. The site only links there: it doesn't read, copy or summarize the reports,
+as the owner asked.
+The link sits under the plan and is worded from our own forecast (ice, snow, wet rock or a bad rating
+make it stand out), with a second link asking hikers to post what they found. Clicks on both are counted
+by hike, totals only, and shown at the end of `python -m app.referrals 2026-11`.
 
 ## Swim spots
 

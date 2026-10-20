@@ -5,6 +5,9 @@ calendar link). Nothing about the person is stored: no time of day, address, bro
 Only places on the site's own lists (data/food-picks.json) are counted, so the totals can't fill up
 with made-up names.
 
+Hikers sent to New England Trail Conditions are counted the same way, by hike: to read its reports, or
+to post one of their own.
+
 Print a month's report from the backend folder with: python -m app.referrals 2026-11
 """
 import csv
@@ -20,6 +23,8 @@ PICKS_FILE = FRONTEND_DIR / "data" / "food-picks.json"
 # Set REFERRALS_DB to keep the counts on a disk that survives redeploys.
 DB_PATH = Path(os.environ.get("REFERRALS_DB", Path(__file__).resolve().parents[1] / "data" / "referrals.sqlite"))
 ACTIONS = ("directions", "calendar")
+TRAIL_REPORTS_FILE = FRONTEND_DIR / "data" / "trail-reports.json"
+TRAIL_REPORT_ACTIONS = ("read", "post")
 
 _places = {"version": None, "known": {}}
 
@@ -46,6 +51,9 @@ def connect(db_path=None):
     db.execute("""CREATE TABLE IF NOT EXISTS clicks (
         month TEXT NOT NULL, area TEXT NOT NULL, place TEXT NOT NULL, action TEXT NOT NULL,
         count INTEGER NOT NULL, PRIMARY KEY (month, area, place, action))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS trail_report_clicks (
+        month TEXT NOT NULL, hike TEXT NOT NULL, action TEXT NOT NULL,
+        count INTEGER NOT NULL, PRIMARY KEY (month, hike, action))""")
     return db
 
 
@@ -59,6 +67,31 @@ def record(area, place, action, db_path=None, picks_file=PICKS_FILE, today=None)
             ON CONFLICT (month, area, place, action) DO UPDATE SET count = count + 1""", (month, area, place, action))
     db.close()
     return True
+
+
+def record_trail_report(hike, action, db_path=None, links_file=TRAIL_REPORTS_FILE, today=None):
+    """Adds one hiker sent to New England Trail Conditions for a hike. False for an unknown hike or action."""
+    hikes = json.loads(Path(links_file).read_text(encoding="utf-8"))["hikes"]
+    if action not in TRAIL_REPORT_ACTIONS or hike not in hikes:
+        return False
+    month = (today or date.today()).strftime("%Y-%m")
+    with connect(db_path) as db:
+        db.execute("""INSERT INTO trail_report_clicks VALUES (?, ?, ?, 1)
+            ON CONFLICT (month, hike, action) DO UPDATE SET count = count + 1""", (month, hike, action))
+    db.close()
+    return True
+
+
+def trail_report_totals(month, db_path=None):
+    """Hikers sent to New England Trail Conditions in a month, by hike, most first: hike, read, post, total."""
+    totals = {}
+    db = connect(db_path)
+    for hike, action, count in db.execute(
+            "SELECT hike, action, count FROM trail_report_clicks WHERE month = ?", (month,)):
+        totals.setdefault(hike, {"read": 0, "post": 0})[action] += count
+    db.close()
+    rows = [{"hike": hike, **c, "total": c["read"] + c["post"]} for hike, c in totals.items()]
+    return sorted(rows, key=lambda r: (-r["total"], r["hike"]))
 
 
 def report(month, db_path=None, picks_file=PICKS_FILE):
@@ -86,6 +119,11 @@ def main(argv):
     beer = [r for r in rows if r["kind"] == "beer"]
     print(f"\n{sum(r['total'] for r in beer)} clicks to {len(beer)} breweries; "
           f"{sum(r['total'] for r in rows)} to {len(rows)} places in all.", file=sys.stderr)
+    netc = trail_report_totals(argv[0])
+    print(f"\nHikers sent to New England Trail Conditions: {sum(r['read'] for r in netc)} to read reports, "
+          f"{sum(r['post'] for r in netc)} to post one.", file=sys.stderr)
+    for r in netc:
+        print(f"  {r['hike']}: {r['read']} read, {r['post']} post", file=sys.stderr)
 
 
 if __name__ == "__main__":

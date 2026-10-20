@@ -140,5 +140,10 @@ class ReferralRequest(BaseModel):
     action: Literal["directions", "calendar"]
 
 
+class TrailReportClickRequest(BaseModel):
+    hike: str = Field(max_length=64, description="Hike id from data/trail-reports.json")
+    action: Literal["read", "post"]
+
+
 class VisitRequest(BaseModel):
     kind: Literal["new", "returning"]

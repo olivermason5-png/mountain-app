@@ -14,7 +14,6 @@ class TrailReportLinkTests(unittest.TestCase):
         for hike, where in links.items():
             self.assertTrue(where["name"], hike)
             self.assertEqual(("page" in where) + ("search" in where), 1, hike)
-            self.assertTrue(where["match"], hike)
             if "page" in where:
                 self.assertRegex(where["page"], r"^peaks/[a-z0-9]+\.php$", hike)
 

@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=88">
-  <script src="app.js?v=88" defer></script>
+  <link rel="stylesheet" href="styles.css?v=90">
+  <script src="app.js?v=90" defer></script>
 </head>
 <body>
   <main class="page">
@@ -71,6 +71,7 @@
           <button type="button" class="share-plan" id="share-plan">Share my plan</button>
           <span>A postcard of your plan, for whoever you leave it with.</span>
         </p>
+        <p class="report-line" id="report-line" hidden></p>
         <p class="plan-help">Pick each underlined part, or just type. What they mean:
           <button type="button" class="info info-link" aria-expanded="false" aria-controls="pace-info">pace</button>,
           <button type="button" class="info info-link" aria-expanded="false" aria-controls="tread-info">shoe grip</button>,
@@ -161,12 +162,6 @@
       <h2 id="rail-title">Plan B: a rail trail</h2>
       <div id="rail-ticket"></div>
     </section>
-
-    <section id="trail-reports" aria-labelledby="reports-title">
-      <h2 id="reports-title">Recent trail reports</h2>
-      <ul class="reports" id="reports"></ul>
-    </section>
-
 
     <section id="swim-section" aria-labelledby="swim-title">
       <h2 id="swim-title">Cool off after</h2>

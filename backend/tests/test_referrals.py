@@ -74,5 +74,34 @@ class ReferralTests(unittest.TestCase):
                 self.assertIn((area, place["name"]), known)
 
 
+class TrailReportClickTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.db = Path(self.folder.name) / "counts.sqlite"
+        self.links = Path(self.folder.name) / "trail-reports.json"
+        self.links.write_text(json.dumps({"hikes": {"washington": {}, "cannon": {}}}))
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def click(self, hike, action, day=date(2026, 10, 20)):
+        return referrals.record_trail_report(hike, action, db_path=self.db, links_file=self.links, today=day)
+
+    def test_counts_by_month_hike_and_action(self):
+        for _ in range(3):
+            self.assertTrue(self.click("washington", "read"))
+        self.click("washington", "post")
+        self.click("cannon", "read")
+        self.click("cannon", "read", day=date(2026, 11, 2))
+        self.assertEqual(referrals.trail_report_totals("2026-10", db_path=self.db), [
+            {"hike": "washington", "read": 3, "post": 1, "total": 4},
+            {"hike": "cannon", "read": 1, "post": 0, "total": 1}])
+
+    def test_unknown_hike_or_action_isnt_counted(self):
+        self.assertFalse(self.click("made-up", "read"))
+        self.assertFalse(self.click("washington", "share"))
+        self.assertEqual(referrals.trail_report_totals("2026-10", db_path=self.db), [])
+
+
 if __name__ == "__main__":
     unittest.main()

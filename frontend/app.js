@@ -14,7 +14,6 @@ const LEVEL_STROKES = {
   NOT_RECOMMENDED: "#8c2318",
   UNKNOWN: "#8a949e",
 };
-const GROUND_LABELS = { DRY: "Dry", WET: "Wet", SNOW: "Snow", ICE: "Ice" };
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 let peak = null;
@@ -222,140 +221,66 @@ function setUpDrawers() {
   }
 }
 
-const NETC = "https://www.newenglandtrailconditions.com/";
-const NETC_REPORTS_URL = `${NETC}nh/index.php`;
+// ---------- trail reports
 
-// The hike's reports on New England Trail Conditions: its peak page, or a search for hikes without one.
+// New England Trail Conditions, where hikers post what they found on the trail. The site only links
+// there, as its owner asked: it never reads the reports. One line under the plan points to the hike's
+// reports, worded from our own forecast so it stands out when it matters most, with a second link
+// asking hikers who've been up to post what they found. Visits sent there are counted, totals only.
+const NETC = "https://www.newenglandtrailconditions.com/";
+const NETC_POST_URL = `${NETC}nh/submitreport.php`;
+
+// The hike's reports: its peak page, or a search for hikes without one.
 function netcLink(where) {
   return where.page ? `${NETC}${where.page}`
     : `${NETC}inputsearchlist.php?${new URLSearchParams({ searchstate: "nh", searchstring: where.search })}`;
 }
 
-function netcButton(where, all) {
-  return el("a", { class: "netc-link", href: netcLink(where) },
-    all ? "Read all reports on New England Trail Conditions"
-      : where.page ? `Read the latest reports for ${where.name}` : `See reports mentioning ${where.name}`);
-}
-
-function renderReports() {
-  const items = peak.reports.map((report) =>
-    el("li", {},
-      el("div", { class: "report-head" },
-        el("strong", {}, report.trail),
-        el("span", { class: "when" }, `${report.observed_at.slice(5, 10).replace("-", "/")}, ${clock(report.observed_at)}`),
-        el("span", { class: "when" }, GROUND_LABELS[report.ground])),
-      el("p", {}, report.note)));
-  const where = peak.netc;
-  document.getElementById("reports").replaceChildren(
-    ...(items.length ? items : where ? [el("li", { class: "netc" },
-      el("p", {}, `Hikers post what they found on the trail, from ice and mud to blowdowns and water crossings, on New England Trail Conditions.`),
-      netcButton(where, false))]
-      : [el("li", { class: "muted" }, "No reports here yet. For recent reports from hikers on the trail, see ",
-        el("a", { href: NETC_REPORTS_URL }, "New England Trail Conditions"), ".")]));
-  if (!items.length && where) showNetcReports(where);
-}
-
-// "Wed, Oct 14 · 2 days ago" for a report's hike date (YYYY-MM-DD), or the date as the hiker wrote it.
-function hikedWhen(report) {
-  if (!report.hiked_on) return report.hiked;
-  const day = new Date(`${report.hiked_on}T12:00:00`);
-  const ago = Math.round((new Date(`${peak.now.slice(0, 10)}T12:00:00`) - day) / 86400000);
-  const label = day.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  return ago <= 0 ? `${label} · today` : `${label} · ${ago === 1 ? "yesterday" : `${ago} days ago`}`;
-}
-
-// A report's condition tags as small chips, tinted for snow and ice, and for wet footing.
-function tagChip(tag) {
-  const kind = { ICE: " cold", SNOW: " cold", WET: " wet" }[tag.ground] ?? "";
-  return el("li", { class: `surface${kind}` }, tag.label);
-}
-
-// Our ratings come from the forecast. Hiker reports from the last 72 hours about this hike's peaks
-// are checked against it: one that agrees is called out as confirmation, one that found worse
-// footing is flagged, and neither changes the rating.
-const REPORT_WINDOW_H = 72;
-const GROUND_RANK = { DRY: 0, WET: 1, SNOW: 2, ICE: 3 };
-const GROUND_WORDS = { DRY: "Dry trail", WET: "Wet, slippery footing", SNOW: "Snow", ICE: "Ice" };
-const VERDICTS = { matches: "Matches our forecast", wetter: "Wetter than our forecast", worse: "Worse than our forecast",
-  better: "Better than our forecast" };
-let hikerReports = [];      // recent reports about this hike, each with its card's verdict tag
-let lastTripResult = null;  // so the alerts can be redrawn when the reports arrive
-
-// NETC reports give a hike date, not a time, so a report counts as noon that day.
-function isRecent(r) {
-  if (!r.about_hike || !r.ground_worst || !r.hiked_on) return false;
-  const now = Date.parse(peak.now);
-  const observed = Math.min(Date.parse(`${r.hiked_on}T12:00:00${peak.now.slice(-6)}`), now);
-  return now - observed <= REPORT_WINDOW_H * 3600000;
-}
-
-// "today", "yesterday" or the weekday, for alerts.
-function hikedDay(r) {
-  const day = new Date(`${r.hiked_on}T12:00:00`);
-  const ago = Math.round((new Date(`${peak.now.slice(0, 10)}T12:00:00`) - day) / 86400000);
-  return ago <= 0 ? "today" : ago === 1 ? "yesterday" : `on ${day.toLocaleDateString("en-US", { weekday: "long" })}`;
-}
-
-// Compares each recent report's worst footing with the worst our forecast expects on the plan,
-// marks its card, and returns the alerts worth showing: the newest confirmation of slippery, snowy or
-// icy footing, and the newest report of snow or ice where we forecast none. A wet trail we didn't
-// forecast is marked on its card only.
-function hikerAlerts(result) {
-  const ours = Math.max(...result.segments.map((s) => GROUND_RANK[s.ground] ?? 0));
-  const alerts = {};
-  for (const { report, tag } of hikerReports) {
-    const theirs = GROUND_RANK[report.ground_worst];
-    const verdict = theirs === ours ? "matches" : theirs <= ours ? "better" : theirs === GROUND_RANK.WET ? "wetter" : "worse";
-    tag.textContent = VERDICTS[verdict];
-    tag.className = `report-verdict ${verdict}`;
-    const word = GROUND_WORDS[report.ground_worst];
-    if (verdict === "matches" && theirs > 0) {
-      alerts.matches ??= { label: "Hikers confirm", text: `${word} reported ${hikedDay(report)}, as we forecast.` };
-    } else if (verdict === "worse") {
-      alerts.worse ??= { label: "Hiker report", text: `${word} reported ${hikedDay(report)}, worse than we forecast. Read the report before you go.` };
-    }
+function countTrailReportClick(action) {
+  const body = JSON.stringify({ hike: peak.netc.hike, action });
+  if (!navigator.sendBeacon?.("/v1/trail-report-clicks", new Blob([body], { type: "application/json" }))) {
+    fetch("/v1/trail-report-clicks", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
+      .catch(() => {});
   }
-  return [alerts.matches, alerts.worse].filter(Boolean);
+}
+
+function outbound(href, action, ...children) {
+  const link = el("a", { href, target: "_blank", rel: "noopener" }, ...children);
+  for (const type of ["click", "auxclick"]) link.addEventListener(type, () => countTrailReportClick(action));
+  return link;
+}
+
+const GROUND_ORDER = ["DRY", "WET", "SNOW", "ICE"];
+
+// What the line says, from the rated plan (or the typical outing before there's one): the worst
+// footing we expect, or a bad rating, or nothing in particular.
+function reportPrompt(result, name) {
+  if (!result) return { text: `Recent hiker reports for ${name}`, warn: false };
+  const worst = result.segments.reduce((w, s) => Math.max(w, GROUND_ORDER.indexOf(s.ground)), 0);
+  const exposed = new Set(peak.route.segments.filter((s) => s.above_treeline).map((s) => s.id));
+  const above = result.segments.some((s) => exposed.has(s.segment_id) && s.ground === GROUND_ORDER[worst]);
+  if (GROUND_ORDER[worst] === "ICE") return { text: `Ice likely ${above ? "above treeline" : "on the trail"}. See if hikers found it this week`, warn: true };
+  if (GROUND_ORDER[worst] === "SNOW") return { text: "Snow likely on the trail. See what hikers found this week", warn: true };
+  if (["SERIOUS", "NOT_RECOMMENDED"].includes(result.level)) return { text: "Before you decide, see what hikers found up there this week", warn: true };
+  if (GROUND_ORDER[worst] === "WET") return { text: "Wet, slippery footing likely. Check what hikers found this week", warn: true };
+  return { text: `Recent hiker reports for ${name}`, warn: false };
+}
+
+function renderReportLine(result = null) {
+  const line = document.getElementById("report-line");
+  const where = peak.netc;
+  line.hidden = !where;
+  if (!where) return;
+  const { text, warn } = reportPrompt(result, where.name);
+  line.classList.toggle("warn", warn);
+  line.replaceChildren(
+    outbound(netcLink(where), "read", el("span", { class: "report-line-mark", "aria-hidden": "true" }, warn ? "!" : ""),
+      el("span", {}, `${text} on New England Trail Conditions`), el("span", { "aria-hidden": "true" }, " →")),
+    outbound(NETC_POST_URL, "post", "Hiked it lately? Post what you found"));
 }
 
 function renderTripAlerts(result) {
-  lastTripResult = result;
-  renderAlerts([...result.top_reasons.map((r) => ({ label: ALERT_LABELS[r.code] ?? "Heads up", text: alertText(r.message) })),
-    ...hikerAlerts(result)]);
-}
-
-// When the server has report previews turned on, the latest reports replace the intro as cards. Each
-// card shows our summary and tags, not the hiker's words, and links to the full report.
-async function showNetcReports(where) {
-  let found;
-  try {
-    found = await getJson(`/v1/hikes/${encodeURIComponent(where.hike)}/reports`);
-  } catch {
-    return;  // previews off or the site unreachable: the link stays
-  }
-  if (!found.reports?.length || peak.netc !== where) return;
-  hikerReports = [];
-  const cards = found.reports.map((r) => {
-    const tag = isRecent(r) ? el("span", { class: "report-verdict" }) : null;
-    if (tag) hikerReports.push({ report: r, tag });
-    return el("li", { class: "report-card" },
-      el("p", { class: "report-when" }, hikedWhen(r), tag),
-      el("h3", {}, r.peaks || where.name),
-      r.trails ? el("p", { class: "report-trails" }, r.trails) : null,
-      el("p", { class: "report-summary" }, r.summary),
-      r.tags.length ? el("ul", { class: "surfaces", "aria-label": "Conditions" }, r.tags.map(tagChip)) : null,
-      el("p", { class: "report-foot" },
-        r.name ? el("span", {}, `by ${r.name}`) : null,
-        el("a", { href: r.url, "aria-label": `Full report: ${r.peaks || where.name}, ${r.hiked}` }, "Full report")));
-  });
-  const recent = hikerReports.length;
-  document.getElementById("reports").replaceChildren(el("li", { class: "netc" },
-    recent ? el("p", { class: "report-counted" }, `${recent === 1 ? "One report is" : `${recent} reports are`} from the last ${REPORT_WINDOW_H} hours. `
-      + "Our ratings come from the forecast; we check them against what hikers found and call it out when they agree or found worse.") : null,
-    el("ul", { class: "report-cards" }, cards),
-    el("p", { class: "report-credit" }, "Summarized from hiker reports on New England Trail Conditions, shared with permission."),
-    netcButton(where, true)));
-  if (recent && lastTripResult) renderTripAlerts(lastTripResult);
+  renderAlerts(result.top_reasons.map((r) => ({ label: ALERT_LABELS[r.code] ?? "Heads up", text: alertText(r.message) })));
 }
 
 function renderForecast() {
@@ -749,7 +674,6 @@ function renderPending(form, missing) {
 
 function clearPlanViews() {
   plan = null;
-  lastTripResult = null;
   renderAlerts([]);
   document.getElementById("scene-route").replaceChildren();
   drawScene(nowIso());
@@ -759,6 +683,7 @@ function clearPlanViews() {
   document.getElementById("scene-note").textContent = "Fill in your plan above and the route takes on the colors of how each section rates.";
   lastFinish = null;
   renderPlanB(null);
+  renderReportLine();
   sharePlan = null;
   document.getElementById("share-row").hidden = true;
   renderFood(null);
@@ -946,6 +871,7 @@ function renderTripResult(result, day) {
   showDefaultScene();
   renderTripAlerts(result);
   renderVerdict(result, day);
+  renderReportLine(result);
   renderPlanB(result);
   rememberShare(result, day);
   const unknown = result.segments.find((s) => s.unknown_reason);
@@ -1266,7 +1192,7 @@ function renderBeer(finish = lastFinish) {
 // just under the bar; a marker slides along the bar to it, rather than jumping.
 const BLAZES = [
   ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"], ["mountain", "Mountain", "mountain"],
-  ["trail-reports", "Reports", "reports"], ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
+["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
   ["beer", "Pint", "beer"], ["help", "Help", "help"],
 ];
 
@@ -1950,7 +1876,10 @@ async function conditionAlerts(form) {
       start: withClock(day.sunset, start), sunset: day.sunset, activity: "hike", tread: "good", traction: "none",
       weight_lb: null, pace_factor: 1, heat_sensitive: false,
     }));
-    if (seq === tripSeq && missingChoices(form).length) renderTripAlerts(result);
+    if (seq === tripSeq && missingChoices(form).length) {
+      renderTripAlerts(result);
+      renderReportLine(result);
+    }
   } catch {
     // the alerts are a courtesy before there's a plan; without them the page is unchanged
   }
@@ -2530,7 +2459,7 @@ async function start() {
   renderHeader();
   renderNow();
   renderBands();
-  renderReports();
+  renderReportLine();
   renderForecast();
   renderRoute();
   renderHikeSafe();

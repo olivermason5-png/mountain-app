@@ -8,8 +8,8 @@ from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import gauges, netc, referrals, service, visits, weather
-from .schemas import ReferralRequest, SwimAssessRequest, TripAssessRequest, VisitRequest
+from . import gauges, referrals, service, visits, weather
+from .schemas import ReferralRequest, SwimAssessRequest, TrailReportClickRequest, TripAssessRequest, VisitRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
@@ -72,26 +72,19 @@ def gauge_reading(gauge_id: str) -> dict:
         raise HTTPException(502, f"The gauge reading is unavailable: {error}") from error
 
 
-@app.get("/v1/hikes/{hike_id}/reports")
-def hike_reports(hike_id: str) -> dict:
-    """Previews of the latest New England Trail Conditions reports for a hike, when turned on."""
-    if not netc.enabled():
-        raise HTTPException(404, "Trail report previews are turned off.")
-    if not re.fullmatch(r"[a-z0-9-]+", hike_id):
-        raise HTTPException(404, f"No hike named {hike_id}.")
-    try:
-        return netc.latest(hike_id)
-    except KeyError as error:
-        raise HTTPException(404, f"No trail reports are linked for {hike_id}.") from error
-    except OSError as error:
-        raise HTTPException(502, f"New England Trail Conditions is unavailable: {error}") from error
-
-
 @app.post("/v1/referrals", status_code=204, include_in_schema=False)
 def count_referral(request: ReferralRequest) -> Response:
     """Adds one to this month's count of hikers sent to a recommended place. No personal data is kept."""
     if not referrals.record(request.area, request.place, request.action):
         raise HTTPException(404, "That place isn't on the site's lists.")
+    return Response(status_code=204)
+
+
+@app.post("/v1/trail-report-clicks", status_code=204, include_in_schema=False)
+def count_trail_report_click(request: TrailReportClickRequest) -> Response:
+    """Adds one to this month's count of hikers sent to New England Trail Conditions. No personal data is kept."""
+    if not referrals.record_trail_report(request.hike, request.action):
+        raise HTTPException(404, f"No trail reports are linked for {request.hike}.")
     return Response(status_code=204)
 
 
