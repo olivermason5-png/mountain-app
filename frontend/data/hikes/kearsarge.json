@@ -1,0 +1,1387 @@
+{
+ "id": "kearsarge",
+ "name": "Mount Kearsarge",
+ "kind": "summit",
+ "region": "Lake Sunapee Region",
+ "state": "NH",
+ "high_point_ft": 2851,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "kearsarge",
+  "name": "Mount Kearsarge",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Winslow Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.98,
+    "gain_ft": 969,
+    "elev_low_ft": 1827,
+    "elev_high_ft": 2756
+   },
+   {
+    "id": "s2",
+    "name": "Open ledges on Winslow Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.12,
+    "gain_ft": 95,
+    "elev_low_ft": 2756,
+    "elev_high_ft": 2851
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on Winslow Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.19,
+    "gain_ft": 0,
+    "elev_low_ft": 2717,
+    "elev_high_ft": 2851
+   },
+   {
+    "id": "s4",
+    "name": "Woods on Winslow Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.91,
+    "gain_ft": 40,
+    "elev_low_ft": 1827,
+    "elev_high_ft": 2717
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Kearsarge",
+    "mi": 1.1
+   },
+   {
+    "label": "Trailhead",
+    "mi": 2.2
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1827
+   ],
+   [
+    0.06,
+    1857
+   ],
+   [
+    0.12,
+    1929
+   ],
+   [
+    0.19,
+    1982
+   ],
+   [
+    0.25,
+    2034
+   ],
+   [
+    0.31,
+    2110
+   ],
+   [
+    0.37,
+    2070
+   ],
+   [
+    0.43,
+    2178
+   ],
+   [
+    0.49,
+    2218
+   ],
+   [
+    0.56,
+    2306
+   ],
+   [
+    0.62,
+    2398
+   ],
+   [
+    0.67,
+    2513
+   ],
+   [
+    0.73,
+    2566
+   ],
+   [
+    0.79,
+    2566
+   ],
+   [
+    0.85,
+    2677
+   ],
+   [
+    0.91,
+    2717
+   ],
+   [
+    0.98,
+    2756
+   ],
+   [
+    1.04,
+    2795
+   ],
+   [
+    1.1,
+    2851
+   ],
+   [
+    1.16,
+    2795
+   ],
+   [
+    1.22,
+    2756
+   ],
+   [
+    1.29,
+    2717
+   ],
+   [
+    1.35,
+    2677
+   ],
+   [
+    1.41,
+    2566
+   ],
+   [
+    1.47,
+    2566
+   ],
+   [
+    1.53,
+    2513
+   ],
+   [
+    1.59,
+    2398
+   ],
+   [
+    1.66,
+    2306
+   ],
+   [
+    1.72,
+    2218
+   ],
+   [
+    1.78,
+    2178
+   ],
+   [
+    1.84,
+    2070
+   ],
+   [
+    1.9,
+    2110
+   ],
+   [
+    1.97,
+    2034
+   ],
+   [
+    2.01,
+    1982
+   ],
+   [
+    2.08,
+    1929
+   ],
+   [
+    2.14,
+    1857
+   ],
+   [
+    2.2,
+    1827
+   ]
+  ],
+  "path": [
+   [
+    43.38977,
+    -71.86723
+   ],
+   [
+    43.38925,
+    -71.86655
+   ],
+   [
+    43.38884,
+    -71.86575
+   ],
+   [
+    43.38875,
+    -71.86478
+   ],
+   [
+    43.38848,
+    -71.86392
+   ],
+   [
+    43.38806,
+    -71.86313
+   ],
+   [
+    43.38743,
+    -71.8627
+   ],
+   [
+    43.38675,
+    -71.86242
+   ],
+   [
+    43.38613,
+    -71.86196
+   ],
+   [
+    43.38601,
+    -71.86102
+   ],
+   [
+    43.3861,
+    -71.86017
+   ],
+   [
+    43.38677,
+    -71.85984
+   ],
+   [
+    43.38717,
+    -71.85914
+   ],
+   [
+    43.38692,
+    -71.85835
+   ],
+   [
+    43.38643,
+    -71.85767
+   ],
+   [
+    43.3859,
+    -71.85705
+   ],
+   [
+    43.38523,
+    -71.85674
+   ],
+   [
+    43.38454,
+    -71.85681
+   ],
+   [
+    43.38383,
+    -71.85684
+   ],
+   [
+    43.38454,
+    -71.85681
+   ],
+   [
+    43.38523,
+    -71.85674
+   ],
+   [
+    43.3859,
+    -71.85705
+   ],
+   [
+    43.38643,
+    -71.85767
+   ],
+   [
+    43.38692,
+    -71.85835
+   ],
+   [
+    43.38717,
+    -71.85914
+   ],
+   [
+    43.38677,
+    -71.85984
+   ],
+   [
+    43.3861,
+    -71.86017
+   ],
+   [
+    43.38601,
+    -71.86102
+   ],
+   [
+    43.38613,
+    -71.86196
+   ],
+   [
+    43.38675,
+    -71.86242
+   ],
+   [
+    43.38743,
+    -71.8627
+   ],
+   [
+    43.38806,
+    -71.86313
+   ],
+   [
+    43.38848,
+    -71.86392
+   ],
+   [
+    43.38875,
+    -71.86478
+   ],
+   [
+    43.38884,
+    -71.86575
+   ],
+   [
+    43.38925,
+    -71.86655
+   ],
+   [
+    43.38977,
+    -71.86723
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "The Refinery",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.0,
+   "drive_min": 7,
+   "location": [
+    43.43248,
+    -71.86615
+   ],
+   "hours_text": "Tu-Sa 12:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "american",
+   "website": "https://www.refinerynh.com/",
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.0,
+   "drive_min": 7,
+   "location": [
+    43.43271,
+    -71.86733
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Park N Go Market",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.8,
+   "drive_min": 8,
+   "location": [
+    43.41802,
+    -71.93218
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Pizza Chef",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    43.4364,
+    -71.81928
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Flying Goose Brew Pub",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.7,
+   "drive_min": 11,
+   "location": [
+    43.3995,
+    -71.96039
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.flyinggoose.com/",
+   "far": false
+  },
+  {
+   "name": "Cataleya's Caribbean Bar & Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.41265,
+    -71.98165
+   ],
+   "hours_text": "11:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "latin_american",
+   "website": "https://cataleyas.squarespace.com/",
+   "far": false
+  },
+  {
+   "name": "Pizza Chef",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.41279,
+    -71.98234
+   ],
+   "hours_text": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza",
+   "website": "https://pizzachef.com/new-london-nh-pizza/",
+   "far": false
+  },
+  {
+   "name": "Arctic Dreams",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.41289,
+    -71.98227
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.41317,
+    -71.98265
+   ],
+   "hours_text": "Mo-Su 09:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/new-london/384-main-st",
+   "far": false
+  },
+  {
+   "name": "Grounds",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.41329,
+    -71.98293
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop;dessert",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Evans Expressmart",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.41313,
+    -71.98261
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Coach House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.1,
+   "drive_min": 14,
+   "location": [
+    43.4141,
+    -71.98355
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.thenewlondoninn.com/dining/the-coach-house/",
+   "far": false
+  },
+  {
+   "name": "Blue Loon Bakery",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.2,
+   "drive_min": 14,
+   "location": [
+    43.415,
+    -71.98659
+   ],
+   "hours_text": "We-Su 08:00-14:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "08:00",
+      "14:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "14:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "14:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "14:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "14:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.41604,
+    -71.98716
+   ],
+   "hours_text": "Mo-Su 05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/new-london/217-main-st/343457",
+   "far": false
+  },
+  {
+   "name": "Peter Christian's Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.41677,
+    -71.98794
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": "https://www.peterchristiansnh.com/",
+   "far": false
+  },
+  {
+   "name": "Tucker's",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.41636,
+    -71.98747
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": "https://tuckersnh.com/",
+   "far": false
+  },
+  {
+   "name": "Millstone",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    43.42175,
+    -71.99475
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Jake's Market and Deli",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.42297,
+    -71.99941
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "China City",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.42352,
+    -72.00063
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "asian",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.28962,
+    -71.83406
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McDonald's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.28942,
+    -71.83298
+   ],
+   "hours_text": "Mo-Su 05:00-24:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "burger",
+   "website": "https://www.mcdonalds.com/us/en-us/location/nh/warner/4-nichols-mill-lane/11675.html",
+   "far": false
+  },
+  {
+   "name": "Pizza Chef of Warner LLC",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.28836,
+    -71.8336
+   ],
+   "hours_text": "Mo-Su 11:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza",
+   "website": "https://www.facebook.com/people/PIZZA-CHEF-of-warner/100054409662717/",
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.28832,
+    -71.83363
+   ],
+   "hours_text": "Mo-Th 08:00-21:00; Fr-Su 08:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/warner/23-route-103-west",
+   "far": false
+  },
+  {
+   "name": "Evans Expressmart",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.28826,
+    -71.83345
+   ],
+   "hours_text": "Mo-Su 05:00-23:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "http://www.evansexpressmart.com/",
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.28803,
+    -71.83181
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/warner/9-route-103-w/363278",
+   "far": false
+  },
+  {
+   "name": "Cafe One East",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.9,
+   "drive_min": 18,
+   "location": [
+    43.28112,
+    -71.81623
+   ],
+   "hours_text": "Sa-Su 08:00-16:00; Mo-Tu, Th-Fr 07:00-16:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "We": [],
+    "Th": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "16:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "16:00"
+     ]
+    ]
+   },
+   "cuisine": "breakfast;coffee_shop;sandwich",
+   "website": "http://cafeoneeast.com",
+   "far": false
+  },
+  {
+   "name": "The Kitchen",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.0,
+   "drive_min": 18,
+   "location": [
+    43.28066,
+    -71.8154
+   ],
+   "hours_text": "We-Sa 11:00-18:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  }
+ ]
+}

@@ -101,12 +101,61 @@ function renderHeader() {
   document.getElementById("peak-name").textContent = peak.peak.name;
   document.getElementById("peak-elev").textContent = feet(peak.peak.elevation_ft);
   document.getElementById("peak-range").textContent = `${peak.peak.range}, ${peak.peak.state}`;
+  renderOldNames();
   document.getElementById("sample-note").textContent = peak.notice;
   // a note from the weather service side: an older forecast, or recent rain that couldn't be checked
   const weatherNote = document.getElementById("weather-down");
   weatherNote.textContent = peak.weatherNotice ?? "";
   weatherNote.classList.toggle("shown", Boolean(peak.weatherNotice));
   document.getElementById("credit").textContent = peak.attribution ?? "";
+}
+
+// ---------- the mountains' Abenaki names (data/old-names.json)
+
+// The cloud base rises about 227 ft for each degree F between the air and its dew point
+// (rising air cools 5.4 F per 1,000 ft, its dew point about 1 F).
+const CLOUD_BASE_FT_PER_F = 227;
+const IN_CLOUD_COVER = 0.7;   // a sky at least this covered puts a summit above the cloud base in cloud
+
+// Whether a summit at elevFt is in cloud in this forecast hour, or null when the forecast can't say.
+function inCloud(hour, elevFt) {
+  if (hour.visibility_mi < FOG_BELOW_MI) return true;
+  if (hour.dewpoint_f == null || hour.sky_cover == null) return null;
+  const cloudBaseFt = hour.ref_elev_ft + Math.max(0, hour.temp_f - hour.dewpoint_f) * CLOUD_BASE_FT_PER_F;
+  return hour.sky_cover >= IN_CLOUD_COVER && cloudBaseFt <= elevFt;
+}
+
+// Whether the summit is in cloud through the rest of today's daylight (or tomorrow's, after
+// sunset), in words: "In the clouds until about 2 PM today."
+function cloudOutlook() {
+  const daylight = (day) => peak.forecast.hours.filter((h) => h.start.slice(0, 10) === day && h.sun_elevation_deg > 0);
+  const today = peak.now.slice(0, 10);
+  let hours = daylight(today), when = "today";
+  if (!hours.length) {
+    hours = daylight(peak.forecast.hours.find((h) => h.start.slice(0, 10) > today)?.start.slice(0, 10));
+    when = "tomorrow";
+  }
+  const states = hours.map((h) => inCloud(h, peak.peak.elevation_ft));
+  if (!hours.length || states.includes(null)) return "";
+  const change = states.findIndex((s) => s !== states[0]);
+  if (change < 0) {
+    return states[0] ? (when === "today" ? "In the clouds for the rest of today." : "In the clouds all day tomorrow.")
+                     : `It shows itself ${when}.`;
+  }
+  const at = clock(hours[change].start).replace(":00", "");
+  return states[0] ? `In the clouds until about ${at} ${when}.` : `Clear of the clouds until about ${at} ${when}.`;
+}
+
+// The hike's own Abenaki names, or else its region's, on the trail sign. A name marked clouds
+// tells whether the mountain is hidden, from the forecast.
+function renderOldNames() {
+  const names = peak.oldNames?.hike ?? peak.oldNames?.region ?? [];
+  document.getElementById("old-names").replaceChildren(...names.map((n, i) => {
+    const outlook = n.clouds && peak.forecast ? cloudOutlook() : "";
+    return el("p", { class: "sign-old" }, i ? "Also " : "To the Abenaki, ", el("span", { class: "sign-old-name", lang: "abe" }, n.name),
+      `: \u201c${n.meaning}.\u201d`, outlook ? ` ${outlook}` : "", " ",
+      el("a", { class: "sign-old-source", href: n.source, target: "_blank", rel: "noopener" }, "Source"));
+  }));
 }
 
 // EPA UV index levels.
@@ -975,9 +1024,16 @@ function openAt(place, iso) {
   return place.hours[day].some(([s, e]) => minutesOf(s) <= t && t + STAY_MIN <= minutesOf(e));
 }
 
+// Whether a seasonal pick (season: [first month, last month]) is open in the month of iso.
+function inSeason(place, iso) {
+  if (!place.season) return true;
+  const month = Number(iso.slice(5, 7));
+  return place.season[0] <= month && month <= place.season[1];
+}
+
 function placeLine(place, arrive, open) {
   const bits = [place.kind, place.beer_trail ? "on the NH Beer Trail" : place.member ? "NH Brewers Association member"
-    : place.landmark ? "a local landmark" : place.local ? "local" : null,
+    : place.family_owned ? "family-owned" : place.landmark ? "a local landmark" : place.local ? "local" : null,
     `${place.pick ? "about " : ""}${place.drive_min} min drive`,
     place.pick || !arrive ? "check hours before you go"
       : open === null ? "hours not mapped, so check before you go" : `open when you'd get there, around ${clock(arrive)}`];
@@ -1091,10 +1147,10 @@ function renderFood(finish = lastFinish) {
 
   // Before there's a plan, every place shows; once there is, only ones not closed when you'd arrive.
   const notClosed = (p) => openAt(p, arriveAt(p, finish)) !== false;
-  const best = (a, b) => (b.pick === true) - (a.pick === true)
+  const best = (a, b) => (b.pick === true) - (a.pick === true) || (b.family_owned === true) - (a.family_owned === true)
     || (openAt(b, arriveAt(b, finish)) === true) - (openAt(a, arriveAt(a, finish)) === true)
     || b.local - a.local || a.drive_min - b.drive_min;
-  const near = peak.food.filter((p) => !p.far && notClosed(p));
+  const near = peak.food.filter((p) => !p.far && notClosed(p) && inSeason(p, finish ?? peak.now));
   const pool = foodChoice === "surprise" ? near.filter((p) => p.local)
     : near.filter((p) => fitsChoice(p, foodChoice)).sort(best);
   const fresh = pool.filter((p) => p.name !== lastSurprise);
@@ -2131,10 +2187,12 @@ async function loadPeak() {
   const reportsAt = (await getJson("data/trail-reports.json").catch(() => null))?.hikes[chosen.id];
   const netc = reportsAt ? { ...reportsAt, hike: chosen.id } : null;
   const picks = await foodPicks(chosen.id);
+  const oldNames = await getJson("data/old-names.json").catch(() => null);
   try {
     const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
     const railTrails = (await getJson("data/rail-trails.json").catch(() => null))?.hikes[chosen.id] ?? [];
-    return { data: { ...withLiveWeather(hike, live, swims, picks, netc), railTrails }, hikes, current: chosen.id };
+    const names = oldNames && { hike: oldNames.hikes[chosen.id], region: oldNames.regions[hike.region] };
+    return { data: { ...withLiveWeather(hike, live, swims, picks, netc), railTrails, oldNames: names }, hikes, current: chosen.id };
   } catch {
     return { down: hike, hikes, current: chosen.id };
   }
@@ -2484,7 +2542,7 @@ function renderPicker(hikes, current) {
     return list.length ? el("optgroup", { label }, list.map((h) =>
       el("option", { value: h.id, ...(h.id === current ? { selected: "" } : {}) }, h.name))) : null;
   };
-  const select = el("select", { id: "hike-select" }, group("summit", "Summits"), group("water", "Ponds and lakes"));
+  const select = el("select", { id: "hike-select" }, group("summit", "Summits"), group("water", "Ponds, lakes and waterfalls"));
   select.addEventListener("change", () => { location.search = `?hike=${encodeURIComponent(select.value)}`; });
   nav.replaceChildren(el("label", { for: "hike-select" }, "Hike"), select);
 }

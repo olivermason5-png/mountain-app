@@ -300,6 +300,119 @@
         {"label": "Lonesome Lake", "water": ["Lonesome Lake"], "near": [44.1385, -71.703]},
         {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]}
       ]
+    },
+    {
+      "id": "mount-major",
+      "name": "Mount Major",
+      "kind": "summit",
+      "region": "Lakes Region",
+      "state": "NH",
+      "book_mi": 3.0,
+      "book_source": "https://forestsociety.org/mtmajor",
+      "bbox": [43.5, -71.3, 43.53, -71.26],
+      "trails": ["Mount Major Trail (blue)", "Brook Trail/Belknap Range Trail (blue and yellow)", "Belknap Range Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Major Trail (blue)", "near": [43.5193, -71.2727]},
+        {"label": "Mount Major", "peak": ["Mount Major"], "near": [43.5135, -71.2873]},
+        {"label": "Trailhead", "trail_end": "Mount Major Trail (blue)", "near": [43.5193, -71.2727]}
+      ]
+    },
+    {
+      "id": "artists-bluff",
+      "name": "Artist's Bluff and Bald Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 1.5,
+      "book_source": "https://www.hikingproject.com/trail/7093966/bald-mountainartists-bluff-loop",
+      "bbox": [44.17, -71.715, 44.192, -71.69],
+      "trails": ["Bald Mountain-Artists Bluff Path"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Bald Mountain-Artists Bluff Path", "near": [44.1798, -71.702]},
+        {"label": "Bald Mountain", "peak": ["Bald Mountain"], "near": [44.183, -71.7038]},
+        {"label": "Artist's Bluff", "peak": ["Artists Bluff", "Artist's Bluff"], "near": [44.18, -71.6985]},
+        {"label": "Trailhead", "trail_end": "Bald Mountain-Artists Bluff Path", "near": [44.1798, -71.702]}
+      ]
+    },
+    {
+      "id": "arethusa-falls",
+      "name": "Arethusa Falls",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 3.0,
+      "book_source": "https://en.wikipedia.org/wiki/Arethusa_Falls",
+      "bbox": [44.14, -71.395, 44.158, -71.36],
+      "trails": ["Arethusa Falls Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Arethusa Falls Trail", "near": [44.1479, -71.3695]},
+        {"label": "Arethusa Falls", "falls": ["Arethusa Falls"], "near": [44.1481, -71.3853]},
+        {"label": "Trailhead", "trail_end": "Arethusa Falls Trail", "near": [44.1479, -71.3695]}
+      ]
+    },
+    {
+      "id": "dianas-baths",
+      "name": "Diana's Baths",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 1.2,
+      "book_source": "https://www.trailfinder.info/trails/trail/dianas-baths",
+      "bbox": [44.065, -71.185, 44.082, -71.16],
+      "trails": ["Moat Mountain Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0733, -71.1677]},
+        {"label": "Diana's Baths", "falls": ["Diana's Baths", "Dianas Baths"], "near": [44.0715, -71.1708]},
+        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0733, -71.1677]}
+      ]
+    },
+    {
+      "id": "kearsarge",
+      "name": "Mount Kearsarge",
+      "kind": "summit",
+      "region": "Lake Sunapee Region",
+      "state": "NH",
+      "book_mi": 2.2,
+      "book_source": "https://en.wikipedia.org/wiki/Winslow_State_Park",
+      "bbox": [43.375, -71.88, 43.398, -71.85],
+      "trails": ["Winslow Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Winslow Trail", "near": [43.3901, -71.8679]},
+        {"label": "Mount Kearsarge", "peak": ["Mount Kearsarge", "Kearsarge Mountain"], "near": [43.3834, -71.857]},
+        {"label": "Trailhead", "trail_end": "Winslow Trail", "near": [43.3901, -71.8679]}
+      ]
+    },
+    {
+      "id": "shaw",
+      "name": "Mount Shaw",
+      "kind": "summit",
+      "region": "Lakes Region",
+      "state": "NH",
+      "book_mi": 6.6,
+      "book_source": "https://www.onxmaps.com/backcountry/trails/hiking/us/new-hampshire/mount-shaw-via-mount-shaw-trail-e7qeeew3vq1y",
+      "bbox": [43.7, -71.305, 43.755, -71.26],
+      "trails": ["Mount Shaw Trail", "Black Snout Trail", "High Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Shaw Trail", "near": [43.7108, -71.292]},
+        {"label": "Mount Shaw", "peak": ["Mount Shaw"], "near": [43.7439, -71.2741]},
+        {"label": "Trailhead", "trail_end": "Mount Shaw Trail", "near": [43.7108, -71.292]}
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Table Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 3.8,
+      "book_source": "https://www.fs.usda.gov/r09/whitemountain/recreation/attitash-trailhead",
+      "bbox": [44.022, -71.29, 44.052, -71.25],
+      "trails": ["Attitash Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Attitash Trail", "near": [44.0437, -71.276]},
+        {"label": "Table Mountain", "peak": ["Table Mountain"], "near": [44.0318, -71.2625]},
+        {"label": "Trailhead", "trail_end": "Attitash Trail", "near": [44.0437, -71.276]}
+      ]
     }
   ]
 }

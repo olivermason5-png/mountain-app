@@ -453,6 +453,108 @@
     ],
     "source": "https://www.openstreetmap.org/way/288403149"
    }
+  ],
+  "mount-major": [
+   {
+    "name": "Farmington Recreational Rail-Trail",
+    "rail_trail": true,
+    "drive_min": 30,
+    "length_mi": 5.3,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     43.383235,
+     -71.072278
+    ],
+    "source": "https://www.openstreetmap.org/way/1139087939"
+   },
+   {
+    "name": "Northern Rail Trail",
+    "rail_trail": true,
+    "drive_min": 45,
+    "length_mi": 19.5,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     43.432367,
+     -71.653395
+    ],
+    "source": "https://www.openstreetmap.org/way/155528389"
+   }
+  ],
+  "artists-bluff": [
+   {
+    "name": "Railroad Trail / Snowmobile Trail NH 104",
+    "rail_trail": true,
+    "drive_min": 15,
+    "length_mi": 2.0,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [
+     "ATVs",
+     "snowmobiles"
+    ],
+    "access": [
+     44.272526,
+     -71.633916
+    ],
+    "source": "https://www.openstreetmap.org/way/1103712795"
+   },
+   {
+    "name": "Ammonoosuc Rail Trail",
+    "rail_trail": true,
+    "drive_min": 20,
+    "length_mi": 19.2,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     44.262533,
+     -71.822961
+    ],
+    "source": "https://www.openstreetmap.org/way/171045301"
+   }
+  ],
+  "arethusa-falls": [
+   {
+    "name": "Presidential Rail Trail",
+    "rail_trail": true,
+    "drive_min": 30,
+    "length_mi": 19.2,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     44.354872,
+     -71.38121
+    ],
+    "source": "https://www.openstreetmap.org/way/938086800"
+   },
+   {
+    "name": "Railroad Trail / Snowmobile Trail NH 104",
+    "rail_trail": true,
+    "drive_min": 35,
+    "length_mi": 2.0,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [
+     "ATVs",
+     "snowmobiles"
+    ],
+    "access": [
+     44.272526,
+     -71.633916
+    ],
+    "source": "https://www.openstreetmap.org/way/1103712795"
+   }
   ]
  }
 }

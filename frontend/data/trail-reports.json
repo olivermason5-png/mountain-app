@@ -76,6 +76,34 @@
   "lonesome-lake": {
    "name": "Lonesome Lake",
    "search": "lonesome"
+  },
+  "mount-major": {
+   "name": "Mt. Major",
+   "search": "major"
+  },
+  "artists-bluff": {
+   "name": "Artist's Bluff",
+   "search": "artist"
+  },
+  "arethusa-falls": {
+   "name": "Arethusa Falls",
+   "search": "arethusa"
+  },
+  "dianas-baths": {
+   "name": "Diana's Baths",
+   "search": "diana"
+  },
+  "kearsarge": {
+   "name": "Mt. Kearsarge",
+   "search": "kearsarge"
+  },
+  "shaw": {
+   "name": "Mt. Shaw",
+   "search": "shaw"
+  },
+  "table": {
+   "name": "Table Mountain",
+   "search": "table"
   }
  }
 }

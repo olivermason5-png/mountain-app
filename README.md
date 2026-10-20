@@ -127,6 +127,16 @@ python -m importer.railtrails
 Name hikes to do only those (`python -m importer.railtrails cannon washington`). If the map servers are
 busy, it skips those hikes and prints the line to run again for them.
 
+## Abenaki names
+
+`frontend/data/old-names.json` holds the Abenaki names for the mountains, each with its meaning and
+source, shown on the hike's sign: the hike's own names, or else its region's (Wobanadenok for the
+White Mountains). A name marked `clouds` (Kodaak Wadjo, "the hidden mountain", on Mount Washington)
+also says whether the summit is forecast to be in cloud for the rest of the day: in cloud when the
+sky is at least 70% covered and the cloud base, estimated from the temperature and dew point,
+is below the summit, or when the forecast has fog. Spellings vary between sources, so check new
+names with Abenaki partners before adding them.
+
 ## Take it on the trail (works with no signal)
 
 "Save for the trail", under a rated plan, keeps that plan on the phone: start, back-by and call-911
@@ -148,7 +158,7 @@ From the backend folder, with the environment active (needs internet):
 python -m importer build
 ```
 
-`python -m importer names <hike-id>` lists the trail, summit and water names mapped near a hike,
+`python -m importer names <hike-id>` lists the trail, summit, water and waterfall names mapped near a hike,
 which helps when a trail name in `hikes.json` doesn't match the map.
 
 Map trails measure shorter than guidebooks, because map lines cut across small bends and

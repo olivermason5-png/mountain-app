@@ -1,0 +1,829 @@
+{
+ "id": "arethusa-falls",
+ "name": "Arethusa Falls",
+ "kind": "water",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2103,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "arethusa-falls",
+  "name": "Arethusa Falls",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Arethusa Falls Trail, climbing to Arethusa Falls",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.54,
+    "gain_ft": 774,
+    "elev_low_ft": 1316,
+    "elev_high_ft": 2103
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Arethusa Falls Trail, descending from Arethusa Falls",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.46,
+    "gain_ft": 13,
+    "elev_low_ft": 1316,
+    "elev_high_ft": 2103
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Arethusa Falls",
+    "mi": 1.5
+   },
+   {
+    "label": "Trailhead",
+    "mi": 3.0
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1329
+   ],
+   [
+    0.06,
+    1316
+   ],
+   [
+    0.12,
+    1368
+   ],
+   [
+    0.18,
+    1401
+   ],
+   [
+    0.24,
+    1463
+   ],
+   [
+    0.3,
+    1496
+   ],
+   [
+    0.37,
+    1539
+   ],
+   [
+    0.43,
+    1634
+   ],
+   [
+    0.49,
+    1680
+   ],
+   [
+    0.55,
+    1722
+   ],
+   [
+    0.61,
+    1765
+   ],
+   [
+    0.67,
+    1795
+   ],
+   [
+    0.73,
+    1886
+   ],
+   [
+    0.79,
+    1916
+   ],
+   [
+    0.85,
+    1929
+   ],
+   [
+    0.91,
+    1942
+   ],
+   [
+    0.98,
+    1969
+   ],
+   [
+    1.05,
+    1962
+   ],
+   [
+    1.11,
+    2037
+   ],
+   [
+    1.17,
+    2044
+   ],
+   [
+    1.23,
+    2051
+   ],
+   [
+    1.29,
+    2080
+   ],
+   [
+    1.35,
+    2090
+   ],
+   [
+    1.41,
+    2090
+   ],
+   [
+    1.48,
+    2103
+   ],
+   [
+    1.54,
+    2103
+   ],
+   [
+    1.6,
+    2090
+   ],
+   [
+    1.66,
+    2090
+   ],
+   [
+    1.72,
+    2080
+   ],
+   [
+    1.78,
+    2051
+   ],
+   [
+    1.84,
+    2044
+   ],
+   [
+    1.9,
+    2037
+   ],
+   [
+    1.96,
+    1962
+   ],
+   [
+    2.02,
+    1969
+   ],
+   [
+    2.09,
+    1942
+   ],
+   [
+    2.15,
+    1929
+   ],
+   [
+    2.21,
+    1916
+   ],
+   [
+    2.27,
+    1886
+   ],
+   [
+    2.33,
+    1795
+   ],
+   [
+    2.39,
+    1765
+   ],
+   [
+    2.45,
+    1722
+   ],
+   [
+    2.51,
+    1680
+   ],
+   [
+    2.57,
+    1634
+   ],
+   [
+    2.63,
+    1539
+   ],
+   [
+    2.7,
+    1496
+   ],
+   [
+    2.76,
+    1463
+   ],
+   [
+    2.82,
+    1401
+   ],
+   [
+    2.88,
+    1368
+   ],
+   [
+    2.94,
+    1316
+   ],
+   [
+    3.0,
+    1329
+   ]
+  ],
+  "path": [
+   [
+    44.14794,
+    -71.36948
+   ],
+   [
+    44.14726,
+    -71.36969
+   ],
+   [
+    44.14721,
+    -71.37061
+   ],
+   [
+    44.14736,
+    -71.37157
+   ],
+   [
+    44.14777,
+    -71.37241
+   ],
+   [
+    44.14825,
+    -71.37315
+   ],
+   [
+    44.14812,
+    -71.37408
+   ],
+   [
+    44.14822,
+    -71.37507
+   ],
+   [
+    44.14796,
+    -71.37598
+   ],
+   [
+    44.14802,
+    -71.37697
+   ],
+   [
+    44.14831,
+    -71.37759
+   ],
+   [
+    44.14829,
+    -71.37849
+   ],
+   [
+    44.14836,
+    -71.37949
+   ],
+   [
+    44.1485,
+    -71.38047
+   ],
+   [
+    44.1485,
+    -71.38147
+   ],
+   [
+    44.14854,
+    -71.38248
+   ],
+   [
+    44.14857,
+    -71.38349
+   ],
+   [
+    44.14872,
+    -71.38446
+   ],
+   [
+    44.1492,
+    -71.38519
+   ],
+   [
+    44.14951,
+    -71.3861
+   ],
+   [
+    44.14939,
+    -71.38688
+   ],
+   [
+    44.14944,
+    -71.38788
+   ],
+   [
+    44.14893,
+    -71.3884
+   ],
+   [
+    44.14856,
+    -71.38906
+   ],
+   [
+    44.14809,
+    -71.38901
+   ],
+   [
+    44.14809,
+    -71.38901
+   ],
+   [
+    44.14856,
+    -71.38906
+   ],
+   [
+    44.14893,
+    -71.3884
+   ],
+   [
+    44.14944,
+    -71.38788
+   ],
+   [
+    44.14939,
+    -71.38688
+   ],
+   [
+    44.14951,
+    -71.3861
+   ],
+   [
+    44.1492,
+    -71.38519
+   ],
+   [
+    44.14872,
+    -71.38446
+   ],
+   [
+    44.14857,
+    -71.38349
+   ],
+   [
+    44.14854,
+    -71.38248
+   ],
+   [
+    44.1485,
+    -71.38147
+   ],
+   [
+    44.1485,
+    -71.38047
+   ],
+   [
+    44.14836,
+    -71.37949
+   ],
+   [
+    44.14829,
+    -71.37849
+   ],
+   [
+    44.14831,
+    -71.37759
+   ],
+   [
+    44.14802,
+    -71.37697
+   ],
+   [
+    44.14796,
+    -71.37598
+   ],
+   [
+    44.14822,
+    -71.37507
+   ],
+   [
+    44.14812,
+    -71.37408
+   ],
+   [
+    44.14825,
+    -71.37315
+   ],
+   [
+    44.14777,
+    -71.37241
+   ],
+   [
+    44.14736,
+    -71.37157
+   ],
+   [
+    44.14721,
+    -71.37061
+   ],
+   [
+    44.14726,
+    -71.36969
+   ],
+   [
+    44.14794,
+    -71.36948
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Cabin Fever",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.07706,
+    -71.28702
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Matty B's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    44.0834,
+    -71.23118
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Latitude 44",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.24702,
+    -71.46794
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Switchback Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.24518,
+    -71.47072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "international;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Peaks Caf\u00e9",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.24515,
+    -71.47069
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Crystal Hills",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.24515,
+    -71.47076
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.2595,
+    -71.45986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://wafflecabin.com/nh/bretton-woods/",
+   "far": false
+  },
+  {
+   "name": "The Shannon Door Pub & Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.14773,
+    -71.19072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.shannondoor.com/",
+   "far": false
+  },
+  {
+   "name": "Joseph's Spaghetti Shed",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.0,
+   "drive_min": 20,
+   "location": [
+    44.09683,
+    -71.20196
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Red Fox Bar and Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.0,
+   "drive_min": 20,
+   "location": [
+    44.14048,
+    -71.18801
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McSheffrey's Up North",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.0,
+   "drive_min": 20,
+   "location": [
+    44.12828,
+    -71.18999
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://mcsheffreysnh.com/",
+   "far": false
+  },
+  {
+   "name": "White Mountain Cider Company",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.1,
+   "drive_min": 20,
+   "location": [
+    44.10408,
+    -71.1955
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Madeline's Coffee Shop and Sandwich Deli",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    44.14737,
+    -71.18415
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Kringle's Pizza, Subs, and Market",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 21,
+   "location": [
+    44.12318,
+    -71.18719
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.kringlesnh.com/",
+   "far": false
+  },
+  {
+   "name": "Irving",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 21,
+   "location": [
+    44.26462,
+    -71.45976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Island Chef",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    44.10529,
+    -71.19389
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 12.2,
+   "drive_min": 27,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 20.7,
+   "drive_min": 46,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

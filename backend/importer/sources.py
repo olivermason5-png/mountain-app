@@ -38,7 +38,8 @@ NO_DATA_FT = -1000   # USGS reports missing elevation as a large negative number
 
 
 def overpass_query(bbox: list[float]) -> str:
-    """Named trails, mapped summits, named water and mapped bare rock inside bbox (south, west, north, east)."""
+    """Named trails, mapped summits, named water and waterfalls, and mapped bare rock inside bbox
+    (south, west, north, east)."""
     south, west, north, east = bbox
     area = f"({south},{west},{north},{east})"
     highways = "|".join(TRAIL_HIGHWAYS)
@@ -48,6 +49,7 @@ def overpass_query(bbox: list[float]) -> str:
             f'node["natural"="peak"]{area};'
             f'way["natural"="water"]["name"]{area};'
             f'relation["natural"="water"]["name"]{area};'
+            f'node["waterway"="waterfall"]["name"]{area};'
             f'way["natural"~"^({rock})$"]{area};'
             f'relation["natural"~"^({rock})$"]{area};'
             ");out geom;")

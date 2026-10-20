@@ -12,7 +12,8 @@
      "address": "US-302, Bretton Woods, NH",
      "drive_min": 5,
      "why": "Right at the trailheads: a café for lunch and a hearty dinner open to the public.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Fabyan's Station",
@@ -22,7 +23,8 @@
      "address": "US-302, Bretton Woods, NH",
      "drive_min": 10,
      "why": "Casual pub in a restored 1800s train station across from Bretton Woods: burgers and local beer.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "YaYa's Market and Deli",
@@ -32,7 +34,8 @@
      "address": "130 Route 3 North, Twin Mountain, NH",
      "drive_min": 15,
      "why": "Huge subs, pizza and homemade treats; a long-time favorite of hikers and skiers.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Rek-Lis Brewing Company",
@@ -42,7 +45,8 @@
      "address": "2085 Main St, Bethlehem, NH",
      "drive_min": 30,
      "why": "Brewery with a big menu, outdoor seating and live music most nights.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -143,7 +147,8 @@
      "address": "94 Main St, Jackson, NH",
      "drive_min": 20,
      "why": "Cozy ski-lodge tavern in Jackson village, often with live music.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Shovel Handle Pub",
@@ -153,7 +158,8 @@
      "address": "357 Black Mountain Rd, Jackson, NH",
      "drive_min": 15,
      "why": "Relaxed pub at Whitney's Inn: big burgers, ribs and fire pits.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "J-Town Deli & Country Store",
@@ -163,7 +169,8 @@
      "address": "174 Main St, Jackson, NH",
      "drive_min": 20,
      "why": "Homemade sandwiches, whoopie pies and ice cream to go.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Moat Mountain Smokehouse & Brewing Co.",
@@ -173,7 +180,8 @@
      "address": "3378 White Mountain Hwy, North Conway, NH",
      "drive_min": 30,
      "why": "The valley's classic brewpub: house beer and smokehouse food.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -218,7 +226,8 @@
      "address": "672 Sugar Hill Rd, Sugar Hill, NH",
      "drive_min": 15,
      "why": "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": true
     },
     {
      "name": "Iron Furnace Brewing",
@@ -228,7 +237,8 @@
      "address": "115 Main St, Franconia, NH",
      "drive_min": 15,
      "why": "Family-run brewery with pizza and paninis.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": true
     },
     {
      "name": "Woodstock Inn Brewery",
@@ -238,7 +248,8 @@
      "address": "135 Main St, North Woodstock, NH",
      "drive_min": 15,
      "why": "Big, busy brewpub in North Woodstock; a post-hike classic.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     },
     {
      "name": "Black Mtn. Burger Co.",
@@ -248,7 +259,8 @@
      "address": "264 Main St, Lincoln, NH",
      "drive_min": 15,
      "why": "Creative burgers and local beer; expect a wait on weekends.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -328,7 +340,8 @@
      "address": "25 S Mountain Dr, Lincoln, NH",
      "drive_min": 20,
      "why": "Roomy brewpub at the Lincoln end of the Kancamagus with comfort food.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     },
     {
      "name": "El Charro",
@@ -338,7 +351,8 @@
      "address": "Paper Mill Dr, Lincoln, NH",
      "drive_min": 20,
      "why": "Mexican food and big margaritas in Lincoln.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Black Mtn. Burger Co.",
@@ -348,7 +362,8 @@
      "address": "264 Main St, Lincoln, NH",
      "drive_min": 15,
      "why": "Creative burgers and local beer; expect a wait on weekends.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Fired On The Mtn. Cafe",
@@ -358,7 +373,8 @@
      "address": "437 US-3 North, Lincoln, NH",
      "drive_min": 20,
      "why": "Vegetarian café and bakery: coffee, breakfast sandwiches and baked goods. Closes early afternoon.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -459,7 +475,8 @@
      "address": "1323 NH Route 175, Campton, NH",
      "drive_min": 20,
      "why": "Small local brewery with outdoor seating and a food truck.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     },
     {
      "name": "Mad River Coffee House",
@@ -469,7 +486,8 @@
      "address": "18 Six Flags Rd, Campton, NH",
      "drive_min": 20,
      "why": "Fresh-roasted coffee, sandwiches and cookies by the I-93 exit.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Kalki Indian Cuisine",
@@ -479,7 +497,8 @@
      "address": "41 Village Rd, Waterville Valley, NH",
      "drive_min": 5,
      "why": "Indian food with a full bar in Waterville Valley.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Six Burner Bistro",
@@ -489,7 +508,8 @@
      "address": "13 Main St, Plymouth, NH",
      "drive_min": 35,
      "why": "Cozy bistro in Plymouth for a sit-down dinner on the way home.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -590,6 +610,17 @@
    "name": "Conway and the Kancamagus east",
    "picks": [
     {
+     "name": "Almost There",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "burger;american",
+     "address": "1287 Route 16, Albany, NH",
+     "drive_min": 20,
+     "why": "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
      "name": "Tuckerman Brewing",
      "kind": "Brewery",
      "choice": "beer",
@@ -597,7 +628,8 @@
      "address": "66 Hobbs St, Conway, NH",
      "drive_min": 25,
      "why": "Long-running Conway brewery with a big patio and pizza.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     },
     {
      "name": "Delaney's Hole in the Wall",
@@ -607,7 +639,8 @@
      "address": "2966 White Mountain Hwy, North Conway, NH",
      "drive_min": 25,
      "why": "Log-cabin pub known for sushi, lobster rolls and ribs.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "El Reparo",
@@ -617,7 +650,8 @@
      "address": "12 US-302, Glen, NH",
      "drive_min": 20,
      "why": "Mexican food and margaritas in Glen.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Moat Mountain Smokehouse & Brewing Co.",
@@ -627,7 +661,8 @@
      "address": "3378 White Mountain Hwy, North Conway, NH",
      "drive_min": 25,
      "why": "The valley's classic brewpub: house beer and smokehouse food.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -707,7 +742,8 @@
      "address": "21 Water St, Warren, NH",
      "drive_min": 15,
      "why": "Old-fashioned diner in Warren with huge breakfasts. Closes mid-afternoon most days.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Ore Mill Bar & Grille",
@@ -717,7 +753,8 @@
      "address": "17 Lake Tarleton Rd, Warren, NH",
      "drive_min": 15,
      "why": "Small bar and grill in Warren; open late in the week.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Woodstock Inn Brewery",
@@ -727,7 +764,8 @@
      "address": "135 Main St, North Woodstock, NH",
      "drive_min": 15,
      "why": "Big, busy brewpub in North Woodstock; a post-hike classic.",
-     "beer_trail": true
+     "beer_trail": true,
+     "family_owned": false
     },
     {
      "name": "Black Mtn. Burger Co.",
@@ -737,7 +775,8 @@
      "address": "264 Main St, Lincoln, NH",
      "drive_min": 20,
      "why": "Creative burgers and local beer; expect a wait on weekends.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -817,7 +856,8 @@
      "address": "53 Dublin Rd, Jaffrey, NH",
      "drive_min": 5,
      "why": "Taproom with burgers and mountain views, minutes from the park.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Kimball Farm Jaffrey",
@@ -827,7 +867,8 @@
      "address": "158 Turnpike Rd, Jaffrey, NH",
      "drive_min": 10,
      "why": "Huge ice cream cones, plus fried seafood and lobster rolls.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "La Piñata Mexican Grill",
@@ -837,7 +878,8 @@
      "address": "79 Hadley Rd, Jaffrey, NH",
      "drive_min": 10,
      "why": "Fresh Mexican food and margaritas in Jaffrey.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Harlow's Pub",
@@ -847,7 +889,8 @@
      "address": "3 School St, Peterborough, NH",
      "drive_min": 15,
      "why": "Friendly pub in downtown Peterborough with live music on weekends.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -885,7 +928,8 @@
      "address": "971 US-4, Canaan, NH",
      "drive_min": 10,
      "why": "Smoked meats and cornbread in Canaan.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Chappy's",
@@ -895,7 +939,8 @@
      "address": "1182 US-4, Canaan, NH",
      "drive_min": 10,
      "why": "Breakfast and lunch diner in Canaan; closes early afternoon.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     },
     {
      "name": "Cardigan Country Store",
@@ -905,7 +950,8 @@
      "address": "231 Lake St, Bristol, NH",
      "drive_min": 25,
      "why": "Apple cider donuts, pies and a small barbecue spot out back.",
-     "beer_trail": false
+     "beer_trail": false,
+     "family_owned": false
     }
    ],
    "breweries": [
@@ -980,6 +1026,373 @@
      "on_the_way": true
     }
    ]
+  },
+  "mount-major": {
+   "name": "Mount Major and Alton Bay",
+   "picks": [
+    {
+     "name": "Karen's Bun 'N Bowl",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;burger",
+     "address": "11A Village Circle, Alton, NH",
+     "drive_min": 10,
+     "why": "Family-owned spot in Alton village for breakfast, burgers and sandwiches. Closes at 3 PM (11:30 AM Sundays), closed Mondays.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Pop's Clam Shell",
+     "kind": "Seafood shack",
+     "choice": "meal",
+     "cuisine": "seafood",
+     "address": "55 Mt Major Hwy, Alton Bay, NH",
+     "drive_min": 5,
+     "why": "Fried clams and onion rings, run by three generations of the Benton family since 1945. Summer only: May to August.",
+     "beer_trail": false,
+     "family_owned": true,
+     "season": [
+      5,
+      8
+     ]
+    },
+    {
+     "name": "Shibley's at the Pier",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "american",
+     "address": "42 Mt Major Hwy, Alton Bay, NH",
+     "drive_min": 10,
+     "why": "Lakeside lunch and dinner on the Alton Bay pier. Seasonal: closed from late October until spring.",
+     "beer_trail": false,
+     "family_owned": false,
+     "season": [
+      5,
+      10
+     ]
+    },
+    {
+     "name": "Burnt Timber Brewing & Tavern",
+     "kind": "Brewpub",
+     "choice": "beer",
+     "cuisine": null,
+     "address": "96 Lehner St, Wolfeboro, NH",
+     "drive_min": 15,
+     "why": "Brewery and tavern in Wolfeboro, a short drive around the lake.",
+     "beer_trail": true,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Burnt Timber Brewing & Tavern",
+     "address": "96 Lehner St, Wolfeboro, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Muddy Road Brewery",
+     "address": "213 Middleton Rd, New Durham, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - Meredith",
+     "address": "194 Daniel Webster Hwy, Meredith, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hobbs Brewing Company",
+     "address": "765 NH-16, Ossipee, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Tavern and Brewery",
+     "address": "8 Plymouth St, Meredith, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Canterbury Aleworks",
+     "address": "305 Baptist Hill Rd, Canterbury, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Brewing Co - Tilton",
+     "address": "407 W Main St, Tilton, NH",
+     "drive_min": 40,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Vulgar Brewing Company",
+     "address": "378 Central St, Franklin, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Brewing Co - Franklin",
+     "address": "40 Canal St, Franklin, NH",
+     "drive_min": 45,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Northwoods Brewing Company",
+     "address": "1334 1st NH Turnpike, Northwood, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "kearsarge": {
+   "name": "Mount Kearsarge",
+   "picks": [
+    {
+     "name": "Blue Loon Bakery",
+     "kind": "Bakery",
+     "choice": "quick",
+     "cuisine": "coffee;sandwich",
+     "address": "12 Lovering Ln, New London, NH",
+     "drive_min": 15,
+     "why": "Independent bakery making its bread and pastries from scratch, plus breakfast and lunch. 7 AM to 2 PM, closed Mondays and Tuesdays.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Cafe One East",
+     "kind": "Café",
+     "choice": "quick",
+     "cuisine": "coffee;sandwich",
+     "address": "1 E Main St, Warner, NH",
+     "drive_min": 20,
+     "why": "Locally owned café in Warner village, on the way home: coffee, smoothies and breakfast and lunch sandwiches.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Peter Christian's Tavern",
+     "kind": "Tavern",
+     "choice": "meal",
+     "cuisine": "burger;american",
+     "address": "195 Main St, New London, NH",
+     "drive_min": 15,
+     "why": "Cozy tavern on Main Street in New London: burgers, sandwiches and pub food.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Flying Goose Brew Pub",
+     "kind": "Brewpub",
+     "choice": "beer",
+     "cuisine": "american",
+     "address": "40 Andover Rd, New London, NH",
+     "drive_min": 10,
+     "why": "Brewpub with its own beer, now also called Four Corners Grille; about 10 minutes from the park.",
+     "beer_trail": true,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Flying Goose Brew Pub",
+     "address": "40 Andover Rd, New London, NH",
+     "drive_min": 10,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hoptimystic Brewing",
+     "address": "31 River Rd, Sunapee, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Brewing Co - Franklin",
+     "address": "40 Canal St, Franklin, NH",
+     "drive_min": 25,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Vulgar Brewing Company",
+     "address": "378 Central St, Franklin, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Brewing Co - Tilton",
+     "address": "407 W Main St, Tilton, NH",
+     "drive_min": 30,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Rockingham Brewing West",
+     "address": "300 Sunapee St, Newport, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Henniker Brewing Company",
+     "address": "129 Centervale Rd, Henniker, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Shacketts Brewing Company",
+     "address": "26 Central Square, Bristol, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "The Traveler's Rest Brewpub",
+     "address": "22 Hemp Hill Rd, Bristol, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Canterbury Aleworks",
+     "address": "305 Baptist Hill Rd, Canterbury, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Concord Craft Brewing",
+     "address": "117 Storrs St, Concord, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    }
+   ]
+  },
+  "ossipee": {
+   "name": "the Ossipee Mountains",
+   "picks": [
+    {
+     "name": "Lydia's Cafe",
+     "kind": "Café",
+     "choice": "meal",
+     "cuisine": "american;breakfast",
+     "address": "17 S Main St, Wolfeboro, NH",
+     "drive_min": 20,
+     "why": "Family café named for its matriarch: homemade soups, quiche, pot roast and pies from family recipes.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Yum Yum Shop",
+     "kind": "Bakery",
+     "choice": "sweet",
+     "cuisine": "donut;ice_cream",
+     "address": "16 N Main St, Wolfeboro, NH",
+     "drive_min": 20,
+     "why": "Family-owned bake shop and ice cream parlor since 1948, known for its frosted gingerbread men.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Burnt Timber Brewing & Tavern",
+     "kind": "Brewpub",
+     "choice": "beer",
+     "cuisine": null,
+     "address": "96 Lehner St, Wolfeboro, NH",
+     "drive_min": 20,
+     "why": "Brewery and tavern in Wolfeboro, on the drive down the lake.",
+     "beer_trail": true,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Burnt Timber Brewing & Tavern",
+     "address": "96 Lehner St, Wolfeboro, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hobbs Brewing Company",
+     "address": "765 NH-16, Ossipee, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Tavern and Brewery",
+     "address": "8 Plymouth St, Meredith, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - Meredith",
+     "address": "194 Daniel Webster Hwy, Meredith, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "White Mountain Brewing",
+     "address": "50 Winter St, Ashland, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Muddy Road Brewery",
+     "address": "213 Middleton Rd, New Durham, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
   }
  },
  "hikes": {
@@ -987,11 +1400,13 @@
   "eisenhower": "crawford-notch",
   "jackson": "crawford-notch",
   "willard": "crawford-notch",
+  "arethusa-falls": "crawford-notch",
   "washington": "pinkham-notch",
   "franconia-ridge": "franconia-notch",
   "cannon": "franconia-notch",
   "lonesome-lake": "franconia-notch",
   "pemigewasset": "franconia-notch",
+  "artists-bluff": "franconia-notch",
   "hancock": "kancamagus-west",
   "greeley-ponds": "kancamagus-west",
   "tecumseh": "waterville-campton",
@@ -999,8 +1414,13 @@
   "welch-dickey": "waterville-campton",
   "chocorua": "conway",
   "carrigain": "conway",
+  "dianas-baths": "conway",
+  "table": "conway",
   "moosilauke": "moosilauke",
   "monadnock": "monadnock",
-  "cardigan": "cardigan"
+  "cardigan": "cardigan",
+  "mount-major": "mount-major",
+  "kearsarge": "kearsarge",
+  "shaw": "ossipee"
  }
 }

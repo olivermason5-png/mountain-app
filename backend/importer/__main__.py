@@ -4,7 +4,7 @@ Run from the backend folder:
   python -m importer build                  build every hike in hikes.json
   python -m importer build welch-dickey     build one hike
   python -m importer build --no-places      build without downloading places to eat; saved ones are kept
-  python -m importer names welch-dickey     list the trail, summit and water names mapped near a hike
+  python -m importer names welch-dickey     list the trail, summit, water and waterfall names mapped near a hike
   python -m importer compare welch-dickey   show the estimated sections next to the ones in hikes.json
 Add --refresh to download fresh map data instead of using the saved copy, and
 --elevation usgs for more detailed (but much slower) USGS elevations.
@@ -86,11 +86,14 @@ def show_names(hike: dict, refresh: bool) -> None:
                     if el.get("tags", {}).get("natural") == "peak" and "name" in el["tags"]})
     water = sorted({el["tags"]["name"] for el in elements
                     if el.get("tags", {}).get("natural") == "water"})
+    falls = sorted({el["tags"]["name"] for el in elements
+                    if el.get("tags", {}).get("waterway") == "waterfall" and "name" in el["tags"]})
     print(f"\n{hike['name']}")
     print("  Trails:  " + ", ".join(f"{name} ({n} piece{'s' if n > 1 else ''})"
                                     for name, n in sorted(trails.items())))
     print("  Summits: " + (", ".join(peaks) or "none"))
     print("  Water:   " + (", ".join(water) or "none"))
+    print("  Falls:   " + (", ".join(falls) or "none"))
 
 
 def show_progress(what: str):

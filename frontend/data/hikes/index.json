@@ -94,6 +94,36 @@
    "id": "lonesome-lake",
    "name": "Lonesome Lake",
    "kind": "water"
+  },
+  {
+   "id": "mount-major",
+   "name": "Mount Major",
+   "kind": "summit"
+  },
+  {
+   "id": "arethusa-falls",
+   "name": "Arethusa Falls",
+   "kind": "water"
+  },
+  {
+   "id": "dianas-baths",
+   "name": "Diana's Baths",
+   "kind": "water"
+  },
+  {
+   "id": "kearsarge",
+   "name": "Mount Kearsarge",
+   "kind": "summit"
+  },
+  {
+   "id": "shaw",
+   "name": "Mount Shaw",
+   "kind": "summit"
+  },
+  {
+   "id": "table",
+   "name": "Table Mountain",
+   "kind": "summit"
   }
  ]
 }

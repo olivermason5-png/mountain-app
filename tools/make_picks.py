@@ -17,6 +17,9 @@ ON_THE_WAY = {
   "moosilauke": {"North Woodstock", "Lincoln", "Campton", "Plymouth", "Ashland"},
   "monadnock": {"Peterborough", "Milford"},
   "cardigan": {"Bristol", "Franklin", "Enfield", "New London"},
+  "mount-major": {"Epsom"},
+  "kearsarge": {"Concord"},
+  "ossipee": set(),
 }
 
 def miles(a, b):  # straight-line distance
@@ -28,7 +31,7 @@ def drive_min(a, b):  # straight line x 1.3 for winding roads, at 35 mph, rounde
     return max(5, 5 * round(miles(a, b) * 1.3 / 35 * 60 / 5))
 
 AREAS = {
-  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard"], [
+  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
@@ -48,7 +51,7 @@ AREAS = {
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
   ]),
-  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset"], [
+  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff"], [
     ("Polly's Pancake Parlor", "Breakfast", "meal", "pancake;breakfast", "672 Sugar Hill Rd, Sugar Hill, NH", (44.2213, -71.7749),
      "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish."),
     ("Iron Furnace Brewing", "Brewery", "beer", "pizza;sandwich", "115 Main St, Franconia, NH", (44.2315, -71.7550),
@@ -78,7 +81,9 @@ AREAS = {
     ("Six Burner Bistro", "Restaurant", "meal", "american", "13 Main St, Plymouth, NH", (43.7535, -71.6875),
      "Cozy bistro in Plymouth for a sit-down dinner on the way home."),
   ]),
-  "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain"], [
+  "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain", "dianas-baths", "table"], [
+    ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
+     "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays."),
     ("Tuckerman Brewing", "Brewery", "beer", "pizza", "66 Hobbs St, Conway, NH", (43.9739, -71.1305),
      "Long-running Conway brewery with a big patio and pizza."),
     ("Delaney's Hole in the Wall", "Pub", "meal", "sushi;american", "2966 White Mountain Hwy, North Conway, NH", (44.0585, -71.1358),
@@ -116,9 +121,43 @@ AREAS = {
     ("Cardigan Country Store", "Country store", "sweet", "barbecue;donut", "231 Lake St, Bristol, NH", (43.5954, -71.7451),
      "Apple cider donuts, pies and a small barbecue spot out back."),
   ]),
+  "mount-major": ("Mount Major and Alton Bay", (43.5193, -71.2727), ["mount-major"], [
+    ("Karen's Bun 'N Bowl", "Restaurant", "meal", "breakfast;burger", "11A Village Circle, Alton, NH", (43.4528, -71.2187),
+     "Family-owned spot in Alton village for breakfast, burgers and sandwiches. Closes at 3 PM (11:30 AM Sundays), closed Mondays."),
+    ("Pop's Clam Shell", "Seafood shack", "meal", "seafood", "55 Mt Major Hwy, Alton Bay, NH", (43.4785, -71.2370),
+     "Fried clams and onion rings, run by three generations of the Benton family since 1945. Summer only: May to August."),
+    ("Shibley's at the Pier", "Restaurant", "meal", "american", "42 Mt Major Hwy, Alton Bay, NH", (43.4766, -71.2376),
+     "Lakeside lunch and dinner on the Alton Bay pier. Seasonal: closed from late October until spring."),
+    ("Burnt Timber Brewing & Tavern", "Brewpub", "beer", None, "96 Lehner St, Wolfeboro, NH", (43.5862, -71.2080),
+     "Brewery and tavern in Wolfeboro, a short drive around the lake."),
+  ]),
+  "kearsarge": ("Mount Kearsarge", (43.3901, -71.8679), ["kearsarge"], [
+    ("Blue Loon Bakery", "Bakery", "quick", "coffee;sandwich", "12 Lovering Ln, New London, NH", (43.4148, -71.9855),
+     "Independent bakery making its bread and pastries from scratch, plus breakfast and lunch. 7 AM to 2 PM, closed Mondays and Tuesdays."),
+    ("Cafe One East", "Café", "quick", "coffee;sandwich", "1 E Main St, Warner, NH", (43.2812, -71.8150),
+     "Locally owned café in Warner village, on the way home: coffee, smoothies and breakfast and lunch sandwiches."),
+    ("Peter Christian's Tavern", "Tavern", "meal", "burger;american", "195 Main St, New London, NH", (43.4139, -71.9856),
+     "Cozy tavern on Main Street in New London: burgers, sandwiches and pub food."),
+    ("Flying Goose Brew Pub", "Brewpub", "beer", "american", "40 Andover Rd, New London, NH", (43.3995, -71.9603),
+     "Brewpub with its own beer, now also called Four Corners Grille; about 10 minutes from the park."),
+  ]),
+  "ossipee": ("the Ossipee Mountains", (43.7108, -71.2920), ["shaw"], [
+    ("Lydia's Cafe", "Café", "meal", "american;breakfast", "17 S Main St, Wolfeboro, NH", (43.5843, -71.2075),
+     "Family café named for its matriarch: homemade soups, quiche, pot roast and pies from family recipes."),
+    ("Yum Yum Shop", "Bakery", "sweet", "donut;ice_cream", "16 N Main St, Wolfeboro, NH", (43.5866, -71.2101),
+     "Family-owned bake shop and ice cream parlor since 1948, known for its frosted gingerbread men."),
+    ("Burnt Timber Brewing & Tavern", "Brewpub", "beer", None, "96 Lehner St, Wolfeboro, NH", (43.5862, -71.2080),
+     "Brewery and tavern in Wolfeboro, on the drive down the lake."),
+  ]),
 }
 
 TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
+# Picks confirmed as family-owned (from each place's own site or its town's visitor guide), which
+# the page says so and puts first.
+FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun 'N Bowl", "Pop's Clam Shell",
+                "Lydia's Cafe", "Yum Yum Shop", "Almost There"}
+# Picks open only part of the year: first and last month open. The page leaves them out otherwise.
+SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
 areas, hikes = {}, {}
 for key, (name, trailhead, hike_ids, places) in AREAS.items():
     # Nearest first by exact distance, so breweries that round to the same drive time keep their true order.
@@ -128,7 +167,8 @@ for key, (name, trailhead, hike_ids, places) in AREAS.items():
                  for n, a, at in sorted(BEER_TRAIL + MEMBERS, key=lambda b: miles(trailhead, b[2]))]
     areas[key] = {"name": name, "picks": [
         {"name": n, "kind": k, "choice": c, "cuisine": cu, "address": a, "drive_min": drive_min(trailhead, at), "why": w,
-         "beer_trail": n in TRAIL_NAMES}
+         "beer_trail": n in TRAIL_NAMES, "family_owned": n in FAMILY_OWNED,
+         **({"season": SEASONS[n]} if n in SEASONS else {})}
         for n, k, c, cu, a, at, w in places],
         "breweries": [b for b in breweries if b["drive_min"] <= TRAIL_MAX_MIN]}
     for h in hike_ids:

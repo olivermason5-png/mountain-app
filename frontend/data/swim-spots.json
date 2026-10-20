@@ -1019,5 +1019,335 @@
    "river": null,
    "lake": null
   }
+ ],
+ "mount-major": [
+  {
+   "spot": {
+    "id": "alton-town-beach",
+    "name": "Alton Town Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Merrymeeting River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.471459,
+    -71.233687
+   ],
+   "source": "https://www.openstreetmap.org/way/439378972",
+   "checked": false,
+   "river": "Merrymeeting River",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "wolfeboro-town-beach",
+    "name": "Wolfeboro Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.581083,
+    -71.241496
+   ],
+   "source": "https://www.openstreetmap.org/node/357738569",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "brewster-beach",
+    "name": "Brewster Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Crescent Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.577602,
+    -71.208931
+   ],
+   "source": "https://www.openstreetmap.org/way/579656387",
+   "checked": false,
+   "river": null,
+   "lake": "Crescent Lake"
+  },
+  {
+   "spot": {
+    "id": "winmir-beach",
+    "name": "Winmir Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.618939,
+    -71.273234
+   ],
+   "source": "https://www.openstreetmap.org/way/1165347191",
+   "checked": false,
+   "river": null,
+   "lake": null
+  }
+ ],
+ "arethusa-falls": [],
+ "dianas-baths": [
+  {
+   "spot": {
+    "id": "beach-on-the-saco-river",
+    "name": "Beach on the Saco River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Saco River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.994813,
+    -71.119064
+   ],
+   "source": "https://www.openstreetmap.org/way/170993785",
+   "checked": false,
+   "river": "Saco River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01064500",
+    "name": "Saco River near Conway, NH",
+    "location": [
+     43.990833,
+     -71.090556
+    ],
+    "median_flow_cfs": {
+     "1": 594.0,
+     "2": 388.5,
+     "3": 836.0,
+     "4": 1965.0,
+     "5": 1565.0,
+     "6": 651.0,
+     "7": 398.5,
+     "8": 273.5,
+     "9": 207.0,
+     "10": 373.0,
+     "11": 687.5,
+     "12": 750.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "conway-lake-public-beach",
+    "name": "Conway Lake Public Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Mill Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.985298,
+    -71.052113
+   ],
+   "source": "https://www.openstreetmap.org/way/1382103542",
+   "checked": false,
+   "river": "Mill Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "geneva-beach",
+    "name": "Geneva Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.94135,
+    -71.134207
+   ],
+   "source": "https://www.openstreetmap.org/way/845866156",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "porridge-shore-beach",
+    "name": "Porridge Shore Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.942226,
+    -71.126087
+   ],
+   "source": "https://www.openstreetmap.org/way/845866169",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  }
+ ],
+ "kearsarge": [
+  {
+   "spot": {
+    "id": "elkins-beach",
+    "name": "Elkins Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Pleasant Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.418726,
+    -71.941839
+   ],
+   "source": "https://www.openstreetmap.org/node/12911520427",
+   "checked": false,
+   "river": null,
+   "lake": "Pleasant Lake"
+  },
+  {
+   "spot": {
+    "id": "wadleigh-state-beach",
+    "name": "Wadleigh State Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Kezar Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.360743,
+    -71.944049
+   ],
+   "source": "https://www.openstreetmap.org/node/357740157",
+   "checked": false,
+   "river": null,
+   "lake": "Kezar Lake"
+  },
+  {
+   "spot": {
+    "id": "bucklin-beach",
+    "name": "Bucklin Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Murray Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.434609,
+    -72.002548
+   ],
+   "source": "https://www.openstreetmap.org/way/225288945",
+   "checked": false,
+   "river": null,
+   "lake": "Murray Pond"
+  },
+  {
+   "spot": {
+    "id": "blodgett-landing-coast",
+    "name": "Blodgett Landing Coast",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Lake Sunapee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.369253,
+    -72.040871
+   ],
+   "source": "https://www.openstreetmap.org/way/1296464533",
+   "checked": false,
+   "river": null,
+   "lake": "Lake Sunapee"
+  }
+ ],
+ "artists-bluff": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 5,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
  ]
 }

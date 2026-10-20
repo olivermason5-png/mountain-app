@@ -1,0 +1,1399 @@
+{
+ "id": "mount-major",
+ "name": "Mount Major",
+ "kind": "summit",
+ "region": "Lakes Region",
+ "state": "NH",
+ "high_point_ft": 1722,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "mount-major",
+  "name": "Mount Major",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Mount Major Trail (blue), climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.16,
+    "gain_ft": 603,
+    "elev_low_ft": 732,
+    "elev_high_ft": 1302
+   },
+   {
+    "id": "s2",
+    "name": "Steep ledges on Mount Major Trail (blue)",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.1,
+    "gain_ft": 119,
+    "elev_low_ft": 1302,
+    "elev_high_ft": 1421
+   },
+   {
+    "id": "s3",
+    "name": "Steep ledges on Mount Major Trail (blue), climbing to Mount Major",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.24,
+    "gain_ft": 301,
+    "elev_low_ft": 1421,
+    "elev_high_ft": 1722
+   },
+   {
+    "id": "s4",
+    "name": "Steep ledges on Mount Major Trail (blue)",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.1,
+    "gain_ft": 0,
+    "elev_low_ft": 1585,
+    "elev_high_ft": 1722
+   },
+   {
+    "id": "s5",
+    "name": "Steep ledges on Mount Major Trail (blue), descending",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.19,
+    "gain_ft": 0,
+    "elev_low_ft": 1355,
+    "elev_high_ft": 1585
+   },
+   {
+    "id": "s6",
+    "name": "Steep ledges on Mount Major Trail (blue)",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.1,
+    "gain_ft": 0,
+    "elev_low_ft": 1240,
+    "elev_high_ft": 1355
+   },
+   {
+    "id": "s7",
+    "name": "Woods on Mount Major Trail (blue), descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.11,
+    "gain_ft": 36,
+    "elev_low_ft": 732,
+    "elev_high_ft": 1240
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Major",
+    "mi": 1.5
+   },
+   {
+    "label": "Trailhead",
+    "mi": 3.0
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    732
+   ],
+   [
+    0.05,
+    751
+   ],
+   [
+    0.1,
+    807
+   ],
+   [
+    0.15,
+    807
+   ],
+   [
+    0.19,
+    840
+   ],
+   [
+    0.24,
+    837
+   ],
+   [
+    0.29,
+    892
+   ],
+   [
+    0.34,
+    892
+   ],
+   [
+    0.39,
+    902
+   ],
+   [
+    0.44,
+    978
+   ],
+   [
+    0.48,
+    965
+   ],
+   [
+    0.53,
+    968
+   ],
+   [
+    0.58,
+    968
+   ],
+   [
+    0.63,
+    961
+   ],
+   [
+    0.68,
+    965
+   ],
+   [
+    0.73,
+    981
+   ],
+   [
+    0.77,
+    945
+   ],
+   [
+    0.82,
+    994
+   ],
+   [
+    0.87,
+    1056
+   ],
+   [
+    0.92,
+    1070
+   ],
+   [
+    0.97,
+    1125
+   ],
+   [
+    1.02,
+    1178
+   ],
+   [
+    1.06,
+    1178
+   ],
+   [
+    1.11,
+    1240
+   ],
+   [
+    1.16,
+    1302
+   ],
+   [
+    1.21,
+    1355
+   ],
+   [
+    1.26,
+    1421
+   ],
+   [
+    1.31,
+    1476
+   ],
+   [
+    1.35,
+    1476
+   ],
+   [
+    1.4,
+    1585
+   ],
+   [
+    1.45,
+    1722
+   ],
+   [
+    1.5,
+    1722
+   ],
+   [
+    1.55,
+    1722
+   ],
+   [
+    1.6,
+    1585
+   ],
+   [
+    1.65,
+    1476
+   ],
+   [
+    1.69,
+    1476
+   ],
+   [
+    1.74,
+    1421
+   ],
+   [
+    1.79,
+    1355
+   ],
+   [
+    1.84,
+    1302
+   ],
+   [
+    1.89,
+    1240
+   ],
+   [
+    1.94,
+    1178
+   ],
+   [
+    1.98,
+    1178
+   ],
+   [
+    2.03,
+    1125
+   ],
+   [
+    2.08,
+    1070
+   ],
+   [
+    2.13,
+    1056
+   ],
+   [
+    2.18,
+    994
+   ],
+   [
+    2.23,
+    945
+   ],
+   [
+    2.27,
+    981
+   ],
+   [
+    2.32,
+    965
+   ],
+   [
+    2.37,
+    961
+   ],
+   [
+    2.42,
+    968
+   ],
+   [
+    2.47,
+    968
+   ],
+   [
+    2.52,
+    965
+   ],
+   [
+    2.56,
+    978
+   ],
+   [
+    2.61,
+    902
+   ],
+   [
+    2.66,
+    892
+   ],
+   [
+    2.71,
+    892
+   ],
+   [
+    2.76,
+    837
+   ],
+   [
+    2.81,
+    840
+   ],
+   [
+    2.85,
+    807
+   ],
+   [
+    2.9,
+    807
+   ],
+   [
+    2.95,
+    751
+   ],
+   [
+    3.0,
+    732
+   ]
+  ],
+  "path": [
+   [
+    43.51924,
+    -71.27379
+   ],
+   [
+    43.5195,
+    -71.27459
+   ],
+   [
+    43.52001,
+    -71.27502
+   ],
+   [
+    43.52039,
+    -71.27544
+   ],
+   [
+    43.52063,
+    -71.27597
+   ],
+   [
+    43.52122,
+    -71.27569
+   ],
+   [
+    43.52176,
+    -71.27591
+   ],
+   [
+    43.52176,
+    -71.27647
+   ],
+   [
+    43.52163,
+    -71.27733
+   ],
+   [
+    43.52198,
+    -71.27807
+   ],
+   [
+    43.52226,
+    -71.27892
+   ],
+   [
+    43.52246,
+    -71.27983
+   ],
+   [
+    43.52248,
+    -71.28082
+   ],
+   [
+    43.52249,
+    -71.28181
+   ],
+   [
+    43.52229,
+    -71.28277
+   ],
+   [
+    43.52236,
+    -71.28373
+   ],
+   [
+    43.52258,
+    -71.28467
+   ],
+   [
+    43.522,
+    -71.28483
+   ],
+   [
+    43.52137,
+    -71.28488
+   ],
+   [
+    43.52097,
+    -71.28566
+   ],
+   [
+    43.52028,
+    -71.28566
+   ],
+   [
+    43.51983,
+    -71.28499
+   ],
+   [
+    43.51922,
+    -71.28487
+   ],
+   [
+    43.51851,
+    -71.28493
+   ],
+   [
+    43.51784,
+    -71.28503
+   ],
+   [
+    43.51715,
+    -71.2852
+   ],
+   [
+    43.5165,
+    -71.28545
+   ],
+   [
+    43.5158,
+    -71.28545
+   ],
+   [
+    43.51514,
+    -71.2857
+   ],
+   [
+    43.51478,
+    -71.28646
+   ],
+   [
+    43.51414,
+    -71.2867
+   ],
+   [
+    43.5137,
+    -71.28728
+   ],
+   [
+    43.51414,
+    -71.2867
+   ],
+   [
+    43.51478,
+    -71.28646
+   ],
+   [
+    43.51514,
+    -71.2857
+   ],
+   [
+    43.5158,
+    -71.28545
+   ],
+   [
+    43.5165,
+    -71.28545
+   ],
+   [
+    43.51715,
+    -71.2852
+   ],
+   [
+    43.51784,
+    -71.28503
+   ],
+   [
+    43.51851,
+    -71.28493
+   ],
+   [
+    43.51922,
+    -71.28487
+   ],
+   [
+    43.51983,
+    -71.28499
+   ],
+   [
+    43.52028,
+    -71.28566
+   ],
+   [
+    43.52097,
+    -71.28566
+   ],
+   [
+    43.52137,
+    -71.28488
+   ],
+   [
+    43.522,
+    -71.28483
+   ],
+   [
+    43.52258,
+    -71.28467
+   ],
+   [
+    43.52236,
+    -71.28373
+   ],
+   [
+    43.52229,
+    -71.28277
+   ],
+   [
+    43.52249,
+    -71.28181
+   ],
+   [
+    43.52248,
+    -71.28082
+   ],
+   [
+    43.52246,
+    -71.27983
+   ],
+   [
+    43.52226,
+    -71.27892
+   ],
+   [
+    43.52198,
+    -71.27807
+   ],
+   [
+    43.52163,
+    -71.27733
+   ],
+   [
+    43.52176,
+    -71.27647
+   ],
+   [
+    43.52176,
+    -71.27591
+   ],
+   [
+    43.52122,
+    -71.27569
+   ],
+   [
+    43.52063,
+    -71.27597
+   ],
+   [
+    43.52039,
+    -71.27544
+   ],
+   [
+    43.52001,
+    -71.27502
+   ],
+   [
+    43.5195,
+    -71.27459
+   ],
+   [
+    43.51924,
+    -71.27379
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Shibley's At The Pier",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    43.47258,
+    -71.23646
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Pop's Clam Shell",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    43.47301,
+    -71.23764
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "seafood",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "J.P. China",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    43.46983,
+    -71.23548
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Olde Bay Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    43.4708,
+    -71.2355
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Winniputt Ice Cream and Mini Golf",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    43.47041,
+    -71.2358
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dockside",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    43.47057,
+    -71.23282
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "seafood;steak;spirits",
+   "website": "https://docksidenh.com/",
+   "far": false
+  },
+  {
+   "name": "Mountainview Market",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    43.55252,
+    -71.36153
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Corner Deli",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    43.55263,
+    -71.36162
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Alton Village Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    43.45675,
+    -71.22134
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Ackerly's Grill & Galley",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    43.45401,
+    -71.21919
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.ackerlysgrillandgalleyrestaurant.com/",
+   "far": false
+  },
+  {
+   "name": "Panorama Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    43.52645,
+    -71.37865
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Schooner Greens",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.5842,
+    -71.21231
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Nolan's Brick Oven Bistro",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.58461,
+    -71.21487
+   ],
+   "hours_text": "Mo-Su 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Lydia's Cafe",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.58455,
+    -71.21477
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Yum Yum Shop",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.58418,
+    -71.21401
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.yumyumshop.com/pages/menu",
+   "far": false
+  },
+  {
+   "name": "Boba Beach Bubble Tea",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.5849,
+    -71.21514
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "bubble_tea",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Bay Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    43.58451,
+    -71.21374
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "diner",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    43.45264,
+    -71.21435
+   ],
+   "hours_text": "Mo-Fr 04:00-19:00; Sa-Su 05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/alton/50-s-main-st/330377",
+   "far": false
+  },
+  {
+   "name": "Alton Circle Grocery",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    43.45238,
+    -71.21309
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bailey's Bubble",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    43.5847,
+    -71.21265
+   ],
+   "hours_text": "12:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Seven Suns Coffee & Tea",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    43.58518,
+    -71.21276
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Harmony Coffee House",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    43.58519,
+    -71.21234
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Seacoast Pretzel Company",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    43.58493,
+    -71.21263
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Rusty Moose",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.6,
+   "drive_min": 12,
+   "location": [
+    43.45275,
+    -71.21099
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McDonald's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.6,
+   "drive_min": 13,
+   "location": [
+    43.45182,
+    -71.21031
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger",
+   "website": "https://www.mcdonalds.com/us/en-us/location/nh/alton/15-homestead-place/17371.html",
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.7,
+   "drive_min": 13,
+   "location": [
+    43.58563,
+    -71.20602
+   ],
+   "hours_text": "04:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/wolfeboro/23-center-st/307849",
+   "far": false
+  },
+  {
+   "name": "Anthony's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.8,
+   "drive_min": 13,
+   "location": [
+    43.58692,
+    -71.20563
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "From Scratch Baking Co",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.8,
+   "drive_min": 13,
+   "location": [
+    43.58709,
+    -71.20667
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Baked by The Lake Bread Company",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.58971,
+    -71.20529
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Seabird",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.0,
+   "drive_min": 13,
+   "location": [
+    43.59021,
+    -71.20521
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hart's Turkey Farm Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 14.4,
+   "drive_min": 32,
+   "location": [
+    43.64746,
+    -71.49964
+   ],
+   "hours_text": "Su-Th 11:30-20:30; Fr-Sa 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ]
+   },
+   "cuisine": "american;turkey",
+   "website": "https://www.hartsturkeyfarm.com/",
+   "far": true
+  }
+ ]
+}

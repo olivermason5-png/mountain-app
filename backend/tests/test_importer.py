@@ -122,6 +122,15 @@ class RouteTests(unittest.TestCase):
         spec = {"label": "Test Pond", "water": ["Test Pond"], "near": [44.0100, -71.5040]}
         self.assertEqual(resolve_waypoint(graph, OSM["elements"], spec), (11, None))
 
+    def test_waterfall_snaps_to_the_mapped_falls(self):
+        falls = {"type": "node", "id": 960, "lat": 44.0081, "lon": -71.5021,
+                 "tags": {"waterway": "waterfall", "name": "Test Falls"}}
+        elements = OSM["elements"] + [falls]
+        graph = build_graph(elements, ["Loop Trail", "Spur Trail"])
+        # the approximate point is off near node 5; the mapped falls by node 10 decide
+        spec = {"label": "Test Falls", "falls": ["Test Falls"], "near": [44.0060, -71.4995]}
+        self.assertEqual(resolve_waypoint(graph, elements, spec), (10, None))
+
     def test_unmapped_summit_falls_back_to_coordinates_with_a_note(self):
         graph = build_graph(OSM["elements"], ["Loop Trail"])
         spec = {"label": "Peak C", "peak": ["Peak C"], "near": [44.0059, -71.4996]}
@@ -273,6 +282,7 @@ class SourceTests(unittest.TestCase):
         query = overpass_query([43.9, -71.6, 44.0, -71.5])
         self.assertIn("(43.9,-71.6,44.0,-71.5)", query)
         self.assertIn('"natural"="peak"', query)
+        self.assertIn('node["waterway"="waterfall"]["name"]', query)
         self.assertIn('way["natural"~"^(bare_rock|scree|shingle)$"]', query)
         self.assertTrue(query.endswith("out geom;"))
 
@@ -415,7 +425,7 @@ class HikeDefinitionTests(unittest.TestCase):
                 for w in hike["waypoints"]:
                     lat, lon = w["near"]
                     self.assertTrue(south <= lat <= north and west <= lon <= east, w["label"])
-                    self.assertEqual(sum(k in w for k in ("trail_end", "peak", "water")), 1, w["label"])
+                    self.assertEqual(sum(k in w for k in ("trail_end", "peak", "water", "falls")), 1, w["label"])
                     if "trail_end" in w:
                         self.assertIn(w["trail_end"], hike["trails"])
 

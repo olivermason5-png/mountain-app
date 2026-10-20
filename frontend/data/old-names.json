@@ -1,0 +1,14 @@
+{
+ "note": "Abenaki names for the mountains, shown on each hike's sign: a hike's own names, or else its region's. Each has its source. clouds marks the name that tells, from the forecast, whether the summit is hidden in cloud. Spellings vary between sources; check with Abenaki partners before adding or changing one.",
+ "regions": {
+  "White Mountains": [
+   {"name": "Wobanadenok", "meaning": "the place of the high white mountains", "source": "https://indigenousnh.com/2018/12/06/the-wobanadenok/"}
+  ]
+ },
+ "hikes": {
+  "washington": [
+   {"name": "Agiocochook", "meaning": "the place of the Great Spirit", "source": "https://en.wikipedia.org/wiki/Mount_Washington"},
+   {"name": "Kodaak Wadjo", "meaning": "the hidden mountain", "source": "https://en.wikipedia.org/wiki/Mount_Washington", "clouds": true}
+  ]
+ }
+}

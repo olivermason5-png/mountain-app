@@ -84,7 +84,8 @@ def nearest_node(graph: TrailGraph, point: Point, candidates=None) -> tuple[int,
 
 
 def _feature_points(elements: list[dict], kind: str, names: list[str]) -> list[list[Point]]:
-    """Point lists for mapped summits (kind 'peak') or ponds and lakes (kind 'water') with these names."""
+    """Point lists for mapped summits (kind 'peak'), ponds and lakes (kind 'water') or waterfalls
+    (kind 'falls') with these names."""
     wanted = {_norm(n) for n in names}
     features = []
     for el in elements:
@@ -99,6 +100,8 @@ def _feature_points(elements: list[dict], kind: str, names: list[str]) -> list[l
             elif el["type"] == "relation":
                 features.append([(g["lat"], g["lon"]) for m in el.get("members", [])
                                  for g in m.get("geometry", [])])
+        elif kind == "falls" and el["type"] == "node" and tags.get("waterway") == "waterfall":
+            features.append([(el["lat"], el["lon"])])
     return [f for f in features if f]
 
 
@@ -118,7 +121,7 @@ def resolve_waypoint(graph: TrailGraph, elements: list[dict], spec: dict) -> tup
                              "from the approximate point. Check the point's coordinates.")
         return node, None
 
-    kind = "peak" if "peak" in spec else "water"
+    kind = next(k for k in ("peak", "water", "falls") if k in spec)
     features = _feature_points(elements, kind, spec[kind])
     note = None
     if features:

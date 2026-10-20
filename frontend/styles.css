@@ -86,6 +86,13 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 }
 .sign-elev { font: 500 1.6rem/1.2 var(--font-sign); margin: 0.35rem 0 0; }
 .sign-range { margin: 0.25rem 0 0; }
+.sign-old {
+  margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid rgba(242, 215, 126, 0.35);
+  max-width: 34rem; font-size: 0.9375rem; line-height: 1.4;
+}
+.sign-old + .sign-old { border-top: 0; padding-top: 0; margin-top: 0.3rem; }
+.sign-old-name { font-weight: 700; font-style: italic; }
+.sign-old-source { margin-left: 0.2rem; font-size: 0.8125rem; color: inherit; opacity: 0.85; }
 
 /* Backdrop: the hike's ridgeline under the forecast sky */
 .scene {
