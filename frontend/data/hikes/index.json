@@ -101,6 +101,11 @@
    "kind": "summit"
   },
   {
+   "id": "artists-bluff",
+   "name": "Artist's Bluff and Bald Mountain",
+   "kind": "summit"
+  },
+  {
    "id": "arethusa-falls",
    "name": "Arethusa Falls",
    "kind": "water"

@@ -326,12 +326,12 @@
       "book_mi": 1.5,
       "book_source": "https://www.hikingproject.com/trail/7093966/bald-mountainartists-bluff-loop",
       "bbox": [44.17, -71.715, 44.192, -71.69],
-      "trails": ["Bald Mountain-Artists Bluff Path"],
+      "trails": ["Bald Mtn - Artists Bluff Path", "Bald Mt Spur", "Loop Trail"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "Bald Mountain-Artists Bluff Path", "near": [44.1798, -71.702]},
+        {"label": "Trailhead", "trail_end": "Bald Mtn - Artists Bluff Path", "near": [44.1798, -71.702]},
         {"label": "Bald Mountain", "peak": ["Bald Mountain"], "near": [44.183, -71.7038]},
         {"label": "Artist's Bluff", "peak": ["Artists Bluff", "Artist's Bluff"], "near": [44.18, -71.6985]},
-        {"label": "Trailhead", "trail_end": "Bald Mountain-Artists Bluff Path", "near": [44.1798, -71.702]}
+        {"label": "Trailhead", "trail_end": "Bald Mtn - Artists Bluff Path", "near": [44.1798, -71.702]}
       ]
     },
     {
@@ -359,11 +359,11 @@
       "book_mi": 1.2,
       "book_source": "https://www.trailfinder.info/trails/trail/dianas-baths",
       "bbox": [44.065, -71.185, 44.082, -71.16],
-      "trails": ["Moat Mountain Trail"],
+      "trails": ["Diana's Bath Trail", "Moat Mountain Trail"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0733, -71.1677]},
+        {"label": "Trailhead", "trail_end": "Diana's Bath Trail", "near": [44.0733, -71.1677]},
         {"label": "Diana's Baths", "falls": ["Diana's Baths", "Dianas Baths"], "near": [44.0715, -71.1708]},
-        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0733, -71.1677]}
+        {"label": "Trailhead", "trail_end": "Diana's Bath Trail", "near": [44.0733, -71.1677]}
       ]
     },
     {

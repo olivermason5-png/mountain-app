@@ -1349,5 +1349,215 @@
    "river": null,
    "lake": "Echo Lake"
   }
+ ],
+ "shaw": [
+  {
+   "spot": {
+    "id": "20-mile-bay-beach",
+    "name": "20-Mile Bay Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 5,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Twentymile Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.66489,
+    -71.284936
+   ],
+   "source": "https://www.openstreetmap.org/node/14202467726",
+   "checked": false,
+   "river": "Twentymile Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "multonborough-town-beach",
+    "name": "Multonborough Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.663624,
+    -71.349555
+   ],
+   "source": "https://www.openstreetmap.org/way/267605755",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "19-mile-bay-beach",
+    "name": "19-Mile Bay Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Nineteenmile Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.647688,
+    -71.278085
+   ],
+   "source": "https://www.openstreetmap.org/way/267605301",
+   "checked": false,
+   "river": "Nineteenmile Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "north-beach",
+    "name": "North Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.62524,
+    -71.332433
+   ],
+   "source": "https://www.openstreetmap.org/way/881987869",
+   "checked": false,
+   "river": null,
+   "lake": null
+  }
+ ],
+ "table": [
+  {
+   "spot": {
+    "id": "beach-on-the-saco-river",
+    "name": "Beach on the Saco River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Saco River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.994813,
+    -71.119064
+   ],
+   "source": "https://www.openstreetmap.org/way/170993785",
+   "checked": false,
+   "river": "Saco River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01064500",
+    "name": "Saco River near Conway, NH",
+    "location": [
+     43.990833,
+     -71.090556
+    ],
+    "median_flow_cfs": {
+     "1": 594.0,
+     "2": 388.5,
+     "3": 836.0,
+     "4": 1965.0,
+     "5": 1565.0,
+     "6": 651.0,
+     "7": 398.5,
+     "8": 273.5,
+     "9": 207.0,
+     "10": 373.0,
+     "11": 687.5,
+     "12": 750.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "geneva-beach",
+    "name": "Geneva Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.94135,
+    -71.134207
+   ],
+   "source": "https://www.openstreetmap.org/way/845866156",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "boulder-beach",
+    "name": "Boulder Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.935774,
+    -71.137534
+   ],
+   "source": "https://www.openstreetmap.org/way/845866155",
+   "checked": false,
+   "river": null,
+   "lake": "Little Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "porridge-shore-beach",
+    "name": "Porridge Shore Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.942226,
+    -71.126087
+   ],
+   "source": "https://www.openstreetmap.org/way/845866169",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  }
  ]
 }

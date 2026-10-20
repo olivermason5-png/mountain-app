@@ -555,6 +555,134 @@
     ],
     "source": "https://www.openstreetmap.org/way/1103712795"
    }
+  ],
+  "dianas-baths": [
+   {
+    "name": "Mountain Division Rail Trail",
+    "rail_trail": true,
+    "drive_min": 20,
+    "length_mi": 3.9,
+    "surface": "paved",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.004385,
+     -70.992594
+    ],
+    "source": "https://www.openstreetmap.org/way/926414261"
+   },
+   {
+    "name": "Presidential Rail Trail",
+    "rail_trail": true,
+    "drive_min": 45,
+    "length_mi": 15.1,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     44.366566,
+     -71.237301
+    ],
+    "source": "https://www.openstreetmap.org/way/937916847"
+   }
+  ],
+  "kearsarge": [
+   {
+    "name": "Northern Rail Trail",
+    "rail_trail": true,
+    "drive_min": 5,
+    "length_mi": 56.7,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     43.435721,
+     -71.853577
+    ],
+    "source": "https://www.openstreetmap.org/way/172955320"
+   },
+   {
+    "name": "Concord & Claremont",
+    "rail_trail": false,
+    "drive_min": 20,
+    "length_mi": 10.6,
+    "surface": "dirt",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     43.279374,
+     -71.81764
+    ],
+    "source": "https://www.openstreetmap.org/way/1227358095"
+   }
+  ],
+  "shaw": [
+   {
+    "name": "Cotton Valley Trail",
+    "rail_trail": false,
+    "drive_min": 20,
+    "length_mi": 2.7,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     43.615196,
+     -71.169558
+    ],
+    "source": "https://www.openstreetmap.org/way/1107782754"
+   },
+   {
+    "name": "Guinea Pond Trail",
+    "rail_trail": false,
+    "drive_min": 30,
+    "length_mi": 3.8,
+    "surface": null,
+    "bicycles": null,
+    "shared_with": [],
+    "access": [
+     43.859012,
+     -71.488144
+    ],
+    "source": "https://www.openstreetmap.org/way/18809477"
+   }
+  ],
+  "table": [
+   {
+    "name": "Mountain Division Rail Trail",
+    "rail_trail": true,
+    "drive_min": 30,
+    "length_mi": 3.9,
+    "surface": "paved",
+    "bicycles": true,
+    "shared_with": [],
+    "access": [
+     44.004385,
+     -70.992594
+    ],
+    "source": "https://www.openstreetmap.org/way/926414261"
+   },
+   {
+    "name": "Presidential Rail Trail",
+    "rail_trail": true,
+    "drive_min": 50,
+    "length_mi": 16.8,
+    "surface": "gravel",
+    "bicycles": true,
+    "shared_with": [
+     "snowmobiles"
+    ],
+    "access": [
+     44.355581,
+     -71.359152
+    ],
+    "source": "https://www.openstreetmap.org/way/1097102624"
+   }
   ]
  }
 }
