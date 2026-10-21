@@ -587,6 +587,7 @@
       "trails": ["Livermore Road - 53", "Livermore Trail", "Livermore Trail - 53", "Mt. Tripyramid Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Livermore Road - 53", "near": [43.965, -71.5135]},
+        {"label": "Base of the North Slide", "trail_end": "Mt. Tripyramid Trail", "near": [43.985, -71.46]},
         {"label": "North Tripyramid", "peak": ["North Tripyramid", "North Peak"], "near": [43.9737, -71.4445]},
         {"label": "Middle Tripyramid", "peak": ["Middle Tripyramid", "Middle Peak"], "near": [43.9667, -71.4438]},
         {"label": "South Tripyramid", "peak": ["South Tripyramid", "South Peak"], "near": [43.9606, -71.4449]},
