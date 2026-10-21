@@ -175,6 +175,17 @@
      "opens": "16:00"
     },
     {
+     "name": "Big Day Brewing",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": null,
+     "address": "20 Glen Rd, Gorham, NH",
+     "drive_min": 20,
+     "why": "Small nano brewery in Gorham, about 20 minutes north of the trailhead on Route 16.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
      "name": "Wildcat Inn & Tavern",
      "kind": "Tavern",
      "choice": "beer",
@@ -1237,6 +1248,29 @@
   "kearsarge": {
    "name": "Mount Kearsarge",
    "picks": [
+    {
+     "name": "The Local",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "burger;american",
+     "address": "15 E Main St, Warner, NH",
+     "drive_min": 20,
+     "why": "Recommended by the Mt. Kearsarge Indian Museum: burgers, meatloaf and pub food in Warner village. 11 AM to 8 PM, closed Sundays.",
+     "beer_trail": false,
+     "family_owned": false,
+     "closes": "20:00"
+    },
+    {
+     "name": "Reed's North",
+     "kind": "Tavern",
+     "choice": "meal",
+     "cuisine": "american",
+     "address": "2 E Main St, Warner, NH",
+     "drive_min": 20,
+     "why": "Recommended by the Mt. Kearsarge Indian Museum: New England comfort food and cocktails in Warner, on the way home.",
+     "beer_trail": false,
+     "family_owned": false
+    },
     {
      "name": "Blue Loon Bakery",
      "kind": "Bakery",

@@ -1,7 +1,18 @@
 {
- "note": "Local lore for each hike: a short, family-friendly blurb with a play-on-words title, shown in the page's own Local lore section. Written so a kid can read it: no violence or tragedy. kind says what it is (Abenaki history, legend, or local lore), and every blurb has its sources.",
+ "note": "Local lore for each hike: a short, family-friendly blurb with a play-on-words title, shown in the page's own Local lore section. Written so a kid can read it: no violence or tragedy. kind says what it is (Strange but true, Abenaki history, legend, or local lore), and every blurb has its sources.",
  "hikes": {
   "washington": [
+   {
+    "kind": "Strange but true",
+    "title": "60 miles an hour on a plank",
+    "text": "Cog Railway workers used to ride home on the Devil's Shingle: a wooden board with hand brakes that slid down the middle rail of the track. The usual trip from the summit took about 15 minutes. The record was 2 minutes 45 seconds, about 60 mph, until the state banned the boards.",
+    "sources": [
+     {
+      "name": "Mount Washington Cog Railway: The Devil's Shingle",
+      "url": "https://www.thecog.com/the-devils-shingle"
+     }
+    ]
+   },
    {
     "kind": "Abenaki history",
     "title": "The sacred summit",
@@ -20,6 +31,17 @@
   ],
   "pierce": [
    {
+    "kind": "Strange but true",
+    "title": "Mount Who?",
+    "text": "Until 1913 this was Mount Clinton, named for a New York governor. Then it was renamed for Franklin Pierce, the only U.S. president from New Hampshire, and it took decades for people to stop calling it by its old name.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Pierce",
+      "url": "https://en.wikipedia.org/wiki/Mount_Pierce_(New_Hampshire)"
+     }
+    ]
+   },
+   {
     "kind": "Local lore",
     "title": "Trailblazers, est. 1819",
     "text": "Ethan Allen Crawford and his father cut this path to Mount Washington in 1819. It's considered the oldest continuously maintained hiking trail in the country, so you're in good, old company.",
@@ -32,6 +54,17 @@
    }
   ],
   "eisenhower": [
+   {
+    "kind": "Strange but true",
+    "title": "Pleasant, then presidential",
+    "text": "This summit used to be Mount Pleasant, until the state legislature voted in 1969 to rename it for President Eisenhower. The new name became official in 1970.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Eisenhower",
+      "url": "https://en.wikipedia.org/wiki/Mount_Eisenhower"
+     }
+    ]
+   },
    {
     "kind": "Local lore",
     "title": "Trailblazers, est. 1819",
@@ -72,6 +105,17 @@
   ],
   "franconia-ridge": [
    {
+    "kind": "Strange but true",
+    "title": "Ride 'em up, Lafayette",
+    "text": "Around 1860 there was a little summit house near the top of Lafayette, built to shelter visitors who rode up on horseback. By about 1875 it was gone.",
+    "sources": [
+     {
+      "name": "White Mountain History: Summit hotels",
+      "url": "https://whitemountainhistory.org/summit-hotels"
+     }
+    ]
+   },
+   {
     "kind": "Local lore",
     "title": "Vive Lafayette",
     "text": "The French hero of the Revolution toured America in 1824 and 1825 and was cheered everywhere he went. New Hampshire gave him its finest ridge.",
@@ -84,6 +128,17 @@
    }
   ],
   "chocorua": [
+   {
+    "kind": "Strange but true",
+    "title": "A hotel on the rocks",
+    "text": "In 1892 two men built a three-story hotel, the Peak House, just below Chocorua's bare summit, reached by a toll road. A storm blew it down in September 1915, luckily after the season had ended.",
+    "sources": [
+     {
+      "name": "White Mountain History: Summit hotels",
+      "url": "https://whitemountainhistory.org/summit-hotels"
+     }
+    ]
+   },
    {
     "kind": "Legend",
     "title": "A tall tale, fact-checked",
@@ -98,6 +153,17 @@
   ],
   "cannon": [
    {
+    "kind": "Strange but true",
+    "title": "The face had a dentist",
+    "text": "For decades the Old Man was held together by steel rods and turnbuckles. Every summer caretaker Niels Nielsen climbed onto the face, checked the rods, sealed cracks and even sprayed off moss. His son David took over, and David's son came along to help.",
+    "sources": [
+     {
+      "name": "Yankee Magazine: Caretaker to the Old Man of the Mountain",
+      "url": "https://newengland.com/yankee/history/oldman/"
+     }
+    ]
+   },
+   {
     "kind": "Local lore",
     "title": "Face value",
     "text": "The mountain is named for a cannon-shaped rock up top, but its cliffs were famous for a face: the Old Man of the Mountain kept watch over the notch until May 2003.",
@@ -110,6 +176,17 @@
    }
   ],
   "artists-bluff": [
+   {
+    "kind": "Strange but true",
+    "title": "First in line",
+    "text": "Look across Echo Lake at Cannon Mountain: in 1938 it opened North America's first aerial tramway. Builders carried the first loads of cement up by backpack.",
+    "sources": [
+     {
+      "name": "Cannon Mountain: History",
+      "url": "https://cannonmt.com/cannon-history.html"
+     }
+    ]
+   },
    {
     "kind": "Local lore",
     "title": "Will paint for room and board",
@@ -124,6 +201,21 @@
   ],
   "pemigewasset": [
    {
+    "kind": "Strange but true",
+    "title": "The light over Route 3",
+    "text": "On a September night in 1961, Betty and Barney Hill were driving home on Route 3 when, they said, a strange light followed their car past Cannon Mountain and down to just south of Indian Head, the profile on this mountain. Their story became one of the most famous UFO tales in the world, and in 2011 the state put up a historical marker for it.",
+    "sources": [
+     {
+      "name": "Wikipedia: Barney and Betty Hill incident",
+      "url": "https://en.wikipedia.org/wiki/Barney_and_Betty_Hill_incident"
+     },
+     {
+      "name": "Atlas Obscura: Betty and Barney Hill memorials",
+      "url": "https://atlasobscura.com/places/betty-barney-hill-memorials"
+     }
+    ]
+   },
+   {
     "kind": "Legend",
     "title": "On watch",
     "text": "Pemigewasset is Abenaki for \"rapidly moving,\" like the river below. Legend says Chief Pemigewasset kept watch over the valley from this summit.",
@@ -136,6 +228,17 @@
    }
   ],
   "moosilauke": [
+   {
+    "kind": "Strange but true",
+    "title": "Who stays up here all winter?",
+    "text": "In the winter of 1869 to 1870, J.H. Huntington and A.F. Clough lived in the summit hotel up here, in what's described as the first attempt to spend a winter on a mountaintop.",
+    "sources": [
+     {
+      "name": "White Mountain History: Summit hotels",
+      "url": "https://whitemountainhistory.org/summit-hotels"
+     }
+    ]
+   },
    {
     "kind": "Abenaki history",
     "title": "Bald is beautiful",
@@ -150,6 +253,17 @@
   ],
   "monadnock": [
    {
+    "kind": "Strange but true",
+    "title": "The mountain that became a word",
+    "text": "Geologists use \"monadnock\" for any lone mountain left standing after softer rock around it wore away, all because of this one. About 125,000 people climb it every year.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Monadnock",
+      "url": "https://en.wikipedia.org/wiki/Mount_Monadnock"
+     }
+    ]
+   },
+   {
     "kind": "Legend",
     "title": "Crying wolf",
     "text": "Settlers burned these slopes for pasture in the early 1800s. Legend says wolves then hid among the fallen trees, so shepherds burned the top again to chase them away, and it has stayed bald ever since.",
@@ -162,6 +276,17 @@
    }
   ],
   "cardigan": [
+   {
+    "kind": "Strange but true",
+    "title": "Older than dinosaurs",
+    "text": "The granite under your boots on Cardigan's summit has been dated to about 411 million years old: around 180 million years before the first dinosaurs.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Cardigan",
+      "url": "https://en.wikipedia.org/wiki/Mount_Cardigan"
+     }
+    ]
+   },
    {
     "kind": "Local lore",
     "title": "The bare facts",
@@ -202,6 +327,17 @@
   ],
   "hancock": [
    {
+    "kind": "Strange but true",
+    "title": "All aboard the trail",
+    "text": "Part of the Hancock Notch Trail follows the bed of a logging railroad more than a century old. Trains once rolled where you're walking.",
+    "sources": [
+     {
+      "name": "Trailspotting: Mount Hancock",
+      "url": "https://www.trailspotting.com/2022/08/mount-hancock-lincoln-nh.html"
+     }
+    ]
+   },
+   {
     "kind": "Abenaki history",
     "title": "The last sagamore",
     "text": "The highway at this trailhead is named for Kancamagus, grandson of Passaconaway and the last sagamore, or leader, of the Penacook people. In 1691 he moved north, toward what is now Quebec.",
@@ -214,6 +350,17 @@
    }
   ],
   "greeley-ponds": [
+   {
+    "kind": "Strange but true",
+    "title": "Where trails began",
+    "text": "The ponds are named for Nathaniel Greeley, who ran Waterville Valley's inn in the 1850s and started what historians call the Northeast's first trail system. In 1860 he opened a bridle path past these ponds all the way toward Crawford Notch.",
+    "sources": [
+     {
+      "name": "Ski NH: The first network of maintained trails in the U.S.",
+      "url": "https://www.skinh.com/blog/discovering-the-first-network-of-maintained-trails-in-the-u-s"
+     }
+    ]
+   },
    {
     "kind": "Abenaki history",
     "title": "Under the sagamore's mountain",
@@ -245,6 +392,17 @@
   ],
   "mount-major": [
    {
+    "kind": "Strange but true",
+    "title": "Gone with the wind, twice",
+    "text": "George Phippen built the stone hut in 1925. Its first roof blew off that winter and sailed down the mountainside. He bolted a stronger one to the stone in 1926, and the wind took that one too by spring 1928.",
+    "sources": [
+     {
+      "name": "Belknap Range Trails: Phippen's Hut",
+      "url": "https://belknaprangetrails.org/wp-content/uploads/2014/04/Phippens.Hut-REV1.pdf"
+     }
+    ]
+   },
+   {
     "kind": "Local lore",
     "title": "Major fixer-upper",
     "text": "The stone walls on top are what's left of Mr. Phippen's Hut. No roof these days, great views, and since 2015 the slopes below are protected for good.",
@@ -257,6 +415,17 @@
    }
   ],
   "arethusa-falls": [
+   {
+    "kind": "Strange but true",
+    "title": "Frankenstein's cliff",
+    "text": "The big cliff above this trailhead is Frankenstein Cliff, named not for a monster but for Godfrey Frankenstein, a painter who came here in the 1800s to paint the White Mountains.",
+    "sources": [
+     {
+      "name": "Cow Hampshire: When Frankenstein roamed the White Mountains",
+      "url": "https://www.cowhampshireblog.com/?p=390"
+     }
+    ]
+   },
    {
     "kind": "Local lore",
     "title": "Shrinkflation",
@@ -284,6 +453,17 @@
   ],
   "kearsarge": [
    {
+    "kind": "Strange but true",
+    "title": "The one-of-a-kind battleship",
+    "text": "U.S. battleships were named for states, with one exception: the USS Kearsarge of 1898, named for the Civil War ship, which was named for this mountain.",
+    "sources": [
+     {
+      "name": "Wikipedia: USS Kearsarge (BB-5)",
+      "url": "https://en.wikipedia.org/wiki/USS_Kearsarge_(BB-5)"
+     }
+    ]
+   },
+   {
     "kind": "Local lore",
     "title": "This mountain went to sea",
     "text": "A Civil War ship, the USS Kearsarge, carried this summit's name and won a famous sea battle off the coast of France in 1864.",
@@ -293,9 +473,31 @@
       "url": "https://en.wikipedia.org/wiki/USS_Kearsarge_(1861)"
      }
     ]
+   },
+   {
+    "kind": "Nearby",
+    "title": "Stop in at the museum",
+    "text": "The Mt. Kearsarge Indian Museum is in Warner, at the foot of the mountain's south side: Native-made objects from across North America, art by Native artists, and the Medicine Woods trail of plants used for food and medicine. Open daily May through October, and Fridays and Saturdays in winter.",
+    "sources": [
+     {
+      "name": "Mt. Kearsarge Indian Museum: Plan your visit",
+      "url": "https://www.indianmuseum.org/visit"
+     }
+    ]
    }
   ],
   "shaw": [
+   {
+    "kind": "Strange but true",
+    "title": "You're standing on a volcano",
+    "text": "The Ossipee Mountains are what's left of a volcano active about 122 million years ago. Its rocks form a ring nine miles across, and the Mount Shaw Trail passes some of that volcanic rock.",
+    "sources": [
+     {
+      "name": "Northern Woodlands: A volcano in New Hampshire",
+      "url": "https://northernwoodlands.org/outside_story/article/volcano-new-hampshire"
+     }
+    ]
+   },
    {
     "kind": "Abenaki history",
     "title": "The village on the lake",

@@ -350,10 +350,17 @@ function renderRoute() {
   document.getElementById("route-summary").textContent = `${miles.toFixed(1)} mi · ${feet(gain)} climb`;
   document.getElementById("route").append(
     el("p", {}, el("strong", {}, peak.route.name)),
+    el("p", { class: "route-hint" }, "Choose a section to see it on the mountain."),
     el("ol", { class: "route-sections" },
-      segments.map((s) => el("li", {},
-        `${s.name}: ${s.length_mi} mi, ${feet(s.elev_low_ft)} to ${feet(s.elev_high_ft)}` +
-        `${s.above_treeline ? ", exposed" : ""}${s.review ? " (estimated)" : ""}`))),
+      segments.map((s, i) => {
+        const button = el("button", { type: "button", class: "route-section", "aria-pressed": "false" },
+          el("span", { class: "route-section-name" }, s.name), " ",
+          el("span", { class: "route-level" }),
+          el("span", { class: "route-section-meta" }, `${s.length_mi} mi, ${feet(s.elev_low_ft)} to ${feet(s.elev_high_ft)}` +
+            `${s.above_treeline ? ", exposed" : ""}${s.review ? " (estimated)" : ""}`));
+        button.addEventListener("click", () => showSection(i));
+        return el("li", {}, button);
+      })),
   );
 }
 
@@ -447,6 +454,7 @@ function pointDetail(mi) {
 
 // The route as a plain trail line until a plan rates it, so it can be traced from the start.
 function drawRouteOutline() {
+  markRouteLevels();
   document.getElementById("scene-route").replaceChildren(svg("polyline", {
     points: peak.route.profile.map((point) => frontRidge(point).map((v) => v.toFixed(1)).join(",")).join(" "),
     class: "scene-route-outline",
@@ -676,6 +684,7 @@ function buildScene() {
     ...ridgeTexture(profile),
     ...destinations(profile),
     svg("g", { id: "scene-deck" }),
+    svg("g", { id: "scene-focus" }),   // under the route line, so the section's own color shows
     svg("g", { id: "scene-route" }),
     svg("circle", { id: "scene-hiker-halo", r: 11, fill: "#ffffff", opacity: 0 }),
     svg("circle", { id: "scene-hiker", r: 6, fill: "#ffffff", stroke: "#1f2b24", "stroke-width": 2.5, opacity: 0 }),
@@ -697,23 +706,12 @@ function buildScene() {
   const tip = document.getElementById("scene-tip");
   const show = (event) => {
     const box = art.getBoundingClientRect();
-    const mi = Math.min(Math.max(((event.clientX - box.left) / box.width) * totalMi, 0), totalMi);
-    drawScene(timeForMile(mi), mi);
-    tip.replaceChildren(...pointDetail(mi));
-    tip.hidden = false;
-    const scene = tip.parentElement.getBoundingClientRect();
-    const scale = box.width / SCENE.width;
-    const [x, y] = frontRidge([mi, elevationAt(profile, mi)]);
-    const top = box.top - scene.top + y * scale;
-    const half = tip.offsetWidth / 2;
-    tip.style.left = `${Math.min(Math.max(box.left - scene.left + x * scale, half + 8), scene.width - half - 8)}px`;
-    tip.style.top = `${top}px`;
-    // above the point, clear of the ridge you're tracing, unless that would run under the blaze bar
-    const ceiling = document.getElementById("blazes").getBoundingClientRect().bottom;
-    tip.classList.toggle("below", scene.top + top - tip.offsetHeight - 20 < ceiling);
+    focusSection(null);
+    showPointAt(Math.min(Math.max(((event.clientX - box.left) / box.width) * totalMi, 0), totalMi));
   };
   const hide = () => {
     tip.hidden = true;
+    focusSection(null);
     showDefaultScene();
   };
   art.addEventListener("pointermove", show);
@@ -722,6 +720,59 @@ function buildScene() {
   // touch screen they stay up until you tap somewhere else.
   art.addEventListener("pointerleave", (event) => { if (event.pointerType !== "touch") hide(); });
   document.addEventListener("pointerdown", (event) => { if (!tip.hidden && !art.contains(event.target)) hide(); });
+}
+
+// The scene at a mile on the route, with its details in a popup at that point on the ridge.
+function showPointAt(mi) {
+  const art = document.getElementById("scene-svg");
+  const tip = document.getElementById("scene-tip");
+  drawScene(timeForMile(mi), mi);
+  tip.replaceChildren(...pointDetail(mi));
+  tip.hidden = false;
+  const box = art.getBoundingClientRect();
+  const scene = tip.parentElement.getBoundingClientRect();
+  const scale = box.width / SCENE.width;
+  const [x, y] = frontRidge([mi, elevationAt(peak.route.profile, mi)]);
+  const top = box.top - scene.top + y * scale;
+  const half = tip.offsetWidth / 2;
+  tip.style.left = `${Math.min(Math.max(box.left - scene.left + x * scale, half + 8), scene.width - half - 8)}px`;
+  tip.style.top = `${top}px`;
+  // above the point, clear of the ridge you're tracing, unless that would run under the blaze bar
+  const ceiling = document.getElementById("blazes").getBoundingClientRect().bottom;
+  tip.classList.toggle("below", scene.top + top - tip.offsetHeight - 20 < ceiling);
+}
+
+// Lights up one section of the route on the picture (or none), and marks it in the Route drawer.
+function focusSection(i) {
+  const glow = document.getElementById("scene-focus");
+  if (!glow) return;
+  const b = i === null ? null : sectionBounds(peak.route.segments)[i];
+  glow.replaceChildren(...(b ? [svg("polyline", {
+    points: peak.route.profile.filter(([mi]) => mi >= b.start - 1e-6 && mi <= b.end + 1e-6)
+      .map((point) => frontRidge(point).map((v) => v.toFixed(1)).join(",")).join(" "),
+    class: "scene-focus-line",
+  })] : []));
+  document.querySelectorAll(".route-section").forEach((button, k) => button.setAttribute("aria-pressed", String(k === i)));
+}
+
+// Choosing a section in the Route drawer shows it on the picture: lit up, with the hiker at its
+// middle and the details there (its rating and time once there's a plan).
+function showSection(i) {
+  const b = sectionBounds(peak.route.segments)[i];
+  const scene = document.querySelector(".scene");
+  const bar = document.getElementById("blazes").getBoundingClientRect().bottom;
+  if (scene.getBoundingClientRect().top < bar) scene.scrollIntoView({ block: "center" });
+  focusSection(i);
+  showPointAt((b.start + b.end) / 2);
+}
+
+// Each section in the Route drawer carries its rating once there's a plan.
+function markRouteLevels() {
+  document.querySelectorAll(".route-section").forEach((button, i) => {
+    const level = plan?.assessments[i]?.level;
+    button.querySelector(".route-level").replaceChildren(...(level ? [badge(level)] : []));
+    button.dataset.level = level ?? "";
+  });
 }
 
 // Mile the plan reaches at a time, or null before the start, after the finish or with no plan yet.
@@ -737,6 +788,7 @@ function mileAtTime(iso) {
 
 // The route along the front ridge, each section in its rating color.
 function drawRoute() {
+  markRouteLevels();
   const profile = peak.route.profile;
   document.getElementById("scene-route").replaceChildren(...plan.bounds.map((b, i) => svg("polyline", {
     points: profile.filter(([mi]) => mi >= b.start - 1e-6 && mi <= b.end + 1e-6)
@@ -1113,7 +1165,7 @@ function renderLore() {
   const stories = peak.stories ?? [];
   document.getElementById("lore-tab").hidden = !stories.length;
   document.getElementById("lore-drawer").hidden = !stories.length;
-  document.getElementById("mountain").classList.toggle("has-lore", stories.length > 0);
+  document.getElementById("mountain-drawers").classList.toggle("has-lore", stories.length > 0);
   document.getElementById("lore-summary").textContent = stories[0]?.title ?? "";
   document.getElementById("lore-cards").replaceChildren(...stories.map((story) => el("article", { class: "lore-card" },
     el("p", { class: "story-kind" }, story.kind),
@@ -1539,7 +1591,7 @@ function beerToggle(count) {
 // breweries near this hike) drop out. The part you're reading is the last one whose top has passed
 // just under the bar; a marker slides along the bar to it, rather than jumping.
 const BLAZES = [
-  ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"], ["mountain", "Mountain", "mountain"],
+  ["mountain", "Mountain", "mountain"], ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"],
 ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
   ["beer", "Pint", "beer"], ["help", "Help", "help"],
 ];

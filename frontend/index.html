@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=104">
-  <script src="app.js?v=104" defer></script>
+  <link rel="stylesheet" href="styles.css?v=107">
+  <script src="app.js?v=107" defer></script>
 </head>
 <body>
   <main class="page">
@@ -28,22 +28,56 @@
       </div>
     </header>
     <nav class="blazes" id="blazes" aria-label="On this page"></nav>
-    <section class="now" aria-labelledby="peak-name">
-      <div class="now-head">
-        <header class="sign">
-          <h1 id="peak-name" class="sign-name">Loading</h1>
-          <p class="sign-elev" id="peak-elev"></p>
-          <p class="sign-range" id="peak-range"></p>
-          <div id="old-names"></div>
-        </header>
-        <div class="alerts" id="now-alerts" role="region" aria-label="Trail alerts" hidden>
-          <div class="alerts-head">
-            <span class="alerts-tag"><span class="alerts-dot" aria-hidden="true"></span>Trail alert</span>
-            <span class="alerts-count" id="alerts-count"></span>
+    <section class="hero" id="mountain" aria-labelledby="peak-name">
+    <div class="scene">
+      <div class="scene-art" id="scene-art"></div>
+      <div class="hero-overlay">
+          <div class="now-head">
+            <header class="sign">
+              <h1 id="peak-name" class="sign-name">Loading</h1>
+              <p class="sign-elev" id="peak-elev"></p>
+              <p class="sign-range" id="peak-range"></p>
+              <div id="old-names"></div>
+            </header>
+            <div class="alerts" id="now-alerts" role="region" aria-label="Trail alerts" hidden>
+              <div class="alerts-head">
+                <span class="alerts-tag"><span class="alerts-dot" aria-hidden="true"></span>Trail alert</span>
+                <span class="alerts-count" id="alerts-count"></span>
+              </div>
+              <div class="alerts-body" id="alerts-body"></div>
+            </div>
           </div>
-          <div class="alerts-body" id="alerts-body"></div>
-        </div>
+        <dl class="now-stats" id="now-stats"></dl>
       </div>
+      <div class="scene-tip" id="scene-tip" role="status" hidden></div>
+    </div>
+    <label class="scene-time">Your hike
+      <input type="range" id="scene-time" min="0" max="100" step="1" value="0">
+      <output id="scene-time-out" for="scene-time"></output>
+    </label>
+    <p class="scene-caption" id="scene-caption" aria-live="polite" hidden></p>
+    <div class="drawers" id="mountain-drawers">
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="temps-drawer">
+          <span class="drawer-name">On the mountain now</span> <span class="fold-note" id="temps-summary"></span></button>
+        <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="route-drawer">
+          <span class="drawer-name">Route</span> <span class="fold-note" id="route-summary"></span></button>
+        <button type="button" class="drawer-tab" id="lore-tab" aria-expanded="false" aria-controls="lore-drawer" hidden>
+          <span class="drawer-name">Local lore</span> <span class="fold-note" id="lore-summary"></span></button>
+      </div>
+      <div class="drawer" id="temps-drawer" role="region" aria-label="Temperature on the mountain now">
+        <div class="drawer-inner"><ol class="ladder" id="bands"></ol></div>
+      </div>
+      <div class="drawer" id="route-drawer" role="region" aria-label="Route">
+        <div class="drawer-inner"><div class="fold-body" id="route"></div></div>
+      </div>
+      <div class="drawer" id="lore-drawer" role="region" aria-label="Local lore" hidden>
+        <div class="drawer-inner"><div class="lore-cards" id="lore-cards"></div></div>
+      </div>
+    </div>
+    <p class="scene-note" id="scene-note"></p>
+    </section>
+    <section class="now" aria-label="Your plan">
       <p class="weather-note" id="weather-down"></p>
       <div class="verdict" id="verdict" role="region" aria-labelledby="plan-title">
         <h2 id="plan-title" class="visually-hidden">Your plan and its rating</h2>
@@ -100,42 +134,12 @@
           <p>In the White Mountains, ice can linger on trails and slabs from October into May, often under a dusting of snow. Snowshoes are for deep snow, not ice, so they don't count here.</p>
         </div>
       </div>
-      <dl class="now-stats" id="now-stats"></dl>
       <details class="fold outlook">
         <summary>Three-day forecast</summary>
         <ol class="fold-body forecast-days" id="forecast" aria-label="National Weather Service forecast for the high point"></ol>
       </details>
     </section>
 
-    <div class="scene">
-      <div class="scene-art" id="scene-art"></div>
-      <div class="scene-tip" id="scene-tip" role="status" hidden></div>
-    </div>
-    <label class="scene-time">Your hike
-      <input type="range" id="scene-time" min="0" max="100" step="1" value="0">
-      <output id="scene-time-out" for="scene-time"></output>
-    </label>
-    <p class="scene-caption" id="scene-caption" aria-live="polite" hidden></p>
-    <div class="drawers" id="mountain">
-      <div class="drawer-tabs">
-        <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="temps-drawer">
-          <span class="drawer-name">On the mountain now</span> <span class="fold-note" id="temps-summary"></span></button>
-        <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="route-drawer">
-          <span class="drawer-name">Route</span> <span class="fold-note" id="route-summary"></span></button>
-        <button type="button" class="drawer-tab" id="lore-tab" aria-expanded="false" aria-controls="lore-drawer" hidden>
-          <span class="drawer-name">Local lore</span> <span class="fold-note" id="lore-summary"></span></button>
-      </div>
-      <div class="drawer" id="temps-drawer" role="region" aria-label="Temperature on the mountain now">
-        <div class="drawer-inner"><ol class="ladder" id="bands"></ol></div>
-      </div>
-      <div class="drawer" id="route-drawer" role="region" aria-label="Route">
-        <div class="drawer-inner"><div class="fold-body" id="route"></div></div>
-      </div>
-      <div class="drawer" id="lore-drawer" role="region" aria-label="Local lore" hidden>
-        <div class="drawer-inner"><div class="lore-cards" id="lore-cards"></div></div>
-      </div>
-    </div>
-    <p class="scene-note" id="scene-note"></p>
     <section class="water" aria-labelledby="water-title" hidden>
       <div class="water-head">
         <h2 id="water-title" class="water-title">Water and heat</h2>

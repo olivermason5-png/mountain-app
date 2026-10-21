@@ -36,6 +36,13 @@
   --unknown: #4b5560;
   --unknown-bg: #e9ecef;
 
+  --wood-deep: #3a2416;
+  --wood-grain: rgba(255, 236, 190, 0.05);
+  --paper-card: #fbfaf5;     /* the plan, water and swim cards: paper, not screen white */
+  --paper-edge: rgba(31, 43, 36, 0.12);
+  --frost: rgba(250, 251, 248, 0.74);   /* today's numbers, laid on the hero's sky */
+  --shadow-soft: 0 1px 0 rgba(31, 43, 36, 0.05), 0 10px 28px -14px rgba(31, 43, 36, 0.35);
+
   --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --font-sign: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
   --radius: 6px;
@@ -43,20 +50,36 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* The ground: sage, with a topographic map's contour lines drawn faintly into it. */
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520' fill='none' stroke='%231f2b24' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M260 92c72 4 128 52 136 118s-40 122-112 134-148-22-164-92 68-164 140-160z'/%3E%3Cpath d='M262 138c46 3 82 34 86 78s-28 80-74 86-94-16-102-60 44-107 90-104z'/%3E%3Cpath d='M265 182c22 2 38 18 40 38s-14 36-36 38-42-8-44-28 18-50 40-48z'/%3E%3Cpath d='M-40 430c90-40 170-36 250 6s168 54 250 14 120-40 120-40'/%3E%3Cpath d='M-40 470c90-34 172-28 252 10s166 46 248 10 120-30 120-30'/%3E%3Cpath d='M-40 30c80 30 150 20 210-10s140-30 210 0 140 20 140 20'/%3E%3Cpath d='M40 300c-30-40-20-96 24-120s86 6 96 48-26 94-60 100-40-8-60-28z'/%3E%3C/svg%3E");
+  background-size: 520px 520px;
   color: var(--ink);
   font: 400 1rem/1.6 var(--font-body);
 }
 
 .page { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 
+/* Section headings are blazed in the color of their blaze in the bar at the top. */
 h2 {
-  font: 600 1.75rem/1.2 var(--font-sign);
+  display: flex; align-items: center; gap: 0.7rem;
+  font: 600 1.75rem/1.15 var(--font-sign); letter-spacing: 0.02em; text-wrap: balance;
   margin: 0 0 0.75rem;
 }
-section { margin-top: 2.75rem; }
+h2::before {
+  content: ""; flex: none; width: 0.7rem; height: 1.35rem; border-radius: 2px 3px 2px 3px; transform: rotate(-2deg);
+  background: var(--blaze-color, var(--sign)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.visually-hidden::before { display: none; }
+#swim-title { --blaze-color: var(--stream); }
+#food-title { --blaze-color: #8b5a3c; }
+#beer-title { --blaze-color: var(--amber); }
+#rail-title { --blaze-color: var(--oxblood); }
+#emergency-title { --blaze-color: var(--serious); }
+#water-title { --blaze-color: var(--water); }
+section { margin-top: 3.25rem; }
 p { margin: 0 0 0.75rem; max-width: 70ch; }
 a { color: var(--link); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
@@ -155,23 +178,35 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .scene-art .cloud:nth-child(even) { animation-duration: 62s; animation-direction: alternate-reverse; }
 @media (prefers-reduced-motion: reduce) { .scene-art .drop, .scene-art .cloud, .scene-art .scene-falls { animation: none; } }
 /* The masthead: the logo in the top left corner, the hike picker beside it */
-.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 0 0 0.9rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink); text-decoration: none; }
-.brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 999px; }
-.brand-logo { display: block; width: 3.6rem; height: 3.6rem; filter: drop-shadow(0 2px 3px rgba(31, 43, 36, 0.25)); }
+/* The masthead: a routed trailhead sign, the logo in its left corner and the hike picker beside it */
+.masthead {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+  margin: 0 0 0.75rem; padding: 0.7rem 1.1rem; border-radius: 12px; color: var(--sign-text);
+  background: repeating-linear-gradient(90deg, var(--wood-grain) 0 2px, transparent 2px 11px), var(--sign);
+  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5.5px var(--sign-text), var(--shadow-soft);
+}
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--sign-text); text-decoration: none; }
+.brand:focus-visible { outline: 2px solid var(--sign-text); outline-offset: 4px; border-radius: 999px; }
+.brand-logo { display: block; width: 3.1rem; height: 3.1rem; }
 .brand-text { display: flex; flex-direction: column; }
-.brand-name { font: 600 1.6rem/1 var(--font-sign); letter-spacing: 0.02em; }
-.brand-tag { margin-top: 0.2rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.brand-name { font: 600 1.75rem/1 var(--font-sign); letter-spacing: 0.03em; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
+.brand-tag { margin-top: 0.2rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e6d6a6; }
 .hike-picker { display: flex; align-items: center; gap: 0.6rem; }
 .masthead-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
 .saved-link {
   display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 999px;
-  background: var(--sign); color: var(--sign-text); font: 600 0.9375rem/1.2 var(--font-sign); letter-spacing: 0.03em; text-decoration: none;
+  background: var(--wood-deep); color: var(--sign-text); box-shadow: inset 0 0 0 1px rgba(242, 215, 126, 0.5); font: 600 0.9375rem/1.2 var(--font-sign); letter-spacing: 0.03em; text-decoration: none;
 }
 .saved-link[hidden] { display: none; }
 .saved-link::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--sign-text); }
-.hike-picker label { font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; }
-.hike-picker select { min-width: 0; max-width: 100%; font-weight: 600; }
+.hike-picker label { font: 600 0.8125rem/1.2 var(--font-sign); letter-spacing: 0.12em; text-transform: uppercase; color: #e6d6a6; }
+/* the hike picker as a junction sign: a yellow plank cut to an arrow */
+.hike-picker select {
+  min-width: 0; max-width: 100%; appearance: none; padding: 0.45rem 2.4rem 0.45rem 0.9rem; border: 0; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0 100%);
+  background: var(--sign-text); color: var(--wood-deep); font: 600 1.05rem/1.2 var(--font-sign); letter-spacing: 0.03em;
+}
+.hike-picker select:focus-visible { outline: 2px solid var(--sign-text); outline-offset: 3px; }
 .hike-picker[hidden] { display: none; }
 /* Trail blazes: a bar that stays at the top, one painted blaze per part of the page */
 .blazes {
@@ -226,14 +261,26 @@ html { scroll-behavior: smooth; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 1rem 2rem; margin: 0 0 1.25rem; padding: 0.25rem 0 0;
 }
-/* The hike's trail sign heads the summit bar. */
-.now-head {
-  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 0.75rem;
-  padding-bottom: 1rem; border-bottom: 1px solid var(--line);   /* one line under the sign sets it off from the weather */
+/* The hero: the hike's own mountain opens the page, with its trail sign, any trail alert and today's
+   numbers laid on the sky, and the slider and drawers about the mountain right under it. */
+.hero { margin-top: 0; }
+.hero .scene { min-height: 34rem; border-radius: 18px; box-shadow: var(--shadow-soft); }
+.hero-overlay {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 0.9rem 1.25rem; width: 100%; pointer-events: none;   /* the sky between them still traces the route */
 }
-.now .sign { max-width: 100%; padding: 1.1rem 1.5rem 1rem; }
-.now .sign-name { font-size: clamp(2rem, 5vw, 3.25rem); }
-.now .sign-elev { font-size: 1.35rem; }
+.hero-overlay > * { pointer-events: auto; }
+.now-head { flex: 0 1 auto; min-width: 0; }
+.hero .sign {
+  max-width: 100%; padding: 1rem 1.35rem 0.9rem;
+  box-shadow: inset 0 0 0 7px var(--sign), inset 0 0 0 8.5px var(--sign-text), 0 12px 30px -12px rgba(20, 16, 10, 0.55);
+}
+.hero .sign-name { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+.hero .sign-elev { font-size: 1.3rem; }
+.hero .alerts {
+  margin-top: 0.6rem; max-width: 30rem; padding: 0.45rem 0.75rem; border-radius: 10px;
+  background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
 /* Trail alerts: the plan's warnings one at a time, like a news ticker, right under the sign:
    the blinking tag, the alert, and the count at the end of the line. */
 .alerts {
@@ -273,12 +320,12 @@ html { scroll-behavior: smooth; }
 .verdict {
   --tone: var(--unknown); --tone-soft: var(--unknown-bg);
   margin: 1rem 0 1.1rem; padding: 1.1rem 1.35rem 1.15rem; border: 1px solid var(--line);
-  border-left: 6px solid var(--tone); border-radius: 12px;
+  border-left: 6px solid var(--tone); border-radius: 16px;
   /* faint contour lines in the corner, like a topo map, over a wash of the rating's color */
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140' fill='none' stroke='%231f2b24' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M200 6c-30 4-52 22-70 40s-40 30-70 30'/%3E%3Cpath d='M200 26c-24 4-40 18-56 34s-36 28-62 28'/%3E%3Cpath d='M200 46c-18 4-30 14-42 27s-30 24-52 24'/%3E%3Cpath d='M200 66c-12 3-20 10-29 20s-22 19-40 19'/%3E%3Cpath d='M200 86c-8 2-13 7-19 14s-14 13-26 13'/%3E%3C/svg%3E") no-repeat right top / 18rem auto,
-    linear-gradient(105deg, var(--tone-soft) 0%, var(--panel) 42%);
-  box-shadow: 0 1px 0 rgba(31, 43, 36, 0.04), 0 8px 24px -14px rgba(31, 43, 36, 0.35);
+    linear-gradient(105deg, var(--tone-soft) 0%, var(--paper-card) 42%);
+  box-shadow: var(--shadow-soft);
   transition: border-color 0.3s ease;
 }
 .verdict[data-level="FAVORABLE"] { --tone: var(--favorable); --tone-soft: var(--favorable-bg); }
@@ -397,11 +444,16 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) { .verdict, .plan-sentence .choice { transition: none; } }
 
-.verdict, .now-stats { flex-basis: 100%; min-width: 0; }
-.now-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0; }
-.now-stats div { min-width: 5.5rem; }
-.now-stats dt { font-size: 0.8125rem; color: var(--ink-soft); }
-.now-stats dd { margin: 0; font: 500 1.5rem/1.2 var(--font-sign); }
+.verdict { flex-basis: 100%; min-width: 0; }
+/* today's numbers: a frosted strip on the hero's sky, like a summit register */
+.now-stats {
+  flex: 0 1 auto; display: grid; grid-template-columns: repeat(3, auto); gap: 0.55rem 1.4rem; margin: 0; padding: 0.8rem 1.05rem;
+  border-radius: 14px; background: var(--frost); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px -16px rgba(20, 30, 40, 0.5);
+}
+.now-stats div { min-width: 0; }
+.now-stats dt { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.now-stats dd { margin: 0; font: 500 1.35rem/1.15 var(--font-sign); white-space: nowrap; }
 /* Folded sections (the three-day forecast, the route) stay out of the way until asked for. */
 .fold summary {
   display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none;
@@ -510,8 +562,8 @@ body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
 
 /* Water to bring: a row of drawn bottles, filled to what you'll drink */
 .water {
-  margin-top: 1.25rem; background: var(--panel); border: 1px solid var(--line);
-  border-left: 4px solid var(--water); border-radius: 10px; padding: 1rem 1.25rem;
+  margin-top: 1.25rem; background: var(--paper-card); border: 1px solid var(--paper-edge);
+  border-radius: 16px; padding: 1rem 1.25rem; box-shadow: var(--shadow-soft);
 }
 .water-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
 .water-title { font: 600 1.35rem/1.2 var(--font-sign); margin: 0; }
@@ -615,7 +667,21 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { .netc-link { transition: none; } .netc-link:hover, .netc-link:focus-visible { transform: none; } }
 
 /* Route and swim */
-.route-sections { margin: 0; padding-left: 1.25rem; }
+.route-sections { margin: 0; padding-left: 1.4rem; }
+.route-sections li { margin: 0.15rem 0; }
+.route-hint { margin: 0.2rem 0 0.4rem; font-size: 0.8125rem; color: var(--ink-soft); }
+/* each section is a button: choosing it lights it up on the mountain picture */
+.route-section {
+  display: block; width: 100%; padding: 0.35rem 0.5rem; margin-left: -0.5rem; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.route-section:hover { background: rgba(31, 43, 36, 0.06); }
+.route-section:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.route-section[aria-pressed="true"] { background: rgba(31, 43, 36, 0.1); }
+.route-section-name { font-weight: 600; }
+.route-level .badge { font-size: 0.75rem; padding: 0.05rem 0.45rem; vertical-align: 0.05rem; }
+.route-section-meta { display: block; font-size: 0.875rem; color: var(--ink-soft); }
+.scene-focus-line { fill: none; stroke: #fffbe8; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
 .swim-unchecked {
   display: inline-block; margin: 0.3rem 0 0.1rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8125rem;
   background: var(--caution-bg); color: var(--caution);
@@ -650,7 +716,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 }
 @keyframes pool-ring { from { opacity: 0.75; transform: scale(0.75); } to { opacity: 0; transform: scale(1.7); } }
 .pool-body { grid-column: 2; min-width: 0; padding: 0.35rem 0.8rem; border-radius: 18px 18px 18px 6px; transition: background-color 0.25s ease, box-shadow 0.25s ease; }
-.pool-row.open .pool-body { padding: 0.6rem 0.95rem 0.85rem; background: var(--stream-mist); box-shadow: 0 6px 18px rgba(31, 43, 36, 0.12); }
+.pool-row.open .pool-body { padding: 0.6rem 0.95rem 0.85rem; background: var(--paper-card); box-shadow: inset 0 0 0 1px var(--paper-edge), var(--shadow-soft); }
 .pool-head {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; width: 100%; padding: 0; border: 0;
   font: inherit; text-align: left; color: var(--ink); background: none; cursor: pointer;
@@ -786,11 +852,21 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 
 @media (max-width: 40rem) {
   .sign { padding: 1.5rem 1.5rem 1.25rem; }
-  /* the picture's own shape, so there's no empty sky band above the mountains */
-  .scene { min-height: 0; aspect-ratio: 2 / 1; padding: 0.75rem; }
-  .now-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; }
-  .now-stats div { min-width: 0; }
-  .now-stats dd { font-size: 1.3rem; }
+  /* the hero sized to what's laid on its sky, plus the drawing's own sky and ridges below it, so
+     there's no empty band above the mountains */
+  .hero .scene { min-height: 0; padding: 0.75rem 0.75rem calc(41.7% * 0.62); }
+  .hero-overlay { flex-direction: column; gap: 0.6rem; }
+  .hero .sign { padding: 0.8rem 1rem 0.75rem; }
+  .masthead { padding: 0.6rem 0.85rem; overflow: hidden; }
+  .brand-name { font-size: 1.4rem; }
+  .hike-picker { width: 100%; }
+  .hike-picker select { flex: 1; max-width: calc(100% - 0.4rem); }
+  /* on a phone the numbers stay a compact strip, so the mountain still shows */
+  .now-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.8rem; width: 100%; padding: 0.6rem 0.8rem; }
+  .now-stats dt { font-size: 0.625rem; letter-spacing: 0.08em; }
+  .now-stats dd { font-size: 1.05rem; white-space: normal; }
+  .now-stats .stat-icon { width: 1.1rem; height: 1.1rem; }
+  .now-stats .stat-icon.thermometer { width: 0.7rem; height: 1.5rem; }
   .stops-by-time.collapsed .beer-more { display: none; }
   .beer-all { display: inline-block; }
 }

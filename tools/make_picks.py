@@ -48,6 +48,8 @@ AREAS = {
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
      "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
+    ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
+     "Small nano brewery in Gorham, about 20 minutes north of the trailhead on Route 16."),
     ("Wildcat Inn & Tavern", "Tavern", "beer", "american", "94 Main St, Jackson, NH", (44.1449, -71.1805),
      "Cozy ski-lodge tavern in Jackson village, often with live music."),
     ("Shovel Handle Pub", "Pub", "beer", "burger", "357 Black Mountain Rd, Jackson, NH", (44.1656, -71.1656),
@@ -144,6 +146,10 @@ AREAS = {
      "Brewery and tavern in Wolfeboro, a short drive around the lake."),
   ]),
   "kearsarge": ("Mount Kearsarge", (43.3901, -71.8679), ["kearsarge"], [
+    ("The Local", "Restaurant", "meal", "burger;american", "15 E Main St, Warner, NH", (43.2805, -71.8148),
+     "Recommended by the Mt. Kearsarge Indian Museum: burgers, meatloaf and pub food in Warner village. 11 AM to 8 PM, closed Sundays."),
+    ("Reed's North", "Tavern", "meal", "american", "2 E Main St, Warner, NH", (43.2806, -71.8158),
+     "Recommended by the Mt. Kearsarge Indian Museum: New England comfort food and cocktails in Warner, on the way home."),
     ("Blue Loon Bakery", "Bakery", "quick", "coffee;sandwich", "12 Lovering Ln, New London, NH", (43.4148, -71.9855),
      "Independent bakery making its bread and pastries from scratch, plus breakfast and lunch. 7 AM to 2 PM, closed Mondays and Tuesdays."),
     ("Cafe One East", "Café", "quick", "coffee;sandwich", "1 E Main St, Warner, NH", (43.2812, -71.8150),
@@ -173,7 +179,7 @@ FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun '
 SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
 # Picks open only part of the day, from each place's own posted hours: the latest they close, and
 # for dinner-only places the time they open. The page leaves them out when you'd get there outside it.
-CLOSES = {"Karen's Bun 'N Bowl": "15:00", "Benton's Sugar Shack": "14:00", "Peach's Restaurant": "14:00",
+CLOSES = {"The Local": "20:00", "Karen's Bun 'N Bowl": "15:00", "Benton's Sugar Shack": "14:00", "Peach's Restaurant": "14:00",
           "Munroe's Family Restaurant": "14:00", "Blue Loon Bakery": "14:00"}
 OPENS = {"Nonna's Kitchen": "16:00"}
 areas, hikes = {}, {}
