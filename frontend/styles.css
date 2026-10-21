@@ -300,6 +300,7 @@ html { scroll-behavior: smooth; }
 }
 .verdict-time { display: flex; align-items: center; gap: 0.45rem; font: 600 2.1rem/1 var(--font-sign); color: var(--ink); white-space: nowrap; }
 .verdict-time .stat-icon { width: 1.75rem; height: 1.75rem; margin: 0; vertical-align: 0; }
+.verdict-length { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .verdict-spare { font-size: 0.9375rem; color: var(--ink-soft); }
 .verdict[data-light="sunset"] .verdict-spare { color: var(--caution); font-weight: 500; }
 .verdict[data-light="moon"] .verdict-spare { color: #3b4a7a; font-weight: 500; }
@@ -371,21 +372,19 @@ html { scroll-behavior: smooth; }
 .share-plan:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* The line to the hike's trail reports on New England Trail Conditions, louder when our forecast
    expects ice, snow or wet rock, or rates the hike badly */
-.report-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; margin: 0.75rem 0 0; font-size: 0.9375rem; }
+/* Hiker reports: a quiet line of two links under the plan, so the plan itself stands out. It only
+   draws the eye (in the caution color, with a mark) when the forecast says reports matter. */
+.report-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 0.6rem 0 0; font-size: 0.875rem; }
 .report-line[hidden] { display: none; }
 .report-line a { color: var(--link); }
-.report-line a:first-child {
-  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.75rem; border-radius: 4px 12px 12px 4px;
-  border-left: 4px solid var(--sign); background: rgba(31, 43, 36, 0.05); color: var(--ink); font-weight: 600; text-decoration: none;
-}
-.report-line a:first-child:hover span:nth-child(2) { text-decoration: underline; }
+.report-line a:first-child { font-weight: 600; }
+.report-line-mark { margin-right: 0.35rem; vertical-align: -0.15rem; }
 .report-line-mark:empty { display: none; }
 .report-line-mark {
   display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%;
   background: var(--caution); color: #fff; font: 700 0.8125rem/1 var(--font-body);
 }
-.report-line.warn a:first-child { border-left-color: var(--caution); background: var(--caution-bg); }
-.report-line a:last-child { font-size: 0.875rem; }
+.report-line.warn a:first-child { color: var(--caution); }
 .plan-help { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .verdict .info-text { margin-top: 0.6rem; background: #f4f1e8; }
 @media (max-width: 40rem) {

@@ -932,8 +932,17 @@ function renderVerdict(result, day) {
       el("span", { class: "verdict-label" }, "Back by"),
       el("span", { class: "verdict-time" }, weatherIcon(kind, { sun: "Daylight", sunset: "Near sunset", moon: "After dark" }[kind]),
         clock(result.est_finish)),
+      el("span", { class: "verdict-length" }, `A ${duration(finish - start)} hike, starting ${clock(result.segments[0].enter)}`),
       el("span", { class: "verdict-spare" }, note)),
     daylightStrip(start, finish, sunrise, sunset));
+}
+
+// A length of time as "2 h 35 min", "3 h" or "45 min", to the nearest 5 minutes.
+function duration(ms) {
+  const minutes = Math.max(5, Math.round(ms / 300000) * 5);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h ? `${h} h${m ? ` ${m} min` : ""}` : `${m} min`;
 }
 
 const MISSING_WORDS = { activity: "activity", day: "day", time: "start time", half: "AM or PM", pace: "pace", tread: "shoes",
