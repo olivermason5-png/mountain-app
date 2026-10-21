@@ -169,6 +169,16 @@
    "id": "kearsarge-north",
    "name": "Kearsarge North",
    "kind": "summit"
+  },
+  {
+   "id": "adams",
+   "name": "Mount Adams",
+   "kind": "summit"
+  },
+  {
+   "id": "pawtuckaway",
+   "name": "Pawtuckaway South Mountain",
+   "kind": "summit"
   }
  ]
 }

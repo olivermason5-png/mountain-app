@@ -1,0 +1,1951 @@
+{
+ "id": "adams",
+ "name": "Mount Adams",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 5630,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "adams",
+  "name": "Mount Adams",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Open ledges on Valley Way",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 30,
+    "elev_low_ft": 1322,
+    "elev_high_ft": 1352
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Airline Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.79,
+    "gain_ft": 2847,
+    "elev_low_ft": 1352,
+    "elev_high_ft": 4199
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on Airline Trail, climbing",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.51,
+    "gain_ft": 378,
+    "elev_low_ft": 4199,
+    "elev_high_ft": 4577
+   },
+   {
+    "id": "s4",
+    "name": "Steep ledges on Airline Trail, climbing to Mount Adams",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.91,
+    "gain_ft": 1125,
+    "elev_low_ft": 4577,
+    "elev_high_ft": 5630
+   },
+   {
+    "id": "s5",
+    "name": "Steep ledges on Airline Trail, descending from Mount Adams",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.91,
+    "gain_ft": 72,
+    "elev_low_ft": 4482,
+    "elev_high_ft": 5630
+   },
+   {
+    "id": "s6",
+    "name": "Open ledges on Airline Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.51,
+    "gain_ft": 0,
+    "elev_low_ft": 4114,
+    "elev_high_ft": 4482
+   },
+   {
+    "id": "s7",
+    "name": "Woods on Airline Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.84,
+    "gain_ft": 0,
+    "elev_low_ft": 1322,
+    "elev_high_ft": 4114
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Adams",
+    "mi": 4.29,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 8.6
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1322
+   ],
+   [
+    0.06,
+    1322
+   ],
+   [
+    0.11,
+    1352
+   ],
+   [
+    0.17,
+    1401
+   ],
+   [
+    0.23,
+    1430
+   ],
+   [
+    0.29,
+    1463
+   ],
+   [
+    0.34,
+    1499
+   ],
+   [
+    0.4,
+    1539
+   ],
+   [
+    0.46,
+    1539
+   ],
+   [
+    0.51,
+    1578
+   ],
+   [
+    0.57,
+    1611
+   ],
+   [
+    0.63,
+    1663
+   ],
+   [
+    0.69,
+    1713
+   ],
+   [
+    0.74,
+    1772
+   ],
+   [
+    0.8,
+    1772
+   ],
+   [
+    0.86,
+    1824
+   ],
+   [
+    0.91,
+    1877
+   ],
+   [
+    0.97,
+    1939
+   ],
+   [
+    1.03,
+    2014
+   ],
+   [
+    1.08,
+    2093
+   ],
+   [
+    1.14,
+    2165
+   ],
+   [
+    1.2,
+    2165
+   ],
+   [
+    1.26,
+    2251
+   ],
+   [
+    1.31,
+    2343
+   ],
+   [
+    1.37,
+    2408
+   ],
+   [
+    1.43,
+    2467
+   ],
+   [
+    1.48,
+    2513
+   ],
+   [
+    1.54,
+    2556
+   ],
+   [
+    1.6,
+    2556
+   ],
+   [
+    1.66,
+    2608
+   ],
+   [
+    1.71,
+    2684
+   ],
+   [
+    1.77,
+    2769
+   ],
+   [
+    1.83,
+    2861
+   ],
+   [
+    1.88,
+    2940
+   ],
+   [
+    1.94,
+    2940
+   ],
+   [
+    2.0,
+    3031
+   ],
+   [
+    2.06,
+    3136
+   ],
+   [
+    2.1,
+    3261
+   ],
+   [
+    2.16,
+    3442
+   ],
+   [
+    2.22,
+    3442
+   ],
+   [
+    2.27,
+    3560
+   ],
+   [
+    2.33,
+    3642
+   ],
+   [
+    2.39,
+    3694
+   ],
+   [
+    2.44,
+    3694
+   ],
+   [
+    2.5,
+    3757
+   ],
+   [
+    2.56,
+    3825
+   ],
+   [
+    2.62,
+    3937
+   ],
+   [
+    2.67,
+    3990
+   ],
+   [
+    2.73,
+    3990
+   ],
+   [
+    2.79,
+    4055
+   ],
+   [
+    2.84,
+    4114
+   ],
+   [
+    2.9,
+    4199
+   ],
+   [
+    2.96,
+    4239
+   ],
+   [
+    3.02,
+    4285
+   ],
+   [
+    3.07,
+    4285
+   ],
+   [
+    3.13,
+    4324
+   ],
+   [
+    3.19,
+    4370
+   ],
+   [
+    3.24,
+    4380
+   ],
+   [
+    3.3,
+    4482
+   ],
+   [
+    3.36,
+    4482
+   ],
+   [
+    3.41,
+    4577
+   ],
+   [
+    3.47,
+    4633
+   ],
+   [
+    3.53,
+    4688
+   ],
+   [
+    3.59,
+    4829
+   ],
+   [
+    3.64,
+    4829
+   ],
+   [
+    3.7,
+    4869
+   ],
+   [
+    3.76,
+    5010
+   ],
+   [
+    3.81,
+    4938
+   ],
+   [
+    3.87,
+    5125
+   ],
+   [
+    3.93,
+    5223
+   ],
+   [
+    3.99,
+    5282
+   ],
+   [
+    4.04,
+    5282
+   ],
+   [
+    4.1,
+    5397
+   ],
+   [
+    4.16,
+    5515
+   ],
+   [
+    4.21,
+    5630
+   ],
+   [
+    4.27,
+    5630
+   ],
+   [
+    4.33,
+    5630
+   ],
+   [
+    4.39,
+    5630
+   ],
+   [
+    4.44,
+    5515
+   ],
+   [
+    4.5,
+    5397
+   ],
+   [
+    4.56,
+    5282
+   ],
+   [
+    4.61,
+    5282
+   ],
+   [
+    4.67,
+    5223
+   ],
+   [
+    4.73,
+    5125
+   ],
+   [
+    4.79,
+    4938
+   ],
+   [
+    4.84,
+    5010
+   ],
+   [
+    4.9,
+    4869
+   ],
+   [
+    4.96,
+    4829
+   ],
+   [
+    5.01,
+    4829
+   ],
+   [
+    5.07,
+    4688
+   ],
+   [
+    5.13,
+    4633
+   ],
+   [
+    5.19,
+    4577
+   ],
+   [
+    5.24,
+    4482
+   ],
+   [
+    5.3,
+    4482
+   ],
+   [
+    5.36,
+    4380
+   ],
+   [
+    5.41,
+    4370
+   ],
+   [
+    5.47,
+    4324
+   ],
+   [
+    5.53,
+    4285
+   ],
+   [
+    5.58,
+    4285
+   ],
+   [
+    5.64,
+    4239
+   ],
+   [
+    5.7,
+    4199
+   ],
+   [
+    5.76,
+    4114
+   ],
+   [
+    5.81,
+    4055
+   ],
+   [
+    5.87,
+    3990
+   ],
+   [
+    5.93,
+    3990
+   ],
+   [
+    5.98,
+    3937
+   ],
+   [
+    6.04,
+    3825
+   ],
+   [
+    6.1,
+    3757
+   ],
+   [
+    6.16,
+    3694
+   ],
+   [
+    6.2,
+    3694
+   ],
+   [
+    6.26,
+    3642
+   ],
+   [
+    6.32,
+    3560
+   ],
+   [
+    6.37,
+    3442
+   ],
+   [
+    6.43,
+    3442
+   ],
+   [
+    6.49,
+    3261
+   ],
+   [
+    6.54,
+    3136
+   ],
+   [
+    6.6,
+    3031
+   ],
+   [
+    6.66,
+    2940
+   ],
+   [
+    6.72,
+    2940
+   ],
+   [
+    6.77,
+    2861
+   ],
+   [
+    6.83,
+    2769
+   ],
+   [
+    6.89,
+    2684
+   ],
+   [
+    6.94,
+    2608
+   ],
+   [
+    7.0,
+    2556
+   ],
+   [
+    7.06,
+    2556
+   ],
+   [
+    7.12,
+    2513
+   ],
+   [
+    7.17,
+    2467
+   ],
+   [
+    7.23,
+    2408
+   ],
+   [
+    7.29,
+    2343
+   ],
+   [
+    7.34,
+    2251
+   ],
+   [
+    7.4,
+    2165
+   ],
+   [
+    7.46,
+    2165
+   ],
+   [
+    7.52,
+    2093
+   ],
+   [
+    7.57,
+    2014
+   ],
+   [
+    7.63,
+    1939
+   ],
+   [
+    7.69,
+    1877
+   ],
+   [
+    7.74,
+    1824
+   ],
+   [
+    7.8,
+    1772
+   ],
+   [
+    7.86,
+    1772
+   ],
+   [
+    7.91,
+    1713
+   ],
+   [
+    7.97,
+    1663
+   ],
+   [
+    8.03,
+    1611
+   ],
+   [
+    8.09,
+    1578
+   ],
+   [
+    8.14,
+    1539
+   ],
+   [
+    8.2,
+    1539
+   ],
+   [
+    8.26,
+    1499
+   ],
+   [
+    8.31,
+    1463
+   ],
+   [
+    8.37,
+    1430
+   ],
+   [
+    8.43,
+    1401
+   ],
+   [
+    8.49,
+    1352
+   ],
+   [
+    8.54,
+    1322
+   ],
+   [
+    8.6,
+    1322
+   ]
+  ],
+  "path": [
+   [
+    44.37152,
+    -71.28933
+   ],
+   [
+    44.37084,
+    -71.28931
+   ],
+   [
+    44.37013,
+    -71.28936
+   ],
+   [
+    44.36942,
+    -71.2895
+   ],
+   [
+    44.36871,
+    -71.2897
+   ],
+   [
+    44.36801,
+    -71.28994
+   ],
+   [
+    44.36732,
+    -71.29024
+   ],
+   [
+    44.36663,
+    -71.29052
+   ],
+   [
+    44.36591,
+    -71.29065
+   ],
+   [
+    44.36521,
+    -71.29084
+   ],
+   [
+    44.36449,
+    -71.29085
+   ],
+   [
+    44.36379,
+    -71.29103
+   ],
+   [
+    44.36308,
+    -71.29121
+   ],
+   [
+    44.36238,
+    -71.29138
+   ],
+   [
+    44.36167,
+    -71.29157
+   ],
+   [
+    44.36097,
+    -71.29151
+   ],
+   [
+    44.36026,
+    -71.29146
+   ],
+   [
+    44.35954,
+    -71.29158
+   ],
+   [
+    44.35883,
+    -71.29158
+   ],
+   [
+    44.35812,
+    -71.29173
+   ],
+   [
+    44.35741,
+    -71.29192
+   ],
+   [
+    44.3567,
+    -71.292
+   ],
+   [
+    44.35598,
+    -71.292
+   ],
+   [
+    44.35527,
+    -71.292
+   ],
+   [
+    44.35457,
+    -71.29213
+   ],
+   [
+    44.35386,
+    -71.29215
+   ],
+   [
+    44.35315,
+    -71.29202
+   ],
+   [
+    44.35243,
+    -71.29198
+   ],
+   [
+    44.35172,
+    -71.29188
+   ],
+   [
+    44.35102,
+    -71.29172
+   ],
+   [
+    44.35039,
+    -71.2921
+   ],
+   [
+    44.34968,
+    -71.29223
+   ],
+   [
+    44.34896,
+    -71.29219
+   ],
+   [
+    44.34826,
+    -71.29222
+   ],
+   [
+    44.34755,
+    -71.29214
+   ],
+   [
+    44.34684,
+    -71.29204
+   ],
+   [
+    44.34615,
+    -71.29189
+   ],
+   [
+    44.34547,
+    -71.2918
+   ],
+   [
+    44.34484,
+    -71.29139
+   ],
+   [
+    44.34423,
+    -71.29093
+   ],
+   [
+    44.34375,
+    -71.29023
+   ],
+   [
+    44.34311,
+    -71.28984
+   ],
+   [
+    44.34244,
+    -71.29
+   ],
+   [
+    44.34178,
+    -71.28964
+   ],
+   [
+    44.34107,
+    -71.28943
+   ],
+   [
+    44.34042,
+    -71.28911
+   ],
+   [
+    44.33977,
+    -71.28934
+   ],
+   [
+    44.33907,
+    -71.28951
+   ],
+   [
+    44.3384,
+    -71.28966
+   ],
+   [
+    44.33769,
+    -71.28955
+   ],
+   [
+    44.33697,
+    -71.28946
+   ],
+   [
+    44.3363,
+    -71.28916
+   ],
+   [
+    44.33559,
+    -71.28904
+   ],
+   [
+    44.33487,
+    -71.28897
+   ],
+   [
+    44.33416,
+    -71.28897
+   ],
+   [
+    44.3335,
+    -71.28894
+   ],
+   [
+    44.3328,
+    -71.28875
+   ],
+   [
+    44.33213,
+    -71.2884
+   ],
+   [
+    44.33148,
+    -71.2881
+   ],
+   [
+    44.33084,
+    -71.28773
+   ],
+   [
+    44.33022,
+    -71.2873
+   ],
+   [
+    44.32957,
+    -71.28691
+   ],
+   [
+    44.32891,
+    -71.28668
+   ],
+   [
+    44.32831,
+    -71.28714
+   ],
+   [
+    44.32766,
+    -71.28723
+   ],
+   [
+    44.32705,
+    -71.28764
+   ],
+   [
+    44.32641,
+    -71.28765
+   ],
+   [
+    44.32597,
+    -71.28839
+   ],
+   [
+    44.32528,
+    -71.28861
+   ],
+   [
+    44.32467,
+    -71.28898
+   ],
+   [
+    44.32402,
+    -71.2893
+   ],
+   [
+    44.32346,
+    -71.2899
+   ],
+   [
+    44.32281,
+    -71.29031
+   ],
+   [
+    44.32221,
+    -71.29084
+   ],
+   [
+    44.32156,
+    -71.29119
+   ],
+   [
+    44.32095,
+    -71.29161
+   ],
+   [
+    44.32095,
+    -71.29161
+   ],
+   [
+    44.32156,
+    -71.29119
+   ],
+   [
+    44.32221,
+    -71.29084
+   ],
+   [
+    44.32281,
+    -71.29031
+   ],
+   [
+    44.32346,
+    -71.2899
+   ],
+   [
+    44.32402,
+    -71.2893
+   ],
+   [
+    44.32467,
+    -71.28898
+   ],
+   [
+    44.32528,
+    -71.28861
+   ],
+   [
+    44.32597,
+    -71.28839
+   ],
+   [
+    44.32641,
+    -71.28765
+   ],
+   [
+    44.32705,
+    -71.28764
+   ],
+   [
+    44.32766,
+    -71.28723
+   ],
+   [
+    44.32831,
+    -71.28714
+   ],
+   [
+    44.32891,
+    -71.28668
+   ],
+   [
+    44.32957,
+    -71.28691
+   ],
+   [
+    44.33022,
+    -71.2873
+   ],
+   [
+    44.33084,
+    -71.28773
+   ],
+   [
+    44.33148,
+    -71.2881
+   ],
+   [
+    44.33213,
+    -71.2884
+   ],
+   [
+    44.3328,
+    -71.28875
+   ],
+   [
+    44.3335,
+    -71.28894
+   ],
+   [
+    44.33416,
+    -71.28897
+   ],
+   [
+    44.33487,
+    -71.28897
+   ],
+   [
+    44.33559,
+    -71.28904
+   ],
+   [
+    44.3363,
+    -71.28916
+   ],
+   [
+    44.33697,
+    -71.28946
+   ],
+   [
+    44.33769,
+    -71.28955
+   ],
+   [
+    44.3384,
+    -71.28966
+   ],
+   [
+    44.33907,
+    -71.28951
+   ],
+   [
+    44.33977,
+    -71.28934
+   ],
+   [
+    44.34042,
+    -71.28911
+   ],
+   [
+    44.34107,
+    -71.28943
+   ],
+   [
+    44.34178,
+    -71.28964
+   ],
+   [
+    44.34244,
+    -71.29
+   ],
+   [
+    44.34311,
+    -71.28984
+   ],
+   [
+    44.34375,
+    -71.29023
+   ],
+   [
+    44.34423,
+    -71.29093
+   ],
+   [
+    44.34484,
+    -71.29139
+   ],
+   [
+    44.34547,
+    -71.2918
+   ],
+   [
+    44.34615,
+    -71.29189
+   ],
+   [
+    44.34684,
+    -71.29204
+   ],
+   [
+    44.34755,
+    -71.29214
+   ],
+   [
+    44.34826,
+    -71.29222
+   ],
+   [
+    44.34896,
+    -71.29219
+   ],
+   [
+    44.34968,
+    -71.29223
+   ],
+   [
+    44.35039,
+    -71.2921
+   ],
+   [
+    44.35102,
+    -71.29172
+   ],
+   [
+    44.35172,
+    -71.29188
+   ],
+   [
+    44.35243,
+    -71.29198
+   ],
+   [
+    44.35315,
+    -71.29202
+   ],
+   [
+    44.35386,
+    -71.29215
+   ],
+   [
+    44.35457,
+    -71.29213
+   ],
+   [
+    44.35527,
+    -71.292
+   ],
+   [
+    44.35598,
+    -71.292
+   ],
+   [
+    44.3567,
+    -71.292
+   ],
+   [
+    44.35741,
+    -71.29192
+   ],
+   [
+    44.35812,
+    -71.29173
+   ],
+   [
+    44.35883,
+    -71.29158
+   ],
+   [
+    44.35954,
+    -71.29158
+   ],
+   [
+    44.36026,
+    -71.29146
+   ],
+   [
+    44.36097,
+    -71.29151
+   ],
+   [
+    44.36167,
+    -71.29157
+   ],
+   [
+    44.36238,
+    -71.29138
+   ],
+   [
+    44.36308,
+    -71.29121
+   ],
+   [
+    44.36379,
+    -71.29103
+   ],
+   [
+    44.36449,
+    -71.29085
+   ],
+   [
+    44.36521,
+    -71.29084
+   ],
+   [
+    44.36591,
+    -71.29065
+   ],
+   [
+    44.36663,
+    -71.29052
+   ],
+   [
+    44.36732,
+    -71.29024
+   ],
+   [
+    44.36801,
+    -71.28994
+   ],
+   [
+    44.36871,
+    -71.2897
+   ],
+   [
+    44.36942,
+    -71.2895
+   ],
+   [
+    44.37013,
+    -71.28936
+   ],
+   [
+    44.37084,
+    -71.28931
+   ],
+   [
+    44.37152,
+    -71.28933
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Gorham House of Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.9,
+   "drive_min": 11,
+   "location": [
+    44.39819,
+    -71.19728
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;american;greek;burger;chicken;soup;fish;italian;sandwich;fish_and_chips;cake;pasta;wings;fries",
+   "website": "https://cake.net/11562684",
+   "far": false
+  },
+  {
+   "name": "Sam's Variety",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    44.39831,
+    -71.19579
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Gorham Dynasty Buffet",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    44.39516,
+    -71.19266
+   ],
+   "hours_text": "Su-Tu 11:00-21:00; Th-Fr 11:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "We": [],
+    "Th": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [],
+    "Su": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "asian",
+   "website": "https://www.gorhamdynasty.com/",
+   "far": false
+  },
+  {
+   "name": "Water Wheel Restaurant and Gift Shop",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    44.36487,
+    -71.39159
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american;coffee_shop;burger;sandwich",
+   "website": "http://www.waterwheelnh.com",
+   "far": false
+  },
+  {
+   "name": "J's Corner Restaurant & Lounge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    44.39375,
+    -71.19054
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://jscornernh.com/",
+   "far": false
+  },
+  {
+   "name": "Yokohama",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    44.39448,
+    -71.19108
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "japanese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Vashaw's Variety",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    44.39499,
+    -71.19243
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    44.39265,
+    -71.18785
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McDonald's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.39263,
+    -71.1862
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger",
+   "website": "https://www.mcdonalds.com/us/en-us/location/nh/gorham/214-main-st/1881.html",
+   "far": false
+  },
+  {
+   "name": "Road Hawg BBQ",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.39141,
+    -71.18483
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://roadhawgbbq.com/",
+   "far": false
+  },
+  {
+   "name": "White Mountain Cafe & Bookstore",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.39225,
+    -71.18551
+   ],
+   "hours_text": "Mo-Su 07:00-16:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "16:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich;bagel;deli;local;coffee_shop",
+   "website": "http://www.brettfitzgerald.com/whitemountaincafe/",
+   "far": false
+  },
+  {
+   "name": "Zhang's Asian Buffet",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.39152,
+    -71.18574
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    44.39123,
+    -71.18453
+   ],
+   "hours_text": "04:30-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "04:30",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/gorham/191-main-st/304682",
+   "far": false
+  },
+  {
+   "name": "Mr.Pizza Restaurant & Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    44.39073,
+    -71.18205
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Butcher's Daughter",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.5,
+   "drive_min": 12,
+   "location": [
+    44.39034,
+    -71.18096
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.thebutchersdaughterfood.com/",
+   "far": false
+  },
+  {
+   "name": "Byrne Corner Shop",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.7,
+   "drive_min": 13,
+   "location": [
+    44.38943,
+    -71.1776
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Libby's Bistro",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.7,
+   "drive_min": 13,
+   "location": [
+    44.38899,
+    -71.17734
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.libbysbistro.org",
+   "far": false
+  },
+  {
+   "name": "SAaLT Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.7,
+   "drive_min": 13,
+   "location": [
+    44.389,
+    -71.1774
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.8,
+   "drive_min": 13,
+   "location": [
+    44.38856,
+    -71.17401
+   ],
+   "hours_text": "08:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/gorham/66-main-st",
+   "far": false
+  },
+  {
+   "name": "Cumberland Farms",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.9,
+   "drive_min": 13,
+   "location": [
+    44.38848,
+    -71.17306
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mary's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    44.44434,
+    -71.18722
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mountainside Craft Beer & Cigars",
+   "kind": "Brewery",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.46913,
+    -71.18197
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Main Street Affair",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.47004,
+    -71.18067
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Exile Burrito",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.47014,
+    -71.18046
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": null,
+   "far": false
+  }
+ ]
+}
