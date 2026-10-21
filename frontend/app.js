@@ -2264,8 +2264,11 @@ function setUpInfoButtons() {
   }
 }
 
-// Plan fields about the hiker, remembered in this browser so they're filled in next visit.
-const REMEMBERED = ["weight", "pace", "heat"];
+// Remembered in this browser so they're filled in next visit: facts about the hiker, kept whenever
+// they change, and the hiker's usual way of going (activity, start time, pace, shoes, traction), kept
+// once they've changed the plan to make it theirs. The day isn't kept: it's always a new one.
+const REMEMBERED = ["weight", "heat"];
+const USUAL_PLAN = ["activity", "time", "half", "pace", "tread", "traction"];
 
 // The weight typed in, or null when it's blank or out of range.
 function weightLb(form) {
@@ -2274,25 +2277,42 @@ function weightLb(form) {
 }
 
 // Storage can be blocked (private windows, some settings); the page works the same without it.
-function rememberFields(form) {
+function rememberFields(form, names = REMEMBERED, prefix = "plan-") {
   try {
-    for (const name of REMEMBERED) {
+    for (const name of names) {
       const field = form.elements[name];
-      localStorage.setItem(`plan-${name}`, field.type === "checkbox" ? String(field.checked) : field.value);
+      if (names === USUAL_PLAN && !field.value) continue;   // a part left empty keeps what was saved
+      localStorage.setItem(`${prefix}${name}`, field.type === "checkbox" ? String(field.checked) : field.value);
     }
   } catch {}
 }
 
+// A saved plan part, if it's still one of that part's choices (or, for the start, a clock time).
+function usableSaved(name, saved) {
+  if (name === "time") return /^(1[0-2]|[1-9]):[0-5]\d$/.test(saved);
+  return PLAN_CHOICES[name].options.some(([value]) => value === saved);
+}
+
+// Puts back what this browser remembers; says whether the hiker's usual plan was among it.
 function restoreFields(form) {
+  let usual = false;
   try {
     for (const name of REMEMBERED) {
       const field = form.elements[name];
       const saved = localStorage.getItem(`plan-${name}`);
       if (saved === null) continue;
       if (field.type === "checkbox") field.checked = saved === "true";
-      else if (field.tagName !== "SELECT" || [...field.options].some((o) => o.value === saved)) field.value = saved;
+      else field.value = saved;
+    }
+    for (const name of USUAL_PLAN) {
+      const saved = localStorage.getItem(`usual-${name}`);
+      if (saved !== null && usableSaved(name, saved)) {
+        form.elements[name].value = saved;
+        usual = true;
+      }
     }
   } catch {}
+  return usual;
 }
 
 // Each rating request gets a number, so an older answer that arrives late doesn't overwrite a newer one.
@@ -2311,7 +2331,7 @@ function typicalStart() {
 // typical start, a standard pace, good shoes, no traction), so the page rates the hike as soon as it
 // opens. A pace remembered from an earlier visit is kept. The note says it's a starting point, until
 // the plan is changed.
-function fillTypicalPlan(form) {
+function fillTypicalPlan(form, usual = false) {
   const { date, start } = typicalStart();
   if (!date) return;
   const [h, m] = start.split(":").map(Number);
@@ -2322,7 +2342,11 @@ function fillTypicalPlan(form) {
     showChoice(form, key);
   }
   setStart(form);
-  document.getElementById("plan-typical").hidden = false;
+  const note = document.getElementById("plan-typical");
+  note.textContent = usual
+    ? "Filled in with your plan from last time. Change any underlined part to fit today."
+    : "We started you with a typical plan, so the hike is rated right away. Change any underlined part to fit yours.";
+  note.hidden = false;
 }
 
 async function conditionAlerts(form) {
@@ -2918,15 +2942,17 @@ async function start() {
   document.getElementById("save-plan").addEventListener("click", saveForTrail);
   document.getElementById("tribute-seal").replaceChildren(oldManSeal("LIVE FREE OR HIKE · NEW HAMPSHIRE ·"));
   const form = document.getElementById("plan-form");
-  restoreFields(form);
+  const usual = restoreFields(form);
   for (const key of PLAN_ORDER) showChoice(form, key);
   document.fonts?.ready.then(fitPlanChoices);   // widths change once the web fonts arrive
   setUpInfoButtons();
   // Any change to the plan re-rates it once every part is filled in; until then nothing is rated.
   // Weight and heat sit in the water card, outside the sentence, so their changes are caught separately.
+  let theirs = usual;   // the plan is the hiker's own once restored from last time or changed
   const replan = () => {
     limitStart(form);
     rememberFields(form);
+    if (theirs) rememberFields(form, USUAL_PLAN, "usual-");
     const missing = missingChoices(form);
     if (missing.length) {
       renderPending(form, missing);
@@ -2935,10 +2961,11 @@ async function start() {
   };
   // once someone changes a part of the sentence, it's their plan rather than our starting point
   setUpPlanSentence(form, () => {
+    theirs = true;
     document.getElementById("plan-typical").hidden = true;
     replan();
   });
-  fillTypicalPlan(form);
+  fillTypicalPlan(form, usual);
   form.elements.weight.addEventListener("change", replan);
   form.elements.heat.addEventListener("change", replan);
   replan();

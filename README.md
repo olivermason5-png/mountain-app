@@ -137,6 +137,14 @@ sky is at least 70% covered and the cloud base, estimated from the temperature a
 is below the summit, or when the forecast has fog. Spellings vary between sources, so check new
 names with Abenaki partners before adding them.
 
+## The plan sentence
+
+The hike page opens with a typical plan filled in (hiking, the first day offered, 8 AM or the next
+start ahead today, a standard pace, good shoes, no traction), so the hike is rated right away. Once a
+visitor changes the plan, their usual way of going (activity, start time, pace, shoes and traction,
+not the day) is remembered in their browser and filled in on their next visit instead. Weight and
+"heat affects me more" are remembered too. Nothing is sent to the server.
+
 ## Local lore
 
 `frontend/data/stories.json` holds a short, family-friendly blurb of local lore for each hike
