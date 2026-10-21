@@ -2928,12 +2928,16 @@ function setUpPlanSentence(form, replan) {
   form.addEventListener("submit", (event) => event.preventDefault());
 }
 
-// One dropdown for every built hike, summits first, then ponds and lakes.
+// One dropdown for every built hike, summits first, then ponds and lakes, each in A to Z order by the
+// mountain's own name, so Mount Washington sorts under W.
+const sortName = (name) => name.replace(/^(Mount|Mt\.?)\s+/i, "");
+
 function renderPicker(hikes, current) {
   const nav = document.getElementById("hike-picker");
   nav.hidden = hikes.length === 0;
   const group = (kind, label) => {
-    const list = hikes.filter((h) => h.kind === kind);
+    const list = hikes.filter((h) => h.kind === kind)
+      .sort((a, b) => sortName(a.name).localeCompare(sortName(b.name), "en", { sensitivity: "base" }));
     return list.length ? el("optgroup", { label }, list.map((h) =>
       el("option", { value: h.id, ...(h.id === current ? { selected: "" } : {}) }, h.name))) : null;
   };
