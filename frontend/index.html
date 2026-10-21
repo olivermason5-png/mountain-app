@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=99">
-  <script src="app.js?v=99" defer></script>
+  <link rel="stylesheet" href="styles.css?v=102">
+  <script src="app.js?v=102" defer></script>
 </head>
 <body>
   <main class="page">
@@ -75,6 +75,7 @@
           <input type="hidden" name="traction">
         </form>
         <p class="plan-problem" id="plan-problem" role="alert" hidden></p>
+        <p class="plan-typical" id="plan-typical" hidden>We started you with a typical plan, so the hike is rated right away. Change any underlined part to fit yours.</p>
         <p class="share-row" id="share-row" hidden>
           <button type="button" class="share-plan" id="share-plan">Share my plan</button>
           <button type="button" class="share-plan save-plan" id="save-plan">Save for the trail</button>
@@ -121,12 +122,17 @@
           <span class="drawer-name">On the mountain now</span> <span class="fold-note" id="temps-summary"></span></button>
         <button type="button" class="drawer-tab" aria-expanded="false" aria-controls="route-drawer">
           <span class="drawer-name">Route</span> <span class="fold-note" id="route-summary"></span></button>
+        <button type="button" class="drawer-tab" id="lore-tab" aria-expanded="false" aria-controls="lore-drawer" hidden>
+          <span class="drawer-name">Local lore</span> <span class="fold-note" id="lore-summary"></span></button>
       </div>
       <div class="drawer" id="temps-drawer" role="region" aria-label="Temperature on the mountain now">
         <div class="drawer-inner"><ol class="ladder" id="bands"></ol></div>
       </div>
       <div class="drawer" id="route-drawer" role="region" aria-label="Route">
         <div class="drawer-inner"><div class="fold-body" id="route"></div></div>
+      </div>
+      <div class="drawer" id="lore-drawer" role="region" aria-label="Local lore" hidden>
+        <div class="drawer-inner"><div class="lore-cards" id="lore-cards"></div></div>
       </div>
     </div>
     <p class="scene-note" id="scene-note"></p>
@@ -192,12 +198,6 @@
       <p class="data-note">Drive times are rough. Many small taprooms open only late in the week, so check hours before you go. Many sell cans to go too: take a four-pack home rather than one more for the road, and plan a sober ride.</p>
     </section>
     </div>
-
-    <section class="lore" id="lore" aria-labelledby="lore-title" hidden>
-      <h2 id="lore-title">Local lore</h2>
-      <p class="section-intro">A little history and legend from around this hike.</p>
-      <div class="lore-cards" id="lore-cards"></div>
-    </section>
 
     <section class="emergency" id="help" aria-labelledby="emergency-title">
       <h2 id="emergency-title">If something goes wrong</h2>

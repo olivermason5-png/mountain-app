@@ -427,20 +427,35 @@ function showDefaultScene() {
 // where and when the plan has you there, and the forecast conditions at that spot.
 const SUN_TEXT = { shade: " · shaded", partial: " · partly shaded", open: " · full sun" };
 
+// Before there's a plan, the same point with the conditions there right now.
 function pointDetail(mi) {
-  const i = sectionAt(plan.bounds, mi);
-  const level = plan.assessments[i].level;
+  const i = sectionAt(plan ? plan.bounds : sectionBounds(peak.route.segments), mi);
+  const level = plan?.assessments[i].level;
   const ft = elevationAt(peak.route.profile, mi);
-  const iso = timeAtMile(plan.assessments, plan.bounds, mi);
+  const iso = plan ? timeAtMile(plan.assessments, plan.bounds, mi) : nowIso();
   const conditions = conditionsAt(iso, ft);
   return [
     el("strong", { class: "detail-label" }, `${i + 1} – ${peak.route.segments[i].name}`),
-    el("span", {}, el("span", { class: `badge badge-small level-${level}` }, LEVEL_LABELS[level])),
-    el("span", {}, `Mile ${mi.toFixed(1)} · ${feet(ft)} · about ${clock(iso)}`),
+    plan ? el("span", {}, el("span", { class: `badge badge-small level-${level}` }, LEVEL_LABELS[level])) : null,
+    el("span", {}, `Mile ${mi.toFixed(1)} · ${feet(ft)} · ${plan ? `about ${clock(iso)}` : `now, ${clock(iso)}`}`),
     el("span", {}, conditions
       ? `${conditions.label}, ${Math.round(conditions.tempF)}°F${SUN_TEXT[peak.route.segments[i].sun] ?? ""}`
       : "No forecast for this time"),
-  ];
+    plan ? null : el("span", { class: "detail-hint" }, "Fill in your plan to see each section's rating and time"),
+  ].filter(Boolean);
+}
+
+// The route as a plain trail line until a plan rates it, so it can be traced from the start.
+function drawRouteOutline() {
+  document.getElementById("scene-route").replaceChildren(svg("polyline", {
+    points: peak.route.profile.map((point) => frontRidge(point).map((v) => v.toFixed(1)).join(",")).join(" "),
+    class: "scene-route-outline",
+  }));
+}
+
+// Where the route is at a mile, and the time to show for it: the plan's time, or now without one.
+function timeForMile(mi) {
+  return plan ? timeAtMile(plan.assessments, plan.bounds, mi) : nowIso();
 }
 
 // Maps (mile, feet) points across the scene width, with the lowest point at base.
@@ -670,21 +685,20 @@ function buildScene() {
     // over the night shade, so they shine; they sit high enough to stay above every ridge
     group("g", { id: "scene-stars", fill: "#ffffff", opacity: 0 }, stars));
   document.getElementById("scene-art").replaceChildren(art);
+  if (!plan) drawRouteOutline();
   // The slider walks the route from start (0%) to finish (100%) by distance, so its middle is
   // the middle of the map; the clock follows the plan's timing, across midnight if need be.
   document.getElementById("scene-time").addEventListener("input", (event) => {
-    if (!plan) return;
     const mi = (Number(event.target.value) / 100) * totalMi;
-    drawScene(timeAtMile(plan.assessments, plan.bounds, mi), mi);
+    drawScene(timeForMile(mi), mi);
   });
 
   // Moving along the ridge pops out the details of the nearest point on the route.
   const tip = document.getElementById("scene-tip");
   const show = (event) => {
-    if (!plan) return;
     const box = art.getBoundingClientRect();
     const mi = Math.min(Math.max(((event.clientX - box.left) / box.width) * totalMi, 0), totalMi);
-    drawScene(timeAtMile(plan.assessments, plan.bounds, mi), mi);
+    drawScene(timeForMile(mi), mi);
     tip.replaceChildren(...pointDetail(mi));
     tip.hidden = false;
     const scene = tip.parentElement.getBoundingClientRect();
@@ -820,7 +834,8 @@ function drawScene(iso, mi = mileAtTime(iso)) {
 
   const top = peak.kind === "water" ? "high point" : "summit";
   const where = onTrail
-    ? (iso === plan.summitIso ? `At the ${top} around ${clock(iso)}` : `Mile ${mi.toFixed(1)}, ${feet(elevFt)}, around ${clock(iso)}`)
+    ? (plan && iso === plan.summitIso ? `At the ${top} around ${clock(iso)}`
+      : `Mile ${mi.toFixed(1)}, ${feet(elevFt)}, ${plan ? "around" : "now,"} ${clock(iso)}`)
     : iso === nowIso() ? `At the ${top} now, ${clock(iso)}` : `At the ${top} at ${clock(iso)}`;
   const text = conditions
     ? `${where}: ${conditions.label}, ${Math.round(conditions.tempF)}°F`
@@ -949,7 +964,7 @@ function renderPending(form, missing) {
 function clearPlanViews() {
   plan = null;
   renderAlerts([]);
-  document.getElementById("scene-route").replaceChildren();
+  drawRouteOutline();
   drawScene(nowIso());
   document.querySelector(".water").hidden = true;
   document.getElementById("heat-aid").hidden = true;
@@ -1083,11 +1098,14 @@ function renderWater(result) {
 
 // ---------- local lore (data/stories.json)
 
-// The hike's local lore in its own section: a short, family-friendly blurb with its sources.
+// The hike's local lore in a third drawer beside the mountain and route ones: a short,
+// family-friendly blurb with its sources, titled on the tab.
 function renderLore() {
   const stories = peak.stories ?? [];
-  const section = document.getElementById("lore");
-  section.hidden = !stories.length;
+  document.getElementById("lore-tab").hidden = !stories.length;
+  document.getElementById("lore-drawer").hidden = !stories.length;
+  document.getElementById("mountain").classList.toggle("has-lore", stories.length > 0);
+  document.getElementById("lore-summary").textContent = stories[0]?.title ?? "";
   document.getElementById("lore-cards").replaceChildren(...stories.map((story) => el("article", { class: "lore-card" },
     el("p", { class: "story-kind" }, story.kind),
     el("h3", { class: "story-title" }, story.title),
@@ -1514,7 +1532,7 @@ function beerToggle(count) {
 const BLAZES = [
   ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"], ["mountain", "Mountain", "mountain"],
 ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
-  ["beer", "Pint", "beer"], ["lore", "Lore", "lore"], ["help", "Help", "help"],
+  ["beer", "Pint", "beer"], ["help", "Help", "help"],
 ];
 
 function setUpBlazes() {
@@ -2283,12 +2301,35 @@ let tripSeq = 0;
 // Before a plan is filled in, the alert line still warns about today's conditions: it rates a typical
 // outing (the first day offered, starting at 8 AM or the next start ahead, a standard pace, good shoes,
 // no traction) and shows only its alerts, with no rating. A plan, once complete, takes over the line.
+// The typical outing's first day and start: 8 AM, or the next start still ahead today.
+function typicalStart() {
+  const [date] = PLAN_CHOICES.day.options[0] ?? [];
+  return { date, start: isToday(date) && earliestToday() > "08:00" ? earliestToday() : "08:00" };
+}
+
+// Fills every empty part of the plan with the typical outing (hiking, the first day offered, its
+// typical start, a standard pace, good shoes, no traction), so the page rates the hike as soon as it
+// opens. A pace remembered from an earlier visit is kept. The note says it's a starting point, until
+// the plan is changed.
+function fillTypicalPlan(form) {
+  const { date, start } = typicalStart();
+  if (!date) return;
+  const [h, m] = start.split(":").map(Number);
+  const typical = { activity: "hike", day: date, time: `${h % 12 || 12}:${String(m).padStart(2, "0")}`,
+                    half: h >= 12 ? "pm" : "am", pace: "1", tread: "good", traction: "none" };
+  for (const key of PLAN_ORDER) {
+    if (!form.elements[key].value) form.elements[key].value = typical[key];
+    showChoice(form, key);
+  }
+  setStart(form);
+  document.getElementById("plan-typical").hidden = false;
+}
+
 async function conditionAlerts(form) {
   const seq = tripSeq;
-  const [date] = PLAN_CHOICES.day.options[0] ?? [];
+  const { date, start } = typicalStart();
   const day = peak.days.find((d) => d.date === date);
   if (!day) return;
-  const start = isToday(date) && earliestToday() > "08:00" ? earliestToday() : "08:00";
   try {
     const result = await postJson("/v1/trips/assess", tripRequest({
       start: withClock(day.sunset, start), sunset: day.sunset, activity: "hike", tread: "good", traction: "none",
@@ -2892,7 +2933,12 @@ async function start() {
       conditionAlerts(form);
     } else checkTrip(form);
   };
-  setUpPlanSentence(form, replan);
+  // once someone changes a part of the sentence, it's their plan rather than our starting point
+  setUpPlanSentence(form, () => {
+    document.getElementById("plan-typical").hidden = true;
+    replan();
+  });
+  fillTypicalPlan(form);
   form.elements.weight.addEventListener("change", replan);
   form.elements.heat.addEventListener("change", replan);
   replan();

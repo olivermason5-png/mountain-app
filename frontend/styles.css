@@ -132,10 +132,10 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 @keyframes fall { from { transform: translateY(-3rem); } to { transform: translateY(22rem); } }
 .scene-art .drop { animation: fall linear infinite; }
 .scene-rock { fill: #a5a39a; opacity: 0.8; }
-/* Local lore: small trail-sign cards, in their own section */
-.lore { margin-top: 2rem; }
-.lore[hidden] { display: none; }
-.lore-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0.9rem; }
+.scene-route-outline { fill: none; stroke: #f6efd9; stroke-width: 3; stroke-dasharray: 7 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.detail-hint { opacity: 0.75; font-style: italic; }
+/* Local lore: small trail-sign cards, in the drawer under the mountain picture */
+.lore-cards { display: grid; gap: 0.6rem; }
 .lore-card {
   padding: 0.9rem 1.1rem 0.85rem; background: var(--sign); color: var(--sign-text); border-radius: 10px;
   box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5px var(--sign-text);
@@ -209,7 +209,6 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .blaze-swim { --mark: var(--stream); }
 .blaze-food { --mark: #8b5a3c; }
 .blaze-beer { --mark: var(--amber); }
-.blaze-lore { --mark: #9caa5a; }
 .blaze-help { --mark: var(--serious); }
 main section, .verdict, .drawers { scroll-margin-top: 3.5rem; }
 html { scroll-behavior: smooth; }
@@ -358,6 +357,8 @@ html { scroll-behavior: smooth; }
 .plan-menu-times [role="option"][aria-selected="true"]::before { display: none; }
 .plan-problem { margin: 0.35rem 0 0; padding: 0.35rem 0.6rem; border-radius: 6px; background: var(--caution-bg); color: var(--caution); font-size: 0.875rem; }
 .plan-problem[hidden] { display: none; }
+.plan-typical { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); font-style: italic; }
+.plan-typical[hidden] { display: none; }
 .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--ink-soft); }
 .share-row[hidden] { display: none; }
 .share-plan {
@@ -423,6 +424,9 @@ html { scroll-behavior: smooth; }
 .drawer-tabs { display: contents; }
 #temps-drawer { grid-column: 1; grid-row: 2; }
 #route-drawer { grid-column: 2; grid-row: 2; }
+.drawers.has-lore { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#lore-drawer { grid-column: 3; grid-row: 2; }
+.drawer-tab[hidden], .drawer[hidden] { display: none; }
 .drawer-tab {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; position: relative; padding: 0.6rem 2.4rem 0.65rem 0.95rem;
   border: 1px solid rgba(31, 43, 36, 0.28); border-radius: 12px; background: rgba(255, 255, 255, 0.35); color: var(--ink);
@@ -460,7 +464,9 @@ html { scroll-behavior: smooth; }
 .rung-temp { font: 600 2rem/1 var(--font-sign); font-variant-numeric: tabular-nums; }
 @media (max-width: 40rem) {
   .drawers { gap: 0 0.45rem; }
-  #temps-drawer, #route-drawer { grid-column: 1 / -1; grid-row: auto; }
+  .drawers.has-lore { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #lore-tab { grid-column: 1 / -1; margin-top: 0.45rem; }
+  #temps-drawer, #route-drawer, #lore-drawer { grid-column: 1 / -1; grid-row: auto; }
   .drawer-tab { padding: 0.55rem 2rem 0.6rem 0.75rem; }
   .drawer-name { font-size: 1.0625rem; }
   .drawer-tab .fold-note { font-size: 0.8125rem; }

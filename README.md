@@ -141,8 +141,8 @@ names with Abenaki partners before adding them.
 
 `frontend/data/stories.json` holds a short, family-friendly blurb of local lore for each hike
 (Abenaki history, legend, or local history, with a play-on-words title), each with its sources. It
-is written so a kid can read it: no violence or tragedy. The page shows it in its own Local lore
-section, near the end, with its own blaze in the bar at the top.
+is written so a kid can read it: no violence or tragedy. The page shows it in a "Local lore" drawer
+beside "On the mountain now" and "Route", under the mountain picture; hikes without lore don't show it.
 
 ## Take it on the trail (works with no signal)
 
