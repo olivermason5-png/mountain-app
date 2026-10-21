@@ -1,0 +1,1829 @@
+{
+ "id": "kearsarge-north",
+ "name": "Kearsarge North",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 3232,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "kearsarge-north",
+  "name": "Kearsarge North",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Kearsarge North Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.17,
+    "gain_ft": 1755,
+    "elev_low_ft": 722,
+    "elev_high_ft": 2477
+   },
+   {
+    "id": "s2",
+    "name": "Steep ledges on Kearsarge North Trail",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 144,
+    "elev_low_ft": 2477,
+    "elev_high_ft": 2621
+   },
+   {
+    "id": "s3",
+    "name": "Woods on Kearsarge North Trail, climbing to Kearsarge North",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.81,
+    "gain_ft": 657,
+    "elev_low_ft": 2621,
+    "elev_high_ft": 3232
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on Kearsarge North Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 3123,
+    "elev_high_ft": 3232
+   },
+   {
+    "id": "s5",
+    "name": "Woods on Kearsarge North Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.76,
+    "gain_ft": 46,
+    "elev_low_ft": 2569,
+    "elev_high_ft": 3123
+   },
+   {
+    "id": "s6",
+    "name": "Steep ledges on Kearsarge North Trail, descending",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 2375,
+    "elev_high_ft": 2569
+   },
+   {
+    "id": "s7",
+    "name": "Woods on Kearsarge North Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.13,
+    "gain_ft": 0,
+    "elev_low_ft": 722,
+    "elev_high_ft": 2375
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Kearsarge North",
+    "mi": 3.09,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 6.2
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    722
+   ],
+   [
+    0.05,
+    768
+   ],
+   [
+    0.11,
+    784
+   ],
+   [
+    0.16,
+    784
+   ],
+   [
+    0.22,
+    827
+   ],
+   [
+    0.27,
+    860
+   ],
+   [
+    0.33,
+    879
+   ],
+   [
+    0.38,
+    896
+   ],
+   [
+    0.43,
+    912
+   ],
+   [
+    0.49,
+    915
+   ],
+   [
+    0.54,
+    948
+   ],
+   [
+    0.6,
+    988
+   ],
+   [
+    0.65,
+    1037
+   ],
+   [
+    0.71,
+    1060
+   ],
+   [
+    0.76,
+    1060
+   ],
+   [
+    0.81,
+    1129
+   ],
+   [
+    0.87,
+    1181
+   ],
+   [
+    0.92,
+    1214
+   ],
+   [
+    0.98,
+    1309
+   ],
+   [
+    1.03,
+    1309
+   ],
+   [
+    1.09,
+    1325
+   ],
+   [
+    1.14,
+    1427
+   ],
+   [
+    1.19,
+    1434
+   ],
+   [
+    1.25,
+    1522
+   ],
+   [
+    1.3,
+    1614
+   ],
+   [
+    1.36,
+    1709
+   ],
+   [
+    1.41,
+    1755
+   ],
+   [
+    1.47,
+    1850
+   ],
+   [
+    1.52,
+    1870
+   ],
+   [
+    1.57,
+    1870
+   ],
+   [
+    1.63,
+    1949
+   ],
+   [
+    1.68,
+    2005
+   ],
+   [
+    1.74,
+    2064
+   ],
+   [
+    1.79,
+    2064
+   ],
+   [
+    1.85,
+    2110
+   ],
+   [
+    1.9,
+    2159
+   ],
+   [
+    1.95,
+    2221
+   ],
+   [
+    2.01,
+    2287
+   ],
+   [
+    2.06,
+    2375
+   ],
+   [
+    2.12,
+    2375
+   ],
+   [
+    2.17,
+    2477
+   ],
+   [
+    2.23,
+    2569
+   ],
+   [
+    2.28,
+    2621
+   ],
+   [
+    2.33,
+    2621
+   ],
+   [
+    2.39,
+    2635
+   ],
+   [
+    2.44,
+    2638
+   ],
+   [
+    2.5,
+    2680
+   ],
+   [
+    2.55,
+    2743
+   ],
+   [
+    2.61,
+    2776
+   ],
+   [
+    2.66,
+    2858
+   ],
+   [
+    2.71,
+    2943
+   ],
+   [
+    2.77,
+    2933
+   ],
+   [
+    2.82,
+    2999
+   ],
+   [
+    2.88,
+    2953
+   ],
+   [
+    2.93,
+    2982
+   ],
+   [
+    2.99,
+    3123
+   ],
+   [
+    3.04,
+    3123
+   ],
+   [
+    3.09,
+    3232
+   ],
+   [
+    3.15,
+    3123
+   ],
+   [
+    3.2,
+    3123
+   ],
+   [
+    3.26,
+    2982
+   ],
+   [
+    3.31,
+    2953
+   ],
+   [
+    3.37,
+    2999
+   ],
+   [
+    3.42,
+    2933
+   ],
+   [
+    3.47,
+    2943
+   ],
+   [
+    3.53,
+    2858
+   ],
+   [
+    3.58,
+    2776
+   ],
+   [
+    3.64,
+    2743
+   ],
+   [
+    3.69,
+    2680
+   ],
+   [
+    3.75,
+    2638
+   ],
+   [
+    3.8,
+    2635
+   ],
+   [
+    3.85,
+    2621
+   ],
+   [
+    3.91,
+    2621
+   ],
+   [
+    3.96,
+    2569
+   ],
+   [
+    4.02,
+    2477
+   ],
+   [
+    4.07,
+    2375
+   ],
+   [
+    4.14,
+    2375
+   ],
+   [
+    4.19,
+    2287
+   ],
+   [
+    4.25,
+    2221
+   ],
+   [
+    4.3,
+    2159
+   ],
+   [
+    4.35,
+    2110
+   ],
+   [
+    4.41,
+    2064
+   ],
+   [
+    4.46,
+    2064
+   ],
+   [
+    4.52,
+    2005
+   ],
+   [
+    4.57,
+    1949
+   ],
+   [
+    4.63,
+    1870
+   ],
+   [
+    4.68,
+    1870
+   ],
+   [
+    4.73,
+    1850
+   ],
+   [
+    4.79,
+    1755
+   ],
+   [
+    4.84,
+    1709
+   ],
+   [
+    4.9,
+    1614
+   ],
+   [
+    4.95,
+    1522
+   ],
+   [
+    5.01,
+    1434
+   ],
+   [
+    5.06,
+    1427
+   ],
+   [
+    5.11,
+    1325
+   ],
+   [
+    5.17,
+    1309
+   ],
+   [
+    5.22,
+    1309
+   ],
+   [
+    5.28,
+    1214
+   ],
+   [
+    5.33,
+    1181
+   ],
+   [
+    5.39,
+    1129
+   ],
+   [
+    5.44,
+    1060
+   ],
+   [
+    5.49,
+    1060
+   ],
+   [
+    5.55,
+    1037
+   ],
+   [
+    5.6,
+    988
+   ],
+   [
+    5.66,
+    948
+   ],
+   [
+    5.71,
+    915
+   ],
+   [
+    5.77,
+    912
+   ],
+   [
+    5.82,
+    896
+   ],
+   [
+    5.87,
+    879
+   ],
+   [
+    5.93,
+    860
+   ],
+   [
+    5.98,
+    827
+   ],
+   [
+    6.04,
+    784
+   ],
+   [
+    6.09,
+    784
+   ],
+   [
+    6.15,
+    768
+   ],
+   [
+    6.2,
+    722
+   ]
+  ],
+  "path": [
+   [
+    44.07528,
+    -71.10908
+   ],
+   [
+    44.07595,
+    -71.10869
+   ],
+   [
+    44.07667,
+    -71.10867
+   ],
+   [
+    44.07739,
+    -71.10856
+   ],
+   [
+    44.07811,
+    -71.1085
+   ],
+   [
+    44.07882,
+    -71.10853
+   ],
+   [
+    44.07953,
+    -71.10839
+   ],
+   [
+    44.08019,
+    -71.10802
+   ],
+   [
+    44.08071,
+    -71.10734
+   ],
+   [
+    44.08136,
+    -71.10689
+   ],
+   [
+    44.08204,
+    -71.10657
+   ],
+   [
+    44.08276,
+    -71.10653
+   ],
+   [
+    44.08348,
+    -71.10662
+   ],
+   [
+    44.08419,
+    -71.10672
+   ],
+   [
+    44.08489,
+    -71.10694
+   ],
+   [
+    44.08557,
+    -71.10682
+   ],
+   [
+    44.08626,
+    -71.10695
+   ],
+   [
+    44.08696,
+    -71.10674
+   ],
+   [
+    44.08764,
+    -71.10652
+   ],
+   [
+    44.08831,
+    -71.10613
+   ],
+   [
+    44.089,
+    -71.10584
+   ],
+   [
+    44.08964,
+    -71.10546
+   ],
+   [
+    44.09033,
+    -71.10516
+   ],
+   [
+    44.09087,
+    -71.10456
+   ],
+   [
+    44.09144,
+    -71.10392
+   ],
+   [
+    44.09197,
+    -71.10324
+   ],
+   [
+    44.09226,
+    -71.10233
+   ],
+   [
+    44.09259,
+    -71.10152
+   ],
+   [
+    44.09255,
+    -71.10057
+   ],
+   [
+    44.09316,
+    -71.1001
+   ],
+   [
+    44.09374,
+    -71.10069
+   ],
+   [
+    44.09439,
+    -71.10079
+   ],
+   [
+    44.09509,
+    -71.10056
+   ],
+   [
+    44.09578,
+    -71.10072
+   ],
+   [
+    44.09646,
+    -71.1006
+   ],
+   [
+    44.09711,
+    -71.10044
+   ],
+   [
+    44.09781,
+    -71.10028
+   ],
+   [
+    44.09853,
+    -71.10016
+   ],
+   [
+    44.09924,
+    -71.10004
+   ],
+   [
+    44.09989,
+    -71.10001
+   ],
+   [
+    44.10057,
+    -71.10014
+   ],
+   [
+    44.10123,
+    -71.10052
+   ],
+   [
+    44.10186,
+    -71.10094
+   ],
+   [
+    44.10244,
+    -71.10147
+   ],
+   [
+    44.10293,
+    -71.10215
+   ],
+   [
+    44.10359,
+    -71.10185
+   ],
+   [
+    44.10425,
+    -71.10146
+   ],
+   [
+    44.1047,
+    -71.10073
+   ],
+   [
+    44.105,
+    -71.09981
+   ],
+   [
+    44.10528,
+    -71.09888
+   ],
+   [
+    44.10568,
+    -71.09811
+   ],
+   [
+    44.10632,
+    -71.09773
+   ],
+   [
+    44.10662,
+    -71.09683
+   ],
+   [
+    44.10678,
+    -71.09588
+   ],
+   [
+    44.10685,
+    -71.09509
+   ],
+   [
+    44.10628,
+    -71.09565
+   ],
+   [
+    44.10586,
+    -71.09515
+   ],
+   [
+    44.1058,
+    -71.09422
+   ],
+   [
+    44.10586,
+    -71.09515
+   ],
+   [
+    44.10628,
+    -71.09565
+   ],
+   [
+    44.10685,
+    -71.09509
+   ],
+   [
+    44.10678,
+    -71.09588
+   ],
+   [
+    44.10662,
+    -71.09683
+   ],
+   [
+    44.10632,
+    -71.09773
+   ],
+   [
+    44.10568,
+    -71.09811
+   ],
+   [
+    44.10528,
+    -71.09888
+   ],
+   [
+    44.105,
+    -71.09981
+   ],
+   [
+    44.1047,
+    -71.10073
+   ],
+   [
+    44.10425,
+    -71.10146
+   ],
+   [
+    44.10359,
+    -71.10185
+   ],
+   [
+    44.10293,
+    -71.10215
+   ],
+   [
+    44.10244,
+    -71.10147
+   ],
+   [
+    44.10186,
+    -71.10094
+   ],
+   [
+    44.10123,
+    -71.10052
+   ],
+   [
+    44.10057,
+    -71.10014
+   ],
+   [
+    44.09989,
+    -71.10001
+   ],
+   [
+    44.09924,
+    -71.10004
+   ],
+   [
+    44.09853,
+    -71.10016
+   ],
+   [
+    44.09781,
+    -71.10028
+   ],
+   [
+    44.09711,
+    -71.10044
+   ],
+   [
+    44.09646,
+    -71.1006
+   ],
+   [
+    44.09578,
+    -71.10072
+   ],
+   [
+    44.09509,
+    -71.10056
+   ],
+   [
+    44.09439,
+    -71.10079
+   ],
+   [
+    44.09374,
+    -71.10069
+   ],
+   [
+    44.09316,
+    -71.1001
+   ],
+   [
+    44.09255,
+    -71.10057
+   ],
+   [
+    44.09259,
+    -71.10152
+   ],
+   [
+    44.09226,
+    -71.10233
+   ],
+   [
+    44.09197,
+    -71.10324
+   ],
+   [
+    44.09144,
+    -71.10392
+   ],
+   [
+    44.09087,
+    -71.10456
+   ],
+   [
+    44.09033,
+    -71.10516
+   ],
+   [
+    44.08964,
+    -71.10546
+   ],
+   [
+    44.089,
+    -71.10584
+   ],
+   [
+    44.08831,
+    -71.10613
+   ],
+   [
+    44.08764,
+    -71.10652
+   ],
+   [
+    44.08696,
+    -71.10674
+   ],
+   [
+    44.08626,
+    -71.10695
+   ],
+   [
+    44.08557,
+    -71.10682
+   ],
+   [
+    44.08489,
+    -71.10694
+   ],
+   [
+    44.08419,
+    -71.10672
+   ],
+   [
+    44.08348,
+    -71.10662
+   ],
+   [
+    44.08276,
+    -71.10653
+   ],
+   [
+    44.08204,
+    -71.10657
+   ],
+   [
+    44.08136,
+    -71.10689
+   ],
+   [
+    44.08071,
+    -71.10734
+   ],
+   [
+    44.08019,
+    -71.10802
+   ],
+   [
+    44.07953,
+    -71.10839
+   ],
+   [
+    44.07882,
+    -71.10853
+   ],
+   [
+    44.07811,
+    -71.1085
+   ],
+   [
+    44.07739,
+    -71.10856
+   ],
+   [
+    44.07667,
+    -71.10867
+   ],
+   [
+    44.07595,
+    -71.10869
+   ],
+   [
+    44.07528,
+    -71.10908
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Eating House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.3,
+   "drive_min": 3,
+   "location": [
+    44.05686,
+    -71.11013
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    44.07491,
+    -71.13909
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Trails End Ice Cream Shop",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    44.07485,
+    -71.13914
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Meister Hut",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    44.05691,
+    -71.09322
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Valley Vegan",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.7,
+   "drive_min": 4,
+   "location": [
+    44.06985,
+    -71.14251
+   ],
+   "hours_text": "Mo-Sa 08:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "breakfast",
+   "website": "https://www.valleyveganbakery.com/",
+   "far": false
+  },
+  {
+   "name": "Bangkok Cafe",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05408,
+    -71.12851
+   ],
+   "hours_text": "Mo-Su 11:30-21:30; Tu off; Fr,Sa 12:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ],
+    "Tu": [],
+    "We": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ]
+   },
+   "cuisine": "thai",
+   "website": "https://www.facebook.com/bangkokcafenorthconway/",
+   "far": false
+  },
+  {
+   "name": "Chef's Market Bistro",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05381,
+    -71.12871
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "bistro",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sap House Meadery",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05306,
+    -71.12821
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cheese Louise",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05284,
+    -71.12823
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "May Kelly\u2019s Cottage",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05899,
+    -71.13658
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bagels Plus",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.0589,
+    -71.1363
+   ],
+   "hours_text": "Su 06:30-13:00; Mo-Sa 06:30-14:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:30",
+      "13:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "http://www.bagelsplusnh.com/",
+   "far": false
+  },
+  {
+   "name": "Beef & Ski Restaurant and Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05183,
+    -71.12652
+   ],
+   "hours_text": "We-Su 11:30-20:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "american",
+   "website": "https://nhbeefandski.com/",
+   "far": false
+  },
+  {
+   "name": "Elvio's Pizzeria",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.0568,
+    -71.1334
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hooligans",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05299,
+    -71.12712
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Saco River Brewing",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05293,
+    -71.12823
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Vito Marcello Italian Cafe and Market",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05146,
+    -71.12577
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Delaney's Hole in the Wall",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05825,
+    -71.13572
+   ],
+   "hours_text": "We-Mo 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Tu": [],
+    "We": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.delaneys.com/",
+   "far": false
+  },
+  {
+   "name": "The Met",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05277,
+    -71.12806
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Flatbread Company",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05423,
+    -71.12976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://flatbreadcompany.com/",
+   "far": false
+  },
+  {
+   "name": "Horsefeathers",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05289,
+    -71.12745
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Breetos",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05303,
+    -71.12762
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burritos",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Frontside Coffee Roasters",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.05332,
+    -71.12772
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Moat Mountain Smoke House & Brewing Company",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.06848,
+    -71.14359
+   ],
+   "hours_text": "Th-Tu 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "We": [],
+    "Th": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://moatmountain.com",
+   "far": false
+  },
+  {
+   "name": "Cafe Italia",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.9,
+   "drive_min": 4,
+   "location": [
+    44.05156,
+    -71.12646
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Ben & Jerry's",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 1.9,
+   "drive_min": 4,
+   "location": [
+    44.05273,
+    -71.12924
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peach's Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.0,
+   "drive_min": 4,
+   "location": [
+    44.04852,
+    -71.12494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Muddy Moose",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.3,
+   "drive_min": 5,
+   "location": [
+    44.0439,
+    -71.12504
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://muddymoose.com/",
+   "far": false
+  },
+  {
+   "name": "Scarecrow Pub & Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.09348,
+    -71.15044
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "grill",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Abenaki Trail Restaurant & Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.04182,
+    -71.12501
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Tuckerman's Restaurant & Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.09958,
+    -71.14742
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "http://www.tuckermanstavern.com/",
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 16.0,
+   "drive_min": 36,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  }
+ ]
+}

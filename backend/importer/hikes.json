@@ -493,6 +493,105 @@
         {"label": "Sabbaday Falls", "falls": ["Sabbaday Falls"], "near": [43.9948, -71.3965]},
         {"label": "Trailhead", "trail_end": "Sabbaday Brook Trail", "near": [43.9963, -71.3958]}
       ]
+    },
+    {
+      "id": "tuckerman-ravine",
+      "name": "Tuckerman Ravine and Hermit Lake",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 4.8,
+      "book_source": "https://fs.usda.gov/r09/whitemountain/recreation/hermit-lake-shelters",
+      "bbox": [44.245, -71.3, 44.27, -71.24],
+      "trails": ["Tuckerman Ravine Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]},
+        {"label": "Hermit Lake", "water": ["Hermit Lake"], "near": [44.2612, -71.2871]},
+        {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]}
+      ]
+    },
+    {
+      "id": "morgan-percival",
+      "name": "Mount Morgan and Mount Percival",
+      "kind": "summit",
+      "region": "Lakes Region",
+      "state": "NH",
+      "book_mi": 5.3,
+      "book_source": "https://hikenewengland.com/MorganPercival081025.php",
+      "bbox": [43.78, -71.58, 43.82, -71.54],
+      "trails": ["Mount Morgan Trail", "Crawford-Ridgepole Trail", "Mount Percival Trail", "Morse Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Morgan Trail", "near": [43.7905, -71.564]},
+        {"label": "Mount Morgan", "peak": ["Mount Morgan"], "near": [43.8037, -71.5663]},
+        {"label": "Mount Percival", "peak": ["Mount Percival"], "near": [43.8097, -71.5572]},
+        {"label": "Trailhead", "trail_end": "Mount Morgan Trail", "near": [43.7905, -71.564]}
+      ]
+    },
+    {
+      "id": "kearsarge-north",
+      "name": "Kearsarge North",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 6.2,
+      "book_source": "https://www.summitpost.org/page/215278",
+      "bbox": [44.08, -71.14, 44.115, -71.085],
+      "trails": ["Kearsarge North Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Kearsarge North Trail", "near": [44.0905, -71.129]},
+        {"label": "Kearsarge North", "peak": ["Kearsarge North", "Mount Kearsarge North", "Pequawket Mountain"], "near": [44.1055, -71.0943]},
+        {"label": "Trailhead", "trail_end": "Kearsarge North Trail", "near": [44.0905, -71.129]}
+      ]
+    },
+    {
+      "id": "adams",
+      "name": "Mount Adams",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 8.6,
+      "book_source": "https://hikenewengland.com/AdamsMadison080906.php",
+      "bbox": [44.315, -71.305, 44.376, -71.27],
+      "trails": ["Valley Way", "Air Line"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Valley Way", "near": [44.3716, -71.2888]},
+        {"label": "Mount Adams", "peak": ["Mount Adams"], "near": [44.3206, -71.2914]},
+        {"label": "Trailhead", "trail_end": "Valley Way", "near": [44.3716, -71.2888]}
+      ]
+    },
+    {
+      "id": "pawtuckaway",
+      "name": "Pawtuckaway South Mountain",
+      "kind": "summit",
+      "region": "Seacoast Region",
+      "state": "NH",
+      "book_mi": 1.0,
+      "book_source": "https://trailspotting.com/2023/09/pawtuckaway-south-mountain-nh.html",
+      "bbox": [43.07, -71.21, 43.13, -71.14],
+      "trails": ["Tower Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Tower Trail", "near": [43.1019, -71.188]},
+        {"label": "South Mountain", "peak": ["South Mountain", "South Pawtuckaway"], "near": [43.1019, -71.1814]},
+        {"label": "Trailhead", "trail_end": "Tower Trail", "near": [43.1019, -71.188]}
+      ]
+    },
+    {
+      "id": "tripyramid",
+      "name": "Mount Tripyramid",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 10.2,
+      "book_source": "https://www.waterville.com/hikes/mount-tripyramid-loop",
+      "bbox": [43.94, -71.53, 44.0, -71.42],
+      "trails": ["Livermore Trail", "Mount Tripyramid Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Livermore Trail", "near": [43.965, -71.5135]},
+        {"label": "North Tripyramid", "peak": ["North Tripyramid", "North Peak"], "near": [43.9737, -71.4445]},
+        {"label": "Middle Tripyramid", "peak": ["Middle Tripyramid", "Middle Peak"], "near": [43.9667, -71.4438]},
+        {"label": "South Tripyramid", "peak": ["South Tripyramid", "South Peak"], "near": [43.9606, -71.4449]},
+        {"label": "Trailhead", "trail_end": "Livermore Trail", "near": [43.965, -71.5135]}
+      ]
     }
   ]
 }

@@ -2006,5 +2006,513 @@
    "river": null,
    "lake": "Silver Lake"
   }
+ ],
+ "tuckerman-ravine": [
+  {
+   "spot": {
+    "id": "jackson-falls",
+    "name": "Jackson Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "Pools and potholes on Wildcat Brook in Jackson village, free and town-owned. The rocks are very slippery, and summer weekends are busy.",
+   "location": [
+    44.1481,
+    -71.1812
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-jacksonfalls.html",
+   "river": "Wildcat Brook",
+   "drive_min": 20,
+   "checked": true
+  }
+ ],
+ "morgan-percival": [
+  {
+   "spot": {
+    "id": "wellington-state-park",
+    "name": "Wellington State Park",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "The largest freshwater beach in New Hampshire's state parks, on clear, deep Newfound Lake in Bristol. Day-use fee; no pets.",
+   "location": [
+    43.6437,
+    -71.7767
+   ],
+   "source": "https://nhstateparks.org/find-parks-trails/wellington-state-park",
+   "drive_min": 35,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "edna-maude-beach",
+    "name": "Edna-Maude Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.742765,
+    -71.53245
+   ],
+   "source": "https://www.openstreetmap.org/node/4310085924",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "sandwich-town-beach",
+    "name": "Sandwich Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Barville Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.782126,
+    -71.4727
+   ],
+   "source": "https://www.openstreetmap.org/way/318865488",
+   "checked": false,
+   "river": null,
+   "lake": "Barville Pond"
+  },
+  {
+   "spot": {
+    "id": "center-harbor-town-beach",
+    "name": "Center Harbor Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Lake Kanasatka. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.707901,
+    -71.460709
+   ],
+   "source": "https://www.openstreetmap.org/way/1220406198",
+   "checked": false,
+   "river": null,
+   "lake": "Lake Kanasatka"
+  },
+  {
+   "spot": {
+    "id": "leavitt-beach",
+    "name": "Leavitt Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.681445,
+    -71.453848
+   ],
+   "source": "https://www.openstreetmap.org/way/1463819224",
+   "checked": false,
+   "river": null,
+   "lake": "Little Pond"
+  }
+ ],
+ "kearsarge-north": [
+  {
+   "spot": {
+    "id": "echo-lake-state-park",
+    "name": "Echo Lake State Park",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "Beach on little Echo Lake in North Conway, under Cathedral and White Horse Ledges. Day-use fee; reserve ahead on nice weekends.",
+   "location": [
+    44.0531,
+    -71.1569
+   ],
+   "source": "https://www.nhstateparks.org/find-parks-trails/echo-lake-state-park",
+   "drive_min": 5,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "beach-on-the-saco-river",
+    "name": "Beach on the Saco River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Saco River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.994813,
+    -71.119064
+   ],
+   "source": "https://www.openstreetmap.org/way/170993785",
+   "checked": false,
+   "river": "Saco River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01064500",
+    "name": "Saco River near Conway, NH",
+    "location": [
+     43.990833,
+     -71.090556
+    ],
+    "median_flow_cfs": {
+     "1": 594.0,
+     "2": 388.5,
+     "3": 836.0,
+     "4": 1965.0,
+     "5": 1565.0,
+     "6": 651.0,
+     "7": 398.5,
+     "8": 273.5,
+     "9": 207.0,
+     "10": 373.0,
+     "11": 687.5,
+     "12": 750.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "conway-lake-public-beach",
+    "name": "Conway Lake Public Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Mill Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.985298,
+    -71.052113
+   ],
+   "source": "https://www.openstreetmap.org/way/1382103542",
+   "checked": false,
+   "river": "Mill Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "fiddlehead-campground",
+    "name": "Fiddlehead Campground",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.059249,
+    -70.938475
+   ],
+   "source": "https://www.openstreetmap.org/way/267299534",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "porridge-shore-beach",
+    "name": "Porridge Shore Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.942226,
+    -71.126087
+   ],
+   "source": "https://www.openstreetmap.org/way/845866169",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  }
+ ],
+ "adams": [
+  {
+   "spot": {
+    "id": "moose-brook-state-park",
+    "name": "Moose Brook State Park",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+   "location": [
+    44.4078,
+    -71.2306
+   ],
+   "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+   "river": "Moose Brook",
+   "drive_min": 10,
+   "checked": true
+  }
+ ],
+ "pawtuckaway": [
+  {
+   "spot": {
+    "id": "pawtuckaway-state-park-beach",
+    "name": "Pawtuckaway State Park Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A 700-foot family beach on Pawtuckaway Lake with boat rentals. It fills on summer weekend mornings, so reserve or arrive early. Day-use fee; no pets.",
+   "location": [
+    43.1019,
+    -71.1811
+   ],
+   "source": "https://nhstateparks.org/find-parks-trails/pawtuckaway-state-park",
+   "drive_min": 5,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "northwood-lake-beach",
+    "name": "Northwood Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.219585,
+    -71.259385
+   ],
+   "source": "https://www.openstreetmap.org/way/1002469023",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "bennett-s-bridge-beach",
+    "name": "Bennett's Bridge Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Sherburne Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.238287,
+    -71.194342
+   ],
+   "source": "https://www.openstreetmap.org/way/957704258",
+   "checked": false,
+   "river": "Sherburne Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "mary-waldron-beach",
+    "name": "Mary Waldron Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.24249,
+    -71.19952
+   ],
+   "source": "https://www.openstreetmap.org/way/957704271",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "catamount-pond-beach",
+    "name": "Catamount Pond Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Bear Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.164076,
+    -71.385601
+   ],
+   "source": "https://www.openstreetmap.org/way/853378484",
+   "checked": false,
+   "river": "Bear Brook",
+   "lake": null
+  }
+ ],
+ "tripyramid": [
+  {
+   "spot": {
+    "id": "the-eddy",
+    "name": "The Eddy",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool on the Mad River at a Forest Service day-use area on NH Route 49. Open 6 AM to 10 PM, no fee. No restrooms or drinking water.",
+   "location": [
+    43.880422,
+    -71.600225
+   ],
+   "source": "https://www.fs.usda.gov/r09/whitemountain/recreation/eddy-day-use-area",
+   "river": "Mad River",
+   "drive_min": 15,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "bearcamp-beach",
+    "name": "Bearcamp Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Meadow Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.81773,
+    -71.361906
+   ],
+   "source": "https://www.openstreetmap.org/way/931640947",
+   "checked": false,
+   "river": "Meadow Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "sandwich-town-beach",
+    "name": "Sandwich Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Barville Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.782126,
+    -71.4727
+   ],
+   "source": "https://www.openstreetmap.org/way/318865488",
+   "checked": false,
+   "river": null,
+   "lake": "Barville Pond"
+  },
+  {
+   "spot": {
+    "id": "birch-beach",
+    "name": "Birch Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.743044,
+    -71.531066
+   ],
+   "source": "https://www.openstreetmap.org/node/4310085925",
+   "checked": false,
+   "river": null,
+   "lake": null
+  }
  ]
 }

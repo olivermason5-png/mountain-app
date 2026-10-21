@@ -1710,6 +1710,378 @@
      "on_the_way": false
     }
    ]
+  },
+  "north-conway": {
+   "name": "North Conway",
+   "picks": [
+    {
+     "name": "Peach's Restaurant",
+     "kind": "Breakfast",
+     "choice": "meal",
+     "cuisine": "breakfast;coffee",
+     "address": "2506 White Mountain Hwy, North Conway, NH",
+     "drive_min": 5,
+     "why": "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays.",
+     "beer_trail": false,
+     "family_owned": true,
+     "closes": "14:00"
+    },
+    {
+     "name": "Delaney's Hole in the Wall",
+     "kind": "Pub",
+     "choice": "meal",
+     "cuisine": "sushi;american",
+     "address": "2966 White Mountain Hwy, North Conway, NH",
+     "drive_min": 5,
+     "why": "Log-cabin pub known for sushi, lobster rolls and ribs.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "barbecue;pizza",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 5,
+     "why": "The valley's classic brewpub: house beer and smokehouse food.",
+     "beer_trail": true,
+     "family_owned": false
+    },
+    {
+     "name": "Wildcat Inn & Tavern",
+     "kind": "Tavern",
+     "choice": "beer",
+     "cuisine": "american",
+     "address": "94 Main St, Jackson, NH",
+     "drive_min": 10,
+     "why": "Cozy ski-lodge tavern in Jackson village, often with live music.",
+     "beer_trail": false,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 5,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 5,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 5,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": true
+    }
+   ]
+  },
+  "randolph": {
+   "name": "the Northern Presidentials",
+   "picks": [
+    {
+     "name": "Eastern Depot Restaurant",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "443 Main St, Gorham, NH",
+     "drive_min": 10,
+     "why": "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Nonna's Kitchen",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "italian",
+     "address": "19 Exchange St, Gorham, NH",
+     "drive_min": 15,
+     "why": "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter).",
+     "beer_trail": false,
+     "family_owned": true,
+     "opens": "16:00"
+    },
+    {
+     "name": "Big Day Brewing",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": null,
+     "address": "20 Glen Rd, Gorham, NH",
+     "drive_min": 15,
+     "why": "Small nano brewery in Gorham, about 15 minutes east of the trailhead.",
+     "beer_trail": false,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Copper Pig Brewery",
+     "address": "1 Middle St, Lancaster, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "In The Woods Brewing",
+     "address": "80 State St, Northumberland, NH",
+     "drive_min": 45,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Rek-Lis Pint House",
+     "address": "2087 Main St, Bethlehem, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Brewing Company",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "pawtuckaway": {
+   "name": "Pawtuckaway",
+   "picks": [],
+   "breweries": [
+    {
+     "name": "Northwoods Brewing Company",
+     "address": "1334 1st NH Turnpike, Northwood, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Blasty Bough Brewing Company",
+     "address": "3 Griffin Rd, Epsom, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Deciduous Brewing Co",
+     "address": "12 Weaver St, Newmarket, NH",
+     "drive_min": 30,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Exeter Brewing Co. Kitchen + Taproom",
+     "address": "156 Epping Rd, Exeter, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Oddball Brewing",
+     "address": "6 Glass St, Suncook, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Great North Aleworks",
+     "address": "1050 Holt Ave, Manchester, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Fat Hen Brewing Co.",
+     "address": "150 Front St, Exeter, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "To Share Brewing Company",
+     "address": "720 Union St, Manchester, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Woodstacker Beer Co",
+     "address": "850 Elm St, Manchester, NH",
+     "drive_min": 35,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "The Cryptic Beer Lounge (Kelsen Brewing)",
+     "address": "40 Manchester Rd, Derry, NH",
+     "drive_min": 35,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Harpoon Brewery - Queen City Center",
+     "address": "215 Canal St, Manchester, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Republic Brewing Company",
+     "address": "72 Old Granite St, Manchester, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Backyard Brewery and Kitchen",
+     "address": "1211 S Mammoth Rd, Manchester, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Sunstone Brewing Company",
+     "address": "298 Rockingham Rd, Londonderry, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rockingham Brewing Company",
+     "address": "1 Corporate Park Dr, Derry, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Daydreaming Brewing Company",
+     "address": "1 1/2 E Broadway, Derry, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "603 Brewery and Beer Hall",
+     "address": "42 Main St, Londonderry, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Lithermans Limited Brewing Company",
+     "address": "126 Hall St, Concord, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Mountain Base Brewery",
+     "address": "553 Mast Rd, Goffstown, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hoptimystic Brewing - Bow",
+     "address": "516 South St, Bow, NH",
+     "drive_min": 40,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Kelsen Brewing Company",
+     "address": "44 Nashua Rd, Londonderry, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Feathered Friend Brewing",
+     "address": "231 S Main St, Concord, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Stoneface Brewing Co.",
+     "address": "436 Shattuck Way, Newington, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Concord Craft Brewing",
+     "address": "117 Storrs St, Concord, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Throwback Brewery",
+     "address": "7 Hobbs Rd, North Hampton, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Smuttynose Brewing Co.",
+     "address": "105 Towle Farm Rd, Hampton, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "WHYM Craft Pub & Brewery",
+     "address": "853 Lafayette Rd, Hampton, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Loaded Question Brewing Company",
+     "address": "909 Islington St, Portsmouth, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Liars Bench Beer Co",
+     "address": "459 Islington St, Portsmouth, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
   }
  },
  "hikes": {
@@ -1720,6 +2092,7 @@
   "arethusa-falls": "crawford-notch",
   "zealand-falls": "crawford-notch",
   "washington": "pinkham-notch",
+  "tuckerman-ravine": "pinkham-notch",
   "franconia-ridge": "franconia-notch",
   "cannon": "franconia-notch",
   "lonesome-lake": "franconia-notch",
@@ -1731,6 +2104,7 @@
   "tecumseh": "waterville-campton",
   "osceola": "waterville-campton",
   "welch-dickey": "waterville-campton",
+  "tripyramid": "waterville-campton",
   "chocorua": "conway",
   "carrigain": "conway",
   "dianas-baths": "conway",
@@ -1743,6 +2117,10 @@
   "kearsarge": "kearsarge",
   "shaw": "ossipee",
   "west-rattlesnake": "squam",
-  "pack-monadnock": "pack-monadnock"
+  "morgan-percival": "squam",
+  "pack-monadnock": "pack-monadnock",
+  "kearsarge-north": "north-conway",
+  "adams": "randolph",
+  "pawtuckaway": "pawtuckaway"
  }
 }

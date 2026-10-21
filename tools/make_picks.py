@@ -22,6 +22,9 @@ ON_THE_WAY = {
   "ossipee": set(),
   "squam": {"Ashland", "Concord"},
   "pack-monadnock": {"Milford"},
+  "north-conway": {"North Conway", "Conway", "West Ossipee", "Ossipee"},
+  "randolph": {"Intervale", "North Conway", "Conway"},
+  "pawtuckaway": set(),
 }
 
 def miles(a, b):  # straight-line distance
@@ -45,7 +48,7 @@ AREAS = {
     ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
      "Brewery with a big menu, outdoor seating and live music most nights."),
   ]),
-  "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington"], [
+  "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington", "tuckerman-ravine"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
@@ -83,7 +86,7 @@ AREAS = {
     ("Fired On The Mtn. Cafe", "Bakery", "sweet", "vegetarian;coffee", "437 US-3 North, Lincoln, NH", (44.0694, -71.6864),
      "Vegetarian café and bakery: coffee, breakfast sandwiches and baked goods. Closes early afternoon."),
   ]),
-  "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey"], [
+  "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey", "tripyramid"], [
     ("Benton's Sugar Shack", "Breakfast", "meal", "breakfast;pancake", "2010 Route 175, Thornton, NH", (43.8850, -71.6730),
      "Six generations of the Benton family making maple syrup, poured over pancakes and fresh bread. Breakfast Thursday to Sunday, until noon or 2 PM."),
     ("Dam Brewhouse", "Brewery", "beer", None, "1323 NH Route 175, Campton, NH", (43.8640, -71.6356),
@@ -169,7 +172,7 @@ AREAS = {
     ("Burnt Timber Brewing & Tavern", "Brewpub", "beer", None, "96 Lehner St, Wolfeboro, NH", (43.5862, -71.2080),
      "Brewery and tavern in Wolfeboro, on the drive down the lake."),
   ]),
-  "squam": ("Squam Lake", (43.7897, -71.5646), ["west-rattlesnake"], [
+  "squam": ("Squam Lake", (43.7897, -71.5646), ["west-rattlesnake", "morgan-percival"], [
     ("Walter's Basin", "Restaurant", "meal", "seafood;american", "859 US-3, Holderness, NH", (43.7310, -71.5920),
      "Lakefront restaurant on Little Squam: seafood, fish fry and steaks, with tables by the water."),
     ("Squam Lake Marketplace", "Market", "quick", "sandwich;coffee", "863 US-3, Holderness, NH", (43.7321, -71.5885),
@@ -187,6 +190,25 @@ AREAS = {
     ("Harlow's Pub", "Pub", "beer", "american", "3 School St, Peterborough, NH", (42.8766, -71.9504),
      "Friendly pub in downtown Peterborough with live music on weekends."),
   ]),
+  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north"], [
+    ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
+     "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
+    ("Delaney's Hole in the Wall", "Pub", "meal", "sushi;american", "2966 White Mountain Hwy, North Conway, NH", (44.0585, -71.1358),
+     "Log-cabin pub known for sushi, lobster rolls and ribs."),
+    ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
+     "The valley's classic brewpub: house beer and smokehouse food."),
+    ("Wildcat Inn & Tavern", "Tavern", "beer", "american", "94 Main St, Jackson, NH", (44.1449, -71.1805),
+     "Cozy ski-lodge tavern in Jackson village, often with live music."),
+  ]),
+  "randolph": ("the Northern Presidentials", (44.3716, -71.2888), ["adams"], [
+    ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
+     "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
+    ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
+     "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
+    ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
+     "Small nano brewery in Gorham, about 15 minutes east of the trailhead."),
+  ]),
+  "pawtuckaway": ("Pawtuckaway", (43.1019, -71.1880), ["pawtuckaway"], []),
 }
 
 TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}

@@ -107,6 +107,135 @@
     "source": "https://newenglandwaterfalls.com/waterfallsofthekancamagushighway.php",
     "river": "Swift River"
    }
+  ],
+  "tuckerman-ravine": [
+   {
+    "spot": {
+     "id": "jackson-falls",
+     "name": "Jackson Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Pools and potholes on Wildcat Brook in Jackson village, free and town-owned. The rocks are very slippery, and summer weekends are busy.",
+    "location": [
+     44.1481,
+     -71.1812
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-jacksonfalls.html",
+    "river": "Wildcat Brook"
+   }
+  ],
+  "morgan-percival": [
+   {
+    "spot": {
+     "id": "wellington-state-park",
+     "name": "Wellington State Park",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "The largest freshwater beach in New Hampshire's state parks, on clear, deep Newfound Lake in Bristol. Day-use fee; no pets.",
+    "location": [
+     43.6437,
+     -71.7767
+    ],
+    "source": "https://nhstateparks.org/find-parks-trails/wellington-state-park"
+   }
+  ],
+  "kearsarge-north": [
+   {
+    "spot": {
+     "id": "echo-lake-state-park",
+     "name": "Echo Lake State Park",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Beach on little Echo Lake in North Conway, under Cathedral and White Horse Ledges. Day-use fee; reserve ahead on nice weekends.",
+    "location": [
+     44.0531,
+     -71.1569
+    ],
+    "source": "https://www.nhstateparks.org/find-parks-trails/echo-lake-state-park"
+   }
+  ],
+  "adams": [
+   {
+    "spot": {
+     "id": "moose-brook-state-park",
+     "name": "Moose Brook State Park",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+    "location": [
+     44.4078,
+     -71.2306
+    ],
+    "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+    "river": "Moose Brook"
+   }
+  ],
+  "pawtuckaway": [
+   {
+    "spot": {
+     "id": "pawtuckaway-state-park-beach",
+     "name": "Pawtuckaway State Park Beach",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A 700-foot family beach on Pawtuckaway Lake with boat rentals. It fills on summer weekend mornings, so reserve or arrive early. Day-use fee; no pets.",
+    "location": [
+     43.1019,
+     -71.1811
+    ],
+    "source": "https://nhstateparks.org/find-parks-trails/pawtuckaway-state-park"
+   }
+  ],
+  "tripyramid": [
+   {
+    "spot": {
+     "id": "the-eddy",
+     "name": "The Eddy",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool on the Mad River at a Forest Service day-use area on NH Route 49. Open 6 AM to 10 PM, no fee. No restrooms or drinking water.",
+    "location": [
+     43.880422,
+     -71.600225
+    ],
+    "source": "https://www.fs.usda.gov/r09/whitemountain/recreation/eddy-day-use-area",
+    "river": "Mad River"
+   }
   ]
  }
 }

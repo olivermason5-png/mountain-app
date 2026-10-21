@@ -1,0 +1,197 @@
+{
+ "id": "pawtuckaway",
+ "name": "Pawtuckaway South Mountain",
+ "kind": "summit",
+ "region": "Seacoast Region",
+ "state": "NH",
+ "high_point_ft": 840,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "pawtuckaway",
+  "name": "Pawtuckaway South Mountain",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Tower Trail, climbing to South Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.5,
+    "gain_ft": 249,
+    "elev_low_ft": 591,
+    "elev_high_ft": 840
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Tower Trail, descending from South Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.5,
+    "gain_ft": 0,
+    "elev_low_ft": 591,
+    "elev_high_ft": 840
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "South Mountain",
+    "mi": 0.5,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 1.0
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    591
+   ],
+   [
+    0.06,
+    597
+   ],
+   [
+    0.12,
+    604
+   ],
+   [
+    0.19,
+    689
+   ],
+   [
+    0.25,
+    751
+   ],
+   [
+    0.31,
+    751
+   ],
+   [
+    0.38,
+    784
+   ],
+   [
+    0.44,
+    784
+   ],
+   [
+    0.5,
+    840
+   ],
+   [
+    0.56,
+    784
+   ],
+   [
+    0.62,
+    784
+   ],
+   [
+    0.69,
+    751
+   ],
+   [
+    0.75,
+    751
+   ],
+   [
+    0.81,
+    689
+   ],
+   [
+    0.88,
+    604
+   ],
+   [
+    0.94,
+    597
+   ],
+   [
+    1.0,
+    591
+   ]
+  ],
+  "path": [
+   [
+    43.10516,
+    -71.18266
+   ],
+   [
+    43.10501,
+    -71.18171
+   ],
+   [
+    43.10512,
+    -71.18089
+   ],
+   [
+    43.10457,
+    -71.18035
+   ],
+   [
+    43.10403,
+    -71.18029
+   ],
+   [
+    43.10357,
+    -71.18082
+   ],
+   [
+    43.10305,
+    -71.18141
+   ],
+   [
+    43.10257,
+    -71.18096
+   ],
+   [
+    43.10207,
+    -71.1811
+   ],
+   [
+    43.10257,
+    -71.18096
+   ],
+   [
+    43.10305,
+    -71.18141
+   ],
+   [
+    43.10357,
+    -71.18082
+   ],
+   [
+    43.10403,
+    -71.18029
+   ],
+   [
+    43.10457,
+    -71.18035
+   ],
+   [
+    43.10512,
+    -71.18089
+   ],
+   [
+    43.10501,
+    -71.18171
+   ],
+   [
+    43.10516,
+    -71.18266
+   ]
+  ]
+ }
+}

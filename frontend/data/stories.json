@@ -587,6 +587,84 @@
      }
     ]
    }
+  ],
+  "tuckerman-ravine": [
+   {
+    "kind": "Strange but true",
+    "title": "No turns allowed",
+    "text": "In the 1939 Inferno ski race, from the summit all the way down to Pinkham, Toni Matt meant to make a few turns on the ravine's steep headwall. By the time he noticed he hadn't, it was too late, so he went straight down at about 90 mph. He won in 6 minutes 29 seconds, nearly halving the old record.",
+    "sources": [
+     {
+      "name": "Wikipedia: Toni Matt",
+      "url": "https://en.wikipedia.org/wiki/Toni_Matt"
+     }
+    ]
+   }
+  ],
+  "morgan-percival": [
+   {
+    "kind": "Local lore",
+    "title": "Starring role",
+    "text": "The lake below has been in the movies: the 1981 film On Golden Pond was shot on Squam Lake. Look for its real stars too: loons nest here every summer.",
+    "sources": [
+     {
+      "name": "Wikipedia: Squam Lake",
+      "url": "https://en.wikipedia.org/wiki/Squam_Lake"
+     }
+    ]
+   }
+  ],
+  "kearsarge-north": [
+   {
+    "kind": "Strange but true",
+    "title": "Third time's the tower",
+    "text": "A hotel once stood on this summit, and storms wrecked it twice. In 1909 the ruins became a lookout for spotting forest fires, and the tower you can climb today went up in 1913. The mountain was called Pequawket, for an Abenaki band of this valley, until 1957.",
+    "sources": [
+     {
+      "name": "Wikipedia: Kearsarge North",
+      "url": "https://en.wikipedia.org/wiki/Kearsarge_North"
+     }
+    ]
+   }
+  ],
+  "adams": [
+   {
+    "kind": "Strange but true",
+    "title": "A family of summits",
+    "text": "Mount Adams has company: its smaller peaks are Mount Quincy Adams, for John Adams's son, the sixth president, and Mount Sam Adams, for his cousin, the Revolutionary leader. Up top, winter weather can match the worst reported from Antarctica.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Adams",
+      "url": "https://en.wikipedia.org/wiki/Mount_Adams_(New_Hampshire)"
+     }
+    ]
+   }
+  ],
+  "pawtuckaway": [
+   {
+    "kind": "Strange but true",
+    "title": "The volcano's ring",
+    "text": "These little mountains make a ring: the outline of an ancient volcano, 110 to 130 million years old. And in 1845, people nearby heard booms from underground as loud as a cannon, with no echo. Nobody has explained them for sure.",
+    "sources": [
+     {
+      "name": "Wikipedia: Pawtuckaway State Park",
+      "url": "https://en.wikipedia.org/wiki/Pawtuckaway_State_Park"
+     }
+    ]
+   }
+  ],
+  "tripyramid": [
+   {
+    "kind": "Strange but true",
+    "title": "Rocks in the trees",
+    "text": "Tripyramid is named for its three pointed peaks. Its bare slides were torn open by huge rainstorms in 1869 and 1885, and nobody was hurt. The rushing mud snapped giant spruces like pipe stems and drove stones right into the sides of living trees.",
+    "sources": [
+     {
+      "name": "Passaconaway in the White Mountains, chapter 9",
+      "url": "https://sidis.net/Passaconaway/PASSChap9.htm"
+     }
+    ]
+   }
   ]
  }
 }

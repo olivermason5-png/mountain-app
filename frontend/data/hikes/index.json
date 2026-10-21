@@ -154,6 +154,21 @@
    "id": "sabbaday-falls",
    "name": "Sabbaday Falls",
    "kind": "water"
+  },
+  {
+   "id": "tuckerman-ravine",
+   "name": "Tuckerman Ravine and Hermit Lake",
+   "kind": "water"
+  },
+  {
+   "id": "morgan-percival",
+   "name": "Mount Morgan and Mount Percival",
+   "kind": "summit"
+  },
+  {
+   "id": "kearsarge-north",
+   "name": "Kearsarge North",
+   "kind": "summit"
   }
  ]
 }

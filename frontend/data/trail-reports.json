@@ -124,6 +124,30 @@
   "sabbaday-falls": {
    "name": "Sabbaday Falls",
    "search": "sabbaday"
+  },
+  "tuckerman-ravine": {
+   "name": "Tuckerman Ravine",
+   "search": "tuckerman"
+  },
+  "morgan-percival": {
+   "name": "Mt. Morgan and Mt. Percival",
+   "search": "morgan"
+  },
+  "kearsarge-north": {
+   "name": "Kearsarge North",
+   "search": "kearsarge north"
+  },
+  "adams": {
+   "name": "Mt. Adams",
+   "search": "adams"
+  },
+  "pawtuckaway": {
+   "name": "Pawtuckaway",
+   "search": "pawtuckaway"
+  },
+  "tripyramid": {
+   "name": "Mt. Tripyramid",
+   "search": "tripyramid"
   }
  }
 }

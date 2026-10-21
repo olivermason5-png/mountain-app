@@ -264,6 +264,9 @@ html { scroll-behavior: smooth; }
    numbers laid on the sky, and the slider and drawers about the mountain right under it. */
 .hero { margin-top: 0; }
 .hero .scene { min-height: 34rem; border-radius: 18px; box-shadow: var(--shadow-soft); }
+/* the ridges and trail (the lower 62% of the drawing, which is 41.7% as tall as it is wide) stay
+   clear of the boxes: when the sign, alerts and numbers need more room, the picture grows taller */
+@media (min-width: 40.01rem) { .hero .scene { padding-bottom: calc(41.7% * 0.62 + 1rem); } }
 .hero-overlay {
   position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
   gap: 0.9rem 1.25rem; width: 100%; pointer-events: none;   /* the sky between them still traces the route */

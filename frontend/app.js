@@ -376,7 +376,9 @@ const SKY_STOPS = [[-0.1, [48, 54, 88]], [0, [234, 166, 128]], [0.12, [160, 200,
                    [0.86, [150, 194, 224]], [1, [236, 158, 104]], [1.1, [58, 54, 92]]];
 const CLOUD_GREY = [170, 177, 182];
 const CLOUD_SLOTS = [70, 610, 250, 430, 160, 520, 340, 690];   // across the sky, spread out first
+const CLOUD_ROWS = [38, 60, 82];   // heights a cloud may float at, all above the ridges
 const CLOUD_SUN_GAP = 90;   // no cloud closer to the sun than this, across
+const CLOUD_CLEARANCE = 22;   // open sky kept between a cloud and the boxes over the picture, past its 14 of drift
 
 // The plan currently shown: its day, section times and where the summit falls.
 let plan = null;
@@ -384,6 +386,13 @@ let plan = null;
 // The day the slider moves through.
 // Maps a (mile, feet) point onto the front ridge of the scene.
 let frontRidge = null;
+let sceneAt = null;   // the time and mile the picture shows, to draw it again when the page is resized
+let sceneRedraw = 0;
+// The boxes over the picture move as the page narrows or widens, and the clouds move to stay clear of them.
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(sceneRedraw);
+  sceneRedraw = requestAnimationFrame(() => { if (sceneAt) drawScene(...sceneAt); });
+});
 
 function mixColor(a, b, t) {
   return a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -601,6 +610,36 @@ function destinations(profile) {
 }
 
 // A cumulus cloud centered at (x, y), about 3.3 sizes wide with a flat base.
+// The sky the sign, alerts and weather boxes cover, in picture units. Clouds stay out of it, so none
+// peeks out from behind a box as a stray white shape.
+function coveredSky() {
+  const toArt = document.getElementById("scene-svg")?.getScreenCTM()?.inverse();
+  if (!toArt) return [];
+  return [...document.querySelectorAll(".hero .sign, .hero .alerts, .hero .now-stats")]
+    .map((box) => box.getBoundingClientRect()).filter((r) => r.width && r.height)
+    .map((r) => {
+      const a = new DOMPoint(r.left, r.top).matrixTransform(toArt);
+      const b = new DOMPoint(r.right, r.bottom).matrixTransform(toArt);
+      return { left: a.x, top: a.y, right: b.x, bottom: b.y };
+    });
+}
+
+// Up to count clouds as [x, y, size], spread across the sky, clear of the sun (when it shows) and
+// of every box over the picture: each tries its row, then the others.
+function cloudSpots(count, sunX, sunShows) {
+  const covered = coveredSky();
+  const spots = [];
+  CLOUD_SLOTS.forEach((x, i) => {
+    if (spots.length >= count || (sunShows && Math.abs(x - sunX) <= CLOUD_SUN_GAP)) return;
+    const size = 15 + seeded(i) * 7;
+    const clear = (y) => covered.every((c) => x + 1.65 * size + CLOUD_CLEARANCE < c.left || x - 1.65 * size - CLOUD_CLEARANCE > c.right
+      || y + 0.8 * size + CLOUD_CLEARANCE < c.top || y - 1.25 * size - CLOUD_CLEARANCE > c.bottom);
+    const y = CLOUD_ROWS.map((_, k) => CLOUD_ROWS[(i + k) % CLOUD_ROWS.length]).find(clear);
+    if (y !== undefined) spots.push([x, y, size]);
+  });
+  return spots;
+}
+
 function cumulus(x, y, size, fill) {
   const cloud = svg("g", { class: "cloud", fill, opacity: 0.9 });
   for (const [dx, dy, r] of [[-1.1, 0.25, 0.55], [-0.45, -0.2, 0.75], [0.35, -0.35, 0.9], [1.05, 0.15, 0.6]]) {
@@ -817,6 +856,7 @@ function setPrecip(kind) {
 
 // Weather for a time, seen from where the plan has the hiker then (mi), or from the top if off the trail.
 function drawScene(iso, mi = mileAtTime(iso)) {
+  sceneAt = [iso, mi];
   const onTrail = mi !== null;
   const elevFt = onTrail ? elevationAt(peak.route.profile, mi) : peak.peak.elevation_ft;
   const conditions = conditionsAt(iso, elevFt);
@@ -863,10 +903,9 @@ function drawScene(iso, mi = mileAtTime(iso)) {
   const cloudFill = rgb(cloudColor);
   // Above the picture (on narrow screens), the color at its top edge: the sky, or the overcast sheet.
   document.querySelector(".scene").style.background = rgb(cover >= 0.85 ? mixColor(zenith, cloudColor, 0.6) : zenith);
-  const clouds = CLOUD_SLOTS.filter((x) => !sunShows || Math.abs(x - sunX) > CLOUD_SUN_GAP).slice(0, Math.round(cover * CLOUD_SLOTS.length / 2));
   document.getElementById("scene-clouds").replaceChildren(
     ...(cover >= 0.85 ? [overcastSheet(cloudFill)] : []),
-    ...clouds.map((x, i) => cumulus(x, 38 + (i % 3) * 15, 15 + seeded(i) * 7, cloudFill)));
+    ...cloudSpots(Math.round(cover * CLOUD_SLOTS.length / 2), sunX, sunShows).map(([x, y, size]) => cumulus(x, y, size, cloudFill)));
   document.getElementById("scene-deck").replaceChildren(...cloudDeck(iso, rgb(mixColor([236, 239, 240], CLOUD_GREY, cover * 0.4))));
   document.getElementById("scene-fog").setAttribute("opacity", conditions?.fog ? 0.62 : 0);
   setPrecip(conditions?.precip === "snow" ? "snow" : conditions?.precip ? "rain" : "");
