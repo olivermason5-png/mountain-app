@@ -26,6 +26,22 @@ class ApiTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
+    def test_hike_pages_sitemap_and_robots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            hike = {"id": "welch-dickey", "name": "Welch-Dickey Loop", "kind": "summit", "region": "White Mountains",
+                    "high_point_ft": 2734, "route": {"profile": [[0, 1000], [4.4, 1100]]}}
+            (Path(folder) / "welch-dickey.json").write_text(json.dumps(hike))
+            (Path(folder) / "index.json").write_text(json.dumps({"hikes": [{"id": "welch-dickey"}]}))
+            with mock.patch.object(main, "HIKES_DIR", Path(folder)):
+                page = self.client.get("/?hike=welch-dickey")
+                self.assertIn("<title>Welch-Dickey Loop conditions today", page.text)
+                self.assertEqual(page.headers["cache-control"], "no-cache")
+                self.assertIn("Live Free or Hike: New Hampshire", self.client.get("/?hike=nope").text)
+                xml = self.client.get("/sitemap.xml")
+                self.assertEqual(xml.headers["content-type"], "application/xml")
+                self.assertIn("?hike=welch-dickey", xml.text)
+        self.assertIn("Sitemap:", self.client.get("/robots.txt").text)
+
     def post_trip(self, data):
         return self.client.post("/v1/trips/assess", json=data)
 

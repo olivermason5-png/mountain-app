@@ -4,11 +4,12 @@ import re
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import gauges, referrals, service, visits, weather
+from . import gauges, pages, referrals, service, visits, weather
 from .schemas import ReferralRequest, SwimAssessRequest, TrailReportClickRequest, TripAssessRequest, VisitRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -94,6 +95,23 @@ def count_visit(request: VisitRequest) -> Response:
     """Adds one to this week's count of first or returning visits. No personal data is kept."""
     visits.record(request.kind)
     return Response(status_code=204)
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def home(hike: str | None = None) -> str:
+    """The site, with its title and summary filled in for the hike in the address, for search and link previews."""
+    index_html = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
+    return pages.page(index_html, pages.load_hike(HIKES_DIR, hike))
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap() -> Response:
+    return Response(pages.sitemap(HIKES_DIR), media_type="application/xml")
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse, include_in_schema=False)
+def robots() -> str:
+    return pages.robots()
 
 
 # Mounted last so the API routes above take priority over the site's files.

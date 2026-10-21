@@ -141,6 +141,11 @@
    "kind": "summit"
   },
   {
+   "id": "liberty-flume",
+   "name": "Mount Liberty and Mount Flume",
+   "kind": "summit"
+  },
+  {
    "id": "zealand-falls",
    "name": "Zealand Falls",
    "kind": "water"

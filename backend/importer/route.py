@@ -13,7 +13,9 @@ Point = tuple[float, float]  # (latitude, longitude)
 
 EARTH_RADIUS_M = 6_371_008.8
 METERS_PER_MILE = 1609.344
-TRAIL_HIGHWAYS = ("bridleway", "footway", "path", "steps", "track")
+# Ways a hike can follow. Bike paths too, since some trails start from one (Franconia Notch's); a
+# way is only on a hike's route when the hike lists it by name.
+TRAIL_HIGHWAYS = ("bridleway", "cycleway", "footway", "path", "steps", "track")
 MAX_SNAP_M = 500          # a summit or pond may sit this far from the trail at most
 MAX_TRAIL_END_M = 3000    # the approximate trailhead point only has to pick the right trail end
 SAME_MILE = 1e-6

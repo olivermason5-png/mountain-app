@@ -97,7 +97,7 @@ function tripRequest(trip) {
 // ---------- static sections
 
 function renderHeader() {
-  document.title = `${peak.peak.name} conditions`;
+  document.title = `${peak.peak.name} conditions today | Live Free or Hike`;
   document.getElementById("peak-name").textContent = peak.peak.name;
   document.getElementById("peak-elev").textContent = feet(peak.peak.elevation_ft);
   document.getElementById("peak-range").textContent = `${peak.peak.range}, ${peak.peak.state}`;
@@ -2547,7 +2547,7 @@ function withLiveWeather(hike, live, swims, picks, netc) {
 // Without live weather the page can't rate anything, so it shows only the hike's sign and a note
 // (never sample weather, which could look like real conditions).
 function showWeatherDown(hike) {
-  document.title = `${hike.name} conditions`;
+  document.title = `${hike.name} conditions today | Live Free or Hike`;
   document.getElementById("peak-name").textContent = hike.name;
   document.getElementById("peak-elev").textContent = feet(hike.high_point_ft);
   document.getElementById("peak-range").textContent = `${hike.region}, ${hike.state}`;

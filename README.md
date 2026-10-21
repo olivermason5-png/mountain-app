@@ -85,6 +85,14 @@ The link sits under the plan and is worded from our own forecast (ice, snow, wet
 make it stand out), with a second link asking hikers to post what they found. Clicks on both are counted
 by hike, totals only, and shown at the end of `python -m app.referrals 2026-11`.
 
+## Search and link previews
+
+Each hike has its own address, `/?hike=<hike-id>`. The server fills in that page's title and summary
+(from the built hike file), so Google and text-message or social-media previews show the hike's name
+and distance. `/sitemap.xml` lists every built hike for search engines, and `/robots.txt` points to it.
+Links use `https://live-free-or-hike.onrender.com` unless `SITE_URL` is set: once the site has its own
+domain, set `SITE_URL` in Render (the service's Environment page) to it, like `https://livefreeorhike.com`.
+
 ## Swim spots
 
 `frontend/data/swim-spots.json` lists the swim spots for each hike. Spots added by hand are kept as they

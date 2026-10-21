@@ -453,7 +453,7 @@
       "region": "White Mountains",
       "state": "NH",
       "bbox": [44.09, -71.69, 44.125, -71.62],
-      "trails": ["Whitehouse Trail", "Liberty Spring Trail", "Franconia Ridge Trail"],
+      "trails": ["Whitehouse Trail", "Franconia Notch Bike Path", "Liberty Spring Trail", "Franconia Ridge Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Whitehouse Trail", "near": [44.0975, -71.6815]},
         {"label": "Mount Liberty", "peak": ["Mount Liberty"], "near": [44.1159, -71.6421]},
