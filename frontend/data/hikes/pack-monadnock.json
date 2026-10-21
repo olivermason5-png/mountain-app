@@ -1,0 +1,1773 @@
+{
+ "id": "pack-monadnock",
+ "name": "Pack Monadnock",
+ "kind": "summit",
+ "region": "Monadnock Region",
+ "state": "NH",
+ "high_point_ft": 2270,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "pack-monadnock",
+  "name": "Pack Monadnock",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Marion Davis Trail, climbing to Pack Monadnock",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.39,
+    "gain_ft": 897,
+    "elev_low_ft": 1506,
+    "elev_high_ft": 2270
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Marion Davis Trail, descending from Pack Monadnock",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.41,
+    "gain_ft": 133,
+    "elev_low_ft": 1506,
+    "elev_high_ft": 2270
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Pack Monadnock",
+    "mi": 1.39,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 2.8
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1506
+   ],
+   [
+    0.06,
+    1526
+   ],
+   [
+    0.11,
+    1535
+   ],
+   [
+    0.17,
+    1542
+   ],
+   [
+    0.22,
+    1634
+   ],
+   [
+    0.28,
+    1631
+   ],
+   [
+    0.33,
+    1673
+   ],
+   [
+    0.39,
+    1673
+   ],
+   [
+    0.45,
+    1657
+   ],
+   [
+    0.5,
+    1742
+   ],
+   [
+    0.56,
+    1683
+   ],
+   [
+    0.61,
+    1755
+   ],
+   [
+    0.67,
+    1772
+   ],
+   [
+    0.73,
+    1860
+   ],
+   [
+    0.78,
+    1818
+   ],
+   [
+    0.84,
+    1886
+   ],
+   [
+    0.89,
+    1854
+   ],
+   [
+    0.95,
+    1919
+   ],
+   [
+    1.0,
+    1969
+   ],
+   [
+    1.06,
+    2021
+   ],
+   [
+    1.12,
+    2060
+   ],
+   [
+    1.17,
+    2159
+   ],
+   [
+    1.23,
+    2159
+   ],
+   [
+    1.28,
+    2224
+   ],
+   [
+    1.34,
+    2267
+   ],
+   [
+    1.39,
+    2270
+   ],
+   [
+    1.45,
+    2267
+   ],
+   [
+    1.51,
+    2224
+   ],
+   [
+    1.56,
+    2159
+   ],
+   [
+    1.62,
+    2159
+   ],
+   [
+    1.68,
+    2060
+   ],
+   [
+    1.74,
+    2021
+   ],
+   [
+    1.8,
+    1969
+   ],
+   [
+    1.85,
+    1919
+   ],
+   [
+    1.91,
+    1854
+   ],
+   [
+    1.96,
+    1886
+   ],
+   [
+    2.02,
+    1818
+   ],
+   [
+    2.07,
+    1860
+   ],
+   [
+    2.13,
+    1772
+   ],
+   [
+    2.19,
+    1755
+   ],
+   [
+    2.24,
+    1683
+   ],
+   [
+    2.3,
+    1742
+   ],
+   [
+    2.35,
+    1657
+   ],
+   [
+    2.41,
+    1673
+   ],
+   [
+    2.47,
+    1673
+   ],
+   [
+    2.52,
+    1631
+   ],
+   [
+    2.58,
+    1634
+   ],
+   [
+    2.63,
+    1542
+   ],
+   [
+    2.69,
+    1535
+   ],
+   [
+    2.74,
+    1526
+   ],
+   [
+    2.8,
+    1506
+   ]
+  ],
+  "path": [
+   [
+    42.84988,
+    -71.88642
+   ],
+   [
+    42.84951,
+    -71.8856
+   ],
+   [
+    42.84976,
+    -71.88474
+   ],
+   [
+    42.84964,
+    -71.88383
+   ],
+   [
+    42.85012,
+    -71.88312
+   ],
+   [
+    42.85057,
+    -71.88238
+   ],
+   [
+    42.85096,
+    -71.88157
+   ],
+   [
+    42.85143,
+    -71.88093
+   ],
+   [
+    42.85211,
+    -71.88068
+   ],
+   [
+    42.85272,
+    -71.88119
+   ],
+   [
+    42.85324,
+    -71.88076
+   ],
+   [
+    42.85393,
+    -71.88097
+   ],
+   [
+    42.8545,
+    -71.88052
+   ],
+   [
+    42.85515,
+    -71.8801
+   ],
+   [
+    42.85564,
+    -71.87937
+   ],
+   [
+    42.8559,
+    -71.87845
+   ],
+   [
+    42.8565,
+    -71.87806
+   ],
+   [
+    42.85713,
+    -71.87815
+   ],
+   [
+    42.85783,
+    -71.87795
+   ],
+   [
+    42.85845,
+    -71.87814
+   ],
+   [
+    42.85899,
+    -71.8786
+   ],
+   [
+    42.85945,
+    -71.87933
+   ],
+   [
+    42.85998,
+    -71.87969
+   ],
+   [
+    42.86045,
+    -71.87901
+   ],
+   [
+    42.86109,
+    -71.87857
+   ],
+   [
+    42.8618,
+    -71.87844
+   ],
+   [
+    42.86109,
+    -71.87857
+   ],
+   [
+    42.86045,
+    -71.87901
+   ],
+   [
+    42.85998,
+    -71.87969
+   ],
+   [
+    42.85945,
+    -71.87933
+   ],
+   [
+    42.85899,
+    -71.8786
+   ],
+   [
+    42.85845,
+    -71.87814
+   ],
+   [
+    42.85783,
+    -71.87795
+   ],
+   [
+    42.85713,
+    -71.87815
+   ],
+   [
+    42.8565,
+    -71.87806
+   ],
+   [
+    42.8559,
+    -71.87845
+   ],
+   [
+    42.85564,
+    -71.87937
+   ],
+   [
+    42.85515,
+    -71.8801
+   ],
+   [
+    42.8545,
+    -71.88052
+   ],
+   [
+    42.85393,
+    -71.88097
+   ],
+   [
+    42.85324,
+    -71.88076
+   ],
+   [
+    42.85272,
+    -71.88119
+   ],
+   [
+    42.85211,
+    -71.88068
+   ],
+   [
+    42.85143,
+    -71.88093
+   ],
+   [
+    42.85096,
+    -71.88157
+   ],
+   [
+    42.85057,
+    -71.88238
+   ],
+   [
+    42.85012,
+    -71.88312
+   ],
+   [
+    42.84964,
+    -71.88383
+   ],
+   [
+    42.84976,
+    -71.88474
+   ],
+   [
+    42.84951,
+    -71.8856
+   ],
+   [
+    42.84988,
+    -71.88642
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "The Root",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.0,
+   "drive_min": 7,
+   "location": [
+    42.83903,
+    -71.8292
+   ],
+   "hours_text": "Th-Fr 08:00-15:00, Sa 08:00-14:00",
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mi Jalisco",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    42.86874,
+    -71.95065
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    42.86867,
+    -71.95063
+   ],
+   "hours_text": "Mo-Su 08:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Citgo",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    42.87028,
+    -71.95006
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    42.86999,
+    -71.95154
+   ],
+   "hours_text": "Mo-Fr 04:30-19:00; Sa-Su 05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "04:30",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "04:30",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "04:30",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "04:30",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "04:30",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/peterborough/100-grove-st/355503",
+   "far": false
+  },
+  {
+   "name": "Alltown",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    42.86886,
+    -71.95326
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.alltown.com/",
+   "far": false
+  },
+  {
+   "name": "De Olla Burritos",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    42.86917,
+    -71.95298
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": "https://www.deollaburritos.com/",
+   "far": false
+  },
+  {
+   "name": "Aesop's Tables",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87645,
+    -71.94927
+   ],
+   "hours_text": "Mo-Sa 07:30-16:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:30",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:30",
+      "16:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:30",
+      "16:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:30",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:30",
+      "16:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:30",
+      "16:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "bagel;coffee_shop;sandwich",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Twelve Pine",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87628,
+    -71.94974
+   ],
+   "hours_text": "Mo-Fr 08:00-19:00; Sa 09:00-17:00; Su 09:00-16:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "16:00"
+     ]
+    ]
+   },
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Pearl Restaurant & Oyster Bar",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.8682,
+    -71.95464
+   ],
+   "hours_text": "Mo-Th 17:00-21:00; Fr-Sa 17:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "regional",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bantam Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.86808,
+    -71.95478
+   ],
+   "hours_text": "Tu-Th 17:00-21:00; Fr-Sa 17:00-22:00; Su 17:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "17:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "italian",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bagel Mill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.86636,
+    -71.955
+   ],
+   "hours_text": "Mo-Fr 06:00-16:00; Sa 06:00-15:00; Su 07:00-13:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ]
+   },
+   "cuisine": "bagel",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Thai Cafe",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87527,
+    -71.95136
+   ],
+   "hours_text": "Mo-Sa 11:30-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "thai",
+   "website": "https://www.thaicafe603.com/",
+   "far": false
+  },
+  {
+   "name": "Post and Beam Brewery",
+   "kind": "Brewery",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87559,
+    -71.95032
+   ],
+   "hours_text": "Su-Mo 12:00-20:00, Tu-We 16:00-20:00, Th 12:00-20:00, Fr-Sa 12:00-21:00",
+   "hours": null,
+   "cuisine": null,
+   "website": "http://www.postandbeambrewery.com/",
+   "far": false
+  },
+  {
+   "name": "Waterhouse",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87596,
+    -71.95024
+   ],
+   "hours_text": "Su-Th 11:30-20:00, Fr-Sa 11:30-21:00",
+   "hours": null,
+   "cuisine": "american",
+   "website": "https://waterhousenh.com/",
+   "far": false
+  },
+  {
+   "name": "Baker's Station",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87594,
+    -71.95005
+   ],
+   "hours_text": "We-Su 08:30-14:30",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "08:30",
+      "14:30"
+     ]
+    ],
+    "Th": [
+     [
+      "08:30",
+      "14:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:30",
+      "14:30"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:30",
+      "14:30"
+     ]
+    ],
+    "Su": [
+     [
+      "08:30",
+      "14:30"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.bakersstation.com/",
+   "far": false
+  },
+  {
+   "name": "Domingos Puerto Rican Cuisine",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87526,
+    -71.95116
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Monadnock Eats",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87772,
+    -71.94911
+   ],
+   "hours_text": "Mo-Sa 11:00-18:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peterboro Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87687,
+    -71.94915
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Little Roy's",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87698,
+    -71.94916
+   ],
+   "hours_text": "10:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cooper's Hill Public House",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.87673,
+    -71.94992
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "irish;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Harlow's Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    42.8766,
+    -71.95044
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Kogetsu",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    42.85985,
+    -71.96175
+   ],
+   "hours_text": "We-Mo 11:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [],
+    "We": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "asian",
+   "website": "https://www.kogetsuatnoonefalls.com/",
+   "far": false
+  },
+  {
+   "name": "Charlie\u2019s Olde Tyme Creamery",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    42.85372,
+    -71.96389
+   ],
+   "hours_text": "Mo-Th 11:00-20:00; Fr-Sa 11:00-21:00; Su 14:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "14:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.facebook.com/p/Charlies-Olde-Tyme-Creamery-100057414072598/",
+   "far": false
+  },
+  {
+   "name": "Grappelli's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.89087,
+    -71.94336
+   ],
+   "hours_text": "Tu-Sa 11:00-20:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "pizza",
+   "website": "https://grappellispizza.com/",
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.89095,
+    -71.94332
+   ],
+   "hours_text": "Mo-Su 05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peterborough Pizza Barn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    42.85521,
+    -71.96427
+   ],
+   "hours_text": "Tu-Th 11:00-22:00, Fr 11:00-23:00, Sa-Su 11:00-22:00",
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bradys American Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.1,
+   "drive_min": 9,
+   "location": [
+    42.89116,
+    -71.94352
+   ],
+   "hours_text": "Mo-Sa 11:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "american",
+   "website": "https://bradysgrill.com/",
+   "far": false
+  },
+  {
+   "name": "Beepa and Lulu's",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.1,
+   "drive_min": 9,
+   "location": [
+    42.88984,
+    -71.94589
+   ],
+   "hours_text": "Mo-Su 07:00-13:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "13:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://beepaandlulus.com/",
+   "far": false
+  },
+  {
+   "name": "Pizza Peddler",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    42.90384,
+    -71.93702
+   ],
+   "hours_text": "Su-Th 11:00-20:00; Fr-Sa 11:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  }
+ ]
+}

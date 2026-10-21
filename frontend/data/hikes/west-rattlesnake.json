@@ -1,0 +1,1344 @@
+{
+ "id": "west-rattlesnake",
+ "name": "West Rattlesnake",
+ "kind": "summit",
+ "region": "Lakes Region",
+ "state": "NH",
+ "high_point_ft": 1217,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "west-rattlesnake",
+  "name": "West Rattlesnake",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Old Bridle Path, climbing to West Rattlesnake",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.99,
+    "gain_ft": 397,
+    "elev_low_ft": 840,
+    "elev_high_ft": 1217
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Old Bridle Path, descending from West Rattlesnake",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.01,
+    "gain_ft": 43,
+    "elev_low_ft": 840,
+    "elev_high_ft": 1217
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "West Rattlesnake",
+    "mi": 0.99,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 2.0
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    840
+   ],
+   [
+    0.06,
+    853
+   ],
+   [
+    0.12,
+    899
+   ],
+   [
+    0.18,
+    942
+   ],
+   [
+    0.23,
+    981
+   ],
+   [
+    0.29,
+    1014
+   ],
+   [
+    0.35,
+    1056
+   ],
+   [
+    0.41,
+    1037
+   ],
+   [
+    0.47,
+    1073
+   ],
+   [
+    0.53,
+    1050
+   ],
+   [
+    0.58,
+    1112
+   ],
+   [
+    0.64,
+    1112
+   ],
+   [
+    0.7,
+    1155
+   ],
+   [
+    0.76,
+    1152
+   ],
+   [
+    0.82,
+    1191
+   ],
+   [
+    0.88,
+    1171
+   ],
+   [
+    0.94,
+    1211
+   ],
+   [
+    0.99,
+    1217
+   ],
+   [
+    1.05,
+    1211
+   ],
+   [
+    1.11,
+    1171
+   ],
+   [
+    1.17,
+    1191
+   ],
+   [
+    1.23,
+    1152
+   ],
+   [
+    1.29,
+    1155
+   ],
+   [
+    1.35,
+    1112
+   ],
+   [
+    1.4,
+    1112
+   ],
+   [
+    1.46,
+    1050
+   ],
+   [
+    1.52,
+    1073
+   ],
+   [
+    1.58,
+    1037
+   ],
+   [
+    1.65,
+    1056
+   ],
+   [
+    1.71,
+    1014
+   ],
+   [
+    1.77,
+    981
+   ],
+   [
+    1.82,
+    942
+   ],
+   [
+    1.88,
+    899
+   ],
+   [
+    1.94,
+    853
+   ],
+   [
+    2.0,
+    840
+   ]
+  ],
+  "path": [
+   [
+    43.78886,
+    -71.54845
+   ],
+   [
+    43.78827,
+    -71.54791
+   ],
+   [
+    43.788,
+    -71.54699
+   ],
+   [
+    43.78766,
+    -71.54611
+   ],
+   [
+    43.78737,
+    -71.54519
+   ],
+   [
+    43.78692,
+    -71.54441
+   ],
+   [
+    43.78646,
+    -71.54381
+   ],
+   [
+    43.78599,
+    -71.54456
+   ],
+   [
+    43.78531,
+    -71.54489
+   ],
+   [
+    43.7846,
+    -71.5451
+   ],
+   [
+    43.78397,
+    -71.54475
+   ],
+   [
+    43.78337,
+    -71.5442
+   ],
+   [
+    43.78266,
+    -71.54402
+   ],
+   [
+    43.78197,
+    -71.54371
+   ],
+   [
+    43.78142,
+    -71.54306
+   ],
+   [
+    43.78077,
+    -71.54268
+   ],
+   [
+    43.78023,
+    -71.54205
+   ],
+   [
+    43.77975,
+    -71.54136
+   ],
+   [
+    43.78023,
+    -71.54205
+   ],
+   [
+    43.78077,
+    -71.54268
+   ],
+   [
+    43.78142,
+    -71.54306
+   ],
+   [
+    43.78197,
+    -71.54371
+   ],
+   [
+    43.78266,
+    -71.54402
+   ],
+   [
+    43.78337,
+    -71.5442
+   ],
+   [
+    43.78397,
+    -71.54475
+   ],
+   [
+    43.7846,
+    -71.5451
+   ],
+   [
+    43.78531,
+    -71.54489
+   ],
+   [
+    43.78599,
+    -71.54456
+   ],
+   [
+    43.78646,
+    -71.54381
+   ],
+   [
+    43.78692,
+    -71.54441
+   ],
+   [
+    43.78737,
+    -71.54519
+   ],
+   [
+    43.78766,
+    -71.54611
+   ],
+   [
+    43.788,
+    -71.54699
+   ],
+   [
+    43.78827,
+    -71.54791
+   ],
+   [
+    43.78886,
+    -71.54845
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "The Foothills",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.6,
+   "drive_min": 13,
+   "location": [
+    43.80623,
+    -71.43814
+   ],
+   "hours_text": "Mo 08:00-21:00; Tu off; We 08:00-21:00; Th-Sa 08:00-22:00; Su 10:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [],
+    "We": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "coffee_shop;american",
+   "website": "https://www.thefoothillsofsandwich.com/",
+   "far": false
+  },
+  {
+   "name": "The Covered Bridge Farm Table Restaurant & Bar",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.1,
+   "drive_min": 14,
+   "location": [
+    43.81068,
+    -71.66652
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.farmtablenh.com/",
+   "far": false
+  },
+  {
+   "name": "Mad River Coffee House",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.85067,
+    -71.64078
+   ],
+   "hours_text": "Mo-Th 06:00-16:00; Fr-Sa 06:00-18:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "coffee_shop",
+   "website": "https://www.madrivercoffeeroasters.com/",
+   "far": false
+  },
+  {
+   "name": "Mad River Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.8578,
+    -71.63567
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.85141,
+    -71.64394
+   ],
+   "hours_text": "Mo-Su 05:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/campton/3-tower-rd/343803",
+   "far": false
+  },
+  {
+   "name": "Campton Cupboard",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    43.86364,
+    -71.63532
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Foster's Steakhouse at Common Man Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.9,
+   "drive_min": 15,
+   "location": [
+    43.76908,
+    -71.6839
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.9,
+   "drive_min": 15,
+   "location": [
+    43.75963,
+    -71.67967
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.circlek.com/store-locator/US/holderness/95-nh-route-175a/M7220",
+   "far": false
+  },
+  {
+   "name": "Big Apple",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.9,
+   "drive_min": 15,
+   "location": [
+    43.7597,
+    -71.68079
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "J.L. Sullivan's Irish Pub & Restaurant:",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.88143,
+    -71.60644
+   ],
+   "hours_text": "Mo,Tu off; We-Su 15:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "15:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "irish",
+   "website": "https://jlsullivansnhpub.com",
+   "far": false
+  },
+  {
+   "name": "Gusto Taphouse",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.70954,
+    -71.46243
+   ],
+   "hours_text": "Mo,Su off; Tu-Sa 16:00-21:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "italian",
+   "website": "https://www.gustocafenh.com/taphouse",
+   "far": false
+  },
+  {
+   "name": "Center Harbor Scoops",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.7091,
+    -71.46276
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Gusto Italian Cafe",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.70891,
+    -71.46195
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Rubbin Butts BBQ",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.70911,
+    -71.46172
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "barbecue",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Center Harbor Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.71108,
+    -71.45851
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Red Hill Dari",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.71036,
+    -71.45985
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Annie's Overflow",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.76023,
+    -71.6838
+   ],
+   "hours_text": "Mo-Su 06:00-14:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:00",
+      "14:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "http://overflowrestaurantplymouth.com/",
+   "far": false
+  },
+  {
+   "name": "Sunset Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.84833,
+    -71.66487
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.71215,
+    -71.45271
+   ],
+   "hours_text": "05:00-19:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "19:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/moultonborough/70-whittier-highway/340938",
+   "far": false
+  },
+  {
+   "name": "Main Street Station Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.75844,
+    -71.68751
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Thai Smile",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.75952,
+    -71.68725
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Lee Wah Chen Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.71291,
+    -71.45057
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.leewahchenrestaurant.com/",
+   "far": false
+  },
+  {
+   "name": "Chesley's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.85012,
+    -71.666
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.chesleyspizza.com/",
+   "far": false
+  },
+  {
+   "name": "Caf\u00e9 Monte Alto",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.7579,
+    -71.6876
+   ],
+   "hours_text": "Mo-Su 06:00-18:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://montealto.com/",
+   "far": false
+  },
+  {
+   "name": "Lucky Dog Tavern and Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.7562,
+    -71.68757
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peppercorn Natural Foods",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.75558,
+    -71.68759
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Plymouth House of Pizza",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.7557,
+    -71.6876
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Tedeschi Food Shops",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.75482,
+    -71.68758
+   ],
+   "hours_text": "Su-Th 07:00-23:00; Fr-Sa 07:00-00:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peek A Bowl",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.75684,
+    -71.68792
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "asian",
+   "website": "https://www.peekabowlnh.com",
+   "far": false
+  },
+  {
+   "name": "Chase St Market",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.75784,
+    -71.6876
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hart's Turkey Farm Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 10.1,
+   "drive_min": 22,
+   "location": [
+    43.64746,
+    -71.49964
+   ],
+   "hours_text": "Su-Th 11:30-20:30; Fr-Sa 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ]
+   },
+   "cuisine": "american;turkey",
+   "website": "https://www.hartsturkeyfarm.com/",
+   "far": true
+  }
+ ]
+}

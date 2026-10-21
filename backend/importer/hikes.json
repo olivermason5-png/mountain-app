@@ -413,6 +413,86 @@
         {"label": "Table Mountain", "peak": ["Table Mountain"], "near": [44.0318, -71.2625]},
         {"label": "Trailhead", "trail_end": "Attitash Trail", "near": [44.0437, -71.276]}
       ]
+    },
+    {
+      "id": "west-rattlesnake",
+      "name": "West Rattlesnake",
+      "kind": "summit",
+      "region": "Lakes Region",
+      "state": "NH",
+      "book_mi": 2.0,
+      "book_source": "https://www.hikenewengland.com/RattlesnakeWestNH091004.php",
+      "bbox": [43.775, -71.59, 43.81, -71.54],
+      "trails": ["Old Bridle Path"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Old Bridle Path", "near": [43.7897, -71.5646]},
+        {"label": "West Rattlesnake", "peak": ["West Rattlesnake", "West Rattlesnake Mountain", "Rattlesnake Mountain"], "near": [43.7954, -71.566]},
+        {"label": "Trailhead", "trail_end": "Old Bridle Path", "near": [43.7897, -71.5646]}
+      ]
+    },
+    {
+      "id": "pack-monadnock",
+      "name": "Pack Monadnock",
+      "kind": "summit",
+      "region": "Monadnock Region",
+      "state": "NH",
+      "book_mi": 2.8,
+      "book_source": "https://myhikes.org/trails/marion-davis-trail",
+      "bbox": [42.842, -71.895, 42.872, -71.865],
+      "trails": ["Marion Davis Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Marion Davis Trail", "near": [42.8501, -71.8873]},
+        {"label": "Pack Monadnock", "peak": ["Pack Monadnock", "Pack Monadnock Mountain"], "near": [42.8617, -71.8786]},
+        {"label": "Trailhead", "trail_end": "Marion Davis Trail", "near": [42.8501, -71.8873]}
+      ]
+    },
+    {
+      "id": "liberty-flume",
+      "name": "Mount Liberty and Mount Flume",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.09, -71.69, 44.125, -71.62],
+      "trails": ["Whitehouse Trail", "Liberty Spring Trail", "Franconia Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Whitehouse Trail", "near": [44.0975, -71.6815]},
+        {"label": "Mount Liberty", "peak": ["Mount Liberty"], "near": [44.1159, -71.6421]},
+        {"label": "Mount Flume", "peak": ["Mount Flume"], "near": [44.1086, -71.6286]},
+        {"label": "Mount Liberty", "peak": ["Mount Liberty"], "near": [44.1159, -71.6421]},
+        {"label": "Trailhead", "trail_end": "Whitehouse Trail", "near": [44.0975, -71.6815]}
+      ]
+    },
+    {
+      "id": "zealand-falls",
+      "name": "Zealand Falls",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 5.6,
+      "book_source": "https://waterfallhikes.com/waterfalls/zealand-falls-near-north-woodstock-in-nh",
+      "bbox": [44.185, -71.505, 44.235, -71.465],
+      "trails": ["Zealand Trail", "Twinway"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Zealand Trail", "near": [44.2247, -71.4779]},
+        {"label": "Zealand Falls", "falls": ["Zealand Falls"], "near": [44.1962, -71.4938]},
+        {"label": "Trailhead", "trail_end": "Zealand Trail", "near": [44.2247, -71.4779]}
+      ]
+    },
+    {
+      "id": "sabbaday-falls",
+      "name": "Sabbaday Falls",
+      "kind": "water",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 0.7,
+      "book_source": "https://www.trailfinder.info/trails/trail/sabbaday-falls",
+      "bbox": [43.985, -71.405, 44.003, -71.385],
+      "trails": ["Sabbaday Brook Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Sabbaday Brook Trail", "near": [43.9963, -71.3958]},
+        {"label": "Sabbaday Falls", "falls": ["Sabbaday Falls"], "near": [43.9948, -71.3965]},
+        {"label": "Trailhead", "trail_end": "Sabbaday Brook Trail", "near": [43.9963, -71.3958]}
+      ]
     }
   ]
 }

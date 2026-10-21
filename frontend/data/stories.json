@@ -522,6 +522,71 @@
      }
     ]
    }
+  ],
+  "west-rattlesnake": [
+   {
+    "kind": "Local lore",
+    "title": "Starring role",
+    "text": "The lake at your feet has been in the movies: the 1981 film On Golden Pond was shot on Squam Lake. Look for its real stars too: loons nest here every summer.",
+    "sources": [
+     {
+      "name": "Wikipedia: Squam Lake",
+      "url": "https://en.wikipedia.org/wiki/Squam_Lake"
+     }
+    ]
+   }
+  ],
+  "pack-monadnock": [
+   {
+    "kind": "Strange but true",
+    "title": "The hawk highway",
+    "text": "Every fall, hawks, falcons and eagles fly south right past this summit. Counters up top tally more than 11,000 of them most years, and over 19,000 in 2014. Best days: mid-September to mid-October, after a cold front, with a northwest wind.",
+    "sources": [
+     {
+      "name": "Harris Center: About the Hawk Watch",
+      "url": "https://harriscenter.org/conservation-research/wildlife-research/birds/pack-monadnock-raptor-observatory/about-the-hawk-watch"
+     }
+    ]
+   }
+  ],
+  "zealand-falls": [
+   {
+    "kind": "Strange but true",
+    "title": "The town that vanished",
+    "text": "Near this trailhead stood Zealand, a whole logging town from about 1880, with a sawmill, a railroad, a store, a post office and a school. It sold more charcoal than lumber. Today only cellar holes and an old granite railroad underpass are left by Route 302.",
+    "sources": [
+     {
+      "name": "White Mountain History: Zealand",
+      "url": "https://www.whitemountainhistory.org/abandoned-towns/zealand"
+     }
+    ]
+   }
+  ],
+  "sabbaday-falls": [
+   {
+    "kind": "Legend",
+    "title": "Taking Sunday off",
+    "text": "Legend says a crew building a road through here stopped for the night on a Saturday. Before heading out Sunday morning, they named the brook for the Sabbath Day, or \"Sabbaday.\"",
+    "sources": [
+     {
+      "name": "Historical Marker Database: North Sandwich",
+      "url": "https://www.hmdb.org/m.asp?m=125188"
+     }
+    ]
+   }
+  ],
+  "liberty-flume": [
+   {
+    "kind": "Strange but true",
+    "title": "The boulder that vanished",
+    "text": "The Flume Gorge at the foot of these mountains was found in 1808 by Aunt Jess Guernsey, age 93, while she was out fishing. A giant boulder used to hang wedged between its walls, until an 1883 rainstorm swept it away. It has never been found.",
+    "sources": [
+     {
+      "name": "NH State Parks: Flume Gorge",
+      "url": "https://www.nhstateparks.org/find-parks-trails/flume-gorge"
+     }
+    ]
+   }
   ]
  }
 }

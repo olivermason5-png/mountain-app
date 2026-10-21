@@ -1,0 +1,556 @@
+{
+ "id": "sabbaday-falls",
+ "name": "Sabbaday Falls",
+ "kind": "water",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 1486,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "sabbaday-falls",
+  "name": "Sabbaday Falls",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Sabbaday Brook Trail, Trailhead to Sabbaday Falls",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.37,
+    "gain_ft": 131,
+    "elev_low_ft": 1355,
+    "elev_high_ft": 1486
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Sabbaday Brook Trail, Sabbaday Falls to Trailhead",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.33,
+    "gain_ft": 0,
+    "elev_low_ft": 1355,
+    "elev_high_ft": 1486
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Sabbaday Falls",
+    "mi": 0.35,
+    "feature": "falls"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 0.7
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1355
+   ],
+   [
+    0.05,
+    1378
+   ],
+   [
+    0.11,
+    1407
+   ],
+   [
+    0.16,
+    1424
+   ],
+   [
+    0.21,
+    1463
+   ],
+   [
+    0.27,
+    1476
+   ],
+   [
+    0.32,
+    1486
+   ],
+   [
+    0.37,
+    1486
+   ],
+   [
+    0.42,
+    1476
+   ],
+   [
+    0.48,
+    1463
+   ],
+   [
+    0.53,
+    1424
+   ],
+   [
+    0.58,
+    1407
+   ],
+   [
+    0.64,
+    1378
+   ],
+   [
+    0.7,
+    1355
+   ]
+  ],
+  "path": [
+   [
+    43.99739,
+    -71.39322
+   ],
+   [
+    43.99689,
+    -71.39395
+   ],
+   [
+    43.99636,
+    -71.39465
+   ],
+   [
+    43.99598,
+    -71.39549
+   ],
+   [
+    43.99553,
+    -71.39626
+   ],
+   [
+    43.99483,
+    -71.39648
+   ],
+   [
+    43.9941,
+    -71.39645
+   ],
+   [
+    43.9941,
+    -71.39645
+   ],
+   [
+    43.99483,
+    -71.39648
+   ],
+   [
+    43.99553,
+    -71.39626
+   ],
+   [
+    43.99598,
+    -71.39549
+   ],
+   [
+    43.99636,
+    -71.39465
+   ],
+   [
+    43.99689,
+    -71.39395
+   ],
+   [
+    43.99739,
+    -71.39322
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Coyote Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.9477,
+    -71.50167
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Legends 1291 Sports Bar",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.95024,
+    -71.50494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Olde Waterville Pizza Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.95037,
+    -71.50528
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Village Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.95077,
+    -71.50461
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Hacienda Mexicana",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.95081,
+    -71.50479
+   ],
+   "hours_text": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "mexican",
+   "website": "https://haciendawv.com",
+   "far": false
+  },
+  {
+   "name": "Jugtown Country Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.95087,
+    -71.50507
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Tasse Caf\u00e9",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    43.9505,
+    -71.5053
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "cafe",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    43.96456,
+    -71.52867
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "waffle",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sunnyside Timber Lodge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.6,
+   "drive_min": 17,
+   "location": [
+    43.9592,
+    -71.53757
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cabin Fever",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.6,
+   "drive_min": 17,
+   "location": [
+    44.07706,
+    -71.28702
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Schwendi H\u00fctte",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    43.95941,
+    -71.54912
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "hot_dog;burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 21.9,
+   "drive_min": 49,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 24.5,
+   "drive_min": 54,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  },
+  {
+   "name": "Hart's Turkey Farm Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 24.8,
+   "drive_min": 55,
+   "location": [
+    43.64746,
+    -71.49964
+   ],
+   "hours_text": "Su-Th 11:30-20:30; Fr-Sa 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ]
+   },
+   "cuisine": "american;turkey",
+   "website": "https://www.hartsturkeyfarm.com/",
+   "far": true
+  }
+ ]
+}

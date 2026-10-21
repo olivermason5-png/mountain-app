@@ -1559,5 +1559,452 @@
    "river": null,
    "lake": "Middle Pea Porridge Pond"
   }
+ ],
+ "west-rattlesnake": [
+  {
+   "spot": {
+    "id": "wellington-state-park",
+    "name": "Wellington State Park",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "The largest freshwater beach in New Hampshire's state parks, on clear, deep Newfound Lake in Bristol. Day-use fee; no pets.",
+   "location": [
+    43.6437,
+    -71.7767
+   ],
+   "source": "https://nhstateparks.org/find-parks-trails/wellington-state-park",
+   "drive_min": 35,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "edna-maude-beach",
+    "name": "Edna-Maude Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.742765,
+    -71.53245
+   ],
+   "source": "https://www.openstreetmap.org/node/4310085924",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "sandwich-town-beach",
+    "name": "Sandwich Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Barville Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.782126,
+    -71.4727
+   ],
+   "source": "https://www.openstreetmap.org/way/318865488",
+   "checked": false,
+   "river": null,
+   "lake": "Barville Pond"
+  },
+  {
+   "spot": {
+    "id": "center-harbor-town-beach",
+    "name": "Center Harbor Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Lake Kanasatka. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.707901,
+    -71.460709
+   ],
+   "source": "https://www.openstreetmap.org/way/1220406198",
+   "checked": false,
+   "river": null,
+   "lake": "Lake Kanasatka"
+  },
+  {
+   "spot": {
+    "id": "leavitt-beach",
+    "name": "Leavitt Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.681445,
+    -71.453848
+   ],
+   "source": "https://www.openstreetmap.org/way/1463819224",
+   "checked": false,
+   "river": null,
+   "lake": "Little Pond"
+  }
+ ],
+ "pack-monadnock": [
+  {
+   "spot": {
+    "id": "greenfield-state-park",
+    "name": "Greenfield State Park",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A small family beach on Otter Lake with a big, calm swimming area, restrooms and a little park store. Day-use fee.",
+   "location": [
+    42.9584,
+    -71.887
+   ],
+   "source": "https://www.jugglingactmama.com/greenfield-state-park-nh",
+   "drive_min": 15,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "contoocook-lake-public-beach",
+    "name": "Contoocook Lake Public Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Contoocook Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    42.796884,
+    -72.007193
+   ],
+   "source": "https://www.openstreetmap.org/way/255491544",
+   "checked": false,
+   "river": null,
+   "lake": "Contoocook Lake"
+  },
+  {
+   "spot": {
+    "id": "picnickers-beach",
+    "name": "Picnickers Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Beaver Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    42.956471,
+    -71.895079
+   ],
+   "source": "https://www.openstreetmap.org/node/357737725",
+   "checked": false,
+   "river": null,
+   "lake": "Beaver Pond"
+  },
+  {
+   "spot": {
+    "id": "jowder-s-cove-beach",
+    "name": "Jowder's Cove Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Contoocook Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    42.781504,
+    -72.021641
+   ],
+   "source": "https://www.openstreetmap.org/way/512385202",
+   "checked": false,
+   "river": null,
+   "lake": "Contoocook Lake"
+  },
+  {
+   "spot": {
+    "id": "ranger-beach",
+    "name": "Ranger Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Thorndike Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    42.865947,
+    -72.055604
+   ],
+   "source": "https://www.openstreetmap.org/node/9448711708",
+   "checked": false,
+   "river": null,
+   "lake": "Thorndike Pond"
+  }
+ ],
+ "liberty-flume": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "The state park beach on Echo Lake, at the north end of Franconia Notch beside Route 18, under Cannon Mountain.",
+   "location": [
+    44.1753,
+    -71.6922
+   ],
+   "source": "https://en.wikipedia.org/wiki/Echo_Lake_(Franconia_Notch)",
+   "drive_min": 10,
+   "checked": true
+  }
+ ],
+ "zealand-falls": [
+  {
+   "spot": {
+    "id": "lower-ammonoosuc-falls",
+    "name": "Lower Ammonoosuc Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+   "location": [
+    44.2697,
+    -71.4827
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+   "river": "Ammonoosuc River",
+   "drive_min": 5,
+   "checked": true,
+   "gauge": {
+    "id": "USGS-01137500",
+    "name": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
+    "location": [
+     44.268674,
+     -71.630362
+    ],
+    "median_flow_cfs": {
+     "1": 112.0,
+     "2": 86.0,
+     "3": 135.0,
+     "4": 390.5,
+     "5": 369.0,
+     "6": 139.0,
+     "7": 90.2,
+     "8": 60.0,
+     "9": 53.6,
+     "10": 98.1,
+     "11": 139.0,
+     "12": 145.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
+ ],
+ "sabbaday-falls": [
+  {
+   "spot": {
+    "id": "lower-falls-kancamagus",
+    "name": "Lower Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "Big pool and granite water slides on the Swift River, right off the Kancamagus in Albany. Parking fee; very busy on hot weekends, so go early.",
+   "location": [
+    44.0152,
+    -71.2448
+   ],
+   "source": "https://newenglandwaterfalls.com/waterfallsofthekancamagushighway.php",
+   "river": "Swift River",
+   "drive_min": 15,
+   "checked": true,
+   "gauge": {
+    "id": "USGS-01064485",
+    "name": "SWIFT RIVER 0.5 MI BL HOBBS BR, NR CONWAY, NH",
+    "location": [
+     43.993056,
+     -71.2075
+    ],
+    "median_flow_cfs": {}
+   }
+  },
+  {
+   "spot": {
+    "id": "bearcamp-beach",
+    "name": "Bearcamp Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Meadow Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.81773,
+    -71.361906
+   ],
+   "source": "https://www.openstreetmap.org/way/931640947",
+   "checked": false,
+   "river": "Meadow Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "boulder-beach",
+    "name": "Boulder Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.935774,
+    -71.137534
+   ],
+   "source": "https://www.openstreetmap.org/way/845866155",
+   "checked": false,
+   "river": null,
+   "lake": "Little Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "geneva-beach",
+    "name": "Geneva Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.94135,
+    -71.134207
+   ],
+   "source": "https://www.openstreetmap.org/way/845866156",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "nichols-beach",
+    "name": "Nichols Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Silver Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.872807,
+    -71.179419
+   ],
+   "source": "https://www.openstreetmap.org/way/1463262708",
+   "checked": false,
+   "river": null,
+   "lake": "Silver Lake"
+  }
  ]
 }

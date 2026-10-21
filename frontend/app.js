@@ -935,10 +935,6 @@ function elevationAt(profile, mi) {
   return f0 + ((mi - m0) / (m1 - m0)) * (f1 - f0);
 }
 
-function dateLabel(day) {
-  return new Date(`${day.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-}
-
 // ---------- heat first aid
 
 // Shown when the hiker says heat affects them more, or heat stress is forecast on the route.

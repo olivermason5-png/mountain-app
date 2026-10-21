@@ -1,0 +1,112 @@
+{
+ "note": "Swim spots researched by hand for each hike. python -m importer.swims adds them to frontend/data/swim-spots.json the first time it runs for that hike, with a drive time, and keeps any edits made there after.",
+ "hikes": {
+  "west-rattlesnake": [
+   {
+    "spot": {
+     "id": "wellington-state-park",
+     "name": "Wellington State Park",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "The largest freshwater beach in New Hampshire's state parks, on clear, deep Newfound Lake in Bristol. Day-use fee; no pets.",
+    "location": [
+     43.6437,
+     -71.7767
+    ],
+    "source": "https://nhstateparks.org/find-parks-trails/wellington-state-park"
+   }
+  ],
+  "pack-monadnock": [
+   {
+    "spot": {
+     "id": "greenfield-state-park",
+     "name": "Greenfield State Park",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A small family beach on Otter Lake with a big, calm swimming area, restrooms and a little park store. Day-use fee.",
+    "location": [
+     42.9584,
+     -71.887
+    ],
+    "source": "https://www.jugglingactmama.com/greenfield-state-park-nh"
+   }
+  ],
+  "zealand-falls": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "liberty-flume": [
+   {
+    "spot": {
+     "id": "echo-lake-beach",
+     "name": "Echo Lake Beach",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "The state park beach on Echo Lake, at the north end of Franconia Notch beside Route 18, under Cannon Mountain.",
+    "location": [
+     44.1753,
+     -71.6922
+    ],
+    "source": "https://en.wikipedia.org/wiki/Echo_Lake_(Franconia_Notch)"
+   }
+  ],
+  "sabbaday-falls": [
+   {
+    "spot": {
+     "id": "lower-falls-kancamagus",
+     "name": "Lower Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Big pool and granite water slides on the Swift River, right off the Kancamagus in Albany. Parking fee; very busy on hot weekends, so go early.",
+    "location": [
+     44.0152,
+     -71.2448
+    ],
+    "source": "https://newenglandwaterfalls.com/waterfallsofthekancamagushighway.php",
+    "river": "Swift River"
+   }
+  ]
+ }
+}

@@ -11,7 +11,9 @@ month (the median of its daily flows over the past ten years) is saved with it, 
 be compared with normal. A river with no gauge on it gets none, rather than a nearby river's.
 
 Spots found this way are marked as not checked by us. Spots already in the file that aren't marked
-that way were added by hand, and are kept as they are; found spots close to one are left out.
+that way were added by hand, and are kept as they are; found spots close to one are left out. Spots
+researched by hand for a hike are kept in swim-picks.json and added the first time it runs, even when
+the map server is busy.
 
 Run from the backend folder (needs internet):
   python -m importer.swims                 every hike in hikes.json
@@ -40,6 +42,7 @@ from .sources import USER_AGENT, fetch_overpass
 HERE = Path(__file__).resolve().parent
 HIKES_FILE = HERE / "hikes.json"
 SPOTS_FILE = HERE.parents[1] / "frontend" / "data" / "swim-spots.json"
+PICKS_FILE = HERE / "swim-picks.json"   # spots researched by hand, by hike
 USGS_API = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/"
 
 SEARCH_M = 25_000         # spots this close to the trailhead are offered (starting value)
@@ -260,6 +263,15 @@ def merge(existing: list[dict], found: list[dict]) -> list[dict]:
     return by_hand + fresh
 
 
+def with_picks(hike: dict, existing: list[dict], picks: list[dict]) -> list[dict]:
+    """The hike's hand-picked spots that aren't listed yet, first, with their drive time; then what it had."""
+    listed = {s["spot"]["id"] for s in existing if "id" in s["spot"]}
+    trailhead = tuple(hike["waypoints"][0]["near"])
+    added = [{**p, "drive_min": drive_min(haversine_m(trailhead, tuple(p["location"]))), "checked": True}
+             for p in picks if p["spot"]["id"] not in listed]
+    return added + existing
+
+
 def build(hike: dict, existing: list[dict]) -> list[dict]:
     trailhead = tuple(hike["waypoints"][0]["near"])
     elements = fetch_overpass(swim_query(trailhead))["elements"]
@@ -284,14 +296,17 @@ def main(argv: list[str]) -> None:
     if argv and len(chosen) != len(argv):
         sys.exit(f"No hike named {', '.join(set(argv) - {h['id'] for h in hikes})} in hikes.json.")
     spots = json.loads(SPOTS_FILE.read_text(encoding="utf-8")) if SPOTS_FILE.exists() else {}
+    picks = json.loads(PICKS_FILE.read_text(encoding="utf-8"))["hikes"]
     failed = []
     for hike in chosen:
+        spots[hike["id"]] = with_picks(hike, spots.get(hike["id"], []), picks.get(hike["id"], []))
         # A busy map or gauge server skips this hike, keeping what it had, rather than stopping the run.
         try:
             spots[hike["id"]] = build(hike, spots.get(hike["id"], []))
         except (RuntimeError, OSError, ValueError) as error:
             failed.append(hike["id"])
             print(f"{hike['id']}: skipped, {str(error).split(' (')[0]}")
+            SPOTS_FILE.write_text(json.dumps(spots, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             continue
         names = [f"{s['spot']['name']} ({s['drive_min']} min{', gauge ' + s['gauge']['id'] if s.get('gauge') else ''})"
                  for s in spots[hike["id"]]]

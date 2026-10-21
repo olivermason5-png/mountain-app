@@ -104,6 +104,26 @@
   "table": {
    "name": "Table Mountain",
    "search": "table"
+  },
+  "west-rattlesnake": {
+   "name": "West Rattlesnake",
+   "search": "rattlesnake"
+  },
+  "pack-monadnock": {
+   "name": "Pack Monadnock",
+   "search": "pack monadnock"
+  },
+  "liberty-flume": {
+   "name": "Mt. Liberty and Mt. Flume",
+   "search": "liberty"
+  },
+  "zealand-falls": {
+   "name": "Zealand Falls",
+   "search": "zealand"
+  },
+  "sabbaday-falls": {
+   "name": "Sabbaday Falls",
+   "search": "sabbaday"
   }
  }
 }

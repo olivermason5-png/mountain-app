@@ -129,6 +129,26 @@
    "id": "table",
    "name": "Table Mountain",
    "kind": "summit"
+  },
+  {
+   "id": "west-rattlesnake",
+   "name": "West Rattlesnake",
+   "kind": "summit"
+  },
+  {
+   "id": "pack-monadnock",
+   "name": "Pack Monadnock",
+   "kind": "summit"
+  },
+  {
+   "id": "zealand-falls",
+   "name": "Zealand Falls",
+   "kind": "water"
+  },
+  {
+   "id": "sabbaday-falls",
+   "name": "Sabbaday Falls",
+   "kind": "water"
   }
  ]
 }

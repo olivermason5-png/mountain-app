@@ -91,6 +91,16 @@ class MergeTests(unittest.TestCase):
         self.assertEqual([s["spot"]["name"] for s in merged], ["The Eddy", "Far"])
         self.assertTrue(merged[0]["checked"])
 
+    def test_hand_picked_spots_are_added_once_with_their_drive_time(self):
+        hike = {"waypoints": [{"near": [43.90, -71.59]}]}
+        pick = {"spot": {"id": "the-eddy", "name": "The Eddy"}, "location": [43.88, -71.60]}
+        listed = swims.with_picks(hike, [], [pick])
+        self.assertEqual(listed[0]["spot"]["name"], "The Eddy")
+        self.assertTrue(listed[0]["checked"])
+        self.assertGreaterEqual(listed[0]["drive_min"], 5)
+        edited = {**listed[0], "details": "Edited by hand"}
+        self.assertEqual(swims.with_picks(hike, [edited], [pick]), [edited])
+
 
 if __name__ == "__main__":
     unittest.main()

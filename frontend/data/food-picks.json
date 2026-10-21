@@ -1499,6 +1499,217 @@
      "on_the_way": false
     }
    ]
+  },
+  "squam": {
+   "name": "Squam Lake",
+   "picks": [
+    {
+     "name": "Walter's Basin",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "seafood;american",
+     "address": "859 US-3, Holderness, NH",
+     "drive_min": 10,
+     "why": "Lakefront restaurant on Little Squam: seafood, fish fry and steaks, with tables by the water.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Squam Lake Marketplace",
+     "kind": "Market",
+     "choice": "quick",
+     "cuisine": "sandwich;coffee",
+     "address": "863 US-3, Holderness, NH",
+     "drive_min": 10,
+     "why": "Modern general store in Holderness: made-to-order sandwiches, coffee and baked goods.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Cafe Monte Alto",
+     "kind": "Café",
+     "choice": "quick",
+     "cuisine": "coffee;sandwich",
+     "address": "83 Main St, Plymouth, NH",
+     "drive_min": 15,
+     "why": "Family-run coffee shop that grows and roasts its own coffee: breakfast sandwiches, deli lunches and baked goods.",
+     "beer_trail": false,
+     "family_owned": true,
+     "closes": "17:00"
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "White Mountain Brewing",
+     "address": "50 Winter St, Ashland, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Dark Nebula Brewing Company",
+     "address": "612 Tenney Mountain Hwy, Plymouth, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Tavern and Brewery",
+     "address": "8 Plymouth St, Meredith, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Last Chair Brewery & Restaurant",
+     "address": "5 NH-25, Plymouth, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - Meredith",
+     "address": "194 Daniel Webster Hwy, Meredith, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "The Traveler's Rest Brewpub",
+     "address": "22 Hemp Hill Rd, Bristol, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Shacketts Brewing Company",
+     "address": "26 Central Square, Bristol, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "pack-monadnock": {
+   "name": "Pack Monadnock",
+   "picks": [
+    {
+     "name": "Nonie's Restaurant & Bakery",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;sandwich",
+     "address": "28 Grove St, Peterborough, NH",
+     "drive_min": 10,
+     "why": "Family-run breakfast and lunch spot with a bakery: breakfast all day, homemade soups and pies.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Peterborough Diner",
+     "kind": "Diner",
+     "choice": "meal",
+     "cuisine": "breakfast;burger",
+     "address": "10 Depot St, Peterborough, NH",
+     "drive_min": 10,
+     "why": "Classic dining-car diner in downtown Peterborough, a stop for presidential candidates for decades.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Ava Marie Chocolates",
+     "kind": "Chocolate shop",
+     "choice": "sweet",
+     "cuisine": "ice_cream",
+     "address": "43 Grove St, Peterborough, NH",
+     "drive_min": 10,
+     "why": "Handmade chocolates and premium ice cream, with seats inside and out.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Harlow's Pub",
+     "kind": "Pub",
+     "choice": "beer",
+     "cuisine": "american",
+     "address": "3 School St, Peterborough, NH",
+     "drive_min": 10,
+     "why": "Friendly pub in downtown Peterborough with live music on weekends.",
+     "beer_trail": false,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Post & Beam Brewing",
+     "address": "40 Grove St, Peterborough, NH",
+     "drive_min": 10,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Ogie Brewing",
+     "address": "12 South St, Milford, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Brewers of Nye Hill Farm",
+     "address": "250 Middletown Rd, Roxbury, NH",
+     "drive_min": 40,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Lost Cowboy Brewing",
+     "address": "546 Amherst St, Nashua, NH",
+     "drive_min": 40,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Branch and Blade Brewing Company",
+     "address": "17 Bradco St, Keene, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
   }
  },
  "hikes": {
@@ -1507,12 +1718,14 @@
   "jackson": "crawford-notch",
   "willard": "crawford-notch",
   "arethusa-falls": "crawford-notch",
+  "zealand-falls": "crawford-notch",
   "washington": "pinkham-notch",
   "franconia-ridge": "franconia-notch",
   "cannon": "franconia-notch",
   "lonesome-lake": "franconia-notch",
   "pemigewasset": "franconia-notch",
   "artists-bluff": "franconia-notch",
+  "liberty-flume": "franconia-notch",
   "hancock": "kancamagus-west",
   "greeley-ponds": "kancamagus-west",
   "tecumseh": "waterville-campton",
@@ -1522,11 +1735,14 @@
   "carrigain": "conway",
   "dianas-baths": "conway",
   "table": "conway",
+  "sabbaday-falls": "conway",
   "moosilauke": "moosilauke",
   "monadnock": "monadnock",
   "cardigan": "cardigan",
   "mount-major": "mount-major",
   "kearsarge": "kearsarge",
-  "shaw": "ossipee"
+  "shaw": "ossipee",
+  "west-rattlesnake": "squam",
+  "pack-monadnock": "pack-monadnock"
  }
 }

@@ -1,0 +1,1186 @@
+{
+ "id": "zealand-falls",
+ "name": "Zealand Falls",
+ "kind": "water",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2631,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "zealand-falls",
+  "name": "Zealand Falls",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Zealand Trail, climbing to Zealand Falls",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.83,
+    "gain_ft": 683,
+    "elev_low_ft": 2070,
+    "elev_high_ft": 2631
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Zealand Trail, descending from Zealand Falls",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.77,
+    "gain_ft": 119,
+    "elev_low_ft": 2070,
+    "elev_high_ft": 2631
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Zealand Falls",
+    "mi": 2.81,
+    "feature": "falls"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 5.6
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    2070
+   ],
+   [
+    0.05,
+    2087
+   ],
+   [
+    0.11,
+    2133
+   ],
+   [
+    0.16,
+    2093
+   ],
+   [
+    0.21,
+    2126
+   ],
+   [
+    0.26,
+    2146
+   ],
+   [
+    0.32,
+    2182
+   ],
+   [
+    0.37,
+    2224
+   ],
+   [
+    0.42,
+    2198
+   ],
+   [
+    0.47,
+    2198
+   ],
+   [
+    0.53,
+    2188
+   ],
+   [
+    0.58,
+    2215
+   ],
+   [
+    0.63,
+    2234
+   ],
+   [
+    0.68,
+    2244
+   ],
+   [
+    0.74,
+    2221
+   ],
+   [
+    0.79,
+    2231
+   ],
+   [
+    0.84,
+    2280
+   ],
+   [
+    0.89,
+    2306
+   ],
+   [
+    0.95,
+    2303
+   ],
+   [
+    1.0,
+    2329
+   ],
+   [
+    1.05,
+    2365
+   ],
+   [
+    1.1,
+    2352
+   ],
+   [
+    1.16,
+    2369
+   ],
+   [
+    1.21,
+    2349
+   ],
+   [
+    1.26,
+    2346
+   ],
+   [
+    1.31,
+    2375
+   ],
+   [
+    1.37,
+    2379
+   ],
+   [
+    1.42,
+    2372
+   ],
+   [
+    1.47,
+    2388
+   ],
+   [
+    1.52,
+    2388
+   ],
+   [
+    1.58,
+    2411
+   ],
+   [
+    1.62,
+    2411
+   ],
+   [
+    1.67,
+    2418
+   ],
+   [
+    1.72,
+    2418
+   ],
+   [
+    1.78,
+    2444
+   ],
+   [
+    1.83,
+    2464
+   ],
+   [
+    1.88,
+    2441
+   ],
+   [
+    1.93,
+    2470
+   ],
+   [
+    1.99,
+    2470
+   ],
+   [
+    2.04,
+    2451
+   ],
+   [
+    2.09,
+    2484
+   ],
+   [
+    2.14,
+    2487
+   ],
+   [
+    2.2,
+    2474
+   ],
+   [
+    2.25,
+    2500
+   ],
+   [
+    2.3,
+    2500
+   ],
+   [
+    2.35,
+    2487
+   ],
+   [
+    2.41,
+    2467
+   ],
+   [
+    2.46,
+    2467
+   ],
+   [
+    2.51,
+    2464
+   ],
+   [
+    2.56,
+    2467
+   ],
+   [
+    2.62,
+    2467
+   ],
+   [
+    2.67,
+    2500
+   ],
+   [
+    2.72,
+    2552
+   ],
+   [
+    2.77,
+    2631
+   ],
+   [
+    2.83,
+    2631
+   ],
+   [
+    2.88,
+    2552
+   ],
+   [
+    2.93,
+    2500
+   ],
+   [
+    2.98,
+    2467
+   ],
+   [
+    3.04,
+    2467
+   ],
+   [
+    3.09,
+    2464
+   ],
+   [
+    3.14,
+    2467
+   ],
+   [
+    3.19,
+    2467
+   ],
+   [
+    3.25,
+    2487
+   ],
+   [
+    3.3,
+    2500
+   ],
+   [
+    3.35,
+    2500
+   ],
+   [
+    3.4,
+    2474
+   ],
+   [
+    3.46,
+    2487
+   ],
+   [
+    3.51,
+    2484
+   ],
+   [
+    3.56,
+    2451
+   ],
+   [
+    3.61,
+    2470
+   ],
+   [
+    3.67,
+    2470
+   ],
+   [
+    3.72,
+    2441
+   ],
+   [
+    3.77,
+    2464
+   ],
+   [
+    3.82,
+    2444
+   ],
+   [
+    3.88,
+    2418
+   ],
+   [
+    3.93,
+    2418
+   ],
+   [
+    3.98,
+    2411
+   ],
+   [
+    4.03,
+    2411
+   ],
+   [
+    4.09,
+    2388
+   ],
+   [
+    4.14,
+    2388
+   ],
+   [
+    4.19,
+    2372
+   ],
+   [
+    4.24,
+    2379
+   ],
+   [
+    4.3,
+    2375
+   ],
+   [
+    4.35,
+    2346
+   ],
+   [
+    4.4,
+    2349
+   ],
+   [
+    4.45,
+    2369
+   ],
+   [
+    4.51,
+    2352
+   ],
+   [
+    4.56,
+    2365
+   ],
+   [
+    4.61,
+    2329
+   ],
+   [
+    4.66,
+    2303
+   ],
+   [
+    4.72,
+    2306
+   ],
+   [
+    4.77,
+    2280
+   ],
+   [
+    4.81,
+    2231
+   ],
+   [
+    4.86,
+    2221
+   ],
+   [
+    4.92,
+    2244
+   ],
+   [
+    4.97,
+    2234
+   ],
+   [
+    5.02,
+    2215
+   ],
+   [
+    5.07,
+    2188
+   ],
+   [
+    5.13,
+    2198
+   ],
+   [
+    5.18,
+    2198
+   ],
+   [
+    5.23,
+    2224
+   ],
+   [
+    5.28,
+    2182
+   ],
+   [
+    5.34,
+    2146
+   ],
+   [
+    5.39,
+    2126
+   ],
+   [
+    5.44,
+    2093
+   ],
+   [
+    5.49,
+    2133
+   ],
+   [
+    5.55,
+    2087
+   ],
+   [
+    5.6,
+    2070
+   ]
+  ],
+  "path": [
+   [
+    44.22464,
+    -71.47863
+   ],
+   [
+    44.22394,
+    -71.47861
+   ],
+   [
+    44.22323,
+    -71.47842
+   ],
+   [
+    44.22256,
+    -71.47805
+   ],
+   [
+    44.22187,
+    -71.47783
+   ],
+   [
+    44.22116,
+    -71.47804
+   ],
+   [
+    44.22045,
+    -71.47792
+   ],
+   [
+    44.21978,
+    -71.47761
+   ],
+   [
+    44.21912,
+    -71.47721
+   ],
+   [
+    44.21844,
+    -71.47694
+   ],
+   [
+    44.21777,
+    -71.47658
+   ],
+   [
+    44.21705,
+    -71.47659
+   ],
+   [
+    44.21635,
+    -71.47675
+   ],
+   [
+    44.21564,
+    -71.47682
+   ],
+   [
+    44.21502,
+    -71.47634
+   ],
+   [
+    44.2145,
+    -71.47566
+   ],
+   [
+    44.21395,
+    -71.47612
+   ],
+   [
+    44.21343,
+    -71.47681
+   ],
+   [
+    44.21275,
+    -71.47707
+   ],
+   [
+    44.21228,
+    -71.47782
+   ],
+   [
+    44.21169,
+    -71.4784
+   ],
+   [
+    44.21111,
+    -71.47898
+   ],
+   [
+    44.21042,
+    -71.47919
+   ],
+   [
+    44.20971,
+    -71.47906
+   ],
+   [
+    44.20901,
+    -71.47909
+   ],
+   [
+    44.20834,
+    -71.47942
+   ],
+   [
+    44.20765,
+    -71.47967
+   ],
+   [
+    44.20695,
+    -71.4798
+   ],
+   [
+    44.20641,
+    -71.48019
+   ],
+   [
+    44.20583,
+    -71.48071
+   ],
+   [
+    44.20579,
+    -71.4817
+   ],
+   [
+    44.2057,
+    -71.48269
+   ],
+   [
+    44.20572,
+    -71.48366
+   ],
+   [
+    44.20549,
+    -71.48461
+   ],
+   [
+    44.20534,
+    -71.4856
+   ],
+   [
+    44.20472,
+    -71.48608
+   ],
+   [
+    44.20411,
+    -71.48662
+   ],
+   [
+    44.20354,
+    -71.48722
+   ],
+   [
+    44.20296,
+    -71.48782
+   ],
+   [
+    44.20232,
+    -71.48828
+   ],
+   [
+    44.20192,
+    -71.48909
+   ],
+   [
+    44.20127,
+    -71.48945
+   ],
+   [
+    44.20065,
+    -71.48996
+   ],
+   [
+    44.19996,
+    -71.49022
+   ],
+   [
+    44.19924,
+    -71.4903
+   ],
+   [
+    44.19853,
+    -71.49034
+   ],
+   [
+    44.19787,
+    -71.49055
+   ],
+   [
+    44.19715,
+    -71.4905
+   ],
+   [
+    44.19643,
+    -71.49041
+   ],
+   [
+    44.19571,
+    -71.49036
+   ],
+   [
+    44.19557,
+    -71.49129
+   ],
+   [
+    44.19595,
+    -71.49214
+   ],
+   [
+    44.19612,
+    -71.49305
+   ],
+   [
+    44.19592,
+    -71.49397
+   ],
+   [
+    44.19592,
+    -71.49397
+   ],
+   [
+    44.19612,
+    -71.49305
+   ],
+   [
+    44.19595,
+    -71.49214
+   ],
+   [
+    44.19557,
+    -71.49129
+   ],
+   [
+    44.19571,
+    -71.49036
+   ],
+   [
+    44.19643,
+    -71.49041
+   ],
+   [
+    44.19715,
+    -71.4905
+   ],
+   [
+    44.19787,
+    -71.49055
+   ],
+   [
+    44.19853,
+    -71.49034
+   ],
+   [
+    44.19924,
+    -71.4903
+   ],
+   [
+    44.19996,
+    -71.49022
+   ],
+   [
+    44.20065,
+    -71.48996
+   ],
+   [
+    44.20127,
+    -71.48945
+   ],
+   [
+    44.20192,
+    -71.48909
+   ],
+   [
+    44.20232,
+    -71.48828
+   ],
+   [
+    44.20296,
+    -71.48782
+   ],
+   [
+    44.20354,
+    -71.48722
+   ],
+   [
+    44.20411,
+    -71.48662
+   ],
+   [
+    44.20472,
+    -71.48608
+   ],
+   [
+    44.20534,
+    -71.4856
+   ],
+   [
+    44.20549,
+    -71.48461
+   ],
+   [
+    44.20572,
+    -71.48366
+   ],
+   [
+    44.2057,
+    -71.48269
+   ],
+   [
+    44.20579,
+    -71.4817
+   ],
+   [
+    44.20583,
+    -71.48071
+   ],
+   [
+    44.20641,
+    -71.48019
+   ],
+   [
+    44.20695,
+    -71.4798
+   ],
+   [
+    44.20765,
+    -71.47967
+   ],
+   [
+    44.20834,
+    -71.47942
+   ],
+   [
+    44.20901,
+    -71.47909
+   ],
+   [
+    44.20971,
+    -71.47906
+   ],
+   [
+    44.21042,
+    -71.47919
+   ],
+   [
+    44.21111,
+    -71.47898
+   ],
+   [
+    44.21169,
+    -71.4784
+   ],
+   [
+    44.21228,
+    -71.47782
+   ],
+   [
+    44.21275,
+    -71.47707
+   ],
+   [
+    44.21343,
+    -71.47681
+   ],
+   [
+    44.21395,
+    -71.47612
+   ],
+   [
+    44.2145,
+    -71.47566
+   ],
+   [
+    44.21502,
+    -71.47634
+   ],
+   [
+    44.21564,
+    -71.47682
+   ],
+   [
+    44.21635,
+    -71.47675
+   ],
+   [
+    44.21705,
+    -71.47659
+   ],
+   [
+    44.21777,
+    -71.47658
+   ],
+   [
+    44.21844,
+    -71.47694
+   ],
+   [
+    44.21912,
+    -71.47721
+   ],
+   [
+    44.21978,
+    -71.47761
+   ],
+   [
+    44.22045,
+    -71.47792
+   ],
+   [
+    44.22116,
+    -71.47804
+   ],
+   [
+    44.22187,
+    -71.47783
+   ],
+   [
+    44.22256,
+    -71.47805
+   ],
+   [
+    44.22323,
+    -71.47842
+   ],
+   [
+    44.22394,
+    -71.47861
+   ],
+   [
+    44.22464,
+    -71.47863
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Switchback Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    44.24518,
+    -71.47072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "international;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Peaks Caf\u00e9",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    44.24515,
+    -71.47069
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Crystal Hills",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.5,
+   "drive_min": 3,
+   "location": [
+    44.24515,
+    -71.47076
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Latitude 44",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 4,
+   "location": [
+    44.24702,
+    -71.46794
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.6,
+   "drive_min": 6,
+   "location": [
+    44.2595,
+    -71.45986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://wafflecabin.com/nh/bretton-woods/",
+   "far": false
+  },
+  {
+   "name": "Irving",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 2.9,
+   "drive_min": 6,
+   "location": [
+    44.26462,
+    -71.45976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "White Mountain Trading Post",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.2,
+   "drive_min": 9,
+   "location": [
+    44.26931,
+    -71.53649
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Mountain Bean",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    44.26613,
+    -71.56126
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Munroe's Family Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    44.26642,
+    -71.56274
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Wayside Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    44.27109,
+    -71.63094
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.thewaysideinn.com/",
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 13.3,
+   "drive_min": 30,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 14.7,
+   "drive_min": 33,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

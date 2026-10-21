@@ -20,6 +20,8 @@ ON_THE_WAY = {
   "mount-major": {"Epsom"},
   "kearsarge": {"Concord"},
   "ossipee": set(),
+  "squam": {"Ashland", "Concord"},
+  "pack-monadnock": {"Milford"},
 }
 
 def miles(a, b):  # straight-line distance
@@ -31,7 +33,7 @@ def drive_min(a, b):  # straight line x 1.3 for winding roads, at 35 mph, rounde
     return max(5, 5 * round(miles(a, b) * 1.3 / 35 * 60 / 5))
 
 AREAS = {
-  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls"], [
+  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
@@ -59,7 +61,7 @@ AREAS = {
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
   ]),
-  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff"], [
+  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume"], [
     ("Polly's Pancake Parlor", "Breakfast", "meal", "pancake;breakfast", "672 Sugar Hill Rd, Sugar Hill, NH", (44.2213, -71.7749),
      "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish."),
     ("Iron Furnace Brewing", "Brewery", "beer", "pizza;sandwich", "115 Main St, Franconia, NH", (44.2315, -71.7550),
@@ -93,7 +95,7 @@ AREAS = {
     ("Six Burner Bistro", "Restaurant", "meal", "american", "13 Main St, Plymouth, NH", (43.7535, -71.6875),
      "Cozy bistro in Plymouth for a sit-down dinner on the way home."),
   ]),
-  "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain", "dianas-baths", "table"], [
+  "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain", "dianas-baths", "table", "sabbaday-falls"], [
     ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
      "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
     ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
@@ -167,6 +169,24 @@ AREAS = {
     ("Burnt Timber Brewing & Tavern", "Brewpub", "beer", None, "96 Lehner St, Wolfeboro, NH", (43.5862, -71.2080),
      "Brewery and tavern in Wolfeboro, on the drive down the lake."),
   ]),
+  "squam": ("Squam Lake", (43.7897, -71.5646), ["west-rattlesnake"], [
+    ("Walter's Basin", "Restaurant", "meal", "seafood;american", "859 US-3, Holderness, NH", (43.7310, -71.5920),
+     "Lakefront restaurant on Little Squam: seafood, fish fry and steaks, with tables by the water."),
+    ("Squam Lake Marketplace", "Market", "quick", "sandwich;coffee", "863 US-3, Holderness, NH", (43.7321, -71.5885),
+     "Modern general store in Holderness: made-to-order sandwiches, coffee and baked goods."),
+    ("Cafe Monte Alto", "Café", "quick", "coffee;sandwich", "83 Main St, Plymouth, NH", (43.7577, -71.6878),
+     "Family-run coffee shop that grows and roasts its own coffee: breakfast sandwiches, deli lunches and baked goods."),
+  ]),
+  "pack-monadnock": ("Pack Monadnock", (42.8501, -71.8873), ["pack-monadnock"], [
+    ("Nonie's Restaurant & Bakery", "Restaurant", "meal", "breakfast;sandwich", "28 Grove St, Peterborough, NH", (42.8796, -71.9509),
+     "Family-run breakfast and lunch spot with a bakery: breakfast all day, homemade soups and pies."),
+    ("Peterborough Diner", "Diner", "meal", "breakfast;burger", "10 Depot St, Peterborough, NH", (42.8787, -71.9515),
+     "Classic dining-car diner in downtown Peterborough, a stop for presidential candidates for decades."),
+    ("Ava Marie Chocolates", "Chocolate shop", "sweet", "ice_cream", "43 Grove St, Peterborough, NH", (42.8791, -71.9505),
+     "Handmade chocolates and premium ice cream, with seats inside and out."),
+    ("Harlow's Pub", "Pub", "beer", "american", "3 School St, Peterborough, NH", (42.8766, -71.9504),
+     "Friendly pub in downtown Peterborough with live music on weekends."),
+  ]),
 }
 
 TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
@@ -174,13 +194,15 @@ TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
 # the page says so and puts first.
 FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun 'N Bowl", "Pop's Clam Shell",
                 "Lydia's Cafe", "Yum Yum Shop", "Almost There", "Munroe's Family Restaurant", "Eastern Depot Restaurant",
-                "Nonna's Kitchen", "Gordi's Fish & Steak House", "Benton's Sugar Shack", "Peach's Restaurant"}
+                "Nonna's Kitchen", "Gordi's Fish & Steak House", "Benton's Sugar Shack", "Peach's Restaurant",
+                "Cafe Monte Alto", "Nonie's Restaurant & Bakery"}
 # Picks open only part of the year: first and last month open. The page leaves them out otherwise.
 SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
 # Picks open only part of the day, from each place's own posted hours: the latest they close, and
 # for dinner-only places the time they open. The page leaves them out when you'd get there outside it.
 CLOSES = {"The Local": "20:00", "Karen's Bun 'N Bowl": "15:00", "Benton's Sugar Shack": "14:00", "Peach's Restaurant": "14:00",
-          "Munroe's Family Restaurant": "14:00", "Blue Loon Bakery": "14:00"}
+          "Munroe's Family Restaurant": "14:00", "Blue Loon Bakery": "14:00",
+          "Cafe Monte Alto": "17:00"}
 OPENS = {"Nonna's Kitchen": "16:00"}
 areas, hikes = {}, {}
 for key, (name, trailhead, hike_ids, places) in AREAS.items():

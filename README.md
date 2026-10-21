@@ -95,6 +95,9 @@ against its usual flow for the month, and the water temperature where it's measu
 rating uses them. Found spots are marked "Mapped swim spot, not checked by us". To name the river for a
 hand-added spot, so it gets a gauge too, give it `"river": "Mad River"`.
 
+Spots researched by hand for a hike go in `backend/importer/swim-picks.json`. The command below adds
+them the first time it runs for that hike, with a drive time, even if the map server is busy.
+
 To find spots (needs internet; it can take a few minutes):
 
 ```

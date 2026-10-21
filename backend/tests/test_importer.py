@@ -152,6 +152,11 @@ class RouteTests(unittest.TestCase):
         with self.assertRaisesRegex(RouteError, "aren't connected"):
             route_nodes(graph, [1, 11])
 
+    def test_waypoints_on_one_spot_are_reported(self):
+        graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
+        with self.assertRaisesRegex(RouteError, "same spot"):
+            route_nodes(graph, [1, 1, 1])
+
     def test_resample_spacing_and_ends(self):
         points = [NODES[n] for n in [1, 2, 3, 4, 5, 6]]
         samples = resample(points, 0.05)

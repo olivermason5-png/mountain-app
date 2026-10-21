@@ -169,6 +169,9 @@ def route_nodes(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[int]
     for a, b in zip(waypoint_nodes, waypoint_nodes[1:]):
         nodes.extend(shortest_path(graph, a, b)[1:])
         indexes.append(len(nodes) - 1)
+    if len(nodes) < 2:
+        raise RouteError("Every waypoint landed on the same spot, so the route has no length. "
+                         "A trail or summit name may not match the map.")
     return nodes, indexes
 
 
