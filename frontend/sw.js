@@ -4,7 +4,7 @@
 // never kept: offline, the hike page says so and points to saved hikes.
 const CACHE = "live-free-or-hike-1";
 const SHELL = ["./", "index.html", "app.js", "styles.css", "trail.html", "trail.js", "first-aid.html", "manifest.json",
-  "img/logo.svg", "img/icon-192.png"];
+  "img/logo.svg", "img/icon-192.png", "img/topo.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

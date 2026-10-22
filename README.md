@@ -9,6 +9,8 @@ Hiking, trail running and swim conditions for people and AI agents.
 - `backend/tests/`: tests; `tests/fixtures/` holds example API requests
 - `backend/importer/`: builds hike files from OpenStreetMap trails, elevations, land cover and tree height maps; hikes are defined in `hikes.json`
 - `frontend/`: the peak page, served by the same server; `frontend/data/` holds sample peak data and built hikes
+- `tools/`: scripts that build the hand-made data files: the food picks (`make_picks.py`) and the
+  topographic map behind the page (`make_topo.py`, which writes `frontend/img/topo.svg`)
 
 ## Setup (Windows, from the project folder)
 

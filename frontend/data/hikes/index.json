@@ -184,6 +184,31 @@
    "id": "tripyramid",
    "name": "Mount Tripyramid",
    "kind": "summit"
+  },
+  {
+   "id": "kinsmans",
+   "name": "North and South Kinsman",
+   "kind": "summit"
+  },
+  {
+   "id": "garfield",
+   "name": "Mount Garfield",
+   "kind": "summit"
+  },
+  {
+   "id": "willey-range",
+   "name": "Mount Tom, Field and Willey",
+   "kind": "summit"
+  },
+  {
+   "id": "passaconaway-whiteface",
+   "name": "Mount Whiteface and Mount Passaconaway",
+   "kind": "summit"
+  },
+  {
+   "id": "jefferson",
+   "name": "Mount Jefferson",
+   "kind": "summit"
   }
  ]
 }

@@ -148,6 +148,26 @@
   "tripyramid": {
    "name": "Mt. Tripyramid",
    "search": "tripyramid"
+  },
+  "kinsmans": {
+   "name": "North and South Kinsman",
+   "search": "kinsman"
+  },
+  "garfield": {
+   "name": "Mt. Garfield",
+   "search": "garfield"
+  },
+  "willey-range": {
+   "name": "Mt. Tom, Field and Willey",
+   "search": "willey"
+  },
+  "passaconaway-whiteface": {
+   "name": "Mt. Whiteface and Mt. Passaconaway",
+   "search": "passaconaway"
+  },
+  "jefferson": {
+   "name": "Mt. Jefferson",
+   "search": "jefferson"
   }
  }
 }

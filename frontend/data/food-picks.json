@@ -2082,6 +2082,126 @@
      "on_the_way": false
     }
    ]
+  },
+  "sandwich-range": {
+   "name": "the Sandwich Range",
+   "picks": [
+    {
+     "name": "Rosie's Restaurant",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "Tamworth, NH",
+     "drive_min": 15,
+     "why": "Family-owned home cooking in Tamworth for over 30 years: big breakfasts, famous French toast, and lunch.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Almost There",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "burger;american",
+     "address": "1287 Route 16, Albany, NH",
+     "drive_min": 20,
+     "why": "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays.",
+     "beer_trail": false,
+     "family_owned": true
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Hobbs Tavern & Brewing Company",
+     "address": "2415 White Mountain Hwy, West Ossipee, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Tuckerman Brewing",
+     "address": "66 Hobbs St, Conway, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dam Brewhouse",
+     "address": "1323 NH Route 175, Campton, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Saco River Brewing Taphaus",
+     "address": "2686 S Main St, North Conway, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Moat Mountain Smokehouse & Brewing Co.",
+     "address": "3378 White Mountain Hwy, North Conway, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Kettlehead Tavern and Brewery",
+     "address": "8 Plymouth St, Meredith, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Twin Barns Brewing Co - Meredith",
+     "address": "194 Daniel Webster Hwy, Meredith, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Hobbs Brewing Company",
+     "address": "765 NH-16, Ossipee, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "White Mountain Brewing",
+     "address": "50 Winter St, Ashland, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
   }
  },
  "hikes": {
@@ -2091,6 +2211,8 @@
   "willard": "crawford-notch",
   "arethusa-falls": "crawford-notch",
   "zealand-falls": "crawford-notch",
+  "willey-range": "crawford-notch",
+  "jefferson": "crawford-notch",
   "washington": "pinkham-notch",
   "tuckerman-ravine": "pinkham-notch",
   "franconia-ridge": "franconia-notch",
@@ -2099,6 +2221,8 @@
   "pemigewasset": "franconia-notch",
   "artists-bluff": "franconia-notch",
   "liberty-flume": "franconia-notch",
+  "kinsmans": "franconia-notch",
+  "garfield": "franconia-notch",
   "hancock": "kancamagus-west",
   "greeley-ponds": "kancamagus-west",
   "tecumseh": "waterville-campton",
@@ -2121,6 +2245,7 @@
   "pack-monadnock": "pack-monadnock",
   "kearsarge-north": "north-conway",
   "adams": "randolph",
-  "pawtuckaway": "pawtuckaway"
+  "pawtuckaway": "pawtuckaway",
+  "passaconaway-whiteface": "sandwich-range"
  }
 }

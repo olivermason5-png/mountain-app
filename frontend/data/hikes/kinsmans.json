@@ -1,0 +1,2755 @@
+{
+ "id": "kinsmans",
+ "name": "North and South Kinsman",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 4337,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "kinsmans",
+  "name": "North and South Kinsman",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Lonesome Lake Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.11,
+    "gain_ft": 1716,
+    "elev_low_ft": 1775,
+    "elev_high_ft": 3409
+   },
+   {
+    "id": "s2",
+    "name": "Open ledges on Kinsman Ridge Trail, climbing",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.49,
+    "gain_ft": 351,
+    "elev_low_ft": 3409,
+    "elev_high_ft": 3760
+   },
+   {
+    "id": "s3",
+    "name": "Woods on Kinsman Ridge Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.76,
+    "gain_ft": 299,
+    "elev_low_ft": 3310,
+    "elev_high_ft": 3668
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on Kinsman Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 161,
+    "elev_low_ft": 3510,
+    "elev_high_ft": 3681
+   },
+   {
+    "id": "s5",
+    "name": "Woods on Kinsman Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 56,
+    "elev_low_ft": 3504,
+    "elev_high_ft": 3652
+   },
+   {
+    "id": "s6",
+    "name": "Open ledges on Kinsman Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.59,
+    "gain_ft": 259,
+    "elev_low_ft": 3524,
+    "elev_high_ft": 3783
+   },
+   {
+    "id": "s7",
+    "name": "Woods on Kinsman Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.15,
+    "gain_ft": 114,
+    "elev_low_ft": 3688,
+    "elev_high_ft": 3802
+   },
+   {
+    "id": "s8",
+    "name": "Open ledges on Kinsman Ridge Trail, climbing",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.32,
+    "gain_ft": 224,
+    "elev_low_ft": 3786,
+    "elev_high_ft": 4026
+   },
+   {
+    "id": "s9",
+    "name": "Steep ledges on Kinsman Ridge Trail, climbing to North Kinsman",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 193,
+    "elev_low_ft": 4026,
+    "elev_high_ft": 4219
+   },
+   {
+    "id": "s10",
+    "name": "Open ledges on Kinsman Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 59,
+    "elev_low_ft": 4039,
+    "elev_high_ft": 4203
+   },
+   {
+    "id": "s11",
+    "name": "Woods on Kinsman Ridge Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 160,
+    "elev_low_ft": 4026,
+    "elev_high_ft": 4199
+   },
+   {
+    "id": "s12",
+    "name": "Ledges in thin woods on Kinsman Ridge Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 138,
+    "elev_low_ft": 4199,
+    "elev_high_ft": 4337
+   },
+   {
+    "id": "s13",
+    "name": "Ledges in thin woods on Kinsman Ridge Trail, descending from South Kinsman",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 4140,
+    "elev_high_ft": 4337
+   },
+   {
+    "id": "s14",
+    "name": "Woods on Kinsman Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 29,
+    "elev_low_ft": 4026,
+    "elev_high_ft": 4140
+   },
+   {
+    "id": "s15",
+    "name": "Open ledges on Kinsman Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.43,
+    "gain_ft": 223,
+    "elev_low_ft": 4055,
+    "elev_high_ft": 4219
+   },
+   {
+    "id": "s16",
+    "name": "Steep ledges on Kinsman Ridge Trail, descending",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 3924,
+    "elev_high_ft": 4098
+   },
+   {
+    "id": "s17",
+    "name": "Open ledges on Kinsman Ridge Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.32,
+    "gain_ft": 0,
+    "elev_low_ft": 3750,
+    "elev_high_ft": 3924
+   },
+   {
+    "id": "s18",
+    "name": "Woods on Kinsman Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 3688,
+    "elev_high_ft": 3750
+   },
+   {
+    "id": "s19",
+    "name": "Open ledges on Kinsman Ridge Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.59,
+    "gain_ft": 131,
+    "elev_low_ft": 3504,
+    "elev_high_ft": 3783
+   },
+   {
+    "id": "s20",
+    "name": "Woods on Kinsman Ridge Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 177,
+    "elev_low_ft": 3504,
+    "elev_high_ft": 3681
+   },
+   {
+    "id": "s21",
+    "name": "Open ledges on Kinsman Ridge Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 0,
+    "elev_low_ft": 3310,
+    "elev_high_ft": 3681
+   },
+   {
+    "id": "s22",
+    "name": "Woods on Kinsman Ridge Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.65,
+    "gain_ft": 473,
+    "elev_low_ft": 3310,
+    "elev_high_ft": 3684
+   },
+   {
+    "id": "s23",
+    "name": "Open ledges on Kinsman Ridge Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.49,
+    "gain_ft": 63,
+    "elev_low_ft": 3409,
+    "elev_high_ft": 3760
+   },
+   {
+    "id": "s24",
+    "name": "Woods on Lonesome Lake Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.05,
+    "gain_ft": 88,
+    "elev_low_ft": 1775,
+    "elev_high_ft": 3409
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "North Kinsman",
+    "mi": 4.96,
+    "feature": "peak"
+   },
+   {
+    "label": "South Kinsman",
+    "mi": 5.82,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 11.65
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1775
+   ],
+   [
+    0.05,
+    1791
+   ],
+   [
+    0.11,
+    1847
+   ],
+   [
+    0.16,
+    1896
+   ],
+   [
+    0.22,
+    1939
+   ],
+   [
+    0.27,
+    1985
+   ],
+   [
+    0.32,
+    2024
+   ],
+   [
+    0.38,
+    2024
+   ],
+   [
+    0.43,
+    2047
+   ],
+   [
+    0.49,
+    2067
+   ],
+   [
+    0.54,
+    2234
+   ],
+   [
+    0.59,
+    2274
+   ],
+   [
+    0.65,
+    2274
+   ],
+   [
+    0.7,
+    2346
+   ],
+   [
+    0.76,
+    2470
+   ],
+   [
+    0.81,
+    2431
+   ],
+   [
+    0.86,
+    2507
+   ],
+   [
+    0.92,
+    2612
+   ],
+   [
+    0.97,
+    2687
+   ],
+   [
+    1.03,
+    2730
+   ],
+   [
+    1.08,
+    2766
+   ],
+   [
+    1.13,
+    2782
+   ],
+   [
+    1.19,
+    2782
+   ],
+   [
+    1.24,
+    2759
+   ],
+   [
+    1.3,
+    2723
+   ],
+   [
+    1.35,
+    2733
+   ],
+   [
+    1.4,
+    2766
+   ],
+   [
+    1.46,
+    2753
+   ],
+   [
+    1.51,
+    2772
+   ],
+   [
+    1.57,
+    2828
+   ],
+   [
+    1.62,
+    2822
+   ],
+   [
+    1.67,
+    2848
+   ],
+   [
+    1.73,
+    2897
+   ],
+   [
+    1.78,
+    2953
+   ],
+   [
+    1.84,
+    3048
+   ],
+   [
+    1.89,
+    3163
+   ],
+   [
+    1.94,
+    3281
+   ],
+   [
+    2.0,
+    3369
+   ],
+   [
+    2.05,
+    3409
+   ],
+   [
+    2.11,
+    3409
+   ],
+   [
+    2.16,
+    3481
+   ],
+   [
+    2.21,
+    3468
+   ],
+   [
+    2.27,
+    3520
+   ],
+   [
+    2.32,
+    3579
+   ],
+   [
+    2.38,
+    3638
+   ],
+   [
+    2.43,
+    3760
+   ],
+   [
+    2.48,
+    3747
+   ],
+   [
+    2.54,
+    3684
+   ],
+   [
+    2.59,
+    3668
+   ],
+   [
+    2.65,
+    3583
+   ],
+   [
+    2.7,
+    3510
+   ],
+   [
+    2.75,
+    3474
+   ],
+   [
+    2.81,
+    3494
+   ],
+   [
+    2.86,
+    3573
+   ],
+   [
+    2.92,
+    3484
+   ],
+   [
+    2.97,
+    3465
+   ],
+   [
+    3.02,
+    3419
+   ],
+   [
+    3.08,
+    3415
+   ],
+   [
+    3.13,
+    3389
+   ],
+   [
+    3.19,
+    3310
+   ],
+   [
+    3.24,
+    3425
+   ],
+   [
+    3.29,
+    3478
+   ],
+   [
+    3.35,
+    3510
+   ],
+   [
+    3.4,
+    3622
+   ],
+   [
+    3.46,
+    3671
+   ],
+   [
+    3.51,
+    3678
+   ],
+   [
+    3.56,
+    3681
+   ],
+   [
+    3.62,
+    3652
+   ],
+   [
+    3.67,
+    3504
+   ],
+   [
+    3.73,
+    3560
+   ],
+   [
+    3.78,
+    3524
+   ],
+   [
+    3.83,
+    3556
+   ],
+   [
+    3.89,
+    3593
+   ],
+   [
+    3.94,
+    3593
+   ],
+   [
+    4.0,
+    3645
+   ],
+   [
+    4.05,
+    3698
+   ],
+   [
+    4.1,
+    3743
+   ],
+   [
+    4.16,
+    3734
+   ],
+   [
+    4.21,
+    3783
+   ],
+   [
+    4.27,
+    3688
+   ],
+   [
+    4.32,
+    3688
+   ],
+   [
+    4.37,
+    3704
+   ],
+   [
+    4.42,
+    3750
+   ],
+   [
+    4.47,
+    3802
+   ],
+   [
+    4.53,
+    3786
+   ],
+   [
+    4.58,
+    3786
+   ],
+   [
+    4.63,
+    3848
+   ],
+   [
+    4.69,
+    3924
+   ],
+   [
+    4.74,
+    3924
+   ],
+   [
+    4.8,
+    4026
+   ],
+   [
+    4.85,
+    4098
+   ],
+   [
+    4.9,
+    4219
+   ],
+   [
+    4.96,
+    4183
+   ],
+   [
+    5.01,
+    4203
+   ],
+   [
+    5.07,
+    4163
+   ],
+   [
+    5.12,
+    4108
+   ],
+   [
+    5.17,
+    4055
+   ],
+   [
+    5.23,
+    4094
+   ],
+   [
+    5.28,
+    4055
+   ],
+   [
+    5.34,
+    4039
+   ],
+   [
+    5.39,
+    4026
+   ],
+   [
+    5.44,
+    4026
+   ],
+   [
+    5.5,
+    4072
+   ],
+   [
+    5.55,
+    4137
+   ],
+   [
+    5.61,
+    4140
+   ],
+   [
+    5.66,
+    4140
+   ],
+   [
+    5.71,
+    4199
+   ],
+   [
+    5.77,
+    4278
+   ],
+   [
+    5.82,
+    4337
+   ],
+   [
+    5.88,
+    4278
+   ],
+   [
+    5.93,
+    4199
+   ],
+   [
+    5.98,
+    4140
+   ],
+   [
+    6.04,
+    4140
+   ],
+   [
+    6.09,
+    4137
+   ],
+   [
+    6.15,
+    4072
+   ],
+   [
+    6.2,
+    4026
+   ],
+   [
+    6.25,
+    4026
+   ],
+   [
+    6.31,
+    4039
+   ],
+   [
+    6.36,
+    4055
+   ],
+   [
+    6.42,
+    4094
+   ],
+   [
+    6.47,
+    4055
+   ],
+   [
+    6.52,
+    4108
+   ],
+   [
+    6.58,
+    4163
+   ],
+   [
+    6.63,
+    4203
+   ],
+   [
+    6.69,
+    4183
+   ],
+   [
+    6.74,
+    4219
+   ],
+   [
+    6.79,
+    4098
+   ],
+   [
+    6.85,
+    4026
+   ],
+   [
+    6.9,
+    3924
+   ],
+   [
+    6.96,
+    3924
+   ],
+   [
+    7.01,
+    3848
+   ],
+   [
+    7.06,
+    3786
+   ],
+   [
+    7.12,
+    3786
+   ],
+   [
+    7.17,
+    3802
+   ],
+   [
+    7.23,
+    3750
+   ],
+   [
+    7.28,
+    3704
+   ],
+   [
+    7.33,
+    3688
+   ],
+   [
+    7.39,
+    3688
+   ],
+   [
+    7.44,
+    3783
+   ],
+   [
+    7.5,
+    3734
+   ],
+   [
+    7.55,
+    3743
+   ],
+   [
+    7.6,
+    3698
+   ],
+   [
+    7.66,
+    3645
+   ],
+   [
+    7.71,
+    3593
+   ],
+   [
+    7.77,
+    3593
+   ],
+   [
+    7.82,
+    3556
+   ],
+   [
+    7.87,
+    3524
+   ],
+   [
+    7.93,
+    3560
+   ],
+   [
+    7.98,
+    3504
+   ],
+   [
+    8.04,
+    3652
+   ],
+   [
+    8.09,
+    3681
+   ],
+   [
+    8.14,
+    3678
+   ],
+   [
+    8.2,
+    3671
+   ],
+   [
+    8.25,
+    3622
+   ],
+   [
+    8.31,
+    3510
+   ],
+   [
+    8.36,
+    3478
+   ],
+   [
+    8.41,
+    3425
+   ],
+   [
+    8.47,
+    3310
+   ],
+   [
+    8.52,
+    3389
+   ],
+   [
+    8.58,
+    3415
+   ],
+   [
+    8.63,
+    3419
+   ],
+   [
+    8.68,
+    3465
+   ],
+   [
+    8.74,
+    3484
+   ],
+   [
+    8.79,
+    3573
+   ],
+   [
+    8.85,
+    3494
+   ],
+   [
+    8.9,
+    3474
+   ],
+   [
+    8.95,
+    3510
+   ],
+   [
+    9.01,
+    3583
+   ],
+   [
+    9.06,
+    3668
+   ],
+   [
+    9.12,
+    3684
+   ],
+   [
+    9.17,
+    3747
+   ],
+   [
+    9.22,
+    3760
+   ],
+   [
+    9.28,
+    3638
+   ],
+   [
+    9.33,
+    3579
+   ],
+   [
+    9.39,
+    3520
+   ],
+   [
+    9.44,
+    3468
+   ],
+   [
+    9.49,
+    3481
+   ],
+   [
+    9.55,
+    3409
+   ],
+   [
+    9.6,
+    3409
+   ],
+   [
+    9.66,
+    3369
+   ],
+   [
+    9.71,
+    3281
+   ],
+   [
+    9.76,
+    3163
+   ],
+   [
+    9.82,
+    3048
+   ],
+   [
+    9.87,
+    2953
+   ],
+   [
+    9.93,
+    2897
+   ],
+   [
+    9.98,
+    2848
+   ],
+   [
+    10.03,
+    2822
+   ],
+   [
+    10.09,
+    2828
+   ],
+   [
+    10.14,
+    2772
+   ],
+   [
+    10.2,
+    2753
+   ],
+   [
+    10.25,
+    2766
+   ],
+   [
+    10.3,
+    2733
+   ],
+   [
+    10.36,
+    2723
+   ],
+   [
+    10.41,
+    2759
+   ],
+   [
+    10.47,
+    2782
+   ],
+   [
+    10.52,
+    2782
+   ],
+   [
+    10.57,
+    2766
+   ],
+   [
+    10.63,
+    2730
+   ],
+   [
+    10.68,
+    2687
+   ],
+   [
+    10.74,
+    2612
+   ],
+   [
+    10.79,
+    2507
+   ],
+   [
+    10.84,
+    2431
+   ],
+   [
+    10.9,
+    2470
+   ],
+   [
+    10.95,
+    2346
+   ],
+   [
+    11.01,
+    2274
+   ],
+   [
+    11.06,
+    2274
+   ],
+   [
+    11.11,
+    2234
+   ],
+   [
+    11.17,
+    2067
+   ],
+   [
+    11.22,
+    2047
+   ],
+   [
+    11.28,
+    2024
+   ],
+   [
+    11.33,
+    2024
+   ],
+   [
+    11.38,
+    1985
+   ],
+   [
+    11.44,
+    1939
+   ],
+   [
+    11.49,
+    1896
+   ],
+   [
+    11.55,
+    1847
+   ],
+   [
+    11.6,
+    1791
+   ],
+   [
+    11.65,
+    1775
+   ]
+  ],
+  "path": [
+   [
+    44.14188,
+    -71.68399
+   ],
+   [
+    44.14211,
+    -71.68492
+   ],
+   [
+    44.14202,
+    -71.68591
+   ],
+   [
+    44.1422,
+    -71.68683
+   ],
+   [
+    44.14239,
+    -71.68764
+   ],
+   [
+    44.14203,
+    -71.6885
+   ],
+   [
+    44.14152,
+    -71.68921
+   ],
+   [
+    44.14094,
+    -71.68961
+   ],
+   [
+    44.14027,
+    -71.68985
+   ],
+   [
+    44.13957,
+    -71.68992
+   ],
+   [
+    44.13886,
+    -71.69008
+   ],
+   [
+    44.13814,
+    -71.69023
+   ],
+   [
+    44.13779,
+    -71.69057
+   ],
+   [
+    44.13838,
+    -71.69115
+   ],
+   [
+    44.13895,
+    -71.69176
+   ],
+   [
+    44.13951,
+    -71.6924
+   ],
+   [
+    44.14012,
+    -71.69294
+   ],
+   [
+    44.14064,
+    -71.69361
+   ],
+   [
+    44.14114,
+    -71.69429
+   ],
+   [
+    44.1407,
+    -71.69503
+   ],
+   [
+    44.14062,
+    -71.69597
+   ],
+   [
+    44.14054,
+    -71.69693
+   ],
+   [
+    44.14037,
+    -71.6979
+   ],
+   [
+    44.14025,
+    -71.69883
+   ],
+   [
+    44.14076,
+    -71.69948
+   ],
+   [
+    44.14134,
+    -71.7
+   ],
+   [
+    44.14173,
+    -71.70071
+   ],
+   [
+    44.14235,
+    -71.7012
+   ],
+   [
+    44.14296,
+    -71.70162
+   ],
+   [
+    44.14338,
+    -71.70236
+   ],
+   [
+    44.14341,
+    -71.70335
+   ],
+   [
+    44.14378,
+    -71.70417
+   ],
+   [
+    44.1444,
+    -71.70467
+   ],
+   [
+    44.14492,
+    -71.70535
+   ],
+   [
+    44.1456,
+    -71.70559
+   ],
+   [
+    44.14631,
+    -71.70567
+   ],
+   [
+    44.14701,
+    -71.70547
+   ],
+   [
+    44.14772,
+    -71.70562
+   ],
+   [
+    44.14843,
+    -71.70569
+   ],
+   [
+    44.14915,
+    -71.70566
+   ],
+   [
+    44.14984,
+    -71.70592
+   ],
+   [
+    44.15053,
+    -71.7062
+   ],
+   [
+    44.15074,
+    -71.70677
+   ],
+   [
+    44.15038,
+    -71.70761
+   ],
+   [
+    44.15007,
+    -71.70848
+   ],
+   [
+    44.14999,
+    -71.70947
+   ],
+   [
+    44.14985,
+    -71.71041
+   ],
+   [
+    44.14932,
+    -71.71109
+   ],
+   [
+    44.1487,
+    -71.71156
+   ],
+   [
+    44.14835,
+    -71.71231
+   ],
+   [
+    44.14828,
+    -71.71331
+   ],
+   [
+    44.1484,
+    -71.71429
+   ],
+   [
+    44.14834,
+    -71.71529
+   ],
+   [
+    44.14828,
+    -71.71628
+   ],
+   [
+    44.14854,
+    -71.71722
+   ],
+   [
+    44.14868,
+    -71.71821
+   ],
+   [
+    44.14848,
+    -71.71916
+   ],
+   [
+    44.14806,
+    -71.71997
+   ],
+   [
+    44.1476,
+    -71.7207
+   ],
+   [
+    44.147,
+    -71.72122
+   ],
+   [
+    44.14646,
+    -71.72181
+   ],
+   [
+    44.14577,
+    -71.72204
+   ],
+   [
+    44.14572,
+    -71.72291
+   ],
+   [
+    44.14598,
+    -71.72384
+   ],
+   [
+    44.14658,
+    -71.7243
+   ],
+   [
+    44.14717,
+    -71.72485
+   ],
+   [
+    44.14705,
+    -71.72574
+   ],
+   [
+    44.14677,
+    -71.72661
+   ],
+   [
+    44.14669,
+    -71.7276
+   ],
+   [
+    44.14618,
+    -71.72824
+   ],
+   [
+    44.1455,
+    -71.72852
+   ],
+   [
+    44.14478,
+    -71.72852
+   ],
+   [
+    44.14408,
+    -71.72872
+   ],
+   [
+    44.14338,
+    -71.72883
+   ],
+   [
+    44.14271,
+    -71.72897
+   ],
+   [
+    44.14205,
+    -71.72913
+   ],
+   [
+    44.14163,
+    -71.72984
+   ],
+   [
+    44.14109,
+    -71.73044
+   ],
+   [
+    44.1405,
+    -71.73042
+   ],
+   [
+    44.13991,
+    -71.73094
+   ],
+   [
+    44.13942,
+    -71.73161
+   ],
+   [
+    44.13892,
+    -71.73227
+   ],
+   [
+    44.1383,
+    -71.73266
+   ],
+   [
+    44.1382,
+    -71.73341
+   ],
+   [
+    44.13821,
+    -71.73435
+   ],
+   [
+    44.13761,
+    -71.73445
+   ],
+   [
+    44.1371,
+    -71.735
+   ],
+   [
+    44.13655,
+    -71.73534
+   ],
+   [
+    44.13588,
+    -71.73563
+   ],
+   [
+    44.13521,
+    -71.73575
+   ],
+   [
+    44.1346,
+    -71.73617
+   ],
+   [
+    44.13398,
+    -71.73659
+   ],
+   [
+    44.13341,
+    -71.73675
+   ],
+   [
+    44.13278,
+    -71.73675
+   ],
+   [
+    44.13208,
+    -71.73685
+   ],
+   [
+    44.13147,
+    -71.73672
+   ],
+   [
+    44.13079,
+    -71.7369
+   ],
+   [
+    44.13023,
+    -71.73637
+   ],
+   [
+    44.12953,
+    -71.73621
+   ],
+   [
+    44.12888,
+    -71.73644
+   ],
+   [
+    44.12826,
+    -71.73661
+   ],
+   [
+    44.12758,
+    -71.7363
+   ],
+   [
+    44.12702,
+    -71.73569
+   ],
+   [
+    44.12645,
+    -71.73557
+   ],
+   [
+    44.12583,
+    -71.73603
+   ],
+   [
+    44.12511,
+    -71.73617
+   ],
+   [
+    44.12439,
+    -71.73612
+   ],
+   [
+    44.12374,
+    -71.73639
+   ],
+   [
+    44.12308,
+    -71.73666
+   ],
+   [
+    44.12374,
+    -71.73639
+   ],
+   [
+    44.12439,
+    -71.73612
+   ],
+   [
+    44.12511,
+    -71.73617
+   ],
+   [
+    44.12583,
+    -71.73603
+   ],
+   [
+    44.12645,
+    -71.73557
+   ],
+   [
+    44.12702,
+    -71.73569
+   ],
+   [
+    44.12758,
+    -71.7363
+   ],
+   [
+    44.12826,
+    -71.73661
+   ],
+   [
+    44.12888,
+    -71.73644
+   ],
+   [
+    44.12953,
+    -71.73621
+   ],
+   [
+    44.13023,
+    -71.73637
+   ],
+   [
+    44.13079,
+    -71.7369
+   ],
+   [
+    44.13147,
+    -71.73672
+   ],
+   [
+    44.13208,
+    -71.73685
+   ],
+   [
+    44.13278,
+    -71.73675
+   ],
+   [
+    44.13341,
+    -71.73675
+   ],
+   [
+    44.13398,
+    -71.73659
+   ],
+   [
+    44.1346,
+    -71.73617
+   ],
+   [
+    44.13521,
+    -71.73575
+   ],
+   [
+    44.13588,
+    -71.73563
+   ],
+   [
+    44.13655,
+    -71.73534
+   ],
+   [
+    44.1371,
+    -71.735
+   ],
+   [
+    44.13761,
+    -71.73445
+   ],
+   [
+    44.13821,
+    -71.73435
+   ],
+   [
+    44.1382,
+    -71.73341
+   ],
+   [
+    44.1383,
+    -71.73266
+   ],
+   [
+    44.13892,
+    -71.73227
+   ],
+   [
+    44.13942,
+    -71.73161
+   ],
+   [
+    44.13991,
+    -71.73094
+   ],
+   [
+    44.1405,
+    -71.73042
+   ],
+   [
+    44.14109,
+    -71.73044
+   ],
+   [
+    44.14163,
+    -71.72984
+   ],
+   [
+    44.14205,
+    -71.72913
+   ],
+   [
+    44.14271,
+    -71.72897
+   ],
+   [
+    44.14338,
+    -71.72883
+   ],
+   [
+    44.14408,
+    -71.72872
+   ],
+   [
+    44.14478,
+    -71.72852
+   ],
+   [
+    44.1455,
+    -71.72852
+   ],
+   [
+    44.14618,
+    -71.72824
+   ],
+   [
+    44.14669,
+    -71.7276
+   ],
+   [
+    44.14677,
+    -71.72661
+   ],
+   [
+    44.14705,
+    -71.72574
+   ],
+   [
+    44.14717,
+    -71.72485
+   ],
+   [
+    44.14658,
+    -71.7243
+   ],
+   [
+    44.14598,
+    -71.72384
+   ],
+   [
+    44.14572,
+    -71.72291
+   ],
+   [
+    44.14577,
+    -71.72204
+   ],
+   [
+    44.14646,
+    -71.72181
+   ],
+   [
+    44.147,
+    -71.72122
+   ],
+   [
+    44.1476,
+    -71.7207
+   ],
+   [
+    44.14806,
+    -71.71997
+   ],
+   [
+    44.14848,
+    -71.71916
+   ],
+   [
+    44.14868,
+    -71.71821
+   ],
+   [
+    44.14854,
+    -71.71722
+   ],
+   [
+    44.14828,
+    -71.71628
+   ],
+   [
+    44.14834,
+    -71.71529
+   ],
+   [
+    44.1484,
+    -71.71429
+   ],
+   [
+    44.14828,
+    -71.71331
+   ],
+   [
+    44.14835,
+    -71.71231
+   ],
+   [
+    44.1487,
+    -71.71156
+   ],
+   [
+    44.14932,
+    -71.71109
+   ],
+   [
+    44.14985,
+    -71.71041
+   ],
+   [
+    44.14999,
+    -71.70947
+   ],
+   [
+    44.15007,
+    -71.70848
+   ],
+   [
+    44.15038,
+    -71.70761
+   ],
+   [
+    44.15074,
+    -71.70677
+   ],
+   [
+    44.15053,
+    -71.7062
+   ],
+   [
+    44.14984,
+    -71.70592
+   ],
+   [
+    44.14915,
+    -71.70566
+   ],
+   [
+    44.14843,
+    -71.70569
+   ],
+   [
+    44.14772,
+    -71.70562
+   ],
+   [
+    44.14701,
+    -71.70547
+   ],
+   [
+    44.14631,
+    -71.70567
+   ],
+   [
+    44.1456,
+    -71.70559
+   ],
+   [
+    44.14492,
+    -71.70535
+   ],
+   [
+    44.1444,
+    -71.70467
+   ],
+   [
+    44.14378,
+    -71.70417
+   ],
+   [
+    44.14341,
+    -71.70335
+   ],
+   [
+    44.14338,
+    -71.70236
+   ],
+   [
+    44.14296,
+    -71.70162
+   ],
+   [
+    44.14235,
+    -71.7012
+   ],
+   [
+    44.14173,
+    -71.70071
+   ],
+   [
+    44.14134,
+    -71.7
+   ],
+   [
+    44.14076,
+    -71.69948
+   ],
+   [
+    44.14025,
+    -71.69883
+   ],
+   [
+    44.14037,
+    -71.6979
+   ],
+   [
+    44.14054,
+    -71.69693
+   ],
+   [
+    44.14062,
+    -71.69597
+   ],
+   [
+    44.1407,
+    -71.69503
+   ],
+   [
+    44.14114,
+    -71.69429
+   ],
+   [
+    44.14064,
+    -71.69361
+   ],
+   [
+    44.14012,
+    -71.69294
+   ],
+   [
+    44.13951,
+    -71.6924
+   ],
+   [
+    44.13895,
+    -71.69176
+   ],
+   [
+    44.13838,
+    -71.69115
+   ],
+   [
+    44.13779,
+    -71.69057
+   ],
+   [
+    44.13814,
+    -71.69023
+   ],
+   [
+    44.13886,
+    -71.69008
+   ],
+   [
+    44.13957,
+    -71.68992
+   ],
+   [
+    44.14027,
+    -71.68985
+   ],
+   [
+    44.14094,
+    -71.68961
+   ],
+   [
+    44.14152,
+    -71.68921
+   ],
+   [
+    44.14203,
+    -71.6885
+   ],
+   [
+    44.14239,
+    -71.68764
+   ],
+   [
+    44.1422,
+    -71.68683
+   ],
+   [
+    44.14202,
+    -71.68591
+   ],
+   [
+    44.14211,
+    -71.68492
+   ],
+   [
+    44.14188,
+    -71.68399
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Lafayette Lodge",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 0.1,
+   "drive_min": 1,
+   "location": [
+    44.1438,
+    -71.68396
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cafe 4080",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.3,
+   "drive_min": 3,
+   "location": [
+    44.15824,
+    -71.69831
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.cannonmt.com/amenities/food-drink",
+   "far": false
+  },
+  {
+   "name": "Tramway Country Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.0,
+   "drive_min": 4,
+   "location": [
+    44.16997,
+    -71.68866
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.cannonmt.com/amenities/food-drink",
+   "far": false
+  },
+  {
+   "name": "Dad's Restaurant & Lounge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    44.07707,
+    -71.68499
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Fresolone's Italian Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.7,
+   "drive_min": 10,
+   "location": [
+    44.07386,
+    -71.68419
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Harborside Cafe",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    44.07261,
+    -71.68575
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Porthole Pizza & Subs",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    44.07194,
+    -71.68591
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Oasis Beach Bar",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    44.07204,
+    -71.68647
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Notchview Country Kitchen",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    44.0692,
+    -71.68627
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Longhorn Palace",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    44.06671,
+    -71.68556
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mountaineer",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.06471,
+    -71.68593
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Brittany\u2019s Mountainside Food & Spirits",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.05055,
+    -71.65997
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "CJ\u2019S Penalty Box",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.05061,
+    -71.65983
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peppermint Saloon",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.04893,
+    -71.68588
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": "https://clarksbears.com/foodSaloon.php",
+   "far": false
+  },
+  {
+   "name": "Pullman's Lunch",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.04879,
+    -71.68608
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;sandwich",
+   "website": "https://clarksbears.com/foodPullmans.php",
+   "far": false
+  },
+  {
+   "name": "Common Man, Lincoln",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.05128,
+    -71.65957
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "regional",
+   "website": "https://www.thecman.com/",
+   "far": false
+  },
+  {
+   "name": "Honey's Convenience Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04977,
+    -71.65916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Governor's Pavilion",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.05539,
+    -71.6347
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Pub 32",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04993,
+    -71.6592
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Black Mtn. Burger Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04964,
+    -71.65927
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Popcorn Wagon",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04839,
+    -71.68594
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "popcorn",
+   "website": "https://clarksbears.com/foodPopcorn.php",
+   "far": false
+  },
+  {
+   "name": "Gordi's Fish and Steak House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 15,
+   "location": [
+    44.04911,
+    -71.6602
+   ],
+   "hours_text": "Sa,Su 12:00-24:00; Mo-Fr 16:00-24:00",
+   "hours": {
+    "Mo": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "steak_house",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Whistle Stop Snack Bar",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04813,
+    -71.68607
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american;burger;ice_cream;sandwich",
+   "website": "https://clarksbears.com/foodWhistle.php",
+   "far": false
+  },
+  {
+   "name": "Sunny Day Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.6,
+   "drive_min": 15,
+   "location": [
+    44.04642,
+    -71.68595
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich;breakfast;pie",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Moose on the Run Cafe",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.6,
+   "drive_min": 15,
+   "location": [
+    44.04653,
+    -71.66613
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Enzo's Pizzeria and Restaurant",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.04571,
+    -71.66719
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Chieng's Garden",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.04576,
+    -71.66729
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Nachos Mexican Bar and Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.046,
+    -71.66684
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.04528,
+    -71.66771
+   ],
+   "hours_text": "Mo-Su 09:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/lincoln/159-main-street",
+   "far": false
+  },
+  {
+   "name": "Dutch Treat Bar & Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    44.22812,
+    -71.74916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

@@ -18,6 +18,7 @@ METERS_PER_MILE = 1609.344
 TRAIL_HIGHWAYS = ("bridleway", "cycleway", "footway", "path", "steps", "track")
 MAX_SNAP_M = 500          # a summit or pond may sit this far from the trail at most
 MAX_TRAIL_END_M = 3000    # the approximate trailhead point only has to pick the right trail end
+MAX_PIECE_GAP_M = 60      # a trail's own pieces that stop this close to each other were drawn to meet
 SAME_MILE = 1e-6
 # Terrain data has small errors that look like tiny ups and downs; counted naively they
 # inflate a hike's total climb. A rise counts only once it reaches this many feet
@@ -77,7 +78,29 @@ def build_graph(elements: list[dict], trail_names: list[str]) -> TrailGraph:
     if missing:
         raise RouteError(f"No trail found named {', '.join(missing)}. "
                          "Run the names command to see the trail names mapped in this area.")
+    for nodes in trail_nodes.values():
+        _join_pieces(nodes, coords, adjacency, edge_tags)
     return TrailGraph(coords, adjacency, trail_nodes, edge_tags)
+
+
+def _join_pieces(nodes: set[int], coords: dict[int, Point], adjacency: dict[int, list[tuple[int, float]]],
+                 edge_tags: dict[tuple[int, int], dict]) -> None:
+    """Joins each dead end of one trail to the nearest node of the same trail on a part of the
+    network it isn't already linked to, within MAX_PIECE_GAP_M: mappers sometimes leave a hair of
+    space where two pieces of a trail meet."""
+    for end in [n for n in nodes if len(adjacency.get(n, [])) == 1]:
+        reached, todo = {end}, [end]
+        while todo:
+            for n, _ in adjacency.get(todo.pop(), []):
+                if n not in reached:
+                    reached.add(n)
+                    todo.append(n)
+        other, meters = min(((n, haversine_m(coords[end], coords[n])) for n in nodes if n not in reached),
+                            key=lambda t: t[1], default=(None, math.inf))
+        if meters <= MAX_PIECE_GAP_M:
+            adjacency[end].append((other, meters))
+            adjacency.setdefault(other, []).append((end, meters))
+            edge_tags[(end, other)] = edge_tags[(other, end)] = edge_tags[(end, adjacency[end][0][0])]
 
 
 def nearest_node(graph: TrailGraph, point: Point, candidates=None) -> tuple[int, float]:

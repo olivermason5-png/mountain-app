@@ -236,6 +236,113 @@
     "source": "https://www.fs.usda.gov/r09/whitemountain/recreation/eddy-day-use-area",
     "river": "Mad River"
    }
+  ],
+  "kinsmans": [
+   {
+    "spot": {
+     "id": "echo-lake-beach",
+     "name": "Echo Lake Beach",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "The state park beach on Echo Lake, at the north end of Franconia Notch beside Route 18, under Cannon Mountain.",
+    "location": [
+     44.1753,
+     -71.6922
+    ],
+    "source": "https://en.wikipedia.org/wiki/Echo_Lake_(Franconia_Notch)"
+   }
+  ],
+  "garfield": [
+   {
+    "spot": {
+     "id": "echo-lake-beach",
+     "name": "Echo Lake Beach",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "The state park beach on Echo Lake, at the north end of Franconia Notch beside Route 18, under Cannon Mountain.",
+    "location": [
+     44.1753,
+     -71.6922
+    ],
+    "source": "https://en.wikipedia.org/wiki/Echo_Lake_(Franconia_Notch)"
+   }
+  ],
+  "willey-range": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "jefferson": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "passaconaway-whiteface": [
+   {
+    "spot": {
+     "id": "white-lake-state-park",
+     "name": "White Lake State Park",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "One of the best beaches in the White Mountains, on a clear lake left by a glacier in Tamworth, beside a stand of pitch pines that's a National Natural Landmark. Day-use fee; no pets; it can fill on summer weekend mornings.",
+    "location": [
+     43.8409,
+     -71.2222
+    ],
+    "source": "https://www.nhstateparks.org/find-parks-trails/white-lake-state-park/"
+   }
   ]
  }
 }

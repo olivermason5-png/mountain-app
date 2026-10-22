@@ -25,6 +25,7 @@ ON_THE_WAY = {
   "north-conway": {"North Conway", "Conway", "West Ossipee", "Ossipee"},
   "randolph": {"Intervale", "North Conway", "Conway"},
   "pawtuckaway": set(),
+  "sandwich-range": {"West Ossipee", "Ossipee"},
 }
 
 def miles(a, b):  # straight-line distance
@@ -36,7 +37,7 @@ def drive_min(a, b):  # straight line x 1.3 for winding roads, at 35 mph, rounde
     return max(5, 5 * round(miles(a, b) * 1.3 / 35 * 60 / 5))
 
 AREAS = {
-  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls"], [
+  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
@@ -64,7 +65,7 @@ AREAS = {
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
   ]),
-  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume"], [
+  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume", "kinsmans", "garfield"], [
     ("Polly's Pancake Parlor", "Breakfast", "meal", "pancake;breakfast", "672 Sugar Hill Rd, Sugar Hill, NH", (44.2213, -71.7749),
      "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish."),
     ("Iron Furnace Brewing", "Brewery", "beer", "pizza;sandwich", "115 Main St, Franconia, NH", (44.2315, -71.7550),
@@ -209,6 +210,12 @@ AREAS = {
      "Small nano brewery in Gorham, about 15 minutes east of the trailhead."),
   ]),
   "pawtuckaway": ("Pawtuckaway", (43.1019, -71.1880), ["pawtuckaway"], []),
+  "sandwich-range": ("the Sandwich Range", (43.9150, -71.3570), ["passaconaway-whiteface"], [
+    ("Rosie's Restaurant", "Restaurant", "meal", "breakfast;american", "Tamworth, NH", (43.8590, -71.2630),
+     "Family-owned home cooking in Tamworth for over 30 years: big breakfasts, famous French toast, and lunch."),
+    ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
+     "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays."),
+  ]),
 }
 
 TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
@@ -217,7 +224,7 @@ TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
 FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun 'N Bowl", "Pop's Clam Shell",
                 "Lydia's Cafe", "Yum Yum Shop", "Almost There", "Munroe's Family Restaurant", "Eastern Depot Restaurant",
                 "Nonna's Kitchen", "Gordi's Fish & Steak House", "Benton's Sugar Shack", "Peach's Restaurant",
-                "Cafe Monte Alto", "Nonie's Restaurant & Bakery"}
+                "Cafe Monte Alto", "Nonie's Restaurant & Bakery", "Rosie's Restaurant"}
 # Picks open only part of the year: first and last month open. The page leaves them out otherwise.
 SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
 # Picks open only part of the day, from each place's own posted hours: the latest they close, and

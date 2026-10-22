@@ -152,6 +152,18 @@ class RouteTests(unittest.TestCase):
         with self.assertRaisesRegex(RouteError, "aren't connected"):
             route_nodes(graph, [1, 11])
 
+    def test_a_trails_pieces_left_a_few_meters_apart_are_joined(self):
+        def way(i, name, points):
+            return {"type": "way", "id": i, "nodes": [i * 10 + k for k in range(len(points))],
+                    "geometry": [{"lat": lat, "lon": lon} for lat, lon in points],
+                    "tags": {"highway": "path", "name": name}}
+        elements = [way(1, "Ridge", [(44.0, -71.0), (44.0, -71.001)]),
+                    way(2, "Ridge", [(44.0, -71.0014), (44.0, -71.002)]),     # starts about 30 m on
+                    way(3, "Other", [(44.0003, -71.001), (44.001, -71.001)])]  # another trail, also close
+        graph = build_graph(elements, ["Ridge", "Other"])
+        self.assertEqual(route_nodes(graph, [10, 21])[0], [10, 11, 20, 21])
+        self.assertNotIn(30, [n for n, _ in graph.adjacency[11]])
+
     def test_waypoints_on_one_spot_are_reported(self):
         graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
         with self.assertRaisesRegex(RouteError, "same spot"):
@@ -427,7 +439,9 @@ class HikeDefinitionTests(unittest.TestCase):
                 self.assertIn(hike["kind"], ("summit", "water"))
                 first, last = hike["waypoints"][0], hike["waypoints"][-1]
                 self.assertIn("trail_end", first)
-                self.assertEqual(first, last)
+                # back to the trailhead it started from, on the same trail or another leaving the same lot
+                self.assertIn("trail_end", last)
+                self.assertEqual((first["label"], first["near"]), (last["label"], last["near"]))
                 for w in hike["waypoints"]:
                     lat, lon = w["near"]
                     self.assertTrue(south <= lat <= north and west <= lon <= east, w["label"])

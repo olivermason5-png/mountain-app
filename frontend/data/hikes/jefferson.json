@@ -1,0 +1,1046 @@
+{
+ "id": "jefferson",
+ "name": "Mount Jefferson",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 5653,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "jefferson",
+  "name": "Mount Jefferson",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Caps Ridge Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.86,
+    "gain_ft": 685,
+    "elev_low_ft": 3022,
+    "elev_high_ft": 3707
+   },
+   {
+    "id": "s2",
+    "name": "Open ledges on Caps Ridge Trail, climbing",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.32,
+    "gain_ft": 240,
+    "elev_low_ft": 3707,
+    "elev_high_ft": 3947
+   },
+   {
+    "id": "s3",
+    "name": "Steep ledges on Caps Ridge Trail, climbing",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 1.03,
+    "gain_ft": 1647,
+    "elev_low_ft": 3947,
+    "elev_high_ft": 5594
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on Caps Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 59,
+    "elev_low_ft": 5594,
+    "elev_high_ft": 5653
+   },
+   {
+    "id": "s5",
+    "name": "Open ledges on Caps Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 5535,
+    "elev_high_ft": 5653
+   },
+   {
+    "id": "s6",
+    "name": "Steep ledges on Caps Ridge Trail, descending",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 1.02,
+    "gain_ft": 0,
+    "elev_low_ft": 3878,
+    "elev_high_ft": 5535
+   },
+   {
+    "id": "s7",
+    "name": "Open ledges on Caps Ridge Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.32,
+    "gain_ft": 0,
+    "elev_low_ft": 3671,
+    "elev_high_ft": 3878
+   },
+   {
+    "id": "s8",
+    "name": "Woods on Caps Ridge Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.81,
+    "gain_ft": 0,
+    "elev_low_ft": 3022,
+    "elev_high_ft": 3671
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Jefferson",
+    "mi": 2.29,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 4.58
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    3022
+   ],
+   [
+    0.05,
+    3022
+   ],
+   [
+    0.11,
+    3041
+   ],
+   [
+    0.16,
+    3068
+   ],
+   [
+    0.22,
+    3100
+   ],
+   [
+    0.27,
+    3140
+   ],
+   [
+    0.32,
+    3182
+   ],
+   [
+    0.38,
+    3314
+   ],
+   [
+    0.43,
+    3392
+   ],
+   [
+    0.49,
+    3396
+   ],
+   [
+    0.54,
+    3461
+   ],
+   [
+    0.59,
+    3543
+   ],
+   [
+    0.65,
+    3540
+   ],
+   [
+    0.7,
+    3573
+   ],
+   [
+    0.76,
+    3635
+   ],
+   [
+    0.81,
+    3671
+   ],
+   [
+    0.86,
+    3707
+   ],
+   [
+    0.92,
+    3750
+   ],
+   [
+    0.97,
+    3747
+   ],
+   [
+    1.03,
+    3789
+   ],
+   [
+    1.08,
+    3832
+   ],
+   [
+    1.13,
+    3878
+   ],
+   [
+    1.19,
+    3947
+   ],
+   [
+    1.24,
+    3983
+   ],
+   [
+    1.3,
+    4065
+   ],
+   [
+    1.35,
+    4150
+   ],
+   [
+    1.4,
+    4252
+   ],
+   [
+    1.46,
+    4360
+   ],
+   [
+    1.51,
+    4439
+   ],
+   [
+    1.57,
+    4537
+   ],
+   [
+    1.62,
+    4626
+   ],
+   [
+    1.67,
+    4701
+   ],
+   [
+    1.73,
+    4780
+   ],
+   [
+    1.78,
+    4836
+   ],
+   [
+    1.84,
+    4977
+   ],
+   [
+    1.89,
+    5059
+   ],
+   [
+    1.94,
+    5233
+   ],
+   [
+    2.0,
+    5233
+   ],
+   [
+    2.05,
+    5390
+   ],
+   [
+    2.11,
+    5466
+   ],
+   [
+    2.16,
+    5535
+   ],
+   [
+    2.21,
+    5594
+   ],
+   [
+    2.27,
+    5653
+   ],
+   [
+    2.32,
+    5653
+   ],
+   [
+    2.38,
+    5594
+   ],
+   [
+    2.43,
+    5535
+   ],
+   [
+    2.48,
+    5466
+   ],
+   [
+    2.54,
+    5390
+   ],
+   [
+    2.59,
+    5233
+   ],
+   [
+    2.65,
+    5233
+   ],
+   [
+    2.7,
+    5059
+   ],
+   [
+    2.75,
+    4977
+   ],
+   [
+    2.81,
+    4836
+   ],
+   [
+    2.86,
+    4780
+   ],
+   [
+    2.92,
+    4701
+   ],
+   [
+    2.96,
+    4626
+   ],
+   [
+    3.01,
+    4537
+   ],
+   [
+    3.07,
+    4439
+   ],
+   [
+    3.12,
+    4360
+   ],
+   [
+    3.18,
+    4252
+   ],
+   [
+    3.23,
+    4150
+   ],
+   [
+    3.28,
+    4065
+   ],
+   [
+    3.34,
+    3983
+   ],
+   [
+    3.39,
+    3947
+   ],
+   [
+    3.45,
+    3878
+   ],
+   [
+    3.5,
+    3832
+   ],
+   [
+    3.55,
+    3789
+   ],
+   [
+    3.61,
+    3747
+   ],
+   [
+    3.66,
+    3750
+   ],
+   [
+    3.72,
+    3707
+   ],
+   [
+    3.77,
+    3671
+   ],
+   [
+    3.82,
+    3635
+   ],
+   [
+    3.88,
+    3573
+   ],
+   [
+    3.93,
+    3540
+   ],
+   [
+    3.99,
+    3543
+   ],
+   [
+    4.04,
+    3461
+   ],
+   [
+    4.09,
+    3396
+   ],
+   [
+    4.15,
+    3392
+   ],
+   [
+    4.2,
+    3314
+   ],
+   [
+    4.26,
+    3182
+   ],
+   [
+    4.31,
+    3140
+   ],
+   [
+    4.36,
+    3100
+   ],
+   [
+    4.42,
+    3068
+   ],
+   [
+    4.47,
+    3041
+   ],
+   [
+    4.53,
+    3022
+   ],
+   [
+    4.58,
+    3022
+   ]
+  ],
+  "path": [
+   [
+    44.29653,
+    -71.35342
+   ],
+   [
+    44.29626,
+    -71.35254
+   ],
+   [
+    44.29634,
+    -71.35156
+   ],
+   [
+    44.29636,
+    -71.35058
+   ],
+   [
+    44.29656,
+    -71.34963
+   ],
+   [
+    44.2967,
+    -71.34865
+   ],
+   [
+    44.29674,
+    -71.34765
+   ],
+   [
+    44.29678,
+    -71.34667
+   ],
+   [
+    44.29701,
+    -71.34575
+   ],
+   [
+    44.29757,
+    -71.34514
+   ],
+   [
+    44.2979,
+    -71.34425
+   ],
+   [
+    44.29808,
+    -71.34327
+   ],
+   [
+    44.29859,
+    -71.34259
+   ],
+   [
+    44.29897,
+    -71.34176
+   ],
+   [
+    44.2989,
+    -71.34075
+   ],
+   [
+    44.2989,
+    -71.33977
+   ],
+   [
+    44.29876,
+    -71.33882
+   ],
+   [
+    44.29903,
+    -71.33789
+   ],
+   [
+    44.29925,
+    -71.3372
+   ],
+   [
+    44.29965,
+    -71.33643
+   ],
+   [
+    44.29997,
+    -71.33555
+   ],
+   [
+    44.30029,
+    -71.33466
+   ],
+   [
+    44.30054,
+    -71.33374
+   ],
+   [
+    44.30089,
+    -71.33289
+   ],
+   [
+    44.30098,
+    -71.33214
+   ],
+   [
+    44.30121,
+    -71.33131
+   ],
+   [
+    44.30122,
+    -71.33041
+   ],
+   [
+    44.30145,
+    -71.32961
+   ],
+   [
+    44.30135,
+    -71.32878
+   ],
+   [
+    44.30135,
+    -71.32791
+   ],
+   [
+    44.30115,
+    -71.32699
+   ],
+   [
+    44.30122,
+    -71.3261
+   ],
+   [
+    44.30144,
+    -71.32519
+   ],
+   [
+    44.30131,
+    -71.32426
+   ],
+   [
+    44.3012,
+    -71.32331
+   ],
+   [
+    44.30137,
+    -71.32237
+   ],
+   [
+    44.30171,
+    -71.32152
+   ],
+   [
+    44.30229,
+    -71.321
+   ],
+   [
+    44.30286,
+    -71.32045
+   ],
+   [
+    44.3034,
+    -71.31989
+   ],
+   [
+    44.30373,
+    -71.31906
+   ],
+   [
+    44.30391,
+    -71.3181
+   ],
+   [
+    44.30403,
+    -71.31714
+   ],
+   [
+    44.30403,
+    -71.31714
+   ],
+   [
+    44.30391,
+    -71.3181
+   ],
+   [
+    44.30373,
+    -71.31906
+   ],
+   [
+    44.3034,
+    -71.31989
+   ],
+   [
+    44.30286,
+    -71.32045
+   ],
+   [
+    44.30229,
+    -71.321
+   ],
+   [
+    44.30171,
+    -71.32152
+   ],
+   [
+    44.30137,
+    -71.32237
+   ],
+   [
+    44.3012,
+    -71.32331
+   ],
+   [
+    44.30131,
+    -71.32426
+   ],
+   [
+    44.30144,
+    -71.32519
+   ],
+   [
+    44.30122,
+    -71.3261
+   ],
+   [
+    44.30115,
+    -71.32699
+   ],
+   [
+    44.30135,
+    -71.32791
+   ],
+   [
+    44.30135,
+    -71.32878
+   ],
+   [
+    44.30145,
+    -71.32961
+   ],
+   [
+    44.30122,
+    -71.33041
+   ],
+   [
+    44.30121,
+    -71.33131
+   ],
+   [
+    44.30098,
+    -71.33214
+   ],
+   [
+    44.30089,
+    -71.33289
+   ],
+   [
+    44.30054,
+    -71.33374
+   ],
+   [
+    44.30029,
+    -71.33466
+   ],
+   [
+    44.29997,
+    -71.33555
+   ],
+   [
+    44.29965,
+    -71.33643
+   ],
+   [
+    44.29925,
+    -71.3372
+   ],
+   [
+    44.29903,
+    -71.33789
+   ],
+   [
+    44.29876,
+    -71.33882
+   ],
+   [
+    44.2989,
+    -71.33977
+   ],
+   [
+    44.2989,
+    -71.34075
+   ],
+   [
+    44.29897,
+    -71.34176
+   ],
+   [
+    44.29859,
+    -71.34259
+   ],
+   [
+    44.29808,
+    -71.34327
+   ],
+   [
+    44.2979,
+    -71.34425
+   ],
+   [
+    44.29757,
+    -71.34514
+   ],
+   [
+    44.29701,
+    -71.34575
+   ],
+   [
+    44.29678,
+    -71.34667
+   ],
+   [
+    44.29674,
+    -71.34765
+   ],
+   [
+    44.2967,
+    -71.34865
+   ],
+   [
+    44.29656,
+    -71.34963
+   ],
+   [
+    44.29636,
+    -71.35058
+   ],
+   [
+    44.29634,
+    -71.35156
+   ],
+   [
+    44.29626,
+    -71.35254
+   ],
+   [
+    44.29653,
+    -71.35342
+   ]
+  ]
+ },
+ "food": [
+  {
+   "name": "Water Wheel Restaurant and Gift Shop",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.1,
+   "drive_min": 11,
+   "location": [
+    44.36487,
+    -71.39159
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american;coffee_shop;burger;sandwich",
+   "website": "http://www.waterwheelnh.com",
+   "far": false
+  },
+  {
+   "name": "Irving",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 5.7,
+   "drive_min": 13,
+   "location": [
+    44.26462,
+    -71.45976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.9,
+   "drive_min": 13,
+   "location": [
+    44.2595,
+    -71.45986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://wafflecabin.com/nh/bretton-woods/",
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Latitude 44",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.6,
+   "drive_min": 15,
+   "location": [
+    44.24702,
+    -71.46794
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Switchback Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    44.24518,
+    -71.47072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "international;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Peaks Caf\u00e9",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    44.24515,
+    -71.47069
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Crystal Hills",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    44.24515,
+    -71.47076
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "White Mountain Trading Post",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 21,
+   "location": [
+    44.26931,
+    -71.53649
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 21.5,
+   "drive_min": 48,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

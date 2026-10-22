@@ -592,6 +592,80 @@
         {"label": "South Tripyramid", "peak": ["South Tripyramid", "South Peak"], "near": [43.9606, -71.4449]},
         {"label": "Trailhead", "trail_end": "Livermore Road - 53", "near": [43.965, -71.5135]}
       ]
+    },
+    {
+      "id": "kinsmans",
+      "name": "North and South Kinsman",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.11, -71.75, 44.15, -71.67],
+      "trails": ["Lonesome Lake Trail", "Fishin' Jimmy Trail", "Kinsman Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]},
+        {"label": "North Kinsman", "peak": ["North Kinsman", "North Kinsman Mountain", "Kinsman Mountain"], "near": [44.1335, -71.7395]},
+        {"label": "South Kinsman", "peak": ["South Kinsman", "South Kinsman Mountain", "Kinsman Mountain"], "near": [44.123, -71.7367]},
+        {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]}
+      ]
+    },
+    {
+      "id": "garfield",
+      "name": "Mount Garfield",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.18, -71.65, 44.235, -71.6],
+      "trails": ["Mount Garfield Trail", "Garfield Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Garfield Trail", "near": [44.229, -71.6332]},
+        {"label": "Mount Garfield", "peak": ["Mount Garfield"], "near": [44.1869, -71.6108]},
+        {"label": "Trailhead", "trail_end": "Mount Garfield Trail", "near": [44.229, -71.6332]}
+      ]
+    },
+    {
+      "id": "willey-range",
+      "name": "Mount Tom, Field and Willey",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.175, -71.46, 44.225, -71.4],
+      "trails": ["Avalon Trail", "A-Z Trail", "Mount Tom Spur", "Willey Range Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Avalon Trail", "near": [44.2183, -71.4113]},
+        {"label": "Mount Tom", "peak": ["Mount Tom"], "near": [44.2103, -71.4459]},
+        {"label": "Mount Field", "peak": ["Mount Field"], "near": [44.1962, -71.4345]},
+        {"label": "Mount Willey", "peak": ["Mount Willey"], "near": [44.183, -71.4211]},
+        {"label": "Trailhead", "trail_end": "Avalon Trail", "near": [44.2183, -71.4113]}
+      ]
+    },
+    {
+      "id": "passaconaway-whiteface",
+      "name": "Mount Whiteface and Mount Passaconaway",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.9, -71.42, 43.965, -71.34],
+      "trails": ["Blueberry Ledge Trail", "Rollins Trail", "Dicey's Mill Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Blueberry Ledge Trail", "near": [43.915, -71.357]},
+        {"label": "Mount Whiteface", "peak": ["Mount Whiteface"], "near": [43.9367, -71.4078]},
+        {"label": "Mount Passaconaway", "peak": ["Mount Passaconaway"], "near": [43.9548, -71.3808]},
+        {"label": "Trailhead", "trail_end": "Dicey's Mill Trail", "near": [43.915, -71.357]}
+      ]
+    },
+    {
+      "id": "jefferson",
+      "name": "Mount Jefferson",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.29, -71.36, 44.31, -71.31],
+      "trails": ["Caps Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Caps Ridge Trail", "near": [44.2965, -71.3545]},
+        {"label": "Mount Jefferson", "peak": ["Mount Jefferson"], "near": [44.3042, -71.3169]},
+        {"label": "Trailhead", "trail_end": "Caps Ridge Trail", "near": [44.2965, -71.3545]}
+      ]
     }
   ]
 }

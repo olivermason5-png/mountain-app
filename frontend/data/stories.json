@@ -665,6 +665,75 @@
      }
     ]
    }
+  ],
+  "kinsmans": [
+   {
+    "kind": "Strange but true",
+    "title": "Pick a side, any side",
+    "text": "Rain that lands on the west side of Kinsman starts a trip south toward Long Island Sound. Rain on the east side heads the other way, to the Gulf of Maine. The mountain is named for Nathan Kinsman, one of the first settlers of Easton below.",
+    "sources": [
+     {
+      "name": "Wikipedia: Kinsman Mountain",
+      "url": "https://en.wikipedia.org/wiki/Kinsman_Mountain"
+     }
+    ]
+   }
+  ],
+  "garfield": [
+   {
+    "kind": "Local lore",
+    "title": "Lookout's seat",
+    "text": "A fire lookout stood on this summit starting in 1940, a stone tower about five feet tall where watchers scanned the forest for smoke. Look for its stone base at the top: it makes a fine windbreak for lunch.",
+    "sources": [
+     {
+      "name": "Forest Fire Lookout Association: Mount Garfield",
+      "url": "https://firelookout.org/lookouts/nh/garfield.htm"
+     }
+    ]
+   }
+  ],
+  "willey-range": [
+   {
+    "kind": "Local lore",
+    "title": "Named for the neighbors",
+    "text": "Mount Field is named for Darby Field, who made the first known climb of Mount Washington in 1642. Mount Tom is named for Tom Crawford, whose family ran three inns in Crawford Notch in the early 1800s.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Field",
+      "url": "https://en.wikipedia.org/wiki/Mount_Field_(New_Hampshire)"
+     },
+     {
+      "name": "Wikipedia: Mount Tom",
+      "url": "https://en.wikipedia.org/wiki/Mount_Tom_(New_Hampshire)"
+     }
+    ]
+   }
+  ],
+  "passaconaway-whiteface": [
+   {
+    "kind": "Legend",
+    "title": "A sled pulled by wolves",
+    "text": "Passaconaway was the great leader of the Penacook people in the 1600s. Legend says that in the winter of 1684 he rode away on a sled pulled by wolves, racing north across the snow toward Agiocochook, Mount Washington, and up into the sky.",
+    "sources": [
+     {
+      "name": "Passaconaway's Power (from George Calvin Carter, 1947)",
+      "url": "https://www.sidis.net/passpower.htm"
+     }
+    ]
+   }
+  ],
+  "jefferson": [
+   {
+    "kind": "Strange but true",
+    "title": "A head start",
+    "text": "This hike starts higher than anywhere else in the state: Jefferson Notch, at 3,009 feet, is the highest point on any public road in New Hampshire. That makes it the shortest climb to any Presidential summit. On the far side, a snowfield called The Beach often lasts into early summer.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Jefferson",
+      "url": "https://en.wikipedia.org/wiki/Mount_Jefferson_(New_Hampshire)"
+     }
+    ]
+   }
   ]
  }
 }

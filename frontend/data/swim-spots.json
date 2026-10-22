@@ -2514,5 +2514,236 @@
    "river": null,
    "lake": null
   }
+ ],
+ "kinsmans": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "The state park beach on Echo Lake, at the north end of Franconia Notch beside Route 18, under Cannon Mountain.",
+   "location": [
+    44.1753,
+    -71.6922
+   ],
+   "source": "https://en.wikipedia.org/wiki/Echo_Lake_(Franconia_Notch)",
+   "drive_min": 5,
+   "checked": true
+  }
+ ],
+ "garfield": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "The state park beach on Echo Lake, at the north end of Franconia Notch beside Route 18, under Cannon Mountain.",
+   "location": [
+    44.1753,
+    -71.6922
+   ],
+   "source": "https://en.wikipedia.org/wiki/Echo_Lake_(Franconia_Notch)",
+   "drive_min": 10,
+   "checked": true
+  }
+ ],
+ "willey-range": [
+  {
+   "spot": {
+    "id": "lower-ammonoosuc-falls",
+    "name": "Lower Ammonoosuc Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+   "location": [
+    44.2697,
+    -71.4827
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+   "river": "Ammonoosuc River",
+   "drive_min": 10,
+   "checked": true
+  }
+ ],
+ "passaconaway-whiteface": [
+  {
+   "spot": {
+    "id": "white-lake-state-park",
+    "name": "White Lake State Park",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "One of the best beaches in the White Mountains, on a clear lake left by a glacier in Tamworth, beside a stand of pitch pines that's a National Natural Landmark. Day-use fee; no pets; it can fill on summer weekend mornings.",
+   "location": [
+    43.8409,
+    -71.2222
+   ],
+   "source": "https://www.nhstateparks.org/find-parks-trails/white-lake-state-park/",
+   "drive_min": 20,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "bearcamp-beach",
+    "name": "Bearcamp Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Meadow Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.81773,
+    -71.361906
+   ],
+   "source": "https://www.openstreetmap.org/way/931640947",
+   "checked": false,
+   "river": "Meadow Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "nichols-beach",
+    "name": "Nichols Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Silver Lake. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.872807,
+    -71.179419
+   ],
+   "source": "https://www.openstreetmap.org/way/1463262708",
+   "checked": false,
+   "river": null,
+   "lake": "Silver Lake"
+  },
+  {
+   "spot": {
+    "id": "sandwich-town-beach",
+    "name": "Sandwich Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Barville Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.782126,
+    -71.4727
+   ],
+   "source": "https://www.openstreetmap.org/way/318865488",
+   "checked": false,
+   "river": null,
+   "lake": "Barville Pond"
+  },
+  {
+   "spot": {
+    "id": "boulder-beach",
+    "name": "Boulder Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.935774,
+    -71.137534
+   ],
+   "source": "https://www.openstreetmap.org/way/845866155",
+   "checked": false,
+   "river": null,
+   "lake": "Little Pea Porridge Pond"
+  }
+ ],
+ "jefferson": [
+  {
+   "spot": {
+    "id": "lower-ammonoosuc-falls",
+    "name": "Lower Ammonoosuc Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+   "location": [
+    44.2697,
+    -71.4827
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+   "river": "Ammonoosuc River",
+   "drive_min": 15,
+   "checked": true,
+   "gauge": {
+    "id": "USGS-01137500",
+    "name": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
+    "location": [
+     44.268674,
+     -71.630362
+    ],
+    "median_flow_cfs": {
+     "1": 112.0,
+     "2": 86.0,
+     "3": 135.0,
+     "4": 390.5,
+     "5": 369.0,
+     "6": 139.0,
+     "7": 90.2,
+     "8": 60.0,
+     "9": 53.6,
+     "10": 97.0,
+     "11": 139.0,
+     "12": 145.0
+    }
+   }
+  }
  ]
 }
