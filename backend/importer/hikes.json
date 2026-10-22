@@ -692,7 +692,7 @@
       "book_mi": 7.8,
       "book_source": "https://hikenewengland.com/Monroe990912.php",
       "bbox": [44.248, -71.37, 44.274, -71.31],
-      "trails": ["Ammonoosuc Ravine Trail", "Crawford Path", "Mount Monroe Loop"],
+      "trails": ["Ammonoosuc Ravine Trail", "Ammonoosuc Ravine Trail (New 2025)", "Crawford Path", "Mount Monroe Loop"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Ammonoosuc Ravine Trail", "near": [44.2669, -71.3613]},
         {"label": "Mount Monroe", "peak": ["Mount Monroe"], "near": [44.2556, -71.3225]},
@@ -706,7 +706,7 @@
       "region": "White Mountains",
       "state": "NH",
       "bbox": [44.26, -71.23, 44.31, -71.16],
-      "trails": ["Nineteen Mile Brook Trail", "Carter Dome Trail", "Carter-Moriah Trail"],
+      "trails": ["Nineteen Mile Brook Trail", "Carter Dome Trail", "Carter-Moriah Trail", "Carter-Moriah/Carter Dome Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Nineteen Mile Brook Trail", "near": [44.302, -71.2209]},
         {"label": "South Carter", "peak": ["South Carter Mountain"], "near": [44.2897, -71.1761]},
@@ -755,7 +755,7 @@
       "book_mi": 6.8,
       "book_source": "https://www.trailspotting.com/2022/07/mt-starr-king-mt-waumbek-nh.html",
       "bbox": [44.412, -71.475, 44.44, -71.41],
-      "trails": ["Starr King Trail"],
+      "trails": ["Starr King Trail", "Kilkenny Ridge Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Starr King Trail", "near": [44.4186, -71.4668]},
         {"label": "Mount Starr King", "peak": ["Mount Starr King"], "near": [44.4347, -71.433]},

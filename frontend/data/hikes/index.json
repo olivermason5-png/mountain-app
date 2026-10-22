@@ -3,232 +3,613 @@
   {
    "id": "welch-dickey",
    "name": "Welch-Dickey Loop",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.9046,
+    -71.5885
+   ],
+   "miles": 4.4,
+   "climb_ft": 1645,
+   "rock_mi": 2.0,
+   "first_trail": "Welch-Dickey Loop Trail"
   },
   {
    "id": "osceola",
    "name": "Mount Osceola and East Osceola",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.9835,
+    -71.5587
+   ],
+   "miles": 8.0,
+   "climb_ft": 3188,
+   "rock_mi": 2.9,
+   "first_trail": "Mount Osceola Trail"
   },
   {
    "id": "hancock",
    "name": "North and South Hancock",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.0412,
+    -71.5235
+   ],
+   "miles": 9.6,
+   "climb_ft": 3138,
+   "rock_mi": 0.3,
+   "first_trail": "Hancock Notch Trail"
   },
   {
    "id": "franconia-ridge",
    "name": "Franconia Ridge Loop",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.1402,
+    -71.6795
+   ],
+   "miles": 8.8,
+   "climb_ft": 4009,
+   "rock_mi": 4.4,
+   "first_trail": "Falling Waters Trail"
   },
   {
    "id": "moosilauke",
    "name": "Mount Moosilauke",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.9936,
+    -71.8151
+   ],
+   "miles": 7.4,
+   "climb_ft": 2701,
+   "rock_mi": 0.9,
+   "first_trail": "Gorge Brook Trail"
   },
   {
    "id": "monadnock",
    "name": "Mount Monadnock",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    42.8455,
+    -72.0887
+   ],
+   "miles": 3.8,
+   "climb_ft": 1744,
+   "rock_mi": 2.0,
+   "first_trail": "White Dot Trail"
   },
   {
    "id": "washington",
    "name": "Mount Washington",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.258,
+    -71.2533
+   ],
+   "miles": 7.8,
+   "climb_ft": 4424,
+   "rock_mi": 3.1,
+   "first_trail": "Tuckerman Ravine Trail"
   },
   {
    "id": "pierce",
    "name": "Mount Pierce",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.2196,
+    -71.4108
+   ],
+   "miles": 6.4,
+   "climb_ft": 2485,
+   "rock_mi": 0.3,
+   "first_trail": "Crawford Path"
   },
   {
    "id": "eisenhower",
    "name": "Mount Eisenhower",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.249,
+    -71.3912
+   ],
+   "miles": 6.6,
+   "climb_ft": 2955,
+   "rock_mi": 0.9,
+   "first_trail": "Edmands Path"
   },
   {
    "id": "jackson",
    "name": "Mount Jackson",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.215,
+    -71.4081
+   ],
+   "miles": 4.9,
+   "climb_ft": 2221,
+   "rock_mi": 0.2,
+   "first_trail": "Webster-Jackson Trail"
   },
   {
    "id": "willard",
    "name": "Mount Willard",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.218,
+    -71.4115
+   ],
+   "miles": 3.2,
+   "climb_ft": 954,
+   "rock_mi": 0.1,
+   "first_trail": "Mount Willard Trail"
   },
   {
    "id": "carrigain",
    "name": "Mount Carrigain",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.07,
+    -71.3837
+   ],
+   "miles": 10.8,
+   "climb_ft": 4250,
+   "rock_mi": 0.4,
+   "first_trail": "Signal Ridge Trail"
   },
   {
    "id": "chocorua",
    "name": "Mount Chocorua",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.99,
+    -71.2991
+   ],
+   "miles": 7.2,
+   "climb_ft": 2549,
+   "rock_mi": 0.6,
+   "first_trail": "Champney Falls Trail"
   },
   {
    "id": "tecumseh",
    "name": "Mount Tecumseh",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.9667,
+    -71.5268
+   ],
+   "miles": 4.9,
+   "climb_ft": 2504,
+   "rock_mi": 0.8,
+   "first_trail": "Mount Tecumseh Trail"
   },
   {
    "id": "cannon",
    "name": "Cannon Mountain",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.169,
+    -71.687
+   ],
+   "miles": 3.6,
+   "climb_ft": 2173,
+   "rock_mi": 1.4,
+   "first_trail": "Kinsman Ridge Trail"
   },
   {
    "id": "pemigewasset",
    "name": "Mount Pemigewasset",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.099,
+    -71.6816
+   ],
+   "miles": 3.1,
+   "climb_ft": 1115,
+   "rock_mi": 0,
+   "first_trail": "Mount Pemigewasset Trail"
   },
   {
    "id": "cardigan",
    "name": "Mount Cardigan",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.6442,
+    -71.9349
+   ],
+   "miles": 3.0,
+   "climb_ft": 1116,
+   "rock_mi": 0.7,
+   "first_trail": "West Ridge Trail"
   },
   {
    "id": "greeley-ponds",
    "name": "Greeley Ponds",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    44.0315,
+    -71.5165
+   ],
+   "miles": 4.4,
+   "climb_ft": 695,
+   "rock_mi": 0,
+   "first_trail": "Greeley Ponds Trail"
   },
   {
    "id": "lonesome-lake",
    "name": "Lonesome Lake",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    44.1419,
+    -71.684
+   ],
+   "miles": 2.7,
+   "climb_ft": 1154,
+   "rock_mi": 0.1,
+   "first_trail": "Lonesome Lake Trail"
   },
   {
    "id": "mount-major",
    "name": "Mount Major",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.5192,
+    -71.2738
+   ],
+   "miles": 3.0,
+   "climb_ft": 1059,
+   "rock_mi": 0.7,
+   "first_trail": "Mount Major Trail (blue)"
   },
   {
    "id": "artists-bluff",
    "name": "Artist's Bluff and Bald Mountain",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.179,
+    -71.7017
+   ],
+   "miles": 1.5,
+   "climb_ft": 365,
+   "rock_mi": 0.1,
+   "first_trail": "Bald Mtn - Artists Bluff Path"
   },
   {
    "id": "arethusa-falls",
    "name": "Arethusa Falls",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    44.1479,
+    -71.3695
+   ],
+   "miles": 3.0,
+   "climb_ft": 787,
+   "rock_mi": 0,
+   "first_trail": "Arethusa Falls Trail"
   },
   {
    "id": "dianas-baths",
    "name": "Diana's Baths",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    44.0746,
+    -71.1641
+   ],
+   "miles": 1.2,
+   "climb_ft": 126,
+   "rock_mi": 0,
+   "first_trail": "Diana's Bath Trail"
   },
   {
    "id": "kearsarge",
    "name": "Mount Kearsarge",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.3898,
+    -71.8672
+   ],
+   "miles": 2.2,
+   "climb_ft": 1104,
+   "rock_mi": 0.3,
+   "first_trail": "Winslow Trail"
   },
   {
    "id": "shaw",
    "name": "Mount Shaw",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.7108,
+    -71.292
+   ],
+   "miles": 6.6,
+   "climb_ft": 2518,
+   "rock_mi": 0.2,
+   "first_trail": "Mount Shaw Trail"
   },
   {
    "id": "table",
    "name": "Table Mountain",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.0447,
+    -71.2761
+   ],
+   "miles": 3.8,
+   "climb_ft": 1355,
+   "rock_mi": 0,
+   "first_trail": "Attitash Trail"
   },
   {
    "id": "west-rattlesnake",
    "name": "West Rattlesnake",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.7889,
+    -71.5485
+   ],
+   "miles": 2.0,
+   "climb_ft": 440,
+   "rock_mi": 0,
+   "first_trail": "Old Bridle Path"
   },
   {
    "id": "pack-monadnock",
    "name": "Pack Monadnock",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    42.8499,
+    -71.8864
+   ],
+   "miles": 2.8,
+   "climb_ft": 1030,
+   "rock_mi": 0,
+   "first_trail": "Marion Davis Trail"
   },
   {
    "id": "liberty-flume",
    "name": "Mount Liberty and Mount Flume",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.1006,
+    -71.6816
+   ],
+   "miles": 9.9,
+   "climb_ft": 3984,
+   "rock_mi": 2.3,
+   "first_trail": "Whitehouse Trail"
   },
   {
    "id": "zealand-falls",
    "name": "Zealand Falls",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    44.2246,
+    -71.4786
+   ],
+   "miles": 5.6,
+   "climb_ft": 802,
+   "rock_mi": 0,
+   "first_trail": "Zealand Trail"
   },
   {
    "id": "sabbaday-falls",
    "name": "Sabbaday Falls",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    43.9974,
+    -71.3932
+   ],
+   "miles": 0.7,
+   "climb_ft": 131,
+   "rock_mi": 0,
+   "first_trail": "Sabbaday Brook Trail"
   },
   {
    "id": "tuckerman-ravine",
    "name": "Tuckerman Ravine and Hermit Lake",
-   "kind": "water"
+   "kind": "water",
+   "trailhead": [
+    44.258,
+    -71.2533
+   ],
+   "miles": 4.8,
+   "climb_ft": 1870,
+   "rock_mi": 0,
+   "first_trail": "Tuckerman Ravine Trail"
   },
   {
    "id": "morgan-percival",
    "name": "Mount Morgan and Mount Percival",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.7894,
+    -71.5491
+   ],
+   "miles": 5.3,
+   "climb_ft": 1641,
+   "rock_mi": 0,
+   "first_trail": "Mount Morgan Trail"
   },
   {
    "id": "kearsarge-north",
    "name": "Kearsarge North",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.0753,
+    -71.1091
+   ],
+   "miles": 6.2,
+   "climb_ft": 2602,
+   "rock_mi": 0.3,
+   "first_trail": "Kearsarge North Trail"
   },
   {
    "id": "adams",
    "name": "Mount Adams",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.3715,
+    -71.2893
+   ],
+   "miles": 8.6,
+   "climb_ft": 4452,
+   "rock_mi": 3.0,
+   "first_trail": "Airline Trail"
   },
   {
    "id": "pawtuckaway",
    "name": "Pawtuckaway South Mountain",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.1052,
+    -71.1827
+   ],
+   "miles": 1.0,
+   "climb_ft": 249,
+   "rock_mi": 0,
+   "first_trail": "Tower Trail"
   },
   {
    "id": "tripyramid",
    "name": "Mount Tripyramid",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.9656,
+    -71.5139
+   ],
+   "miles": 10.2,
+   "climb_ft": 3122,
+   "rock_mi": 0.6,
+   "first_trail": "Livermore Road - 53"
   },
   {
    "id": "kinsmans",
    "name": "North and South Kinsman",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.1419,
+    -71.684
+   ],
+   "miles": 11.7,
+   "climb_ft": 4914,
+   "rock_mi": 4.8,
+   "first_trail": "Lonesome Lake Trail"
   },
   {
    "id": "garfield",
    "name": "Mount Garfield",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.229,
+    -71.6331
+   ],
+   "miles": 10.2,
+   "climb_ft": 3232,
+   "rock_mi": 0.3,
+   "first_trail": "Mount Garfield Trail"
   },
   {
    "id": "willey-range",
    "name": "Mount Tom, Field and Willey",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.218,
+    -71.4115
+   ],
+   "miles": 9.6,
+   "climb_ft": 3589,
+   "rock_mi": 0.5,
+   "first_trail": "Avalon Trail"
   },
   {
    "id": "passaconaway-whiteface",
    "name": "Mount Whiteface and Mount Passaconaway",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    43.9125,
+    -71.3647
+   ],
+   "miles": 10.8,
+   "climb_ft": 3713,
+   "rock_mi": 0.9,
+   "first_trail": "Blueberry Ledge Trail"
   },
   {
    "id": "jefferson",
    "name": "Mount Jefferson",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.2965,
+    -71.3534
+   ],
+   "miles": 4.6,
+   "climb_ft": 2631,
+   "rock_mi": 2.9,
+   "first_trail": "Caps Ridge Trail"
   },
   {
    "id": "madison",
    "name": "Mount Madison",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.3715,
+    -71.2893
+   ],
+   "miles": 8.6,
+   "climb_ft": 4253,
+   "rock_mi": 1.1,
+   "first_trail": "Valley Way"
+  },
+  {
+   "id": "monroe",
+   "name": "Mount Monroe",
+   "kind": "summit",
+   "trailhead": [
+    44.267,
+    -71.3609
+   ],
+   "miles": 7.8,
+   "climb_ft": 3376,
+   "rock_mi": 1.6,
+   "first_trail": "Ammonoosuc Ravine Trail"
   },
   {
    "id": "carters",
    "name": "Carter Dome, South and Middle Carter",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.3023,
+    -71.2211
+   ],
+   "miles": 13.9,
+   "climb_ft": 5065,
+   "rock_mi": 1.9,
+   "first_trail": "Nineteen Mile Brook Trail"
   },
   {
    "id": "wildcats",
    "name": "Wildcat D and Wildcat Mountain",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.2454,
+    -71.2532
+   ],
+   "miles": 7.4,
+   "climb_ft": 3381,
+   "rock_mi": 1.2,
+   "first_trail": "Wildcat Ridge Trail"
   },
   {
    "id": "hale",
    "name": "Mount Hale",
-   "kind": "summit"
+   "kind": "summit",
+   "trailhead": [
+    44.2364,
+    -71.4868
+   ],
+   "miles": 4.4,
+   "climb_ft": 2224,
+   "rock_mi": 0,
+   "first_trail": "Hale Brook Trail"
   }
  ]
 }
