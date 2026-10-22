@@ -610,6 +610,19 @@
    "climb_ft": 2224,
    "rock_mi": 0,
    "first_trail": "Hale Brook Trail"
+  },
+  {
+   "id": "waumbek",
+   "name": "Mount Waumbek",
+   "kind": "summit",
+   "trailhead": [
+    44.4185,
+    -71.4669
+   ],
+   "miles": 6.8,
+   "climb_ft": 2913,
+   "rock_mi": 0,
+   "first_trail": "Starr King Trail"
   }
  ]
 }

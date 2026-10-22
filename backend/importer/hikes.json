@@ -755,7 +755,7 @@
       "book_mi": 6.8,
       "book_source": "https://www.trailspotting.com/2022/07/mt-starr-king-mt-waumbek-nh.html",
       "bbox": [44.412, -71.475, 44.44, -71.41],
-      "trails": ["Starr King Trail", "Kilkenny Ridge Trail"],
+      "trails": ["Starr King Trail", "Killkenny Ridge Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Starr King Trail", "near": [44.4186, -71.4668]},
         {"label": "Mount Starr King", "peak": ["Mount Starr King"], "near": [44.4347, -71.433]},
