@@ -87,6 +87,17 @@ The link sits under the plan and is worded from our own forecast (ice, snow, wet
 make it stand out), with a second link asking hikers to post what they found. Clicks on both are counted
 by hike, totals only, and shown at the end of `python -m app.referrals 2026-11`.
 
+## Leaving a plan with someone
+
+Under a rated plan, "Leave my plan with someone" sends the person who'll call for help if you're late
+what searchers ask for: the hike, its trails in the order walked, a map link to the trailhead, the start
+and back-by times, when to call 911, and, if filled in, who's going, the car and a cell number (kept on
+the device only). Phones share it with the plan's postcard; elsewhere it's copied to paste into a text
+or email. The trails come from each hike's built file (`route.trails`), so hikes built before it was
+added list them after their next build. The plan card also gives a turnaround time on summit hikes,
+and the Help section lists the hikeSafe ten essentials. High New Hampshire peaks link to the Mount
+Washington Observatory's Higher Summits Forecast.
+
 ## Search and link previews
 
 Each hike has its own address, `/?hike=<hike-id>`. The server fills in that page's title and summary

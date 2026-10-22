@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=112">
-  <script src="app.js?v=112" defer></script>
+  <link rel="stylesheet" href="styles.css?v=116">
+  <script src="app.js?v=116" defer></script>
 </head>
 <body>
   <main class="page">
@@ -110,12 +110,24 @@
         </form>
         <p class="plan-problem" id="plan-problem" role="alert" hidden></p>
         <p class="plan-typical" id="plan-typical" hidden>We started you with a typical plan, so the hike is rated right away. Change any underlined part to fit yours.</p>
-        <p class="share-row" id="share-row" hidden>
-          <button type="button" class="share-plan" id="share-plan">Share my plan</button>
+        <div class="share-row" id="share-row" hidden>
+          <button type="button" class="share-plan" id="share-plan">Leave my plan with someone</button>
           <button type="button" class="share-plan save-plan" id="save-plan">Save for the trail</button>
-          <span id="share-note">Send your plan to whoever you leave it with, or save it to open with no signal.</span>
-        </p>
+          <span id="share-note">Send it to someone who'll call for help if you're late: it lists your trails, the trailhead and when to call.</span>
+          <details class="trip-details" id="trip-details">
+            <summary>Add who's going, your car and your cell (optional)</summary>
+            <div class="trip-fields">
+              <label>Who's going <input name="party" autocomplete="off" placeholder="Names, and how many"></label>
+              <label>Car at the trailhead <input name="car" autocomplete="off" placeholder="Make, color, plate"></label>
+              <label>Your cell <input name="cell" type="tel" autocomplete="tel" placeholder="603-555-0123"></label>
+            </div>
+            <p class="trip-note">Searchers ask for these first. They stay on this device and go only in the plan you send.</p>
+          </details>
+          <p class="share-done" id="share-done" role="status" hidden></p>
+        </div>
+        <p class="essentials-line">Pack the <a href="#ten-essentials">hikeSafe ten essentials</a>, even for a short hike: when a hike runs long, the headlamp, extra food and water, and warm layers are what get you down.</p>
         <p class="report-line" id="report-line" hidden></p>
+        <p class="summit-forecast" id="summit-forecast" hidden></p>
         <p class="plan-help">Pick each underlined part, or just type. What they mean:
           <button type="button" class="info info-link" aria-expanded="false" aria-controls="pace-info">pace</button>,
           <button type="button" class="info info-link" aria-expanded="false" aria-controls="tread-info">shoe grip</button>,
@@ -174,6 +186,51 @@
       </section>
     </section>
 
+    <section class="safety" id="help" aria-labelledby="safety-title">
+      <h2 id="safety-title">Be prepared</h2>
+      <div class="safety-grid">
+        <div class="kiosk">
+          <p class="kiosk-sign">Trailhead · Before you go</p>
+          <ol class="kiosk-steps">
+            <li><strong>Leave your plan</strong> with someone who'll call for help if you're late. <a href="#share-row">Leave my plan with someone</a> sends them your trails, trailhead and times.</li>
+            <li><strong>Keep your turnaround time.</strong> Most hikes take longer than people expect. Turn back on time, at the summit or not.</li>
+            <li><strong>Check the weather</strong> the morning you go, and turn back if it turns.</li>
+          </ol>
+          <p class="kiosk-code">The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
+        </div>
+        <div class="pack">
+          <div class="pack-head">
+            <h3 id="ten-essentials">The hikeSafe ten essentials</h3>
+            <p class="pack-count" id="pack-count" aria-live="polite">0 of 10 packed</p>
+          </div>
+          <p class="pack-lead">Carry these on every hike, at a minimum. Tap each one as it goes in your pack.</p>
+          <div class="pack-meter" aria-hidden="true"><span id="pack-meter"></span></div>
+          <ul class="essentials">
+            <li><label><input type="checkbox"><span class="patch" data-icon="map" aria-hidden="true"></span><span class="patch-name">Map</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="compass" aria-hidden="true"></span><span class="patch-name">Compass</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="warm" aria-hidden="true"></span><span class="patch-name">Warm clothing</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="food" aria-hidden="true"></span><span class="patch-name">Extra food and water</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="light" aria-hidden="true"></span><span class="patch-name">Flashlight or headlamp</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="fire" aria-hidden="true"></span><span class="patch-name">Matches or firestarters</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="aid" aria-hidden="true"></span><span class="patch-name">First aid kit and repair kit</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="whistle" aria-hidden="true"></span><span class="patch-name">Whistle</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="rain" aria-hidden="true"></span><span class="patch-name">Rain and wind jacket and pants</span></label></li>
+            <li><label><input type="checkbox"><span class="patch" data-icon="knife" aria-hidden="true"></span><span class="patch-name">Pocket knife</span></label></li>
+          </ul>
+        </div>
+      </div>
+      <div class="trail-tag hike-safe-wide" id="hike-safe" hidden></div>
+      <div class="emergency rescue">
+        <div class="rescue-head">
+          <span class="rescue-badge" aria-hidden="true">911</span>
+          <h3 class="emergency-title">If something goes wrong</h3>
+        </div>
+        <div class="kit" id="kit">
+          <p><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="rail" id="rail" aria-labelledby="rail-title" hidden>
       <h2 id="rail-title">Plan B: a rail trail</h2>
       <div id="rail-ticket"></div>
@@ -203,20 +260,10 @@
     </section>
     </div>
 
-    <section class="emergency" id="help" aria-labelledby="emergency-title">
-      <h2 id="emergency-title">If something goes wrong</h2>
-      <div class="kit" id="kit">
-        <p><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911.</p>
-      </div>
-      <h3>Before you go</h3>
-      <p>Leave your plan and your turnaround time with someone who will call for help if you're late.</p>
-      <div class="trail-tag" id="hike-safe" hidden></div>
-      <p>The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
-      <div class="fine-print">
-        <p class="data-note" id="plan-note"></p>
-        <p class="sample-note" id="sample-note"></p>
-      </div>
-    </section>
+    <div class="fine-print">
+      <p class="data-note" id="plan-note"></p>
+      <p class="sample-note" id="sample-note"></p>
+    </div>
 
     <footer class="tribute">
       <span class="tribute-seal" id="tribute-seal"></span>

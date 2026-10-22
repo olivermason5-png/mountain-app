@@ -81,11 +81,13 @@
    },
    {
     "label": "North Hancock",
-    "mi": 4.36
+    "mi": 4.36,
+    "feature": "peak"
    },
    {
     "label": "South Hancock",
-    "mi": 5.44
+    "mi": 5.44,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -1519,6 +1521,13 @@
     44.04118,
     -71.52353
    ]
+  ],
+  "trails": [
+   "Hancock Notch Trail",
+   "Cedar Brook Trail",
+   "Hancock Loop Trail",
+   "Cedar Brook Trail",
+   "Hancock Notch Trail"
   ]
  }
 }

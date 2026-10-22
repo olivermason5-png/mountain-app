@@ -2582,7 +2582,52 @@
    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
    "river": "Ammonoosuc River",
    "drive_min": 10,
-   "checked": true
+   "checked": true,
+   "gauge": {
+    "id": "USGS-01137500",
+    "name": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
+    "location": [
+     44.268674,
+     -71.630362
+    ],
+    "median_flow_cfs": {
+     "1": 112.0,
+     "2": 86.0,
+     "3": 135.0,
+     "4": 390.5,
+     "5": 369.0,
+     "6": 139.0,
+     "7": 90.2,
+     "8": 60.0,
+     "9": 53.6,
+     "10": 97.0,
+     "11": 139.0,
+     "12": 145.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
   }
  ],
  "passaconaway-whiteface": [
@@ -2632,6 +2677,29 @@
   },
   {
    "spot": {
+    "id": "swimming-hole-on-the-mad-river",
+    "name": "Swimming hole on the Mad River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Mad River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.954326,
+    -71.510906
+   ],
+   "source": "https://www.openstreetmap.org/node/9984282462",
+   "checked": false,
+   "river": "Mad River",
+   "lake": null
+  },
+  {
+   "spot": {
     "id": "nichols-beach",
     "name": "Nichols Beach",
     "kind": "lake",
@@ -2675,29 +2743,6 @@
    "checked": false,
    "river": null,
    "lake": "Barville Pond"
-  },
-  {
-   "spot": {
-    "id": "boulder-beach",
-    "name": "Boulder Beach",
-    "kind": "lake",
-    "swimming_allowed": true,
-    "median_flow_cfs": null,
-    "depth_verified": false
-   },
-   "conditions": {
-    "advisories": []
-   },
-   "drive_min": 25,
-   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
-   "location": [
-    43.935774,
-    -71.137534
-   ],
-   "source": "https://www.openstreetmap.org/way/845866155",
-   "checked": false,
-   "river": null,
-   "lake": "Little Pea Porridge Pond"
   }
  ],
  "jefferson": [

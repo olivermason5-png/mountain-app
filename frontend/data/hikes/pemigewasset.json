@@ -45,7 +45,8 @@
    },
    {
     "label": "Mount Pemigewasset",
-    "mi": 1.56
+    "mi": 1.56,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -527,6 +528,9 @@
     44.099,
     -71.68161
    ]
+  ],
+  "trails": [
+   "Mount Pemigewasset Trail"
   ]
  },
  "food": [

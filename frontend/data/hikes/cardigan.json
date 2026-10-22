@@ -93,7 +93,8 @@
    },
    {
     "label": "Mount Cardigan",
-    "mi": 1.49
+    "mi": 1.49,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -543,6 +544,9 @@
     43.64418,
     -71.93488
    ]
+  ],
+  "trails": [
+   "West Ridge Trail"
   ]
  }
 }

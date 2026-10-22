@@ -105,11 +105,13 @@
    },
    {
     "label": "Welch Mountain",
-    "mi": 2.02
+    "mi": 2.02,
+    "feature": "peak"
    },
    {
     "label": "Dickey Mountain",
-    "mi": 2.43
+    "mi": 2.43,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -767,6 +769,9 @@
     43.90463,
     -71.58853
    ]
+  ],
+  "trails": [
+   "Welch-Dickey Loop Trail"
   ]
  },
  "food": [

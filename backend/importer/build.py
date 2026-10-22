@@ -8,7 +8,8 @@ from . import canopy, landcover
 from .estimate import estimate_sections, rock_outlines
 from .food import nearby_food
 from .route import (
-    build_graph, build_sections, cumulative_miles, resample, resolve_waypoint, route_nodes,
+    METERS_PER_MILE, build_graph, build_sections, cumulative_miles, haversine_m, resample, resolve_waypoint,
+    route_nodes,
 )
 
 STEP_MI = 0.05
@@ -18,6 +19,25 @@ STEP_MI = 0.05
 # across those that have one (starting value).
 TRAIL_LENGTH_FACTOR = 1.08
 TRAIL_CREDIT = "Trail data © OpenStreetMap contributors, available under the Open Database License."
+SHORT_STRETCH_MI = 0.1   # a trail followed for less than this is only a link between two others
+
+
+def trails_in_order(route: list[int], coords: dict, edge_tags: dict) -> list[str]:
+    """The trails the route follows, in the order walked, for a trip plan left with someone: each
+    stretch on one trail once, leaving out the short links between trails."""
+    stretches: list[list] = []   # [name, miles]
+    for a, b in zip(route, route[1:]):
+        name = edge_tags[(a, b)].get("name")
+        miles = haversine_m(coords[a], coords[b]) / METERS_PER_MILE
+        if stretches and stretches[-1][0] == name:
+            stretches[-1][1] += miles
+        else:
+            stretches.append([name, miles])
+    names: list[str] = []
+    for name, miles in stretches:
+        if name and miles >= SHORT_STRETCH_MI and (not names or names[-1] != name):
+            names.append(name)
+    return names
 
 
 def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]], elevation_credit: str,
@@ -94,6 +114,7 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
             "waypoints": waypoints,
             "profile": profile,
             "path": [[round(lat, 5), round(lon, 5)] for _, (lat, lon) in samples],
+            "trails": trails_in_order(route, graph.coords, graph.edge_tags),
         },
     }
     if food is not None:

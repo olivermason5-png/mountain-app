@@ -93,7 +93,8 @@
    },
    {
     "label": "Mount Monadnock",
-    "mi": 1.9
+    "mi": 1.9,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -663,6 +664,9 @@
     42.84549,
     -72.08866
    ]
+  ],
+  "trails": [
+   "White Dot Trail"
   ]
  },
  "food": [

@@ -1020,8 +1020,20 @@ function renderVerdict(result, day) {
       el("span", { class: "verdict-time" }, weatherIcon(kind, { sun: "Daylight", sunset: "Near sunset", moon: "After dark" }[kind]),
         clock(result.est_finish)),
       el("span", { class: "verdict-length" }, `A ${duration(finish - start)} hike, starting ${clock(result.segments[0].enter)}`),
-      el("span", { class: "verdict-spare" }, note)),
+      el("span", { class: "verdict-spare" }, note),
+      turnaround(finish, day)),
     daylightStrip(start, finish, sunrise, sunset));
+}
+
+// On a summit hike, the latest time to leave the top and still be down by sunset at the plan's pace:
+// the turnaround time to leave with someone, and to keep to on the mountain.
+function turnaround(finish, day) {
+  if (peak.kind !== "summit" || !plan) return null;
+  const descentMin = Math.round((finish - Date.parse(plan.summitIso)) / 60000);
+  if (descentMin <= 0) return null;
+  return el("span", { class: "verdict-turnaround" },
+    el("strong", {}, "Turnaround: "), `leave the summit by ${clock(addMinutes(day.sunset, -descentMin))} to be down by sunset, `
+      + `and if you're not there by then, turn back anyway. The way down takes about ${duration(descentMin * 60000)}.`);
 }
 
 // A length of time as "2 h 35 min", "3 h" or "45 min", to the nearest 5 minutes.
@@ -1217,11 +1229,59 @@ function renderHikeSafe() {
   target.hidden = peak.peak.state !== "NH";
   if (target.hidden) return;
   target.replaceChildren(
-    el("p", { class: "trail-tag-name" }, "Hike Safe card"),
-    el("p", {}, "$25, or $35 for a family, good through Dec 31. It funds New Hampshire search and rescue, and "
-      + "you won't be billed for a rescue unless you're found reckless or caused the emergency on purpose. "
-      + "A NH hunting or fishing license covers you too."),
-    el("a", { href: "https://www.wildnh.com/safe" }, "Get one from NH Fish and Game"));
+    el("div", { class: "hike-safe-text" },
+      el("p", { class: "trail-tag-name" }, "Hike Safe card"),
+      el("p", {}, "$25, or $35 for a family, good through Dec 31. It funds New Hampshire search and rescue, and "
+        + "you won't be billed for a rescue unless you're found reckless or caused the emergency on purpose. "
+        + "A NH hunting or fishing license covers you too.")),
+    el("a", { class: "hike-safe-get", href: "https://www.wildnh.com/safe" }, "Get one from NH Fish and Game"));
+}
+
+// The ten essentials as trail patches, each with its own small drawing; a tap sews one on, and the
+// count fills as the pack does. Nothing is kept: it's a checklist for packing today.
+const PATCH_ICONS = {
+  map: ["M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z", "M9 4.5v13", "M15 6.5v13"],
+  compass: ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z", "M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"],
+  warm: ["M8 4.5l4 2 4-2 4 3-2 3-2-1v10.5H8V9.5l-2 1-2-3z", "M10 6v1.5a2 2 0 0 0 4 0V6"],
+  food: ["M10 3h4v2.5l2 2.5v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-2.5z", "M8 12h8", "M8 16h8"],
+  light: ["M4 14a8 5 0 0 1 16 0", "M12 11a3 3 0 1 0 0 6a3 3 0 1 0 0-6z", "M12 6V3.5", "M17 8l1.6-1.6", "M7 8L5.4 6.4"],
+  fire: ["M12 3c3.5 4 5.5 6.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.1-4 2.2-5 .2 2.2 1.1 3.3 2.3 3.3.2-3.3-1-5.3 1-8.8z"],
+  aid: ["M4 7h16v12H4z", "M9 7V4.5h6V7", "M12 10v6", "M9 13h6"],
+  whistle: ["M14 10h6v4h-4.5", "M9.5 9a5 5 0 1 0 0 10a5 5 0 1 0 0-10z", "M14 10V7.5"],
+  rain: ["M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z", "M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"],
+  knife: ["M4 17.5L16 5.5c2.3 2.3 2.3 5.2.3 7.2l-5.6 5.6", "M4 17.5l3 3 3.7-3.7"],
+};
+
+function setUpEssentials() {
+  const items = [...document.querySelectorAll(".essentials label")];
+  for (const label of items) {
+    const patch = label.querySelector(".patch");
+    const icon = svg("svg", { viewBox: "0 0 24 24", class: "patch-icon", focusable: "false" });
+    for (const d of PATCH_ICONS[patch.dataset.icon]) icon.append(svg("path", { d }));
+    patch.replaceChildren(icon);
+  }
+  const count = document.getElementById("pack-count");
+  const meter = document.getElementById("pack-meter");
+  const update = () => {
+    const packed = items.filter((label) => label.querySelector("input").checked).length;
+    count.textContent = packed === items.length ? "All 10 packed. Have a great hike!" : `${packed} of ${items.length} packed`;
+    count.classList.toggle("done", packed === items.length);
+    meter.style.width = `${(packed / items.length) * 100}%`;
+  };
+  document.querySelector(".essentials").addEventListener("change", update);
+  update();
+}
+
+// For New Hampshire's high peaks, the Mount Washington Observatory's Higher Summits Forecast, written
+// by its summit forecasters for the terrain above treeline. The site only links to it.
+const HIGH_PEAK_FT = 4000;
+function renderSummitForecast() {
+  const target = document.getElementById("summit-forecast");
+  target.hidden = !(peak.peak.state === "NH" && peak.peak.elevation_ft >= HIGH_PEAK_FT);
+  if (target.hidden) return;
+  target.replaceChildren("Going high? Read the Mount Washington Observatory's ",
+    el("a", { href: "https://mountwashington.org/weather/higher-summits-forecast/" }, "Higher Summits Forecast"),
+    " too: their summit forecasters write it for the peaks above treeline, at 5 AM and 3 PM each day.");
 }
 
 // ---------- trail alerts
@@ -1626,9 +1686,9 @@ function beerToggle(count) {
 // breweries near this hike) drop out. The part you're reading is the last one whose top has passed
 // just under the bar; a marker slides along the bar to it, rather than jumping.
 const BLAZES = [
-  ["mountain", "Mountain", "mountain"], ["verdict", "Plan", "plan"], ["rail", "Plan B", "rail"],
-["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
-  ["beer", "Pint", "beer"], ["help", "Help", "help"],
+  ["mountain", "Mountain", "mountain"], ["verdict", "Plan", "plan"], ["help", "Help", "help"],
+  ["rail", "Plan B", "rail"], ["swim-section", "Swim", "swim"], ["food-section", "Eat", "food"],
+  ["beer", "Pint", "beer"],
 ];
 
 function setUpBlazes() {
@@ -1688,6 +1748,7 @@ function rememberShare(result, day) {
   sharePlan = {
     hike: peak.peak.name, date: day.date, sunrise: day.sunrise, sunset: day.sunset,
     start: result.segments[0].enter, finish: result.est_finish, level: result.level,
+    trails: peak.route.trails ?? [], trailhead: peak.route.path?.[0] ?? null,
     details: [value("activity"), `${value("pace")} pace`, value("traction")].join("  ·  "),
   };
   document.getElementById("share-row").hidden = false;
@@ -1818,23 +1879,73 @@ async function postcard(plan) {
   return new Promise((done) => canvas.toBlob(done, "image/png"));
 }
 
+// The optional details searchers ask for first, kept on this device for the next plan.
+const TRIP_DETAILS_KEY = "trip-details";
+const TRIP_FIELDS = ["party", "car", "cell"];
+
+function tripDetails() {
+  const form = document.getElementById("trip-details");
+  return Object.fromEntries(TRIP_FIELDS.map((name) => [name, form.querySelector(`[name=${name}]`).value.trim()]));
+}
+
+function setUpTripDetails() {
+  const form = document.getElementById("trip-details");
+  try {
+    const saved = JSON.parse(localStorage.getItem(TRIP_DETAILS_KEY) ?? "{}");
+    for (const name of TRIP_FIELDS) form.querySelector(`[name=${name}]`).value = saved[name] ?? "";
+    form.open = TRIP_FIELDS.some((name) => saved[name]);
+  } catch { /* nothing saved, or storage is off */ }
+  form.addEventListener("input", () => {
+    try { localStorage.setItem(TRIP_DETAILS_KEY, JSON.stringify(tripDetails())); } catch { /* storage is off */ }
+  });
+}
+
+// The plan in words, for the person it's left with: what searchers need if the hiker is overdue.
+function tripPlanText(plan, details) {
+  const day = new Date(`${plan.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const [lat, lon] = plan.trailhead ?? [];
+  return [
+    `My hike plan for ${day}: ${plan.hike}, ${peak.peak.range}, ${peak.peak.state}.`,
+    plan.trails.length ? `Route: ${plan.trails.join(", then ")}.` : null,
+    plan.trailhead ? `Trailhead: https://www.google.com/maps/search/?api=1&query=${lat},${lon}` : null,
+    `Starting ${clock(plan.start)}, back by ${clock(plan.finish)}.`,
+    `If you haven't heard from me by ${clock(addMinutes(plan.finish, CALL_AFTER_MIN))}, call 911 and read them this plan.`,
+    details.party ? `Who's going: ${details.party}` : null,
+    details.car ? `Car at the trailhead: ${details.car}` : null,
+    details.cell ? `My cell: ${details.cell}` : null,
+    `The plan and conditions: ${window.location.href}`,
+  ].filter(Boolean).join("\n");
+}
+
+// Sends the plan with its postcard where the phone can share both; elsewhere copies the words and
+// saves the postcard, or shows the words to copy by hand.
 async function shareMyPlan() {
   if (!sharePlan) return;
   const button = document.getElementById("share-plan");
+  const done = document.getElementById("share-done");
   button.disabled = true;
+  done.hidden = true;
   try {
+    const text = tripPlanText(sharePlan, tripDetails());
     const blob = await postcard(sharePlan);
     const name = `${sharePlan.hike.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-plan.png`;
     const file = new File([blob], name, { type: "image/png" });
-    const text = `My plan: ${sharePlan.hike}, starting ${clock(sharePlan.start)}, back by ${clock(sharePlan.finish)}. ` +
-      `If you haven't heard from me by ${clock(addMinutes(sharePlan.finish, CALL_AFTER_MIN))}, call 911. ${window.location.href}`;
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], title: `${sharePlan.hike} plan`, text }).catch(() => null);
-    } else {
-      const url = URL.createObjectURL(blob);
-      el("a", { href: url, download: name }).click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return;
     }
+    if (navigator.share) {
+      await navigator.share({ title: `${sharePlan.hike} plan`, text }).catch(() => null);
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    el("a", { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const copied = await navigator.clipboard?.writeText(text).then(() => true, () => false);
+    done.replaceChildren(...(copied
+      ? ["Plan copied, and its postcard saved. Paste the plan into a text or email to whoever you leave it with."]
+      : ["Copy this into a text or email to whoever you leave it with:", el("pre", { class: "trip-text" }, text)]));
+    done.hidden = false;
   } finally {
     button.disabled = false;
   }
@@ -3032,6 +3143,7 @@ async function start() {
   renderForecast();
   renderRoute();
   renderHikeSafe();
+  renderSummitForecast();
   renderLore();
   renderDays();
   buildScene();
@@ -3039,6 +3151,8 @@ async function start() {
   setUpBlazes();
   setUpDrawers();
   document.getElementById("share-plan").addEventListener("click", shareMyPlan);
+  setUpTripDetails();
+  setUpEssentials();
   document.getElementById("save-plan").addEventListener("click", saveForTrail);
   document.getElementById("tribute-seal").replaceChildren(oldManSeal("LIVE FREE OR HIKE · NEW HAMPSHIRE ·"));
   const form = document.getElementById("plan-form");

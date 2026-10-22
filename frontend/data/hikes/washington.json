@@ -117,7 +117,8 @@
    },
    {
     "label": "Mount Washington",
-    "mi": 3.9
+    "mi": 3.9,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -1311,6 +1312,9 @@
     44.25797,
     -71.25331
    ]
+  ],
+  "trails": [
+   "Tuckerman Ravine Trail"
   ]
  },
  "food": [

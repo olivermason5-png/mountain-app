@@ -69,7 +69,8 @@
    },
    {
     "label": "Mount Jackson",
-    "mi": 2.43
+    "mi": 2.43,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -807,6 +808,11 @@
     44.21502,
     -71.40806
    ]
+  ],
+  "trails": [
+   "Webster-Jackson Trail",
+   "Webster-Jackson Trail (Mount Jackson Branch)",
+   "Webster-Jackson Trail"
   ]
  }
 }

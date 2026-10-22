@@ -69,7 +69,8 @@
    },
    {
     "label": "Mount Pierce",
-    "mi": 3.2
+    "mi": 3.2,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -983,6 +984,11 @@
     44.21964,
     -71.4108
    ]
+  ],
+  "trails": [
+   "Crawford Path",
+   "Webster Cliff Trail",
+   "Crawford Path"
   ]
  }
 }

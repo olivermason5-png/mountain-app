@@ -153,15 +153,18 @@
    },
    {
     "label": "Little Haystack",
-    "mi": 3.01
+    "mi": 3.01,
+    "feature": "peak"
    },
    {
     "label": "Mount Lincoln",
-    "mi": 3.75
+    "mi": 3.75,
+    "feature": "peak"
    },
    {
     "label": "Mount Lafayette",
-    "mi": 4.75
+    "mi": 4.75,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -1411,6 +1414,12 @@
     44.14023,
     -71.67946
    ]
+  ],
+  "trails": [
+   "Falling Waters Trail",
+   "Franconia Ridge Trail",
+   "Greenleaf Trail",
+   "Old Bridle Path"
   ]
  },
  "food": [

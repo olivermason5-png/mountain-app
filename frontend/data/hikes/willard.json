@@ -57,7 +57,8 @@
    },
    {
     "label": "Mount Willard",
-    "mi": 1.6
+    "mi": 1.6,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -571,6 +572,9 @@
     44.21796,
     -71.41149
    ]
+  ],
+  "trails": [
+   "Mount Willard Trail"
   ]
  },
  "food": [

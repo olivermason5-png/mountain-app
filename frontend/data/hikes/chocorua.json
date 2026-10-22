@@ -69,7 +69,8 @@
    },
    {
     "label": "Mount Chocorua",
-    "mi": 3.6
+    "mi": 3.6,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -1191,6 +1192,11 @@
     43.99004,
     -71.29914
    ]
+  ],
+  "trails": [
+   "Champney Falls Trail",
+   "Piper Trail",
+   "Champney Falls Trail"
   ]
  },
  "food": [

@@ -423,6 +423,103 @@ html { scroll-behavior: smooth; }
    expects ice, snow or wet rock, or rates the hike badly */
 /* Hiker reports: a quiet line of two links under the plan, so the plan itself stands out. It only
    draws the eye (in the caution color, with a mark) when the forecast says reports matter. */
+/* the trip plan's optional details: who's going, the car, a cell number */
+.trip-details { flex-basis: 100%; margin-top: 0.2rem; }
+.trip-details summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+.trip-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 0.5rem 0.9rem; margin: 0.5rem 0 0.3rem; }
+.trip-fields label { display: grid; gap: 0.2rem; color: var(--ink); font-weight: 500; }
+.trip-fields input { font: inherit; padding: 0.4rem 0.55rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); min-width: 0; }
+.trip-note { margin: 0; font-size: 0.8125rem; }
+.share-done { flex-basis: 100%; margin: 0.3rem 0 0; color: var(--ink); }
+.share-done[hidden] { display: none; }
+.trip-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0 0; padding: 0.6rem 0.75rem; background: var(--paper-card); border: 1px solid var(--paper-edge); border-radius: 8px; font: 0.8125rem/1.5 var(--font-body); }
+.essentials-line, .summit-forecast { margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
+.summit-forecast[hidden] { display: none; }
+.verdict-turnaround { font-size: 0.9375rem; color: var(--ink); }
+/* Be prepared: a trailhead kiosk for what to do before you go, the ten essentials as trail patches to
+   sew on as you pack, the Hike Safe card as its own sign, and a rescue card for if something goes wrong */
+#safety-title { --blaze-color: var(--serious); }
+.safety-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.25rem; align-items: start; }
+
+/* the trailhead kiosk: a routed wood sign over a paper board */
+.kiosk { min-width: 0; overflow: hidden; border-radius: 14px; background: var(--paper-card); border: 1px solid var(--paper-edge); box-shadow: var(--shadow-soft); }
+.kiosk-sign {
+  margin: 0; padding: 0.75rem 1.2rem; color: var(--sign-text); text-transform: uppercase; letter-spacing: 0.08em;
+  font: 600 1.2rem/1.1 var(--font-sign); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  background: repeating-linear-gradient(90deg, var(--wood-grain) 0 2px, transparent 2px 11px), var(--sign);
+  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5.5px var(--sign-text);
+}
+.kiosk-steps { list-style: none; counter-reset: step; margin: 0; padding: 1.1rem 1.25rem 0.4rem; }
+.kiosk-steps li { counter-increment: step; position: relative; margin: 0 0 0.9rem; padding-left: 2.6rem; max-width: 60ch; }
+.kiosk-steps li::before {   /* each step on its own painted blaze */
+  content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.6rem; height: 2rem; border-radius: 2px 3px;
+  display: grid; place-items: center; transform: rotate(-3deg);
+  background: var(--sign-text); color: var(--sign); font: 600 1.05rem/1 var(--font-sign);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.35);
+}
+.kiosk-code { margin: 0; padding: 0.75rem 1.25rem 1rem; border-top: 1px dashed var(--paper-edge); font-size: 0.875rem; color: var(--ink-soft); }
+
+/* the pack: canvas, with a stitched edge */
+.pack {
+  min-width: 0; padding: 1.1rem 1.25rem 1.25rem; border-radius: 14px; background: #f3eedf; box-shadow: var(--shadow-soft);
+  outline: 1.5px dashed rgba(79, 50, 32, 0.28); outline-offset: -7px;
+}
+.pack-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.pack h3 { margin: 0; font: 600 1.35rem/1.15 var(--font-sign); }
+.pack-count { margin: 0; font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; color: var(--sign); }
+.pack-count.done { color: var(--favorable); }
+.pack-lead { margin: 0.35rem 0 0.7rem; font-size: 0.875rem; color: var(--ink-soft); }
+.pack-meter { height: 0.55rem; margin: 0 0 1rem; border-radius: 999px; background: rgba(79, 50, 32, 0.12); overflow: hidden; }
+.pack-meter span {
+  display: block; width: 0; height: 100%; border-radius: inherit; transition: width 0.35s ease;
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px), var(--favorable);
+}
+.essentials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: 0.55rem 0.8rem; }
+.essentials label { position: relative; display: flex; align-items: center; gap: 0.65rem; cursor: pointer; line-height: 1.25; }
+.essentials input { position: absolute; opacity: 0; width: 1px; height: 1px; }   /* the patch is the box */
+/* an embroidered patch: a round badge with a stitched ring; sewn on, it takes the forest green */
+.patch {
+  flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: #fffdf6; color: var(--ink-soft); border: 2px dashed rgba(31, 43, 36, 0.3);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.25s ease;
+}
+.patch-icon { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.essentials input:checked + .patch {
+  background: var(--favorable); color: #fff; border: 2px dashed var(--sign-text); transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 0 0 2px var(--favorable), 0 4px 8px -4px rgba(0, 0, 0, 0.4);
+}
+.essentials input:checked ~ .patch-name { color: var(--ink-soft); }
+.essentials input:focus-visible + .patch { outline: 2px solid var(--ink); outline-offset: 3px; }
+.essentials label:hover .patch { border-color: rgba(31, 43, 36, 0.55); }
+@media (prefers-reduced-motion: reduce) { .patch, .pack-meter span { transition: none; } }
+
+/* the Hike Safe card, as its own wide sign */
+.trail-tag.hike-safe-wide { max-width: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 1.25rem 0 0; padding: 1rem 1.35rem; }
+.trail-tag.hike-safe-wide[hidden] { display: none; }
+.hike-safe-text { flex: 1 1 22rem; min-width: 0; }
+.hike-safe-text p:last-child { margin-bottom: 0; }
+.trail-tag .hike-safe-get {
+  flex: none; padding: 0.55rem 1.1rem; border-radius: 999px; text-decoration: none;
+  background: var(--sign-text); color: var(--sign); font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em;
+  box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.5); transition: transform 0.18s ease;
+}
+.trail-tag .hike-safe-get:hover, .trail-tag .hike-safe-get:focus-visible { transform: translateY(-2px); }
+
+/* the rescue card, with a 911 sign in rescue red */
+.safety > .rescue {
+  margin-top: 1.25rem; padding: 1.1rem 1.25rem; border-radius: 14px; border-left: 6px solid var(--serious);
+  background: var(--paper-card); box-shadow: var(--shadow-soft);
+}
+.rescue-head { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 0.75rem; }
+.rescue-badge {
+  flex: none; display: grid; place-items: center; width: 3.6rem; height: 2.6rem; border-radius: 8px;
+  background: var(--serious); color: #fff; font: 600 1.45rem/1 var(--font-sign); letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 2.5px #fff, 0 0 0 1.5px var(--serious), 0 4px 10px -5px rgba(0, 0, 0, 0.45);
+}
+.rescue .emergency-title { margin: 0; color: var(--serious); font: 600 1.45rem/1.1 var(--font-sign); }
+.safety .kit-steps { margin: 0 0 1rem; padding-left: 1.1rem; }
+.safety .kit-steps li:first-child { font-size: 1.0625rem; }
+.safety .kit-steps li:first-child strong { color: var(--serious); }
 .report-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 0.6rem 0 0; font-size: 0.875rem; }
 .report-line[hidden] { display: none; }
 .report-line a { color: var(--link); }
@@ -823,7 +920,6 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .eat-drink > section { min-width: 0; }
 .eat-drink > [hidden] { display: none; }
 .fine-print { margin-top: 1.25rem; }
-.emergency .trail-tag { margin: 0.4rem 0 0.9rem; }
 .fine-print p:empty { display: none; }
 .beer-all {
   display: none; margin: 0.6rem 0 0; padding: 0.45rem 1rem; border: 1.5px solid var(--sign); border-radius: 999px;
@@ -967,10 +1063,23 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 }
 .first-aid details[open] summary::after { margin-top: -0.05rem; transform: rotate(-135deg); }
 .first-aid summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
-.first-aid details > p, .first-aid details > ul { margin: 0 0.9rem; padding-bottom: 0.7rem; }
-.first-aid details > ul { padding-left: 1.2rem; }
-.first-aid details > p + ul { margin-top: 0.4rem; }
-.first-aid details > p { padding-bottom: 0.5rem; }
+/* the international first-aid sign, a white cross on green, beside the heading */
+.first-aid-head { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; }
+.first-aid-head h3 { margin: 0; }
+.first-aid-badge { flex: none; width: 2rem; height: 2rem; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+.first-aid-badge rect { fill: #0a8a4a; }
+.first-aid-badge path { fill: #ffffff; }
+.aid-sub { display: block; font: 400 0.875rem/1.3 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
+.aid-urgent summary { color: var(--serious); }
+.aid-body { padding: 0 0.9rem 0.8rem; }
+.aid-body h4 { margin: 0.5rem 0 0.25rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.aid-body ul, .aid-body ol { margin: 0 0 0.4rem; padding-left: 1.3rem; }
+.aid-body li { margin-bottom: 0.3rem; max-width: 64ch; }
+.aid-body ol li::marker { font-weight: 600; color: var(--favorable); }
+/* when to call for help: set apart in the rescue red */
+.aid-911 { margin: 0.6rem 0 0; padding: 0.55rem 0.75rem; border-radius: 8px; background: var(--serious-bg); border-left: 3px solid var(--serious); max-width: 64ch; }
+.aid-911 strong { color: var(--serious); }
+.first-aid-sources { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); max-width: 70ch; }
 
 .save-plan { background: var(--panel); color: var(--sign); box-shadow: inset 0 0 0 1.5px var(--sign); }
 .trail-title { margin: 0.4rem 0 0.8rem; font: 600 2rem/1.1 var(--font-sign); }

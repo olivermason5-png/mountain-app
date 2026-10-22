@@ -285,15 +285,18 @@
    },
    {
     "label": "Mount Osceola",
-    "mi": 2.97
+    "mi": 2.97,
+    "feature": "peak"
    },
    {
     "label": "East Osceola",
-    "mi": 4.02
+    "mi": 4.02,
+    "feature": "peak"
    },
    {
     "label": "Mount Osceola",
-    "mi": 5.05
+    "mi": 5.05,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -1503,6 +1506,9 @@
     43.9835,
     -71.55868
    ]
+  ],
+  "trails": [
+   "Mount Osceola Trail"
   ]
  }
 }

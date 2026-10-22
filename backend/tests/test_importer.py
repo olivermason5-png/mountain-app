@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from app import service
-from importer.build import build_hike
+from importer.build import build_hike, trails_in_order
 from importer.route import (
     MAX_SNAP_M, RouteError, build_graph, climb_ft, cumulative_miles, haversine_m, resample,
     resolve_waypoint, route_nodes,
@@ -163,6 +163,14 @@ class RouteTests(unittest.TestCase):
         graph = build_graph(elements, ["Ridge", "Other"])
         self.assertEqual(route_nodes(graph, [10, 21])[0], [10, 11, 20, 21])
         self.assertNotIn(30, [n for n, _ in graph.adjacency[11]])
+
+    def test_trails_are_listed_in_the_order_walked_without_short_links(self):
+        coords = {1: (44.0, -71.0), 2: (44.01, -71.0), 3: (44.0101, -71.0), 4: (44.02, -71.0), 5: (44.03, -71.0)}
+        names = {(1, 2): "Lower Trail", (2, 3): "Link", (3, 4): "Ridge Trail", (4, 5): "Ridge Trail"}
+        edge_tags = {k: {"name": v} for k, v in names.items()}
+        edge_tags.update({(b, a): t for (a, b), t in edge_tags.items()})
+        self.assertEqual(trails_in_order([1, 2, 3, 4, 5, 4, 3, 2, 1], coords, edge_tags),
+                         ["Lower Trail", "Ridge Trail", "Lower Trail"])
 
     def test_waypoints_on_one_spot_are_reported(self):
         graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])

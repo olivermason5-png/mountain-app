@@ -69,7 +69,8 @@
    },
    {
     "label": "Cannon Mountain",
-    "mi": 1.81
+    "mi": 1.81,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -623,6 +624,9 @@
     44.169,
     -71.68699
    ]
+  ],
+  "trails": [
+   "Kinsman Ridge Trail"
   ]
  },
  "food": [

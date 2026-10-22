@@ -93,7 +93,8 @@
    },
    {
     "label": "Mount Carrigain",
-    "mi": 5.41
+    "mi": 5.41,
+    "feature": "peak"
    },
    {
     "label": "Trailhead",
@@ -1719,6 +1720,9 @@
     44.06997,
     -71.38365
    ]
+  ],
+  "trails": [
+   "Signal Ridge Trail"
   ]
  }
 }
