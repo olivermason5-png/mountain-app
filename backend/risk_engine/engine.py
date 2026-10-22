@@ -1,11 +1,10 @@
-"""Risk engine for hiking and trail running.
+"""Phase 1 risk engine for hiking and trail running.
 
 Rates each route segment for the hours the user is expected to be on it,
 then rates the trip as a whole. RULES.md describes the rules in plain English.
 """
 from __future__ import annotations
 
-import math
 from datetime import datetime, timedelta
 from typing import Iterable
 
@@ -17,19 +16,13 @@ from .models import (
 )
 
 _GROUND_TEXT = {Ground.WET: "Wet surfaces", Ground.SNOW: "Snow", Ground.ICE: "Ice"}
-# Slabs and ledges share one footing rule, so they share one wording: the trip's reasons then
-# name open rock once instead of repeating the same warning for each kind.
-_SURFACE_TEXT = {Surface.TRAIL: "the trail", Surface.SLAB: "open rock", Surface.SCRAMBLE: "open rock"}
+_SURFACE_TEXT = {Surface.TRAIL: "the trail", Surface.SLAB: "open slabs",
+                 Surface.SCRAMBLE: "steep ledges"}
 _GEAR_UPGRADES = (
-    ("shoes that have good tread", Tread.GOOD, None),
+    ("shoes with good tread", Tread.GOOD, None),
     ("microspikes", None, Traction.MICROSPIKES),
     ("crampons", None, Traction.CRAMPONS),
 )
-
-
-def clock(dt: datetime) -> str:
-    """12-hour clock time for messages, e.g. 9:03 PM."""
-    return f"{dt.hour % 12 or 12}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'}"
 
 
 def label(level: Level | None) -> str:
@@ -71,21 +64,8 @@ def _reports_for(seg: Segment, reports: Iterable[TrailReport], now: datetime) ->
             and seg.elev_low_ft - tol <= r.elev_ft <= seg.elev_high_ft + tol]
 
 
-def _precip_ground(seg: Segment, hour: ForecastHour) -> Ground:
-    if hour.freezing_rain:
-        return Ground.ICE
-    if seg.elev_high_ft >= hour.freezing_level_ft - C.SNOW_LEVEL_BELOW_FREEZING_FT:
-        return Ground.SNOW
-    return Ground.WET
-
-
-def _ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour],
-            history: RecentHistory, reports: list[TrailReport]) -> Ground:
-    """Surface state while the user is on the segment.
-
-    lead_in holds the forecast hours between now and the user's arrival, so rain
-    forecast for tonight counts toward tomorrow morning's surface.
-    """
+def _ground(seg: Segment, window: list[ForecastHour], history: RecentHistory,
+            reports: list[TrailReport]) -> Ground:
     # Existing surface: recent reports win; otherwise infer from the last 48 hours.
     if reports:
         ground = max(r.ground for r in reports)
@@ -99,16 +79,22 @@ def _ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour
                                seg.elev_high_ft)
             ground = max(ground, Ground.ICE if low <= C.FREEZING_F else Ground.WET)
 
-    # Precipitation forecast before arrival or while on the segment can only make it worse.
-    wet_hours = [h for h in lead_in + window if _precip_expected(h)]
-    for h in wet_hours:
-        ground = max(ground, _precip_ground(seg, h))
+    # Precipitation expected while the user is on the segment can only make it worse.
+    for h in window:
+        if not _precip_expected(h):
+            continue
+        if h.freezing_rain:
+            new = Ground.ICE
+        elif seg.elev_high_ft >= h.freezing_level_ft - C.SNOW_LEVEL_BELOW_FREEZING_FT:
+            new = Ground.SNOW
+        else:
+            new = Ground.WET
+        ground = max(ground, new)
 
-    # Wet surfaces refreeze if the segment reaches freezing after the last wet hour.
-    since = wet_hours[-1].start if wet_hours else None
+    # Wet surfaces refreeze if the segment reaches freezing while the user is on it.
     if ground is Ground.WET and any(
             temp_at_elev(h.temp_f, h.ref_elev_ft, seg.elev_high_ft) <= C.FREEZING_F
-            for h in lead_in + window if since is None or h.start >= since):
+            for h in window):
         ground = Ground.ICE
     return ground
 
@@ -177,7 +163,7 @@ def _wind_hazard(seg: Segment, window: list[ForecastHour]) -> Hazard | None:
         return None
     return Hazard("WIND", worst,
                   f"Wind {worst_hour.wind_mph:.0f} mph, gusts {worst_hour.gust_mph:.0f} mph "
-                  f"above treeline around {clock(worst_hour.start)}.")
+                  f"above treeline around {worst_hour.start:%H:%M}.")
 
 
 def _cold_hazard(seg: Segment, window: list[ForecastHour]) -> tuple[Hazard | None, float | None]:
@@ -198,62 +184,6 @@ def _cold_hazard(seg: Segment, window: list[ForecastHour]) -> tuple[Hazard | Non
     return Hazard("COLD", level,
                   f"Feels-like temperature near {coldest:.0f}°F at "
                   f"{seg.elev_high_ft:,.0f} ft."), coldest
-
-
-def sun_of(seg: Segment) -> str:
-    """shade, partial or open; without a value, open above treeline and shaded below."""
-    return seg.sun.value if seg.sun else ("open" if seg.above_treeline else "shade")
-
-
-def wet_bulb_c(temp_c: float, rh_pct: float) -> float:
-    """Wet-bulb temperature (Stull 2011, J. Appl. Meteor. Climatol.), for humidity 5-99%."""
-    return (temp_c * math.atan(0.151977 * math.sqrt(rh_pct + 8.313659)) + math.atan(temp_c + rh_pct)
-            - math.atan(rh_pct - 1.676331) + 0.00391838 * rh_pct ** 1.5 * math.atan(0.023101 * rh_pct)
-            - 4.686035)
-
-
-def wbgt_f(temp_f: float, dewpoint_f: float, sun_load_f: float = 0.0) -> float:
-    """Wet bulb globe temperature: in shade, 0.7 x wet bulb + 0.3 x air temperature; sun adds to it."""
-    t = (temp_f - 32) * 5 / 9
-    td = min((dewpoint_f - 32) * 5 / 9, t)   # air can't hold more water than saturated
-    rh = 100 * math.exp(17.625 * td / (243.04 + td) - 17.625 * t / (243.04 + t))   # Magnus formula
-    shade_c = 0.7 * wet_bulb_c(t, min(max(rh, 5.0), 99.0)) + 0.3 * t
-    return shade_c * 9 / 5 + 32 + sun_load_f
-
-
-def sun_load_f(sun: str, hour: ForecastHour) -> float:
-    """How much the sun adds to WBGT on a section with this exposure during this hour."""
-    if hour.sun_elevation_deg is None or hour.sun_elevation_deg <= 0:
-        return 0.0
-    strength = min(math.sin(math.radians(hour.sun_elevation_deg))
-                   / math.sin(math.radians(C.SUN_LOAD_FULL_ELEVATION_DEG)), 1.0)
-    clear = 1.0 - (hour.sky_cover if hour.sky_cover is not None else 0.0)   # unknown sky: assume clear
-    return C.SUN_LOAD_MAX_F * C.SUN_SHARE[sun] * clear * strength
-
-
-def section_wbgt_f(seg: Segment, hour: ForecastHour, elev_ft: float) -> float | None:
-    """WBGT at an elevation on a section during an hour; None without humidity data."""
-    if hour.dewpoint_f is None:
-        return None
-    temp = temp_at_elev(hour.temp_f, hour.ref_elev_ft, elev_ft)
-    return wbgt_f(temp, hour.dewpoint_f, sun_load_f(sun_of(seg), hour))
-
-
-def _heat_hazard(seg: Segment, window: list[ForecastHour], trip: Trip) -> Hazard | None:
-    """Heat stress at the section's warmest point, its low end."""
-    readings = [(w, h) for h in window if (w := section_wbgt_f(seg, h, seg.elev_low_ft)) is not None]
-    if not readings:
-        return None
-    wbgt, hour = max(readings, key=lambda r: r[0])
-    limits = C.HEAT_SENSITIVE_LIMITS_F if trip.heat_sensitive else C.HEAT_LIMITS_F
-    level = next((lvl for name, lvl in (("not_recommended", Level.NOT_RECOMMENDED),
-                                        ("serious", Level.SERIOUS), ("caution", Level.CAUTION))
-                  if name in limits and wbgt > limits[name]), None)
-    if level is None:
-        return None
-    where = {"open": "in full sun", "partial": "in partial sun", "shade": "in the shade"}[sun_of(seg)]
-    return Hazard("HEAT", level, f"Heat stress near {wbgt:.0f}°F WBGT {where} around {clock(hour.start)}.",
-                  "Start earlier to be off open ground before midday, rest in the shade, and drink steadily.")
 
 
 def _thunder_hazard(seg: Segment, window: list[ForecastHour]) -> Hazard | None:
@@ -314,22 +244,22 @@ def _route_hazards(route: Route, alerts: Iterable[str], trip: Trip,
             continue
         hazards.append(Hazard("ALERT", level, f"National Weather Service {event} in effect."))
 
-    fix = (f"Start by {clock(latest_start)} to finish with "
+    fix = (f"Start by {latest_start:%H:%M} to finish with "
            f"{C.DAYLIGHT_BUFFER_MIN} minutes of daylight to spare.")
     if finish > trip.sunset:
         hazards.append(Hazard("DAYLIGHT", Level.SERIOUS,
-                              f"Estimated finish {clock(finish)} is after sunset "
-                              f"({clock(trip.sunset)}).", fix))
+                              f"Estimated finish {finish:%H:%M} is after sunset "
+                              f"({trip.sunset:%H:%M}).", fix))
     elif trip.sunset - finish < timedelta(minutes=C.DAYLIGHT_BUFFER_MIN):
         hazards.append(Hazard("DAYLIGHT", Level.CAUTION,
-                              f"Estimated finish {clock(finish)} is less than "
+                              f"Estimated finish {finish:%H:%M} is less than "
                               f"{C.DAYLIGHT_BUFFER_MIN} minutes before sunset "
-                              f"({clock(trip.sunset)}).", fix))
+                              f"({trip.sunset:%H:%M}).", fix))
     return hazards
 
 
 def _gear(route: Route, segments: list[SegmentAssessment], any_precip: bool,
-          trip: Trip, max_uv: float) -> list[str]:
+          trip: Trip) -> list[str]:
     by_id = {s.id: s for s in route.segments}
     rated = [(by_id[a.segment_id], a) for a in segments if a.ground is not None]
     exposed_ground = [a.ground for seg, a in rated if seg.surface is not Surface.TRAIL]
@@ -347,40 +277,7 @@ def _gear(route: Route, segments: list[SegmentAssessment], any_precip: bool,
         gear.append("Microspikes")
     if any(g is Ground.ICE for g in exposed_ground):
         gear.append("Crampons")
-    if max_uv >= C.UV_PROTECT_INDEX:
-        gear.append(f"Sunscreen, sunglasses, and a hat (UV index up to {max_uv:.0f} on open sections)")
     return gear
-
-
-def water_rate_oz_per_h(temp_f: float, trip: Trip, wbgt: float | None = None) -> float:
-    """Water to drink per hour, for this hiker and activity, from the WBGT, or the air
-    temperature when humidity isn't known."""
-    value, mild, hot = ((wbgt, C.WATER_MILD_WBGT_F, C.WATER_HOT_WBGT_F) if wbgt is not None
-                        else (temp_f, C.WATER_MILD_F, C.WATER_HOT_F))
-    share = min(max((value - mild) / (hot - mild), 0.0), 1.0)
-    rate = C.WATER_MILD_OZ_PER_H + share * (C.WATER_HOT_OZ_PER_H - C.WATER_MILD_OZ_PER_H)
-    rate *= (trip.weight_lb or C.WATER_REFERENCE_LB) / C.WATER_REFERENCE_LB
-    if trip.activity is Activity.TRAIL_RUN:
-        rate *= C.WATER_RUN_FACTOR
-    return min(rate, C.WATER_MAX_OZ_PER_H)
-
-
-def _water_by_segment(route: Route, forecast: Forecast, trip: Trip,
-                      assessments: list[SegmentAssessment]) -> list[float] | None:
-    """Water to drink on each section, hour by hour at the section's middle elevation and sun."""
-    amounts = []
-    for seg, a in zip(route.segments, assessments):
-        mid_ft = (seg.elev_low_ft + seg.elev_high_ft) / 2
-        covered, oz = timedelta(), 0.0
-        for h in hours_overlapping(forecast.hours, a.enter, a.exit):
-            overlap = min(h.start + timedelta(hours=1), a.exit) - max(h.start, a.enter)
-            covered += overlap
-            temp = temp_at_elev(h.temp_f, h.ref_elev_ft, mid_ft)
-            oz += water_rate_oz_per_h(temp, trip, section_wbgt_f(seg, h, mid_ft)) * overlap / timedelta(hours=1)
-        if covered < a.exit - a.enter:
-            return None
-        amounts.append(oz)
-    return amounts
 
 
 def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
@@ -395,7 +292,6 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
 
     assessments: list[SegmentAssessment] = []
     any_precip = False
-    max_uv = 0.0   # highest UV index while on sections open to the sun
     clock = trip.start
     for seg in route.segments:
         enter = clock
@@ -413,15 +309,11 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
 
         any_precip = any_precip or any(_precip_expected(h) for h in window)
         seg_reports = _reports_for(seg, reports, now)
-        lead_in = [h for h in forecast.hours
-                   if enter - timedelta(hours=48) <= h.start and h.start + timedelta(hours=1) <= enter]
-        ground = _ground(seg, lead_in, window, history, seg_reports)
+        ground = _ground(seg, window, history, seg_reports)
         cold, coldest = _cold_hazard(seg, window)
         hazards = [h for h in (_footing_hazard(seg, ground, trip), _wind_hazard(seg, window),
-                               cold, _heat_hazard(seg, window, trip), _thunder_hazard(seg, window),
+                               cold, _thunder_hazard(seg, window),
                                _visibility_hazard(seg, window)) if h]
-        if sun_of(seg) != "shade":
-            max_uv = max([max_uv] + [h.uv_index for h in window if h.uv_index is not None])
         confidence = _confidence(forecast_age, forecast, route, window, bool(seg_reports))
         level = max((h.level for h in hazards), default=Level.FAVORABLE)
 
@@ -455,11 +347,7 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
         route_hazards=route_hazards,
         est_finish=finish,
         latest_start=latest_start,
-        gear=_gear(route, assessments, any_precip, trip, max_uv),
-        water_by_segment=_water_by_segment(route, forecast, trip, assessments),
-        water_for_lb=trip.weight_lb or C.WATER_REFERENCE_LB,
-        water_reserve_bottles=C.WATER_RESERVE_BOTTLES if trip.heat_sensitive or any(
-            h.code == "HEAT" for a in assessments for h in a.hazards) else 0,
+        gear=_gear(route, assessments, any_precip, trip),
         forecast_age_min=int(forecast_age.total_seconds() // 60),
         rules_version=C.RULES_VERSION,
     )
@@ -475,7 +363,7 @@ def hazard_dict(h: Hazard) -> dict:
 
 
 def to_dict(assessment: TripAssessment) -> dict:
-    """JSON-ready output shared by the website and the public API."""
+    """JSON-ready output shared by the website, public API and MCP server."""
     all_hazards = assessment.route_hazards + [h for s in assessment.segments for h in s.hazards]
     top, seen = [], set()
     for h in sorted(all_hazards, key=lambda h: h.level, reverse=True):
@@ -503,15 +391,7 @@ def to_dict(assessment: TripAssessment) -> dict:
             "ground": None if s.ground is None else s.ground.name,
             "hazards": [hazard_dict(h) for h in s.hazards],
             "unknown_reason": s.unknown_reason,
-            "water_oz": None if assessment.water_by_segment is None else round(assessment.water_by_segment[i], 1),
-        } for i, s in enumerate(assessment.segments)],
+        } for s in assessment.segments],
         "gear": assessment.gear,
-        "water": None if assessment.water_oz is None else {
-            "oz": round(assessment.water_oz),
-            "bottles": math.ceil(round(assessment.water_oz) / C.BOTTLE_OZ),
-            "bottle_oz": C.BOTTLE_OZ,
-            "for_weight_lb": assessment.water_for_lb,
-            "reserve_bottles": assessment.water_reserve_bottles,
-        },
         "notice": C.NOTICE,
     }

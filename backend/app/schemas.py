@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import AwareDatetime, BaseModel, Field, model_validator
 
 from risk_engine.models import (
-    Activity, Sun, Surface, SwimProfile, Traction, Tread, WaterAdvisory, WaterKind,
+    Activity, Surface, SwimProfile, Traction, Tread, WaterAdvisory, WaterKind,
 )
 
 
@@ -22,7 +22,6 @@ class SegmentIn(BaseModel):
     elev_high_ft: float
     surface: Surface
     above_treeline: bool
-    sun: Sun | None = Field(default=None, description="Sun reaching the section; default: open above treeline, shade below")
 
     @model_validator(mode="after")
     def check_elevations(self) -> SegmentIn:
@@ -50,10 +49,6 @@ class ForecastHourIn(BaseModel):
     thunder_prob: float = Field(default=0.0, ge=0, le=1)
     visibility_mi: float = Field(default=10.0, ge=0)
     freezing_rain: bool = False
-    dewpoint_f: float | None = Field(default=None, description="At ref_elev_ft; needed for the heat rating")
-    sky_cover: float | None = Field(default=None, ge=0, le=1)
-    sun_elevation_deg: float | None = Field(default=None, ge=-90, le=90)
-    uv_index: float | None = Field(default=None, ge=0)
 
 
 class ForecastIn(BaseModel):
@@ -84,8 +79,6 @@ class TripIn(BaseModel):
     tread: Tread = Tread.UNKNOWN
     traction: Traction = Traction.UNKNOWN
     pace_factor: float = Field(default=1.0, gt=0)
-    weight_lb: float | None = Field(default=None, ge=50, le=500, description="For the water estimate")
-    heat_sensitive: bool = Field(default=False, description="Not used to heat, or heat affects them more")
 
 
 class TripAssessRequest(BaseModel):
@@ -132,18 +125,3 @@ class SwimAssessRequest(BaseModel):
     plan: SwimPlanIn
     travel_min: float | None = Field(default=None, ge=0)
     now: AwareDatetime | None = None   # defaults to the server's current time
-
-
-class ReferralRequest(BaseModel):
-    area: str = Field(max_length=64, description="Trailhead area key from data/food-picks.json")
-    place: str = Field(max_length=120, description="Place name, exactly as it appears in data/food-picks.json")
-    action: Literal["directions", "calendar"]
-
-
-class TrailReportClickRequest(BaseModel):
-    hike: str = Field(max_length=64, description="Hike id from data/trail-reports.json")
-    action: Literal["read", "post"]
-
-
-class VisitRequest(BaseModel):
-    kind: Literal["new", "returning"]

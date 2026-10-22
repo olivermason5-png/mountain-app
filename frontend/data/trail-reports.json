@@ -192,6 +192,22 @@
   "waumbek": {
    "name": "Mt. Waumbek",
    "search": "waumbek"
+  },
+  "twins": {
+   "name": "North Twin",
+   "search": "twin"
+  },
+  "galehead": {
+   "name": "Galehead",
+   "search": "galehead"
+  },
+  "zealand-mountain": {
+   "name": "Zealand Mtn.",
+   "search": "zealand"
+  },
+  "moriah": {
+   "name": "Mt. Moriah",
+   "search": "moriah"
   }
  }
 }

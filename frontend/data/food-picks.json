@@ -2281,6 +2281,176 @@
      "on_the_way": false
     }
    ]
+  },
+  "twin-mountain": {
+   "name": "Twin Mountain",
+   "picks": [
+    {
+     "name": "Munroe's Family Restaurant",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;sandwich",
+     "address": "633 US-3, Twin Mountain, NH",
+     "drive_min": 10,
+     "why": "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM.",
+     "beer_trail": false,
+     "family_owned": true,
+     "closes": "14:00"
+    },
+    {
+     "name": "YaYa's Market and Deli",
+     "kind": "Deli",
+     "choice": "quick",
+     "cuisine": "sandwich;pizza",
+     "address": "130 Route 3 North, Twin Mountain, NH",
+     "drive_min": 10,
+     "why": "Huge subs, pizza and homemade treats; a long-time favorite of hikers and skiers.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Fabyan's Station",
+     "kind": "Pub",
+     "choice": "beer",
+     "cuisine": "burger;pizza",
+     "address": "US-302, Bretton Woods, NH",
+     "drive_min": 15,
+     "why": "Casual pub in a restored 1800s train station across from Bretton Woods: burgers and local beer.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Rek-Lis Brewing Company",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": "pizza",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 10,
+     "why": "Brewery with a big menu, outdoor seating and live music most nights.",
+     "beer_trail": true,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Rek-Lis Brewing Company",
+     "address": "2085 Main St, Bethlehem, NH",
+     "drive_min": 10,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Rek-Lis Pint House",
+     "address": "2087 Main St, Bethlehem, NH",
+     "drive_min": 10,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Iron Furnace Brewing",
+     "address": "115 Main St, Franconia, NH",
+     "drive_min": 15,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Wildbloom Beer",
+     "address": "42 Main St, Littleton, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Schilling Beer Co.",
+     "address": "18 Mill St, Littleton, NH",
+     "drive_min": 20,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Basecamp Brewing Co.",
+     "address": "25 S Mountain Dr, Lincoln, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Woodstock Inn Brewery",
+     "address": "135 Main St, North Woodstock, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Twin Barns Brewing Co - North Taproom",
+     "address": "99 Main St, North Woodstock, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Copper Pig Brewery",
+     "address": "1 Middle St, Lancaster, NH",
+     "drive_min": 40,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "gorham": {
+   "name": "Gorham",
+   "picks": [
+    {
+     "name": "Eastern Depot Restaurant",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "443 Main St, Gorham, NH",
+     "drive_min": 5,
+     "why": "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf.",
+     "beer_trail": false,
+     "family_owned": true
+    },
+    {
+     "name": "Nonna's Kitchen",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "italian",
+     "address": "19 Exchange St, Gorham, NH",
+     "drive_min": 5,
+     "why": "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter).",
+     "beer_trail": false,
+     "family_owned": true,
+     "opens": "16:00"
+    },
+    {
+     "name": "Big Day Brewing",
+     "kind": "Brewery",
+     "choice": "beer",
+     "cuisine": null,
+     "address": "20 Glen Rd, Gorham, NH",
+     "drive_min": 5,
+     "why": "Small nano brewery in Gorham, a few minutes from the trailhead.",
+     "beer_trail": false,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Ledge Brewing & Tacos",
+     "address": "15 Town Hall Rd, Intervale, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": true
+    },
+    {
+     "name": "Copper Pig Brewery",
+     "address": "1 Middle St, Lancaster, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
   }
  },
  "hikes": {
@@ -2294,6 +2464,7 @@
   "jefferson": "crawford-notch",
   "monroe": "crawford-notch",
   "hale": "crawford-notch",
+  "zealand-mountain": "crawford-notch",
   "washington": "pinkham-notch",
   "tuckerman-ravine": "pinkham-notch",
   "carters": "pinkham-notch",
@@ -2331,6 +2502,9 @@
   "madison": "randolph",
   "pawtuckaway": "pawtuckaway",
   "passaconaway-whiteface": "sandwich-range",
-  "waumbek": "jefferson"
+  "waumbek": "jefferson",
+  "twins": "twin-mountain",
+  "galehead": "twin-mountain",
+  "moriah": "gorham"
  }
 }

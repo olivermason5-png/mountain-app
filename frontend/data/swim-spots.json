@@ -3001,5 +3001,190 @@
    "drive_min": 25,
    "checked": true
   }
+ ],
+ "galehead": [
+  {
+   "spot": {
+    "id": "lower-ammonoosuc-falls",
+    "name": "Lower Ammonoosuc Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+   "location": [
+    44.2697,
+    -71.4827
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+   "river": "Ammonoosuc River",
+   "drive_min": 15,
+   "checked": true,
+   "gauge": {
+    "id": "USGS-01137500",
+    "name": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
+    "location": [
+     44.268674,
+     -71.630362
+    ],
+    "median_flow_cfs": {
+     "1": 112.0,
+     "2": 86.0,
+     "3": 135.0,
+     "4": 390.5,
+     "5": 369.0,
+     "6": 139.0,
+     "7": 90.2,
+     "8": 60.0,
+     "9": 53.6,
+     "10": 97.0,
+     "11": 139.0,
+     "12": 145.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
+ ],
+ "zealand-mountain": [
+  {
+   "spot": {
+    "id": "lower-ammonoosuc-falls",
+    "name": "Lower Ammonoosuc Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+   "location": [
+    44.2697,
+    -71.4827
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+   "river": "Ammonoosuc River",
+   "drive_min": 5,
+   "checked": true,
+   "gauge": {
+    "id": "USGS-01137500",
+    "name": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
+    "location": [
+     44.268674,
+     -71.630362
+    ],
+    "median_flow_cfs": {
+     "1": 112.0,
+     "2": 86.0,
+     "3": 135.0,
+     "4": 390.5,
+     "5": 369.0,
+     "6": 139.0,
+     "7": 90.2,
+     "8": 60.0,
+     "9": 53.6,
+     "10": 97.0,
+     "11": 139.0,
+     "12": 145.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
+ ],
+ "moriah": [
+  {
+   "spot": {
+    "id": "moose-brook-state-park",
+    "name": "Moose Brook State Park",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+   "location": [
+    44.4078,
+    -71.2306
+   ],
+   "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+   "river": "Moose Brook",
+   "drive_min": 10,
+   "checked": true
+  },
+  {
+   "spot": {
+    "id": "frenchman-s-hole",
+    "name": "Frenchman's Hole",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.510585,
+    -70.918343
+   ],
+   "source": "https://www.openstreetmap.org/node/6845098943",
+   "checked": false,
+   "river": null,
+   "lake": null
+  }
  ]
 }

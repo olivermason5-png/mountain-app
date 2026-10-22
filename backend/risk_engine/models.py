@@ -1,4 +1,4 @@
-"""Data types for the risk engine."""
+"""Data types for the Phase 1 risk engine."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -34,13 +34,6 @@ class Surface(Enum):
     SCRAMBLE = "scramble"  # steep ledges that need hands
 
 
-class Sun(Enum):
-    """How much sun reaches a section, from the trees around it."""
-    SHADE = "shade"
-    PARTIAL = "partial"
-    OPEN = "open"
-
-
 class Activity(Enum):
     HIKE = "hike"
     TRAIL_RUN = "trail_run"
@@ -69,7 +62,6 @@ class Segment:
     elev_high_ft: float
     surface: Surface
     above_treeline: bool
-    sun: Sun | None = None           # None: open above treeline, shaded below
 
 
 @dataclass(frozen=True)
@@ -97,10 +89,6 @@ class ForecastHour:
     thunder_prob: float = 0.0      # 0-1
     visibility_mi: float = 10.0
     freezing_rain: bool = False
-    dewpoint_f: float | None = None        # at ref_elev_ft; without it, heat isn't rated
-    sky_cover: float | None = None         # 0-1
-    sun_elevation_deg: float | None = None # above the horizon, at the middle of the hour
-    uv_index: float | None = None
 
 
 @dataclass(frozen=True)
@@ -135,8 +123,6 @@ class Trip:
     tread: Tread = Tread.UNKNOWN
     traction: Traction = Traction.UNKNOWN
     pace_factor: float = 1.0         # multiplier on book time; 1.0 = book time
-    weight_lb: float | None = None   # for the water estimate; None uses the reference weight
-    heat_sensitive: bool = False     # not used to heat, or heat affects them more: stricter heat limits
 
 
 @dataclass(frozen=True)
@@ -169,16 +155,8 @@ class TripAssessment:
     est_finish: datetime
     latest_start: datetime
     gear: list[str]
-    water_by_segment: list[float] | None   # ounces to drink on each section; None when the
-                                           # forecast doesn't cover the whole trip
-    water_for_lb: float              # the body weight the water estimate is for
-    water_reserve_bottles: int       # extra bottles to carry, beyond what to drink
     forecast_age_min: int
     rules_version: str
-
-    @property
-    def water_oz(self) -> float | None:
-        return None if self.water_by_segment is None else sum(self.water_by_segment)
 
 
 # ---------------------------------------------------------------- Swimming

@@ -27,6 +27,8 @@ ON_THE_WAY = {
   "pawtuckaway": set(),
   "sandwich-range": {"West Ossipee", "Ossipee"},
   "jefferson": set(),
+  "twin-mountain": {"Franconia", "Lincoln", "North Woodstock"},
+  "gorham": {"Intervale", "North Conway", "Conway"},
 }
 
 def miles(a, b):  # straight-line distance
@@ -38,7 +40,7 @@ def drive_min(a, b):  # straight line x 1.3 for winding roads, at 35 mph, rounde
     return max(5, 5 * round(miles(a, b) * 1.3 / 35 * 60 / 5))
 
 AREAS = {
-  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson", "monroe", "hale"], [
+  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson", "monroe", "hale", "zealand-mountain"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
@@ -222,6 +224,24 @@ AREAS = {
      "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
     ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
      "Small nano brewery in Gorham, east of the trailhead on Route 2."),
+  ]),
+  "twin-mountain": ("Twin Mountain", (44.24, -71.603), ["twins", "galehead"], [
+    ("Munroe's Family Restaurant", "Restaurant", "meal", "breakfast;sandwich", "633 US-3, Twin Mountain, NH", (44.2785, -71.5428),
+     "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM."),
+    ("YaYa's Market and Deli", "Deli", "quick", "sandwich;pizza", "130 Route 3 North, Twin Mountain, NH", (44.2745, -71.5402),
+     "Huge subs, pizza and homemade treats; a long-time favorite of hikers and skiers."),
+    ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
+     "Casual pub in a restored 1800s train station across from Bretton Woods: burgers and local beer."),
+    ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
+     "Brewery with a big menu, outdoor seating and live music most nights."),
+  ]),
+  "gorham": ("Gorham", (44.388, -71.165), ["moriah"], [
+    ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
+     "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
+    ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
+     "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
+    ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
+     "Small nano brewery in Gorham, a few minutes from the trailhead."),
   ]),
 }
 

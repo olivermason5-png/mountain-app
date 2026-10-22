@@ -824,6 +824,58 @@
      }
     ]
    }
+  ],
+  "twins": [
+   {
+    "kind": "Strange but true",
+    "title": "A president lying down",
+    "text": "From the Twins you can look across the valley to Mount Liberty, and people say it looks like George Washington lying on his back, with the summit as his nose. On the way up you also cross the Little River, and on a clear day you might spot smoke from the coal-fired Cog Railway train chugging up Mount Washington.",
+    "sources": [
+     {
+      "name": "The Weirs Times: Up to the summits of the Twin Mountains",
+      "url": "https://weirs.com/up-to-the-summits-of-the-twin-mountains/"
+     }
+    ]
+   }
+  ],
+  "galehead": [
+   {
+    "kind": "Strange but true",
+    "title": "Who was Gale?",
+    "text": "Nobody is sure who Galehead is named for. One story says it's Susannah Gale, whose land the Gale River starts on. Another says it was a Mr. Gale who once sent a gun to Ethan Allen Crawford, the famous mountain guide. The name was already on maps by 1853, and the mystery has never been solved.",
+    "sources": [
+     {
+      "name": "SummitPost: Galehead Mountain",
+      "url": "https://www.summitpost.org/galehead-mountain/154101"
+     }
+    ]
+   }
+  ],
+  "zealand-mountain": [
+   {
+    "kind": "Strange but true",
+    "title": "The vanished town of Zealand",
+    "text": "Around 1880, the valley you walk up was a busy logging town called Zealand, with a store, a post office, a school and a railroad that ran 11 miles into the woods. Forest fires in 1886 and 1897 burned much of it, the loggers moved on, and the town disappeared. Today the forest has grown back, but cellar holes and an old granite railroad underpass are still hidden near Route 302.",
+    "sources": [
+     {
+      "name": "White Mountain History: Zealand and the Zealand Valley Railroad",
+      "url": "https://www.whitemountainhistory.org/abandoned-towns/zealand"
+     }
+    ]
+   }
+  ],
+  "moriah": [
+   {
+    "kind": "Strange but true",
+    "title": "A mountain with a faraway name",
+    "text": "Mount Moriah is named after a hill in Jerusalem, though nobody knows how the name ended up in New Hampshire. It's the northernmost 4,000-footer on the whole Appalachian Trail, and on a very clear day some hikers say they can see all the way to the Atlantic Ocean. Next door, a cliff on Imp Mountain is said to look like a face.",
+    "sources": [
+     {
+      "name": "SummitPost: Mount Moriah",
+      "url": "https://www.summitpost.org/mount-moriah-nh/154279"
+     }
+    ]
+   }
   ]
  }
 }

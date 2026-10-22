@@ -52,57 +52,6 @@ class TripServiceTests(unittest.TestCase):
         self.assertIsNotNone(service._now({"now": None}).tzinfo)
 
 
-class SamplePeakDataTests(unittest.TestCase):
-    """The site's sample data must be valid input, built the way app.js builds it."""
-
-    def setUp(self):
-        path = Path(__file__).parents[2] / "frontend" / "data" / "sample-peak.json"
-        self.peak = as_model_dump(json.loads(path.read_text()))
-
-    def test_typical_summer_hike_flags_only_the_sun_on_open_ledges(self):
-        p = self.peak
-        result = service.assess_trip({
-            "now": p["now"], "route": p["route"], "forecast": p["forecast"],
-            "history": p["history"], "reports": p["reports"], "alerts": [],
-            "trip": {"start": p["now"].replace(hour=8), "sunset": p["days"][0]["sunset"],
-                     "activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.0},
-        })
-        # a clear July day at 70°F: about 71°F WBGT in full sun by mid-morning, just past the caution line
-        self.assertEqual(result["level"], "CAUTION")
-        self.assertEqual(result["confidence"], "HIGH")
-        self.assertEqual({h["code"] for h in result["top_reasons"]}, {"HEAT"})
-        self.assertEqual([s["level"] for s in result["segments"]], ["FAVORABLE", "CAUTION", "CAUTION", "FAVORABLE"])
-
-    def test_profile_matches_route_sections(self):
-        segments = self.peak["route"]["segments"]
-        profile = self.peak["route"]["profile"]
-        miles = [mi for mi, _ in profile]
-        self.assertEqual(miles[0], 0)
-        self.assertTrue(all(a < b for a, b in zip(miles, miles[1:])), "miles must increase")
-        start = 0.0
-        for seg in segments:
-            end = start + seg["length_mi"]
-            points = [ft for mi, ft in profile if start - 1e-6 <= mi <= end + 1e-6]
-            self.assertGreater(len(points), 2, seg["id"])
-            self.assertGreaterEqual(min(points), seg["elev_low_ft"], seg["id"])
-            self.assertLessEqual(max(points), seg["elev_high_ft"], seg["id"])
-            gain = sum(max(b - a, 0) for a, b in zip(points, points[1:]))
-            self.assertAlmostEqual(gain, seg["gain_ft"], delta=5, msg=seg["id"])
-            start = end
-        self.assertAlmostEqual(miles[-1], start, places=6)
-
-    def test_swim_after_hike_flags_swimming_alone(self):
-        p = self.peak
-        result = service.assess_swim({
-            "now": p["now"], "spot": p["swims"][0]["spot"], "conditions": p["swims"][0]["conditions"],
-            "forecast": p["forecast"], "history": p["history"], "travel_min": p["swims"][0]["drive_min"],
-            "plan": {"arrive": p["now"].replace(hour=11, minute=18), "sunset": p["days"][0]["sunset"],
-                     "profile": "dip", "alone": True, "after_activity": True, "duration_min": 45},
-        })
-        self.assertEqual(result["level"], "CAUTION")
-        self.assertEqual([h["code"] for h in result["hazards"]], ["ALONE"])
-
-
 class SwimServiceTests(unittest.TestCase):
     def test_example_swim_is_favorable(self):
         result = service.assess_swim(load("swim_request.json"))

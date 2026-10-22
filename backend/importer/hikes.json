@@ -762,6 +762,69 @@
         {"label": "Mount Waumbek", "peak": ["Mount Waumbek"], "near": [44.4328, -71.417]},
         {"label": "Trailhead", "trail_end": "Starr King Trail", "near": [44.4186, -71.4668]}
       ]
+    },
+    {
+      "id": "twins",
+      "name": "North and South Twin",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 11.2,
+      "book_source": "https://weirs.com/up-to-the-summits-of-the-twin-mountains/",
+      "bbox": [44.18, -71.62, 44.25, -71.54],
+      "trails": ["North Twin Trail", "North Twin Spur", "Twinway"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.2378, -71.5477]},
+        {"label": "North Twin", "peak": ["North Twin Mountain", "North Twin"], "near": [44.2023, -71.558]},
+        {"label": "South Twin", "peak": ["South Twin Mountain", "South Twin"], "near": [44.1873, -71.5548]},
+        {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.2378, -71.5477]}
+      ]
+    },
+    {
+      "id": "galehead",
+      "name": "Galehead Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.18, -71.625, 44.245, -71.565],
+      "trails": ["Gale River Trail", "Garfield Ridge Trail", "Frost Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Gale River Trail", "near": [44.2365, -71.609]},
+        {"label": "Galehead Mountain", "peak": ["Galehead Mountain"], "near": [44.185, -71.574]},
+        {"label": "Trailhead", "trail_end": "Gale River Trail", "near": [44.2365, -71.609]}
+      ]
+    },
+    {
+      "id": "zealand-mountain",
+      "name": "Zealand Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 11.4,
+      "book_source": "https://hikenewengland.com/ZealandGuyot090201.php",
+      "bbox": [44.172, -71.53, 44.232, -71.47],
+      "trails": ["Zealand Trail", "Twinway"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Zealand Trail", "near": [44.2246, -71.4782]},
+        {"label": "Zealand Mountain", "peak": ["Zealand Mountain", "Mount Zealand"], "near": [44.1797, -71.5213]},
+        {"label": "Trailhead", "trail_end": "Zealand Trail", "near": [44.2246, -71.4782]}
+      ]
+    },
+    {
+      "id": "moriah",
+      "name": "Mount Moriah",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 9.0,
+      "book_source": "https://www.trailtosummit.com/mount-moriah/",
+      "bbox": [44.33, -71.18, 44.395, -71.12],
+      "trails": ["Carter-Moriah Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Carter-Moriah Trail", "near": [44.388, -71.165]},
+        {"label": "Mount Moriah", "peak": ["Mount Moriah"], "near": [44.3403, -71.1315]},
+        {"label": "Trailhead", "trail_end": "Carter-Moriah Trail", "near": [44.388, -71.165]}
+      ]
     }
   ]
 }

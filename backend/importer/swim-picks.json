@@ -519,6 +519,94 @@
     "source": "https://www.recreation.gov/camping/campgrounds/234090",
     "operator": "usace"
    }
+  ],
+  "twins": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "galehead": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "zealand-mountain": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "moriah": [
+   {
+    "spot": {
+     "id": "moose-brook-state-park",
+     "name": "Moose Brook State Park",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+    "location": [
+     44.4078,
+     -71.2306
+    ],
+    "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+    "river": "Moose Brook"
+   }
   ]
  }
 }

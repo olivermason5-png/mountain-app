@@ -623,6 +623,45 @@
    "climb_ft": 2913,
    "rock_mi": 0,
    "first_trail": "Starr King Trail"
+  },
+  {
+   "id": "galehead",
+   "name": "Galehead Mountain",
+   "kind": "summit",
+   "trailhead": [
+    44.2328,
+    -71.6106
+   ],
+   "miles": 10.1,
+   "climb_ft": 3096,
+   "rock_mi": 0.9,
+   "first_trail": "Gale River Trail"
+  },
+  {
+   "id": "zealand-mountain",
+   "name": "Zealand Mountain",
+   "kind": "summit",
+   "trailhead": [
+    44.2246,
+    -71.4786
+   ],
+   "miles": 11.4,
+   "climb_ft": 2436,
+   "rock_mi": 2.6,
+   "first_trail": "Zealand Trail"
+  },
+  {
+   "id": "moriah",
+   "name": "Mount Moriah",
+   "kind": "summit",
+   "trailhead": [
+    44.3833,
+    -71.1686
+   ],
+   "miles": 9.0,
+   "climb_ft": 3136,
+   "rock_mi": 0.2,
+   "first_trail": "Carter-Moriah Trail"
   }
  ]
 }
