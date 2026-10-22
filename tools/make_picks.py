@@ -26,6 +26,7 @@ ON_THE_WAY = {
   "randolph": {"Intervale", "North Conway", "Conway"},
   "pawtuckaway": set(),
   "sandwich-range": {"West Ossipee", "Ossipee"},
+  "jefferson": set(),
 }
 
 def miles(a, b):  # straight-line distance
@@ -37,7 +38,7 @@ def drive_min(a, b):  # straight line x 1.3 for winding roads, at 35 mph, rounde
     return max(5, 5 * round(miles(a, b) * 1.3 / 35 * 60 / 5))
 
 AREAS = {
-  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson"], [
+  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson", "monroe", "hale"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
@@ -49,7 +50,7 @@ AREAS = {
     ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
      "Brewery with a big menu, outdoor seating and live music most nights."),
   ]),
-  "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington", "tuckerman-ravine"], [
+  "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington", "tuckerman-ravine", "carters", "wildcats"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
@@ -198,10 +199,8 @@ AREAS = {
      "Log-cabin pub known for sushi, lobster rolls and ribs."),
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
-    ("Wildcat Inn & Tavern", "Tavern", "beer", "american", "94 Main St, Jackson, NH", (44.1449, -71.1805),
-     "Cozy ski-lodge tavern in Jackson village, often with live music."),
   ]),
-  "randolph": ("the Northern Presidentials", (44.3716, -71.2888), ["adams"], [
+  "randolph": ("the Northern Presidentials", (44.3716, -71.2888), ["adams", "madison"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
@@ -215,6 +214,14 @@ AREAS = {
      "Family-owned home cooking in Tamworth for over 30 years: big breakfasts, famous French toast, and lunch."),
     ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
      "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays."),
+  ]),
+  "jefferson": ("Jefferson", (44.4186, -71.4668), ["waumbek"], [
+    ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
+     "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
+    ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
+     "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
+    ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
+     "Small nano brewery in Gorham, east of the trailhead on Route 2."),
   ]),
 }
 

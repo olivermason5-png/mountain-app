@@ -451,6 +451,19 @@ html { scroll-behavior: smooth; }
 .reality-value { font: 600 1.35rem/1.15 var(--font-sign); color: var(--ink); }
 .reality-label { font-size: 0.875rem; color: var(--ink-soft); }
 .reality-note { margin: 0.65rem 0 0; font-size: 0.875rem; color: var(--ink); max-width: 70ch; }
+/* Not feeling it? The other hikes a short drive away, easier, similar or bigger, one of which can be kept as a backup */
+.nearby { grid-column: 1 / -1; margin: 0; padding: 0.85rem 1rem 0.5rem; border-radius: 12px; background: var(--paper-card); border: 1px solid var(--paper-edge); }
+.nearby-intro { margin: 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
+.nearby-label { margin: 0.75rem 0 0.2rem; font: 600 0.8rem/1.2 var(--font-sign); letter-spacing: 0.05em; text-transform: uppercase; color: var(--sign); }
+.nearby-group ul { margin: 0; padding: 0; list-style: none; }
+.nearby-hike { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.nearby-about { flex: 1 1 15rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; }
+.nearby-about strong { color: var(--ink); }
+.nearby-facts { flex-basis: 100%; font-size: 0.875rem; color: var(--ink-soft); }
+.nearby-tag { font-size: 0.75rem; padding: 0.05rem 0.4rem; border-radius: 6px; background: var(--favorable-bg); color: var(--ok-text); }
+.nearby-switch, .nearby-keep { font: inherit; font-size: 0.875rem; padding: 0.35rem 0.7rem; border-radius: 8px; border: 1px solid var(--sign); background: var(--panel); color: var(--sign); text-decoration: none; cursor: pointer; }
+.nearby-switch:hover, .nearby-keep:hover { background: #f3eedf; }
+.nearby-keep.kept { background: var(--favorable); border-color: var(--favorable); color: #fff; }
 /* Be prepared: a trailhead kiosk for what to do before you go, the ten essentials as trail patches to
    sew on as you pack, the Hike Safe card as its own sign, and a rescue card for if something goes wrong */
 #safety-title { --blaze-color: var(--serious); }
@@ -826,6 +839,9 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .pool-meta .badge { font-size: 0.75rem; padding: 0.08rem 0.5rem; }
 .pool-detail { margin-top: 0.35rem; font-size: 0.9375rem; }
 .pool-detail p { margin: 0.45rem 0 0; }
+/* lakes the Army Corps of Engineers runs, with its water-safety message */
+.swim-corps { padding: 0.5rem 0.7rem; border-radius: 8px; background: var(--water-bg); color: var(--water-deep); font-size: 0.875rem; }
+.swim-corps strong { color: var(--water-deep); }
 .pool-note { color: var(--stream-deep); font-weight: 500; }
 .pool-hazards { margin: 0.5rem 0 0; padding-left: 1.1rem; }
 .stream-headline { margin: 0 0 0.6rem; font-size: 1.0625rem; }

@@ -166,8 +166,24 @@ def compare(hike: dict, refresh: bool, fetch: Fetchers) -> bool:
     return True
 
 
+ROCK_SURFACES = ("slab", "scramble")   # as the page counts miles on rock
+
+
+def hike_summary(data: dict) -> dict:
+    """What the page needs to compare a hike with the others near it, without loading each one."""
+    route = data["route"]
+    return {
+        "trailhead": [round(x, 4) for x in route["path"][0]],
+        "miles": round(route["profile"][-1][0], 1),
+        "climb_ft": sum(s["gain_ft"] for s in route["segments"]),
+        "rock_mi": round(sum(s["length_mi"] for s in route["segments"] if s["surface"] in ROCK_SURFACES), 1),
+        "first_trail": (route.get("trails") or [None])[0],
+    }
+
+
 def write_index(hikes: dict[str, dict]) -> None:
-    built = [{"id": h["id"], "name": h["name"], "kind": h["kind"]}
+    built = [{"id": h["id"], "name": h["name"], "kind": h["kind"],
+              **hike_summary(json.loads((OUTPUT_DIR / f"{h['id']}.json").read_text()))}
              for h in hikes.values() if (OUTPUT_DIR / f"{h['id']}.json").exists()]
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "index.json").write_text(json.dumps({"hikes": built}, indent=1))

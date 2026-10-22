@@ -168,6 +168,30 @@
   "jefferson": {
    "name": "Mt. Jefferson",
    "search": "jefferson"
+  },
+  "madison": {
+   "name": "Mt. Madison",
+   "search": "madison"
+  },
+  "monroe": {
+   "name": "Mt. Monroe",
+   "search": "monroe"
+  },
+  "carters": {
+   "name": "Carter Dome",
+   "search": "carter"
+  },
+  "wildcats": {
+   "name": "Wildcat Mtn.",
+   "search": "wildcat"
+  },
+  "hale": {
+   "name": "Mt. Hale",
+   "search": "hale"
+  },
+  "waumbek": {
+   "name": "Mt. Waumbek",
+   "search": "waumbek"
   }
  }
 }

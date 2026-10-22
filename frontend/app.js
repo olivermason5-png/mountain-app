@@ -17,6 +17,7 @@ const LEVEL_STROKES = {
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 let peak = null;
+let allHikes = [];   // every built hike, from data/hikes/index.json
 
 // Builds an element; strings become text nodes, so API text is never parsed as HTML.
 function el(tag, attrs = {}, ...children) {
@@ -1023,7 +1024,8 @@ function renderVerdict(result, day) {
       el("span", { class: "verdict-spare" }, note)),
     daylightStrip(start, finish, sunrise, sunset),
     el("div", { class: "verdict-notes" }, turnaround(finish, day), ankleWarning()),
-    realityCheck());
+    realityCheck(),
+    nearbyHikes());
 }
 
 // What the hike asks of you, in plain terms, for anyone who thinks "it's only a 4,000-footer": the
@@ -1060,7 +1062,99 @@ function realityCheck() {
       ...(steepest >= 300 ? [fact(feet(steepest), "up or down in its steepest mile")] : [])),
     el("p", { class: "reality-note" },
       "The way down is often the hardest part: tired legs on steep rock are where most falls and twisted ankles happen. "
-      + "Plan for it, and save energy for it."));
+      + "If you're feeling tired, slow down and take a break. Life's short, so stop and enjoy the view."));
+}
+
+// ---------- not feeling it? hikes nearby
+
+// The other built hikes within a short drive, sorted against this one by AMC book time (30 minutes a
+// mile plus 30 minutes per 1,000 ft of climbing) with half an hour more for each mile on rock. One can
+// be kept as a backup, which goes in the plan left with someone and the hike saved for the trail.
+const NEARBY_MAX_MIN = 35;
+const NEARBY_PER_GROUP = 2;
+const SAME_TRAILHEAD_MI = 0.3;
+const EASIER_BELOW = 0.75;   // book time as a share of this hike's
+const BIGGER_ABOVE = 1.33;
+const BACKUPS_KEY = "backup-hikes";   // { hike id: the id of its backup }
+
+function straightMiles([lat1, lon1], [lat2, lon2]) {
+  const rad = Math.PI / 180;
+  const h = Math.sin((lat2 - lat1) * rad / 2) ** 2
+    + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin((lon2 - lon1) * rad / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.sqrt(h));
+}
+
+// The straight line plus 30% for winding roads, at 35 mph, to the nearest 5 minutes, as for food picks.
+function nearbyDriveMin(miles) {
+  return miles < SAME_TRAILHEAD_MI ? 0 : Math.max(5, 5 * Math.round(miles * 1.3 / 35 * 60 / 5));
+}
+
+function bookHours(hike) {
+  return hike.miles / 2 + hike.climb_ft / 2000 + hike.rock_mi / 2;
+}
+
+function readBackups() {
+  try { return JSON.parse(localStorage.getItem(BACKUPS_KEY) ?? "{}"); } catch { return {}; }
+}
+
+// This hike's backup, if it was kept and is still built.
+function backupHike() {
+  const id = readBackups()[peak.id];
+  return allHikes.find((h) => h.id === id && h.trailhead) ?? null;
+}
+
+function keepBackup(id) {
+  const backups = readBackups();
+  if (id) backups[peak.id] = id;
+  else delete backups[peak.id];
+  try { localStorage.setItem(BACKUPS_KEY, JSON.stringify(backups)); } catch { /* storage is off */ }
+}
+
+function nearbyGroups() {
+  const here = allHikes.find((h) => h.id === peak.id);
+  if (!here?.trailhead) return [];
+  const hours = bookHours(here);
+  const near = allHikes
+    .filter((h) => h.id !== here.id && h.trailhead)
+    .map((h) => ({ ...h, drive_min: nearbyDriveMin(straightMiles(here.trailhead, h.trailhead)), ratio: bookHours(h) / hours }))
+    .filter((h) => h.drive_min <= NEARBY_MAX_MIN)
+    .sort((a, b) => a.drive_min - b.drive_min || a.ratio - b.ratio);
+  return [
+    ["Easier", near.filter((h) => h.ratio < EASIER_BELOW)],
+    ["Similar", near.filter((h) => h.ratio >= EASIER_BELOW && h.ratio <= BIGGER_ABOVE)],
+    ["Bigger day", near.filter((h) => h.ratio > BIGGER_ABOVE)],
+  ].map(([label, hikes]) => [label, hikes.slice(0, NEARBY_PER_GROUP)]).filter(([, hikes]) => hikes.length);
+}
+
+function nearbyHikes() {
+  const groups = nearbyGroups();
+  if (!groups.length) return null;
+  const box = el("div", { class: "nearby" });
+  const draw = () => {
+    const kept = backupHike()?.id;
+    const row = (h) => {
+      const keep = el("button", { type: "button", class: `nearby-keep${h.id === kept ? " kept" : ""}`, "aria-pressed": String(h.id === kept) },
+        h.id === kept ? "Backup saved" : "Keep as my backup");
+      keep.addEventListener("click", () => { keepBackup(h.id === kept ? null : h.id); draw(); });
+      return el("li", { class: "nearby-hike" },
+        el("div", { class: "nearby-about" },
+          el("strong", {}, h.name),
+          h.drive_min === 0 ? el("span", { class: "nearby-tag" }, "same trailhead") : null,
+          el("span", { class: "nearby-facts" }, [`${h.miles.toFixed(1)} mi`, `${feet(h.climb_ft)} up`,
+            h.rock_mi >= 0.1 ? `${h.rock_mi.toFixed(1)} mi on rock` : "mostly dirt trail",
+            h.drive_min ? `about ${h.drive_min} min away` : null].filter(Boolean).join(" · "))),
+        el("a", { class: "nearby-switch", href: `?hike=${encodeURIComponent(h.id)}` }, "Switch to this hike"),
+        keep);
+    };
+    box.replaceChildren(
+      el("p", { class: "reality-title" }, "Not feeling it? Try one nearby"),
+      el("p", { class: "nearby-intro" }, `Our other hikes within about ${NEARBY_MAX_MIN} minutes' drive, compared with this one. `
+        + "Keep one as your backup and it goes in the plan you leave with someone."),
+      ...groups.map(([label, hikes]) => el("div", { class: "nearby-group" },
+        el("p", { class: "nearby-label" }, label), el("ul", {}, hikes.map(row)))));
+  };
+  draw();
+  return box;
 }
 
 // Low-cut shoes on a hike with rock or steep ground: most twisted ankles happen on the way down.
@@ -1949,6 +2043,16 @@ function setUpTripDetails() {
   });
 }
 
+// Where to look if the hiker changed their mind at the trailhead.
+function backupLine() {
+  const backup = backupHike();
+  if (!backup) return null;
+  const [lat, lon] = backup.trailhead;
+  return `If I change my mind, I'll hike ${backup.name} instead`
+    + (backup.first_trail ? `, starting on the ${backup.first_trail}` : "")
+    + `: https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+}
+
 // The plan in words, for the person it's left with: what searchers need if the hiker is overdue.
 function tripPlanText(plan, details) {
   const day = new Date(`${plan.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
@@ -1962,6 +2066,7 @@ function tripPlanText(plan, details) {
     details.party ? `Who's going: ${details.party}` : null,
     details.car ? `Car at the trailhead: ${details.car}` : null,
     details.cell ? `My cell: ${details.cell}` : null,
+    backupLine(),
     `The plan and conditions: ${window.location.href}`,
   ].filter(Boolean).join("\n");
 }
@@ -2026,6 +2131,12 @@ function renderSavedLink() {
   link.textContent = `Saved hikes (${count})`;
 }
 
+function backupSnapshot() {
+  const backup = backupHike();
+  return backup ? { name: backup.name, first_trail: backup.first_trail, url: `/?hike=${encodeURIComponent(backup.id)}`,
+    directions: DIRECTIONS_URL + encodeURIComponent(backup.trailhead.join(",")) } : null;
+}
+
 // Everything the trail page shows, already in words, so it needs nothing else to draw it.
 function trailSnapshot({ result, day }) {
   const segments = new Map(peak.route.segments.map((s) => [s.id, s]));
@@ -2059,6 +2170,7 @@ function trailSnapshot({ result, day }) {
     })),
     water: water ? `${water.oz} oz: ${water.bottles} bottle${water.bottles === 1 ? "" : "s"} of ${water.bottle_oz} oz`
       + (water.reserve_bottles ? `, plus ${water.reserve_bottles} in reserve` : "") : null,
+    backup: backupSnapshot(),
     plan_b: trail ? { name: trail.name, drive_min: trail.drive_min, directions: directionsUrl({ name: trail.name, location: trail.access }) } : null,
     reports: peak.netc ? netcLink(peak.netc) : null,
   };
@@ -2445,6 +2557,16 @@ function drawStream(list) {
   for (const path of river.querySelectorAll("path")) path.setAttribute("d", d);
 }
 
+// Lakes the U.S. Army Corps of Engineers runs for flood control, with its own water-safety message.
+function corpsNote() {
+  return el("p", { class: "swim-corps" },
+    el("strong", {}, "A U.S. Army Corps of Engineers lake. "),
+    "At Corps lakes over the last five years, 91% of the people who drowned weren't wearing a life jacket, "
+    + "and nearly half were swimming outside a designated area. Swim at the beach, never alone, and keep kids within arm's reach. ",
+    el("a", { href: "https://www.pleasewearit.com/" }, "Please Wear It"), " · ",
+    el("a", { href: "https://www.nashuatelegraph.com/news/2026/05/22/u-s-army-corps-of-engineers-promotes-water-safety/" }, "Source"));
+}
+
 function swimRow({ swim, reading, usual, result, state }, index, finish, arrive) {
   const id = `swim-spot-${index}`;
   const open = index === openSwim;
@@ -2463,6 +2585,7 @@ function swimRow({ swim, reading, usual, result, state }, index, finish, arrive)
     el("p", {}, finish ? `About ${swim.drive_min} min drive, arriving around ${clock(arrive)}.` : `About ${swim.drive_min} min drive from the trailhead.`,
       result?.confidence ? ` ${result.confidence[0]}${result.confidence.slice(1).toLowerCase()} confidence.` : ""),
     el("p", {}, swim.details, " ", swim.source ? el("a", { href: swim.source }, "Source") : null),
+    swim.operator === "usace" ? corpsNote() : null,
     el("p", { class: "pick-links" },
       el("a", { href: directionsUrl(swim) }, "Directions"),
       ...(finish ? calendarLinks(`After your hike: swim at ${swim.spot.name} (${swim.drive_min} min drive)`, finish,
@@ -3183,6 +3306,7 @@ async function start() {
     document.getElementById("sample-note").textContent = error.message;
     return;
   }
+  allHikes = loaded.hikes;
   renderPicker(loaded.hikes, loaded.current);
   if (loaded.down) {
     showWeatherDown(loaded.down);

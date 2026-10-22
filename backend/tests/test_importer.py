@@ -407,6 +407,20 @@ class CommandTests(unittest.TestCase):
             cli.write_index({"test-loop": LOOP_HIKE})
             self.assertEqual(json.loads((cli.OUTPUT_DIR / "index.json").read_text()), {"hikes": []})
 
+    def test_hike_list_carries_what_the_page_compares_nearby_hikes_by(self):
+        built = {"route": {"path": [[44.12341, -71.54321], [44.2, -71.5]], "profile": [[0, 1500], [4.36, 1500]],
+                           "trails": ["Loop Trail"],
+                           "segments": [{"gain_ft": 900, "length_mi": 2.0, "surface": "dirt"},
+                                        {"gain_ft": 400, "length_mi": 0.34, "surface": "slab"},
+                                        {"gain_ft": 0, "length_mi": 2.02, "surface": "scramble"}]}}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(cli, "OUTPUT_DIR", Path(folder)):
+            (Path(folder) / "test-loop.json").write_text(json.dumps(built))
+            cli.write_index({"test-loop": LOOP_HIKE})
+            entry = json.loads((Path(folder) / "index.json").read_text())["hikes"][0]
+        self.assertEqual({k: entry[k] for k in ("trailhead", "miles", "climb_ft", "rock_mi", "first_trail")},
+                         {"trailhead": [44.1234, -71.5432], "miles": 4.4, "climb_ft": 1300, "rock_mi": 2.4,
+                          "first_trail": "Loop Trail"})
+
     def test_places_are_downloaded_once_with_a_short_try_or_skipped(self):
         hike = {**LOOP_HIKE, "waypoints": [{"near": [44.0, -71.5]}]}
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(cli, "CACHE_DIR", Path(folder)), \

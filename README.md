@@ -100,6 +100,13 @@ says low-cut shoes on a rocky or steep hike (most ankle injuries happen on the w
 and the Help section lists the hikeSafe ten essentials. High New Hampshire peaks link to the Mount
 Washington Observatory's Higher Summits Forecast.
 
+Below that, "Not feeling it? Try one nearby" lists the other built hikes within about 35 minutes'
+drive, sorted into easier, similar and bigger by book time (30 minutes a mile, 30 minutes per 1,000 ft
+of climbing, and 30 more per mile on rock). It reads each hike's trailhead, miles, climbing and rock
+from `data/hikes/index.json`, which any build writes for every built hike, so it appears after the
+next build. One hike can be kept as a backup: it's added to the plan left with someone and to the hike
+saved for the trail, so searchers know where else to look.
+
 ## Search and link previews
 
 Each hike has its own address, `/?hike=<hike-id>`. The server fills in that page's title and summary
@@ -119,7 +126,9 @@ rating uses them. Found spots are marked "Mapped swim spot, not checked by us". 
 hand-added spot, so it gets a gauge too, give it `"river": "Mad River"`.
 
 Spots researched by hand for a hike go in `backend/importer/swim-picks.json`. The command below adds
-them the first time it runs for that hike, with a drive time, even if the map server is busy.
+them the first time it runs for that hike, with a drive time, even if the map server is busy. A spot
+with `"operator": "usace"` is a U.S. Army Corps of Engineers flood-control lake (Surry Mountain Lake,
+Elm Brook Park at Hopkinton-Everett), and its card adds the Corps' water-safety message.
 
 To find spots (needs internet; it can take a few minutes):
 

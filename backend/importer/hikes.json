@@ -666,6 +666,102 @@
         {"label": "Mount Jefferson", "peak": ["Mount Jefferson"], "near": [44.3042, -71.3169]},
         {"label": "Trailhead", "trail_end": "Caps Ridge Trail", "near": [44.2965, -71.3545]}
       ]
+    },
+    {
+      "id": "madison",
+      "name": "Mount Madison",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 8.6,
+      "book_source": "https://hikenewengland.com/AdamsMadison080906.php",
+      "bbox": [44.32, -71.3, 44.376, -71.265],
+      "trails": ["Valley Way", "Pine Link", "Gulfside Trail", "Osgood Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Valley Way", "near": [44.3716, -71.2888]},
+        {"label": "Mount Madison", "peak": ["Mount Madison"], "near": [44.3288, -71.2768]},
+        {"label": "Trailhead", "trail_end": "Valley Way", "near": [44.3716, -71.2888]}
+      ]
+    },
+    {
+      "id": "monroe",
+      "name": "Mount Monroe",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 7.8,
+      "book_source": "https://hikenewengland.com/Monroe990912.php",
+      "bbox": [44.248, -71.37, 44.274, -71.31],
+      "trails": ["Ammonoosuc Ravine Trail", "Crawford Path", "Mount Monroe Loop"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Ammonoosuc Ravine Trail", "near": [44.2669, -71.3613]},
+        {"label": "Mount Monroe", "peak": ["Mount Monroe"], "near": [44.2556, -71.3225]},
+        {"label": "Trailhead", "trail_end": "Ammonoosuc Ravine Trail", "near": [44.2669, -71.3613]}
+      ]
+    },
+    {
+      "id": "carters",
+      "name": "Carter Dome, South and Middle Carter",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.26, -71.23, 44.31, -71.16],
+      "trails": ["Nineteen Mile Brook Trail", "Carter Dome Trail", "Carter-Moriah Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Nineteen Mile Brook Trail", "near": [44.302, -71.2209]},
+        {"label": "South Carter", "peak": ["South Carter Mountain"], "near": [44.2897, -71.1761]},
+        {"label": "Middle Carter", "peak": ["Middle Carter Mountain"], "near": [44.3031, -71.1673]},
+        {"label": "Carter Dome", "peak": ["Carter Dome"], "near": [44.2673, -71.1793]},
+        {"label": "Trailhead", "trail_end": "Nineteen Mile Brook Trail", "near": [44.302, -71.2209]}
+      ]
+    },
+    {
+      "id": "wildcats",
+      "name": "Wildcat D and Wildcat Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.238, -71.26, 44.266, -71.195],
+      "trails": ["Wildcat Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Wildcat Ridge Trail", "near": [44.2454, -71.253]},
+        {"label": "Wildcat D", "peak": ["Wildcat D", "Wildcat Mountain D"], "near": [44.2492, -71.2239]},
+        {"label": "Wildcat Mountain", "peak": ["Wildcat Mountain", "Wildcat A"], "near": [44.2589, -71.2014]},
+        {"label": "Trailhead", "trail_end": "Wildcat Ridge Trail", "near": [44.2454, -71.253]}
+      ]
+    },
+    {
+      "id": "hale",
+      "name": "Mount Hale",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 4.4,
+      "book_source": "https://hikenewengland.com/Hale020921.php",
+      "bbox": [44.215, -71.52, 44.245, -71.475],
+      "trails": ["Hale Brook Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Hale Brook Trail", "near": [44.2355, -71.485]},
+        {"label": "Mount Hale", "peak": ["Mount Hale"], "near": [44.2217, -71.512]},
+        {"label": "Trailhead", "trail_end": "Hale Brook Trail", "near": [44.2355, -71.485]}
+      ]
+    },
+    {
+      "id": "waumbek",
+      "name": "Mount Waumbek",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 6.8,
+      "book_source": "https://www.trailspotting.com/2022/07/mt-starr-king-mt-waumbek-nh.html",
+      "bbox": [44.412, -71.475, 44.44, -71.41],
+      "trails": ["Starr King Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Starr King Trail", "near": [44.4186, -71.4668]},
+        {"label": "Mount Starr King", "peak": ["Mount Starr King"], "near": [44.4347, -71.433]},
+        {"label": "Mount Waumbek", "peak": ["Mount Waumbek"], "near": [44.4328, -71.417]},
+        {"label": "Trailhead", "trail_end": "Starr King Trail", "near": [44.4186, -71.4668]}
+      ]
     }
   ]
 }

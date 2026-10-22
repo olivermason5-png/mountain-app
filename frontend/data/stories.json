@@ -734,6 +734,96 @@
      }
     ]
    }
+  ],
+  "madison": [
+   {
+    "kind": "Strange but true",
+    "title": "The hut that never quit",
+    "text": "Madison Spring Hut, tucked in the gap below the summit, first took in overnight hikers in 1889. That makes it the oldest mountain hut in the country that's still running. It burned down in 1940 and was rebuilt, and today it runs on solar panels, high above the trees.",
+    "sources": [
+     {
+      "name": "Bangor Daily News: Nation's oldest mountain hut reopening",
+      "url": "https://www.bangordailynews.com/2011/06/01/news/nations-oldest-mountain-hut-reopening-in-nh/"
+     }
+    ]
+   }
+  ],
+  "monroe": [
+   {
+    "kind": "Strange but true",
+    "title": "The flower that almost vanished",
+    "text": "Near Monroe grows a tiny yellow flower called Robbins' cinquefoil. Almost all of the world's plants once grew in one patch about the size of a football field, right beside the Crawford Path, and hikers' boots were wiping it out. In 1983 the trail was moved away from it, and by 2002 the flower had bounced back so well it came off the endangered species list.",
+    "sources": [
+     {
+      "name": "U.S. Forest Service: Robbins' cinquefoil recovery",
+      "url": "https://www.fs.usda.gov/wildflowers/Rare_Plants/conservation/success/potentilla_robbinsiana_recovery.shtml"
+     }
+    ]
+   }
+  ],
+  "carters": [
+   {
+    "kind": "Strange but true",
+    "title": "A hunter, his partner and a ghost",
+    "text": "Nobody knows for sure how Carter Dome got its name, but local stories say it's for a hunter named Carter, and the peak next door, Mount Hight, for his hunting partner. Down in Carter Notch, the stone hut built in 1914 is the oldest building in the hut chain still in use, and the hut crew say the friendly ghost of its first hut master still checks in.",
+    "sources": [
+     {
+      "name": "Wikipedia: Carter Dome",
+      "url": "https://en.wikipedia.org/wiki/Carter_Dome"
+     },
+     {
+      "name": "Hut2Hut: Centennial of Carter Notch Hut",
+      "url": "https://hut2hut.info/featured-hut-centennial-of-carter-notch-hut2"
+     }
+    ]
+   }
+  ],
+  "wildcats": [
+   {
+    "kind": "Strange but true",
+    "title": "Riding in a cocoon",
+    "text": "On January 25, 1958, Wildcat opened the first gondola at any ski area in North America. Skiers rode up to the D summit two at a time, in colorful cabins shaped like little cocoons. The gondola ran for 40 years before a chairlift took its place.",
+    "sources": [
+     {
+      "name": "Wikipedia: Wildcat Mountain Ski Area",
+      "url": "https://en.wikipedia.org/wiki/Wildcat_Mountain_Ski_Area"
+     }
+    ]
+   }
+  ],
+  "hale": [
+   {
+    "kind": "Strange but true",
+    "title": "The summit that confuses compasses",
+    "text": "Hikers have found that a compass goes haywire near the big rock pile on top of Mount Hale. Within a few steps of it, the needle can swing far off, and in one spot it flips all the way around so north points south. Nobody has proven why, but the best guess is magnetic rock. It's a good reason to know where you are before you rely on a compass.",
+    "sources": [
+     {
+      "name": "Views from the Top: Hale strange compass behavior",
+      "url": "https://vftt.org/threads/hale-strange-compass-behavior.9260"
+     }
+    ]
+   }
+  ],
+  "waumbek": [
+   {
+    "kind": "Strange but true",
+    "title": "The hotel that never got built",
+    "text": "Just past the top of Mount Starr King stands a lonely stone chimney, all that's left of a shelter that once kept hikers warm. In the 1960s, planners went much further: they surveyed a ski area with an aerial tramway and a hotel on the summit. It was never built, and today the peaks belong to the national forest, and to the friendly Canada jays that live up top all year.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Starr King",
+      "url": "https://en.wikipedia.org/wiki/Mount_Starr_King_(New_Hampshire)"
+     },
+     {
+      "name": "Wikipedia: Mount Waumbek",
+      "url": "https://en.wikipedia.org/wiki/Mount_Waumbek"
+     },
+     {
+      "name": "Trailspotting: Mt Starr King & Mt Waumbek",
+      "url": "https://www.trailspotting.com/2022/07/mt-starr-king-mt-waumbek-nh.html"
+     }
+    ]
+   }
   ]
  }
 }

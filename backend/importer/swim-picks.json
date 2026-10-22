@@ -343,6 +343,182 @@
     ],
     "source": "https://www.nhstateparks.org/find-parks-trails/white-lake-state-park/"
    }
+  ],
+  "madison": [
+   {
+    "spot": {
+     "id": "moose-brook-state-park",
+     "name": "Moose Brook State Park",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+    "location": [
+     44.4078,
+     -71.2306
+    ],
+    "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+    "river": "Moose Brook"
+   }
+  ],
+  "waumbek": [
+   {
+    "spot": {
+     "id": "moose-brook-state-park",
+     "name": "Moose Brook State Park",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+    "location": [
+     44.4078,
+     -71.2306
+    ],
+    "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+    "river": "Moose Brook"
+   }
+  ],
+  "monroe": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "hale": [
+   {
+    "spot": {
+     "id": "lower-ammonoosuc-falls",
+     "name": "Lower Ammonoosuc Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+    "location": [
+     44.2697,
+     -71.4827
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+    "river": "Ammonoosuc River"
+   }
+  ],
+  "carters": [
+   {
+    "spot": {
+     "id": "jackson-falls",
+     "name": "Jackson Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Pools and potholes on Wildcat Brook in Jackson village, free and town-owned. The rocks are very slippery, and summer weekends are busy.",
+    "location": [
+     44.1481,
+     -71.1812
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-jacksonfalls.html",
+    "river": "Wildcat Brook"
+   }
+  ],
+  "wildcats": [
+   {
+    "spot": {
+     "id": "jackson-falls",
+     "name": "Jackson Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Pools and potholes on Wildcat Brook in Jackson village, free and town-owned. The rocks are very slippery, and summer weekends are busy.",
+    "location": [
+     44.1481,
+     -71.1812
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-jacksonfalls.html",
+    "river": "Wildcat Brook"
+   }
+  ],
+  "monadnock": [
+   {
+    "spot": {
+     "id": "surry-mountain-lake-beach",
+     "name": "Surry Mountain Lake Beach",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A 600-foot sandy beach on the flood-control lake the U.S. Army Corps of Engineers built on the Ashuelot River in 1941, 6 miles north of Keene on NH 12A. No lifeguards, so you swim at your own risk; check for posted water-quality advisories. Open Wednesday to Sunday, 8 AM to 8 PM, in season.",
+    "location": [
+     43.0022,
+     -72.3228
+    ],
+    "source": "https://www.recreation.gov/camping/campgrounds/249984",
+    "operator": "usace"
+   }
+  ],
+  "kearsarge": [
+   {
+    "spot": {
+     "id": "elm-brook-park",
+     "name": "Elm Brook Park",
+     "kind": "lake",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A swim beach on Elm Brook Pool, the one developed park in the Corps of Engineers' Hopkinton-Everett flood-control lakes, off NH 127 in Contoocook. No lifeguards. $5 a car, children under 16 free; open 10 AM to 6 PM, closed Tuesdays and Wednesdays, and it can close when the lake is holding back a flood.",
+    "location": [
+     43.1886,
+     -71.7278
+    ],
+    "source": "https://www.recreation.gov/camping/campgrounds/234090",
+    "operator": "usace"
+   }
   ]
  }
 }

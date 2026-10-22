@@ -209,6 +209,26 @@
    "id": "jefferson",
    "name": "Mount Jefferson",
    "kind": "summit"
+  },
+  {
+   "id": "madison",
+   "name": "Mount Madison",
+   "kind": "summit"
+  },
+  {
+   "id": "carters",
+   "name": "Carter Dome, South and Middle Carter",
+   "kind": "summit"
+  },
+  {
+   "id": "wildcats",
+   "name": "Wildcat D and Wildcat Mountain",
+   "kind": "summit"
+  },
+  {
+   "id": "hale",
+   "name": "Mount Hale",
+   "kind": "summit"
   }
  ]
 }
