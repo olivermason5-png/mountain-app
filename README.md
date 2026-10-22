@@ -94,7 +94,9 @@ what searchers ask for: the hike, its trails in the order walked, a map link to 
 and back-by times, when to call 911, and, if filled in, who's going, the car and a cell number (kept on
 the device only). Phones share it with the plan's postcard; elsewhere it's copied to paste into a text
 or email. The trails come from each hike's built file (`route.trails`), so hikes built before it was
-added list them after their next build. The plan card also gives a turnaround time on summit hikes,
+added list them after their next build. The plan card also gives a turnaround time on summit hikes, a "how hard it really is"
+summary (the climb as flights of stairs, miles on open rock, the steepest mile), a warning when the plan
+says low-cut shoes on a rocky or steep hike (most ankle injuries happen on the way down),
 and the Help section lists the hikeSafe ten essentials. High New Hampshire peaks link to the Mount
 Washington Observatory's Higher Summits Forecast.
 

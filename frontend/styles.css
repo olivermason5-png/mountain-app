@@ -435,7 +435,22 @@ html { scroll-behavior: smooth; }
 .trip-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0 0; padding: 0.6rem 0.75rem; background: var(--paper-card); border: 1px solid var(--paper-edge); border-radius: 8px; font: 0.8125rem/1.5 var(--font-body); }
 .essentials-line, .summit-forecast { margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
 .summit-forecast[hidden] { display: none; }
-.verdict-turnaround { font-size: 0.9375rem; color: var(--ink); }
+/* the turnaround time and any footwear warning, full width under the day's strip */
+.verdict-notes { grid-column: 1 / -1; display: grid; gap: 0.45rem; margin: 0; }
+.verdict-notes:empty { display: none; }
+.verdict-turnaround, .verdict-ankle { margin: 0; padding: 0.55rem 0.8rem; border-radius: 10px; font-size: 0.9375rem; max-width: 72ch; }
+.verdict-turnaround { background: #eef3f6; border-left: 3px solid var(--water-deep); color: var(--ink); }
+.verdict-ankle { background: var(--caution-bg); border-left: 3px solid var(--caution); color: var(--ink); }
+.verdict-ankle strong { color: var(--caution); }
+.reality { grid-column: 1 / -1; }
+/* how hard it really is: the climb, the rock and the steepest mile, under the day's strip */
+.reality { margin: 0; padding: 0.85rem 1rem 0.8rem; border-radius: 12px; background: #f3eedf; border: 1px solid var(--paper-edge); }
+.reality-title { margin: 0 0 0.5rem; font: 600 1.05rem/1.2 var(--font-sign); letter-spacing: 0.04em; text-transform: uppercase; color: var(--sign); }
+.reality-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0.6rem 1.25rem; }
+.reality-fact { display: grid; gap: 0.1rem; min-width: 0; }
+.reality-value { font: 600 1.35rem/1.15 var(--font-sign); color: var(--ink); }
+.reality-label { font-size: 0.875rem; color: var(--ink-soft); }
+.reality-note { margin: 0.65rem 0 0; font-size: 0.875rem; color: var(--ink); max-width: 70ch; }
 /* Be prepared: a trailhead kiosk for what to do before you go, the ten essentials as trail patches to
    sew on as you pack, the Hike Safe card as its own sign, and a rescue card for if something goes wrong */
 #safety-title { --blaze-color: var(--serious); }

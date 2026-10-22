@@ -1020,9 +1020,58 @@ function renderVerdict(result, day) {
       el("span", { class: "verdict-time" }, weatherIcon(kind, { sun: "Daylight", sunset: "Near sunset", moon: "After dark" }[kind]),
         clock(result.est_finish)),
       el("span", { class: "verdict-length" }, `A ${duration(finish - start)} hike, starting ${clock(result.segments[0].enter)}`),
-      el("span", { class: "verdict-spare" }, note),
-      turnaround(finish, day)),
-    daylightStrip(start, finish, sunrise, sunset));
+      el("span", { class: "verdict-spare" }, note)),
+    daylightStrip(start, finish, sunrise, sunset),
+    el("div", { class: "verdict-notes" }, turnaround(finish, day), ankleWarning()),
+    realityCheck());
+}
+
+// What the hike asks of you, in plain terms, for anyone who thinks "it's only a 4,000-footer": the
+// climb as flights of stairs, how much of it is on rock, and its steepest mile.
+const FEET_PER_STORY = 10;
+const ROCK = new Set(["slab", "scramble"]);
+
+function routeFacts() {
+  const segments = peak.route.segments;
+  const profile = peak.route.profile;
+  let steepest = 0;
+  for (let i = 0, j = 0; i < profile.length; i += 1) {   // the biggest rise or drop over any mile
+    while (j < profile.length - 1 && profile[j][0] - profile[i][0] < 1) j += 1;
+    if (profile[j][0] - profile[i][0] >= 1) steepest = Math.max(steepest, Math.abs(profile[j][1] - profile[i][1]));
+  }
+  return {
+    climb: segments.reduce((sum, s) => sum + s.gain_ft, 0),
+    rock: segments.filter((s) => ROCK.has(s.surface)).reduce((sum, s) => sum + s.length_mi, 0),
+    steepest,
+  };
+}
+
+function realityCheck() {
+  const { climb, rock, steepest } = routeFacts();
+  const stories = Math.round(climb / FEET_PER_STORY / 10) * 10;
+  const fact = (value, label) => el("div", { class: "reality-fact" },
+    el("span", { class: "reality-value" }, value), el("span", { class: "reality-label" }, label));
+  return el("div", { class: "reality" },
+    el("p", { class: "reality-title" }, "How hard it really is"),
+    el("div", { class: "reality-facts" },
+      fact(`${feet(climb)} up`, stories >= 10 ? `like climbing the stairs of a ${stories}-story building` : "a gentle climb"),
+      fact(rock >= 0.1 ? `${rock.toFixed(1)} mi on rock` : "Mostly dirt trail",
+        rock >= 0.1 ? "open slabs, ledges and scrambles, slower and harder on the legs" : "roots and rocks, but little open ledge"),
+      ...(steepest >= 300 ? [fact(feet(steepest), "up or down in its steepest mile")] : [])),
+    el("p", { class: "reality-note" },
+      "The way down is often the hardest part: tired legs on steep rock are where most falls and twisted ankles happen. "
+      + "Plan for it, and save energy for it."));
+}
+
+// Low-cut shoes on a hike with rock or steep ground: most twisted ankles happen on the way down.
+function ankleWarning() {
+  if (document.getElementById("plan-form").elements.ankle.value !== "low") return null;
+  const { rock, steepest } = routeFacts();
+  if (rock < 0.1 && steepest < 700) return null;
+  return el("p", { class: "verdict-ankle" },
+    el("strong", {}, "Ankle support: "),
+    "on these trails, search and rescue officers see most ankle injuries on the way down, when hikers are tired, "
+    + "and almost always in low-cut shoes. Boots that come up over the ankle are the safer pick.");
 }
 
 // On a summit hike, the latest time to leave the top and still be down by sunset at the plan's pace:
@@ -1031,7 +1080,7 @@ function turnaround(finish, day) {
   if (peak.kind !== "summit" || !plan) return null;
   const descentMin = Math.round((finish - Date.parse(plan.summitIso)) / 60000);
   if (descentMin <= 0) return null;
-  return el("span", { class: "verdict-turnaround" },
+  return el("p", { class: "verdict-turnaround" },
     el("strong", {}, "Turnaround: "), `leave the summit by ${clock(addMinutes(day.sunset, -descentMin))} to be down by sunset, `
       + `and if you're not there by then, turn back anyway. The way down takes about ${duration(descentMin * 60000)}.`);
 }
@@ -1045,7 +1094,7 @@ function duration(ms) {
 }
 
 const MISSING_WORDS = { activity: "activity", day: "day", time: "start time", half: "AM or PM", pace: "pace", tread: "shoes",
-  traction: "traction" };
+  ankle: "ankle support", traction: "traction" };
 
 // Until every part of the plan is filled in, the band asks for what's missing and rates nothing, and
 // the parts of the page that depend on the plan wait too.
@@ -1997,7 +2046,8 @@ function trailSnapshot({ result, day }) {
     call_by: clock(addMinutes(result.est_finish, CALL_AFTER_MIN)),
     latest_start: clock(result.latest_start),
     sunset: clock(day.sunset),
-    plan: [choiceInput("activity").value, `${choiceInput("pace").value} pace`, choiceInput("tread").value, choiceInput("traction").value].join(" · "),
+    plan: [choiceInput("activity").value, `${choiceInput("pace").value} pace`, `${choiceInput("tread").value} ${choiceInput("ankle").value}`,
+      choiceInput("traction").value].join(" · "),
     sections: result.segments.map((s) => ({
       name: segments.get(s.segment_id)?.name ?? s.segment_id,
       miles: segments.get(s.segment_id)?.length_mi ?? null,
@@ -2445,13 +2495,14 @@ function swimRow({ swim, reading, usual, result, state }, index, finish, arrive)
 
 const ACTIVITY_TEXT = { hike: "a hike", trail_run: "a trail run" };
 const TREAD_TEXT = { good: "shoes with good tread", worn: "worn shoes", unknown: "shoes of unknown tread" };
+const ANKLE_TEXT = { low: "that are low-cut", high: "with ankle support" };
 const TRACTION_TEXT = { none: "no traction", microspikes: "microspikes", crampons: "crampons", unknown: "unknown traction" };
 
 // Says what the route colors are rating.
 function renderSceneNote(values, day) {
   const when = ["Today", "Tomorrow"].includes(day.label) ? day.label.toLowerCase() : day.label;
   const described = `${ACTIVITY_TEXT[values.get("activity")]} ${when} at ${clock(withClock(day.sunset, values.get("start")))}, ` +
-    `in ${TREAD_TEXT[values.get("tread")]}, with ${TRACTION_TEXT[values.get("traction")]}`;
+    `in ${TREAD_TEXT[values.get("tread")]} ${ANKLE_TEXT[values.get("ankle")]}, with ${TRACTION_TEXT[values.get("traction")]}`;
   document.getElementById("scene-note").textContent = `The route colors rate your plan: ${described}.`;
 }
 
@@ -2475,7 +2526,7 @@ function setUpInfoButtons() {
 // they change, and the hiker's usual way of going (activity, start time, pace, shoes, traction), kept
 // once they've changed the plan to make it theirs. The day isn't kept: it's always a new one.
 const REMEMBERED = ["weight", "heat"];
-const USUAL_PLAN = ["activity", "time", "half", "pace", "tread", "traction"];
+const USUAL_PLAN = ["activity", "time", "half", "pace", "tread", "ankle", "traction"];
 
 // The weight typed in, or null when it's blank or out of range.
 function weightLb(form) {
@@ -2543,7 +2594,7 @@ function fillTypicalPlan(form, usual = false) {
   if (!date) return;
   const [h, m] = start.split(":").map(Number);
   const typical = { activity: "hike", day: date, time: `${h % 12 || 12}:${String(m).padStart(2, "0")}`,
-                    half: h >= 12 ? "pm" : "am", pace: "1", tread: "good", traction: "none" };
+                    half: h >= 12 ? "pm" : "am", pace: "1", tread: "good", ankle: "low", traction: "none" };
   for (const key of PLAN_ORDER) {
     if (!form.elements[key].value) form.elements[key].value = typical[key];
     showChoice(form, key);
@@ -2769,6 +2820,8 @@ const PLAN_CHOICES = {
       ["1", /stand|normal|average|book|regular|moderate|medium/]] },
   tread: { what: "shoes", options: [["good", "shoes with good tread"], ["worn", "worn shoes"], ["unknown", "shoes of unknown tread"]],
     synonyms: [["unknown", NOT_SURE], ["worn", /worn|old|bald|smooth|sneaker|bad|flat/], ["good", /good|new|boot|grip|lug|trail/]] },
+  ankle: { what: "ankle support", options: [["low", "that are low-cut"], ["high", "with ankle support"]],
+    synonyms: [["high", /boot|ankle|high|mid|support|over/], ["low", /low|runner|sneaker|shoe|trail run|approach/]] },
   traction: { what: "traction", options: [["none", "no traction"], ["microspikes", "microspikes"], ["crampons", "crampons"],
     ["unknown", "unknown traction"]],
     synonyms: [["unknown", NOT_SURE], ["crampons", /crampon/], ["microspikes", /micro|spike|chain|yak|kahtoola|cleat/],
@@ -2777,7 +2830,7 @@ const PLAN_CHOICES = {
   time: { what: "start time", options: [], synonyms: [] },  // like 8:30, with AM or PM chosen beside it
   half: { what: "AM or PM", options: [["am", "AM"], ["pm", "PM"]], synonyms: [["pm", /^p|after|even|noon|night/], ["am", /^a|morn/]] },
 };
-const PLAN_ORDER = ["activity", "day", "time", "half", "pace", "tread", "traction"];
+const PLAN_ORDER = ["activity", "day", "time", "half", "pace", "tread", "ankle", "traction"];
 
 // Days to choose from: today only while a start before the latest start time is still ahead.
 function renderDays() {

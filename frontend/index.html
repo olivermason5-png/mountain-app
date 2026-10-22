@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=116">
-  <script src="app.js?v=116" defer></script>
+  <link rel="stylesheet" href="styles.css?v=117">
+  <script src="app.js?v=117" defer></script>
 </head>
 <body>
   <main class="page">
@@ -96,6 +96,7 @@
           <input class="choice" data-choice="pace" placeholder="which" aria-label="Pace: tenacious, standard or easygoing">
           <span>pace, in</span>
           <input class="choice" data-choice="tread" placeholder="which shoes" aria-label="Shoe grip">
+          <input class="choice" data-choice="ankle" placeholder="low-cut or not" aria-label="Ankle support">
           <span>with</span>
           <input class="choice" data-choice="traction" placeholder="what traction" aria-label="Traction for ice">
           <span>for ice.</span>
@@ -106,6 +107,7 @@
           <input type="hidden" name="start" max="18:00">
           <input type="hidden" name="pace">
           <input type="hidden" name="tread">
+          <input type="hidden" name="ankle">
           <input type="hidden" name="traction">
         </form>
         <p class="plan-problem" id="plan-problem" role="alert" hidden></p>
@@ -140,6 +142,7 @@
         <div class="info-text" id="tread-info" hidden>
           <p><strong>Shoe grip</strong> is how much bite your soles have on rock. <strong>Good tread</strong> means deep, sharp lugs, like most hiking boots and trail runners in good shape. <strong>Worn tread</strong> means the lugs are worn flat or there are smooth patches, or the shoes were never made for trails, like everyday sneakers.</p>
           <p>It matters because worn soles slip on wet rock, open slabs and roots, so they raise the rating on those sections.</p>
+          <p><strong>Ankle support</strong> means boots that come up over the ankle. On rocky trails, most twisted ankles happen on the way down, when legs are tired, and almost always in low-cut shoes or trail runners.</p>
         </div>
         <div class="info-text" id="traction-info" hidden>
           <p><strong>Traction for ice</strong> is anything you strap over your shoes for ice and packed snow. <strong>Microspikes</strong> are a rubber harness with short chains and spikes, and are what most hikers here carry from late fall to spring. <strong>Crampons</strong> have long steel points and are for steep, hard snow and ice above treeline, usually with stiff boots.</p>
