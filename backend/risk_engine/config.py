@@ -1,4 +1,4 @@
-"""Tunable thresholds for the Phase 1 risk engine.
+"""Tunable thresholds for the risk engine.
 
 Each value is labeled with its basis:
   (guidance)       taken from a published convention or formula
@@ -6,7 +6,7 @@ Each value is labeled with its basis:
                    and incident data; not yet validated
 """
 
-RULES_VERSION = "1.1.0"
+RULES_VERSION = "1.4.0"
 
 NOTICE = (
     "Informational only. Mountain conditions change quickly and forecasts can be "
@@ -65,6 +65,45 @@ MODEL_PRECIP_SPREAD = 0.30
 # Months when traction is on the gear list regardless of forecast
 # (White Mountains shoulder and winter season practice)
 TRACTION_MONTHS = frozenset({10, 11, 12, 1, 2, 3, 4, 5})
+
+# Heat stress, as wet bulb globe temperature (WBGT, F): the measure used for exercise in heat,
+# combining air temperature, humidity and sun. Limits from the WBGT activity table in the MSD
+# Manual (guidance): for people used to the heat, caution above 70, brief activity "only if
+# fit" above 80, avoid activity above 88; for people not used to it, avoid hiking above 70 and
+# stop exercise above 75. Acclimatizing to heat takes 10 to 14 days (NWS).
+HEAT_LIMITS_F = {"caution": 70, "serious": 80, "not_recommended": 88}
+HEAT_SENSITIVE_LIMITS_F = {"serious": 70, "not_recommended": 75}
+# Full sun raises WBGT over full shade by about 6 C (11 F) at a high summer sun: shade lowers
+# it about 0.7 C per 10% of sun blocked (guidance: "Broad Scale Spatial Modelling of Wet Bulb
+# Globe Temperature to Investigate Impact of Shade and Airflow", IJERPH 2023).
+# Scaled down for partial shade, cloud, and a lower sun (starting values).
+SUN_LOAD_MAX_F = 11.0
+SUN_LOAD_FULL_ELEVATION_DEG = 60  # sun at least this high counts as full strength
+SUN_SHARE = {"shade": 0.0, "partial": 0.5, "open": 1.0}
+# Sun protection from UV index 3 (guidance: EPA UV index scale, "moderate").
+UV_PROTECT_INDEX = 3
+
+# Drinking water. REI: "about one half-liter of water per hour of moderate activity in
+# moderate temperatures", a liter or more in high heat; heat work/rest tables: 3/4 quart
+# per hour for moderate work and 1 quart for hard work in the heat, 1 quart the most they
+# list (guidance). Sweat comes from the heat the body makes, which follows body weight and
+# effort; sex makes no difference once heat production is accounted for (guidance:
+# Gagnon & Kenny). Rates are for the reference weight and scale with it.
+WATER_REFERENCE_LB = 154          # 70 kg (starting value)
+WATER_MILD_OZ_PER_H = 17          # half a liter in mild conditions (guidance)
+WATER_HOT_OZ_PER_H = 32           # one quart in the heat (guidance)
+# Mild and hot, as WBGT: the heat tables give 3/4 quart for moderate work from WBGT 78 and
+# 1 quart from 88 (guidance); 65 is mild (starting value). Without humidity data, air
+# temperature is used instead, mild at 70 and hot at 90 (starting values).
+WATER_MILD_WBGT_F, WATER_HOT_WBGT_F = 65, 88
+WATER_MILD_F, WATER_HOT_F = 70, 90
+WATER_RUN_FACTOR = 4 / 3          # hard work against moderate work: 1 quart against 3/4 (guidance)
+WATER_MAX_OZ_PER_H = 32           # drinking more than you sweat risks hyponatremia (guidance)
+BOTTLE_OZ = 16.9                  # the half-liter bottle sold at gas stations
+# One bottle more to carry, not to drink, when heat stress is forecast on the route or heat
+# affects the hiker more: in heat, a slower pace or a long rest in the shade can stretch the
+# day (starting value).
+WATER_RESERVE_BOTTLES = 1
 
 # NWS alerts that make a trip Not recommended; other Warnings are Serious,
 # Watches and Advisories are Caution

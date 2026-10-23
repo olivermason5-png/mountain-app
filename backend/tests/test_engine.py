@@ -3,10 +3,12 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 from risk_engine import evaluate, to_dict
-from risk_engine.engine import book_minutes, wind_chill_f
+from risk_engine.engine import (
+    book_minutes, sun_load_f, water_rate_oz_per_h, wbgt_f, wet_bulb_c, wind_chill_f,
+)
 from risk_engine.models import (
     Activity, Confidence, Forecast, ForecastHour, Ground, Level, RecentHistory,
-    Route, Segment, Surface, TrailReport, Traction, Tread, Trip,
+    Route, Segment, Sun, Surface, TrailReport, Traction, Tread, Trip,
 )
 
 TZ = timezone(timedelta(hours=-4))  # Eastern Daylight Time
@@ -120,6 +122,41 @@ class RatingTests(unittest.TestCase):
         self.assertEqual(result.level, Level.NOT_RECOMMENDED)
 
 
+def overnight_rain_forecast(morning_temp_f=50.0):
+    """Rain from 6 to 7 AM, then dry from 7 AM on; the hike starts at 8 AM."""
+    base = make_forecast(temp_f=morning_temp_f)
+    hours = tuple(replace(h, precip_prob=0.8) if h.start.hour == 6 else h for h in base.hours)
+    return replace(base, hours=hours)
+
+
+class RainBeforeArrivalTests(unittest.TestCase):
+    """Rain forecast between now and the start counts, even with a dry morning and dry reports."""
+
+    def test_rain_before_the_start_wets_the_slabs(self):
+        result = run(forecast=overnight_rain_forecast())
+        slabs = segment(result, "s2")
+        self.assertEqual(slabs.ground, Ground.WET)
+        self.assertEqual(slabs.level, Level.CAUTION)            # good tread on wet slabs
+
+    def test_rain_then_freezing_makes_ice(self):
+        # 33°F at the trailhead is below freezing at the slabs' 2,400 ft
+        result = run(forecast=overnight_rain_forecast(morning_temp_f=33.0))
+        self.assertEqual(segment(result, "s2").ground, Ground.ICE)
+
+    def test_cold_before_the_rain_does_not_make_ice(self):
+        base = make_forecast()
+        hours = tuple(replace(h, temp_f=30.0) if h.start.hour == 6 else
+                      replace(h, precip_prob=0.8) if h.start.hour == 7 else h for h in base.hours)
+        result = run(forecast=replace(base, hours=hours))
+        self.assertEqual(segment(result, "s2").ground, Ground.WET)
+
+    def test_rain_after_the_section_is_passed_does_not_count(self):
+        base = make_forecast()
+        hours = tuple(replace(h, precip_prob=0.8) if h.start.hour == 15 else h for h in base.hours)
+        result = run(forecast=replace(base, hours=hours))
+        self.assertEqual(segment(result, "s2").ground, Ground.DRY)
+
+
 class DataQualityTests(unittest.TestCase):
     def test_stale_forecast_is_unknown(self):
         result = run(forecast=make_forecast(age_h=13))
@@ -160,6 +197,97 @@ class DaylightAndOutputTests(unittest.TestCase):
             self.assertIn(key, data)
         self.assertLessEqual(len(data["top_reasons"]), 3)
         self.assertEqual(data["top_reasons"][0]["level"], "NOT_RECOMMENDED")
+
+
+class WaterTests(unittest.TestCase):
+    TRIP_HOURS = 183 / 60   # book time for the sample loop
+
+    def test_mild_day_is_half_a_liter_an_hour(self):
+        result = run()   # 50°F at the trailhead, cooler higher up
+        self.assertAlmostEqual(result.water_oz, 17 * self.TRIP_HOURS)
+        self.assertEqual(to_dict(result)["water"], {"oz": 52, "bottles": 4, "bottle_oz": 16.9, "for_weight_lb": 154,
+                                                    "reserve_bottles": 0})
+        # each section's share follows its book time
+        self.assertEqual([s["water_oz"] for s in to_dict(result)["segments"]],
+                         [round(17 * book_minutes(seg) / 60, 1) for seg in ROUTE.segments])
+
+    def test_rate_rises_with_heat_and_weight(self):
+        self.assertAlmostEqual(water_rate_oz_per_h(80, TRIP), 24.5)   # halfway from 70 to 90°F
+        self.assertAlmostEqual(water_rate_oz_per_h(60, replace(TRIP, weight_lb=231)), 25.5)
+        self.assertAlmostEqual(run(forecast=make_forecast(temp_f=95)).water_oz, 32 * self.TRIP_HOURS)
+
+    def test_running_needs_more_but_never_past_the_hourly_limit(self):
+        runner = replace(TRIP, activity=Activity.TRAIL_RUN)
+        self.assertAlmostEqual(water_rate_oz_per_h(60, runner), 17 * 4 / 3)
+        self.assertEqual(water_rate_oz_per_h(95, replace(runner, weight_lb=220)), 32)
+
+    def test_no_estimate_without_forecast_for_the_whole_trip(self):
+        result = run(forecast=make_forecast(last_hour=9))
+        self.assertIsNone(result.water_oz)
+        self.assertIsNone(to_dict(result)["water"])
+        self.assertIsNone(to_dict(result)["segments"][0]["water_oz"])
+
+
+def summer_day(**overrides):
+    """A humid summer day: 84°F at the trailhead, dew point 68°F, clear, sun high."""
+    values = dict(temp_f=84.0, dewpoint_f=68.0, sky_cover=0.0, sun_elevation_deg=65.0, uv_index=8.0)
+    values.update(overrides)
+    return make_forecast(**values)
+
+
+class HeatTests(unittest.TestCase):
+    def test_wet_bulb_matches_stull(self):
+        self.assertAlmostEqual(wet_bulb_c(20, 50), 13.7, places=1)   # the paper's worked example
+
+    def test_sun_adds_to_wbgt_by_exposure_cloud_and_sun_height(self):
+        hour = summer_day().hours[6]
+        self.assertAlmostEqual(sun_load_f("open", hour), 11.0)
+        self.assertAlmostEqual(sun_load_f("partial", hour), 5.5)
+        self.assertEqual(sun_load_f("shade", hour), 0.0)
+        self.assertEqual(sun_load_f("open", replace(hour, sky_cover=1.0)), 0.0)
+        self.assertEqual(sun_load_f("open", replace(hour, sun_elevation_deg=-5)), 0.0)
+        self.assertAlmostEqual(sun_load_f("open", replace(hour, sun_elevation_deg=30)), 11 * 0.5 / 0.866, places=2)
+
+    def test_open_ledges_in_the_sun_rate_worse_than_shaded_woods(self):
+        result = run(forecast=summer_day())
+        self.assertEqual(segment(result, "s2").level, Level.SERIOUS)   # open slabs, about 86°F WBGT
+        heat = next(h for h in segment(result, "s2").hazards if h.code == "HEAT")
+        self.assertIn("in full sun", heat.message)
+        self.assertEqual(segment(result, "s1").level, Level.CAUTION)   # woods: about 76°F WBGT
+
+    def test_heat_affects_me_more_uses_the_stricter_limits(self):
+        result = run(forecast=summer_day(), trip=replace(TRIP, heat_sensitive=True))
+        self.assertEqual(segment(result, "s2").level, Level.NOT_RECOMMENDED)
+        self.assertEqual(segment(result, "s1").level, Level.NOT_RECOMMENDED)   # 76°F is past 75
+        cooler = run(forecast=summer_day(temp_f=80.0, dewpoint_f=62.0), trip=replace(TRIP, heat_sensitive=True))
+        self.assertEqual(segment(cooler, "s1").level, Level.SERIOUS)   # woods about 72°F
+
+    def test_section_sun_overrides_the_treeline_default(self):
+        shaded = Route("r", "R", (replace(ROUTE.segments[1], sun=Sun.SHADE),))
+        hazards = segment(run(forecast=summer_day(), route=shaded), "s2").hazards
+        self.assertIn("in the shade", next(h for h in hazards if h.code == "HEAT").message)
+
+    def test_no_heat_rating_without_humidity(self):
+        result = run(forecast=make_forecast(temp_f=95))
+        self.assertFalse(any(h.code == "HEAT" for s in result.segments for h in s.hazards))
+
+    def test_sun_protection_on_the_gear_list(self):
+        self.assertIn("Sunscreen, sunglasses, and a hat (UV index up to 8 on open sections)",
+                      run(forecast=summer_day()).gear)
+        self.assertFalse(any("Sunscreen" in g for g in run(forecast=summer_day(uv_index=2.0)).gear))
+
+    def test_reserve_bottle_when_heat_is_a_factor(self):
+        self.assertEqual(run(forecast=summer_day()).water_reserve_bottles, 1)            # heat stress forecast
+        cool = make_forecast(dewpoint_f=40.0)
+        self.assertEqual(run(forecast=cool).water_reserve_bottles, 0)
+        self.assertEqual(run(forecast=cool, trip=replace(TRIP, heat_sensitive=True)).water_reserve_bottles, 1)
+
+    def test_water_follows_wbgt_when_humidity_is_known(self):
+        self.assertAlmostEqual(water_rate_oz_per_h(60, TRIP, wbgt=88), 32)
+        self.assertAlmostEqual(water_rate_oz_per_h(95, TRIP, wbgt=65), 17)
+        humid, dry = run(forecast=summer_day()), run(forecast=summer_day(dewpoint_f=40.0))
+        self.assertGreater(humid.water_oz, dry.water_oz)
+        self.assertGreater(wbgt_f(84, 68, 11), wbgt_f(84, 68))
 
 
 if __name__ == "__main__":

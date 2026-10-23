@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from . import config as C
-from .engine import hazard_dict, hours_overlapping, level_name
+from .engine import clock, hazard_dict, hours_overlapping, level_name
 from .models import (
     Confidence, Forecast, Hazard, Level, RecentHistory, SwimAssessment, SwimPlan,
     SwimProfile, SwimSpot, WaterConditions, WaterKind,
@@ -84,11 +84,11 @@ def _hazards(spot: SwimSpot, conditions: WaterConditions, forecast: Forecast,
     latest_arrival = plan.sunset - timedelta(minutes=plan.duration_min)
     if plan.arrive >= plan.sunset:
         hazards.append(Hazard("DAYLIGHT", Level.NOT_RECOMMENDED,
-                              f"Arrival is after sunset ({plan.sunset:%H:%M})."))
+                              f"Arrival is after sunset ({clock(plan.sunset)})."))
     elif end > plan.sunset:
         hazards.append(Hazard("DAYLIGHT", Level.SERIOUS,
-                              f"Swim would end after sunset ({plan.sunset:%H:%M}).",
-                              f"Arrive by {latest_arrival:%H:%M}."))
+                              f"Swim would end after sunset ({clock(plan.sunset)}).",
+                              f"Arrive by {clock(latest_arrival)}."))
 
     if plan.alone:
         open_water = plan.profile is SwimProfile.OPEN_WATER
@@ -178,7 +178,7 @@ def rank_swims(assessments: list[SwimAssessment]) -> list[SwimAssessment]:
 
 
 def swim_to_dict(assessment: SwimAssessment) -> dict:
-    """JSON-ready output shared by the website, public API and MCP server."""
+    """JSON-ready output shared by the website and the public API."""
     return {
         "rules_version": assessment.rules_version,
         "spot_id": assessment.spot_id,

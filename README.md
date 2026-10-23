@@ -4,9 +4,13 @@ Hiking, trail running and swim conditions for people and AI agents.
 
 ## Layout
 
-- `backend/risk_engine/` – the rating rules (see `backend/RULES.md`)
-- `backend/app/` – FastAPI web API that serves the ratings
-- `backend/tests/` – tests; `tests/fixtures/` holds example API requests
+- `backend/risk_engine/`: the rating rules (see `backend/RULES.md`)
+- `backend/app/`: FastAPI web API that serves the ratings
+- `backend/tests/`: tests; `tests/fixtures/` holds example API requests
+- `backend/importer/`: builds hike files from OpenStreetMap trails, elevations, land cover and tree height maps; hikes are defined in `hikes.json`
+- `frontend/`: the peak page, served by the same server; `frontend/data/` holds sample peak data and built hikes
+- `tools/`: scripts that build the hand-made data files: the food picks (`make_picks.py`) and the
+  topographic map behind the page (`make_topo.py`, which writes `frontend/img/topo.svg`)
 
 ## Setup (Windows, from the project folder)
 
@@ -26,5 +30,217 @@ cd backend
 uvicorn app.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs to try the endpoints. Paste the contents of
-`tests/fixtures/trip_request.json` or `swim_request.json` as the request body.
+Then open http://127.0.0.1:8000 for the peak page, or http://127.0.0.1:8000/docs
+for the API docs.
+
+The page fetches the live National Weather Service forecast for each hike (cached for an hour),
+so the server needs internet. Open-Meteo (recent rain, sunrise, sunset, UV) is optional: its free
+service limits how often it's asked, and Render's servers share addresses with other apps, so it sometimes
+says "too many requests". Then the server works out sunrise and sunset itself, takes recent rain from the
+nearest weather station (or rates the rock as possibly wet, and says so), and leaves UV out. If the National
+Weather Service stops answering, the last forecast is shown for up to six hours, with a note. Swim spots for each hike are listed in `frontend/data/swim-spots.json`
+(see Swim spots below).
+
+## Put it online
+
+The site runs on [Render](https://render.com) from the settings in `render.yaml`. Push the project to
+GitHub, including the hike files in `frontend/data/hikes`, then in Render choose New > Blueprint and
+pick the repository. Each push to GitHub updates the site. `.python-version` sets Python 3.13.
+
+The free plan sleeps after 15 minutes without visitors (the next visit takes about a minute) and
+forgets saved files on every update, so the hiker counts below start over. Before launch, change
+`plan: free` to `plan: starter` and add a disk, then set `REFERRALS_DB` to a file on it.
+
+## Hikers sent to each place
+
+When someone uses Directions or a calendar link for one of the hand-picked places or Beer Trail
+breweries, the page tells the server, and it adds one to that place's count for the month. Only
+the month, place, trailhead area and link type are kept, as totals: nothing about the person.
+Places that aren't on `frontend/data/food-picks.json` aren't counted. To print a month's report:
+
+```
+cd backend
+python -m app.referrals 2026-11
+```
+
+The counts are kept in `backend/data/referrals.sqlite`. On a host that wipes its files on each
+deploy, set `REFERRALS_DB` to a path on a disk that's kept, or the counts start over.
+
+## Visits
+
+The page also counts visits each week as new or returning, at most once a day per browser. The
+browser keeps only the date of its last visit (no ID, no cookie), and the server keeps only weekly
+totals, in the same database as the place counts. Open the site once with `?count=off` on each of
+your own browsers so your visits aren't counted (`?count=on` undoes it). To print the last 8 weeks:
+
+```
+cd backend
+python -m app.visits
+```
+
+## Trail reports
+
+Each hike links to its reports on New England Trail Conditions (`frontend/data/trail-reports.json`),
+with the site owner's OK. The site only links there: it doesn't read, copy or summarize the reports,
+as the owner asked.
+The link sits under the plan and is worded from our own forecast (ice, snow, wet rock or a bad rating
+make it stand out), with a second link asking hikers to post what they found. Clicks on both are counted
+by hike, totals only, and shown at the end of `python -m app.referrals 2026-11`.
+
+## Leaving a plan with someone
+
+Under a rated plan, "Leave my plan with someone" sends the person who'll call for help if you're late
+what searchers ask for: the hike, its trails in the order walked, a map link to the trailhead, the start
+and back-by times, when to call 911, and, if filled in, who's going, the car and a cell number (kept on
+the device only). Phones share it with the plan's postcard; elsewhere it's copied to paste into a text
+or email. The trails come from each hike's built file (`route.trails`), so hikes built before it was
+added list them after their next build. The plan card also gives a turnaround time on summit hikes, a "how hard it really is"
+summary (the climb as flights of stairs, miles on open rock, the steepest mile), a warning when the plan
+says low-cut shoes on a rocky or steep hike (most ankle injuries happen on the way down),
+and the Help section lists the hikeSafe ten essentials. High New Hampshire peaks link to the Mount
+Washington Observatory's Higher Summits Forecast.
+
+Below that, "Not feeling it? Try one nearby" lists the other built hikes within about 35 minutes'
+drive, sorted into easier, similar and bigger by book time (30 minutes a mile, 30 minutes per 1,000 ft
+of climbing, and 30 more per mile on rock). It reads each hike's trailhead, miles, climbing and rock
+from `data/hikes/index.json`, which any build writes for every built hike, so it appears after the
+next build. One hike can be kept as a backup: it's added to the plan left with someone and to the hike
+saved for the trail, so searchers know where else to look.
+
+## Search and link previews
+
+Each hike has its own address, `/?hike=<hike-id>`. The server fills in that page's title and summary
+(from the built hike file), so Google and text-message or social-media previews show the hike's name
+and distance. `/sitemap.xml` lists every built hike for search engines, and `/robots.txt` points to it.
+Links use `https://live-free-or-hike.onrender.com` unless `SITE_URL` is set: once the site has its own
+domain, set `SITE_URL` in Render (the service's Environment page) to it, like `https://livefreeorhike.com`.
+
+## Swim spots
+
+`frontend/data/swim-spots.json` lists the swim spots for each hike. Spots added by hand are kept as they
+are. More are found from OpenStreetMap: places mapped as swimming areas, bathing places or named beaches
+near the trailhead. A spot beside a mapped river or stream is rated as a river, and is paired with a
+USGS stream gauge on the same named river when there is one. The page shows the gauge's live flow
+against its usual flow for the month, and the water temperature where it's measured, and the swim
+rating uses them. Found spots are marked "Mapped swim spot, not checked by us". To name the river for a
+hand-added spot, so it gets a gauge too, give it `"river": "Mad River"`.
+
+Spots researched by hand for a hike go in `backend/importer/swim-picks.json`. The command below adds
+them the first time it runs for that hike, with a drive time, even if the map server is busy. A spot
+with `"operator": "usace"` is a U.S. Army Corps of Engineers flood-control lake (Surry Mountain Lake,
+Elm Brook Park at Hopkinton-Everett), and its card adds the Corps' water-safety message.
+
+To find spots (needs internet; it can take a few minutes):
+
+```
+cd backend
+.venv\Scripts\activate
+python -m importer.swims
+python -m app.gauges GAUGE_ID
+```
+
+The first command finds spots for every hike (or name hikes, like `python -m importer.swims
+welch-dickey`) and saves them, listing each spot's gauge. The second checks one gauge's live reading:
+put in an ID from that list. USGS answers a few requests an hour without a key, which may not be enough
+for every hike at once: get a free key at https://api.waterdata.usgs.gov/signup and set it first with
+`$env:USGS_API_KEY="your key"`. Set `USGS_API_KEY` in Render too (the service's Environment page), so
+live readings keep working as visits grow.
+
+## Rail trails (Plan B)
+
+When a hike rates Serious or Not recommended, the page offers the nearest rail trail instead: an old
+railroad bed, flat, low and sheltered. They're listed in `frontend/data/rail-trails.json`, found from
+OpenStreetMap (paths named as rail trails or recreational trails, or mapped on an abandoned railway).
+To find them (needs internet):
+
+```
+cd backend
+.venv\Scripts\activate
+python -m importer.railtrails
+```
+
+Name hikes to do only those (`python -m importer.railtrails cannon washington`). If the map servers are
+busy, it skips those hikes and prints the line to run again for them.
+
+## Abenaki names
+
+`frontend/data/old-names.json` holds the Abenaki names for the mountains, each with its meaning and
+source, shown on the hike's sign (a region can carry names too, shown on its hikes that have none
+of their own). A name marked `clouds` (Kodaak Wadjo, "the hidden mountain", on Mount Washington)
+also says whether the summit is forecast to be in cloud for the rest of the day: in cloud when the
+sky is at least 70% covered and the cloud base, estimated from the temperature and dew point,
+is below the summit, or when the forecast has fog. Spellings vary between sources, so check new
+names with Abenaki partners before adding them.
+
+## The plan sentence
+
+The hike page opens with a typical plan filled in (hiking, the first day offered, 8 AM or the next
+start ahead today, a standard pace, good shoes, no traction), so the hike is rated right away. Once a
+visitor changes the plan, their usual way of going (activity, start time, pace, shoes and traction,
+not the day) is remembered in their browser and filled in on their next visit instead. Weight and
+"heat affects me more" are remembered too. Nothing is sent to the server.
+
+## Local lore
+
+`frontend/data/stories.json` holds a short, family-friendly blurb of local lore for each hike
+(Abenaki history, legend, or local history, with a play-on-words title), each with its sources. It
+is written so a kid can read it: no violence or tragedy. The page shows it in a "Local lore" drawer
+beside "On the mountain now" and "Route", under the mountain picture; hikes without lore don't show it.
+
+## Take it on the trail (works with no signal)
+
+"Save for the trail", under a rated plan, keeps that plan on the phone: start, back-by and call-911
+times, sunset, each section with its footing, water, and Plan B when there is one. Saved hikes
+(up to 6) open from "Saved hikes" at the top of the page, or at `/trail.html`, along with the
+emergency steps and the first-aid guide (`frontend/first-aid.html`, shared by both pages).
+
+The site is an installable web app (`frontend/manifest.json`, icons in `frontend/img/`). The
+offline worker (`frontend/sw.js`) loads everything fresh when there's signal and keeps a copy
+for when there isn't; forecasts (`/v1/`) are never kept, so an old forecast is never shown as a
+live one. Saved hikes live only in that phone's browser; nothing is sent to the server. After
+changing the list of files in `sw.js`, raise the number in `CACHE` so phones drop the old copy.
+
+## Build hike data
+
+From the backend folder, with the environment active (needs internet):
+
+```
+python -m importer build
+```
+
+`python -m importer names <hike-id>` lists the trail, summit, water and waterfall names mapped near a hike,
+which helps when a trail name in `hikes.json` doesn't match the map.
+
+Map trails measure shorter than guidebooks, because map lines cut across small bends and
+switchbacks. A hike with `book_mi` (its published round-trip distance, with `book_source`) is
+scaled to match it; the rest are scaled by 8%, the typical gap. Sections, times, "Back by" and
+water all follow from the scaled miles.
+
+A hike without sections in `hikes.json` gets estimated ones. Trees decide woods (shade) or open
+ground (sun, exposed): Meta and WRI's 1 m tree height map where it has data, otherwise the 10 m
+ESA WorldCover land cover map, and bare rock mapped in OpenStreetMap under or beside the trail
+always counts as open rock. On open rock, the steepness decides slab or scramble. Run the build
+with `--refresh` once so the saved map data includes the mapped rock. The page marks them as estimated. To confirm a hike's sections, write them
+into `hikes.json`; `python -m importer compare <hike-id>` prints the estimate next to them.
+
+Each build also saves places to eat from OpenStreetMap for the page's "Eat after" card: those
+within about 15 km of the trailhead (breweries, pubs and bars, restaurants, cafés, ice cream,
+bakeries, fast food, convenience stores), and local landmarks up to about 40 km away. `--refresh`
+downloads them again, along with the trail maps; to download only the places again, delete
+`importer/cache/places` and build. The map servers are often busy, so each places download gets
+one short try per server; `--no-places` builds without them, and a later build fills them in.
+
+Hand-picked places come first on the page. They live in `frontend/data/food-picks.json`, grouped by
+trailhead area: each area lists its picks (name, kind, choice, cuisine, address, rough drive time
+and a one-line reason), and `hikes` maps each hike to its area. A new hike near an existing area
+only needs one line in `hikes`; a new area needs about four picks. The file is built by `python
+tools/make_picks.py`, from the picks in that script and the brewery list in `tools/beer_trail.py`;
+edit those and run it again rather than editing the JSON. Each area also has `breweries`: the NH
+Brewers Association (nhbrewers.org) member breweries within about 45 minutes, nearest first, which
+the page shows in its own "Post-hike pint" section, grouped by drive time. `beer_trail` marks the
+ones in the NH Beer Trail program; other members are shown in green and keyed as not in the
+guidebook. `on_the_way` marks the ones in towns on the usual drive home from that area (`ON_THE_WAY`
+in `tools/make_picks.py`). Picks on the Beer Trail have `beer_trail: true`.
+
+Elevations come from Open-Meteo by default (fast, 90 m terrain data). Add `--elevation usgs` for
+more detailed 10 m USGS data; it is much slower because USGS limits how fast it answers.

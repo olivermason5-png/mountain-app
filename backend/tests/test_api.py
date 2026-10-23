@@ -1,11 +1,14 @@
 """HTTP tests for the API. Skipped automatically if FastAPI isn't installed."""
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 try:
     from fastapi.testclient import TestClient
 
+    from app import main
     from app.main import app
 except ImportError:
     TestClient = None
@@ -23,8 +26,78 @@ class ApiTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
+    def test_hike_pages_sitemap_and_robots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            hike = {"id": "welch-dickey", "name": "Welch-Dickey Loop", "kind": "summit", "region": "White Mountains",
+                    "high_point_ft": 2734, "route": {"profile": [[0, 1000], [4.4, 1100]]}}
+            (Path(folder) / "welch-dickey.json").write_text(json.dumps(hike))
+            (Path(folder) / "index.json").write_text(json.dumps({"hikes": [{"id": "welch-dickey"}]}))
+            with mock.patch.object(main, "HIKES_DIR", Path(folder)):
+                page = self.client.get("/?hike=welch-dickey")
+                self.assertIn("<title>Welch-Dickey Loop conditions today", page.text)
+                self.assertEqual(page.headers["cache-control"], "no-cache")
+                self.assertIn("Live Free or Hike: New Hampshire", self.client.get("/?hike=nope").text)
+                xml = self.client.get("/sitemap.xml")
+                self.assertEqual(xml.headers["content-type"], "application/xml")
+                self.assertIn("?hike=welch-dickey", xml.text)
+        self.assertIn("Sitemap:", self.client.get("/robots.txt").text)
+
     def post_trip(self, data):
         return self.client.post("/v1/trips/assess", json=data)
+
+    def test_site_is_served(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("Your plan", page.text)
+        self.assertEqual(page.headers["cache-control"], "no-cache")
+        data = self.client.get("/data/sample-peak.json")
+        self.assertEqual(data.status_code, 200)
+        self.assertEqual(data.json()["peak"]["name"], "Sample Peak")
+
+    def test_weather_for_unknown_hike_is_404(self):
+        self.assertEqual(self.client.get("/v1/hikes/no-such-hike/weather").status_code, 404)
+        self.assertEqual(self.client.get("/v1/hikes/..%2Fsecrets/weather").status_code, 404)
+
+    def test_weather_outage_is_a_clear_502(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main, "HIKES_DIR", Path(folder)), \
+                mock.patch.object(main.weather, "hike_weather", side_effect=RuntimeError("service down")):
+            (Path(folder) / "test-hike.json").write_text("{}")
+            response = self.client.get("/v1/hikes/test-hike/weather")
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("service down", response.json()["detail"])
+
+    def test_referrals_count_known_places_only(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
+            picks = json.loads(main.referrals.PICKS_FILE.read_text(encoding="utf-8"))
+            area, info = next(iter(picks["areas"].items()))
+            ok = self.client.post("/v1/referrals", json={"area": area, "place": info["picks"][0]["name"], "action": "directions"})
+            self.assertEqual(ok.status_code, 204)
+            unknown = self.client.post("/v1/referrals", json={"area": area, "place": "Made Up Bar", "action": "directions"})
+            self.assertEqual(unknown.status_code, 404)
+            bad_action = self.client.post("/v1/referrals", json={"area": area, "place": info["picks"][0]["name"], "action": "share"})
+            self.assertEqual(bad_action.status_code, 422)
+
+    def test_trail_report_clicks_are_counted(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
+            self.assertEqual(self.client.post("/v1/trail-report-clicks", json={"hike": "washington", "action": "read"}).status_code, 204)
+            self.assertEqual(self.client.post("/v1/trail-report-clicks", json={"hike": "nowhere", "action": "read"}).status_code, 404)
+            self.assertEqual(self.client.post("/v1/trail-report-clicks", json={"hike": "washington", "action": "copy"}).status_code, 422)
+
+    def test_gauge_readings(self):
+        reading = {"gauge": "USGS-01075000", "observed_at": None, "flow_cfs": 10.0, "water_temp_f": None}
+        with mock.patch.object(main.gauges, "latest", return_value=reading):
+            self.assertEqual(self.client.get("/v1/gauges/USGS-01075000").json(), reading)
+        with mock.patch.object(main.gauges, "latest", side_effect=KeyError("USGS-1")):
+            self.assertEqual(self.client.get("/v1/gauges/USGS-1").status_code, 404)
+        with mock.patch.object(main.gauges, "latest", side_effect=OSError("timed out")):
+            self.assertEqual(self.client.get("/v1/gauges/USGS-01075000").status_code, 502)
+        self.assertEqual(self.client.get("/v1/gauges/..%2Fetc").status_code, 404)
+
+    def test_visits_are_counted(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
+            self.assertEqual(self.client.post("/v1/visits", json={"kind": "returning"}).status_code, 204)
+            self.assertEqual(self.client.post("/v1/visits", json={"kind": "bot"}).status_code, 422)
+            self.assertEqual(main.visits.report(1)[0]["returning"], 1)
 
     def test_health(self):
         response = self.client.get("/health")
