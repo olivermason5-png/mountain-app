@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=124">
-  <script src="app.js?v=124" defer></script>
+  <link rel="stylesheet" href="styles.css?v=125">
+  <script src="app.js?v=125" defer></script>
 </head>
 <body>
   <main class="page">
@@ -23,10 +23,12 @@
           <span class="brand-tag">New Hampshire hiking conditions</span></span>
       </a>
       <div class="masthead-tools">
+        <nav class="guide-nav" aria-label="Plan a trip"><a href="/weekend">This weekend</a><a href="/towns">Town guides</a></nav>
         <a class="saved-link" id="saved-link" href="trail.html" hidden></a>
         <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
       </div>
     </header>
+    <a class="weekend-strip" id="weekend-strip" href="/weekend" hidden></a>
     <nav class="blazes" id="blazes" aria-label="On this page"></nav>
     <section class="hero" id="mountain" aria-labelledby="peak-name">
     <div class="scene">

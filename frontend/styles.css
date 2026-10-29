@@ -260,6 +260,16 @@ html { scroll-behavior: smooth; }
 .guide-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
 .guide-nav a { color: var(--sign-text); font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
 .guide-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.weekend-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 0.75rem; padding: 0.6rem 1rem;
+  border-radius: var(--radius); background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--favorable);
+  color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: var(--shadow-soft);
+}
+.weekend-strip::after { content: "See the list \2192"; flex: none; color: var(--link); font-size: 0.875rem; }
+.weekend-strip:hover::after { text-decoration: underline; text-underline-offset: 3px; }
+.weekend-strip[hidden] { display: none; }
+.town-guide-link { margin-top: 0.4rem; font-size: 0.9375rem; }
+.town-guide-link a { font-weight: 600; }
 .guide-lede { font-size: 1.0625rem; color: var(--ink-soft); }
 .guide-day { margin-top: 1.5rem; padding: 1.1rem 1.25rem 0.6rem; background: var(--paper-card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
 .guide-day h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }

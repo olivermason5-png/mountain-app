@@ -1743,7 +1743,32 @@ function renderFood(finish = lastFinish) {
     el("p", { class: "data-note" }, peak.food.some((p) => p.pick)
       ? "Our picks are chosen by hand for this trailhead area; more places come from OpenStreetMap. Hours change, so check before you go."
       : "From OpenStreetMap, which has no ratings: local places come first, and landmarks are places notable enough for a Wikipedia entry. Hours change, so check before you go."),
+    townGuideLink(),
   ].filter(Boolean));
+}
+
+// The town guide for the hike's food-pick area, as in TOWNS in backend/app/guides.py: more hikes nearby,
+// all the picks and the swim spots in one place, for hikers staying the weekend.
+const TOWN_GUIDES = {
+  "kancamagus-west": ["lincoln", "Lincoln and North Woodstock"], "franconia-notch": ["franconia", "Franconia and Sugar Hill"],
+  "twin-mountain": ["twin-mountain", "Twin Mountain and Bethlehem"], "north-conway": ["north-conway", "North Conway"],
+  "gorham": ["gorham", "Gorham"],
+};
+
+function townGuideLink() {
+  const town = TOWN_GUIDES[peak.foodArea];
+  return town && el("p", { class: "town-guide-link" }, "Staying nearby? ",
+    el("a", { href: `/towns/${town[0]}` }, `See the ${town[1]} guide`), ": every hike close by, rated, with food and swim spots.");
+}
+
+// A strip under the masthead from Wednesday, when Saturday comes into the forecast, through Sunday.
+function renderWeekendStrip() {
+  const day = new Date().getDay();
+  const strip = document.getElementById("weekend-strip");
+  if (!strip || ![0, 3, 4, 5, 6].includes(day)) return;
+  strip.textContent = day === 0 ? "Today's ratings for every hike" : day === 6 ? "This weekend's ratings for every hike"
+    : "Which hikes look good this weekend?";
+  strip.hidden = false;
 }
 
 // ---------- beer
@@ -3327,6 +3352,7 @@ async function start() {
   renderSavedLink();
   loadKit();
   countVisit();
+  renderWeekendStrip();
   let loaded;
   try {
     loaded = await loadPeak();
