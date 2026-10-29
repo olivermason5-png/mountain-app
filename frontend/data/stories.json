@@ -940,6 +940,54 @@
      }
     ]
    }
+  ],
+  "hi-cannon-loop": [
+   {
+    "kind": "Strange but true",
+    "title": "The face had a dentist",
+    "text": "For decades the Old Man was held together by steel rods and turnbuckles. Every summer caretaker Niels Nielsen climbed onto the face, checked the rods, sealed cracks and even sprayed off moss. His son David took over, and David's son came along to help.",
+    "sources": [
+     {
+      "name": "Yankee Magazine: Caretaker to the Old Man of the Mountain",
+      "url": "https://newengland.com/yankee/history/oldman/"
+     }
+    ]
+   },
+   {
+    "kind": "Local lore",
+    "title": "Face value",
+    "text": "The mountain is named for a cannon-shaped rock up top, but its cliffs were famous for a face: the Old Man of the Mountain kept watch over the notch until May 2003.",
+    "sources": [
+     {
+      "name": "Wikipedia: Franconia Notch State Park",
+      "url": "https://en.wikipedia.org/wiki/Franconia_Notch_State_Park"
+     }
+    ]
+   }
+  ],
+  "lafayette-greenleaf": [
+   {
+    "kind": "Strange but true",
+    "title": "Ride 'em up, Lafayette",
+    "text": "Around 1860 there was a little summit house near the top of Lafayette, built to shelter visitors who rode up on horseback. By about 1875 it was gone.",
+    "sources": [
+     {
+      "name": "White Mountain History: Summit hotels",
+      "url": "https://whitemountainhistory.org/summit-hotels"
+     }
+    ]
+   },
+   {
+    "kind": "Local lore",
+    "title": "Vive Lafayette",
+    "text": "The French hero of the Revolution toured America in 1824 and 1825 and was cheered everywhere he went. New Hampshire gave him its finest ridge.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Lafayette",
+      "url": "https://en.wikipedia.org/wiki/Mount_Lafayette"
+     }
+    ]
+   }
   ]
  }
 }

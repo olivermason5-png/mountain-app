@@ -39,6 +39,26 @@ def miles(a, b):  # straight-line distance
 def drive_min(a, b):  # straight line x 1.3 for winding roads, at 35 mph, rounded to 5 minutes
     return max(5, 5 * round(miles(a, b) * 1.3 / 35 * 60 / 5))
 
+# Littleton and Bethlehem, a short drive north of Franconia Notch and west of Twin Mountain.
+LITTLETON_BETHLEHEM = [
+    ("Littleton Freehouse Taproom & Eatery", "Taproom", "beer", "american;burger", "29 Cottage St, Littleton, NH", (44.3070, -71.7725),
+     "Father-and-daughter taproom in Littleton's River District: 16 taps of New England craft beer and a big pub menu. Closed Mondays."),
+    ("Rooted On Main", "Restaurant", "meal", "american;burger", "30 Main St, Littleton, NH", (44.3060, -71.7712),
+     "New on Main Street in 2026: comfort food with a twist, like a Vermont cheddar burger and braised short rib, plus mocktails."),
+    ("Surf Noodle Bar", "Restaurant", "meal", "noodle;ramen", "339 Meadow St, Littleton, NH", (44.3020, -71.7830),
+     "Ramen and noodle bowls, with bubble tea. Closed Sundays."),
+    ("Baltic Kitchen", "Restaurant", "meal", "polish", "183 Cottage St, Littleton, NH", (44.3085, -71.7780),
+     "Small Polish kitchen: handmade pierogi, kielbasa and stuffed cabbage. Open weekends only."),
+    ("Jack & Fin's", "Bakery", "sweet", "breakfast;sandwich", "42 Main St, Littleton, NH", (44.3061, -71.7708),
+     "Cupcakes, some of them vegan, and breakfast sandwiches. Closed Sundays."),
+    ("The Place Above the Notch", "Café", "quick", "coffee", "2061 Main St, Bethlehem, NH", (44.2803, -71.6890),
+     "Small coffee roaster in Bethlehem: lattes, tea and kombucha for the drive."),
+    ("Super Secret Ice Cream", "Ice cream", "sweet", "ice_cream", "2213 Main St, Bethlehem, NH", (44.2808, -71.6820),
+     "Small-batch ice cream from scratch with local dairy; a James Beard Award semifinalist."),
+    ("Northern Frosty Bar", "Ice cream", "sweet", "ice_cream;seafood", "356 Union St, Littleton, NH", (44.3110, -71.7600),
+     "Classic ice cream stand with soft serve, shakes and sundaes, plus fried food and lobster rolls. Closed Tuesdays and Wednesdays."),
+]
+
 AREAS = {
   "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson", "monroe", "hale", "zealand-mountain"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
@@ -68,7 +88,7 @@ AREAS = {
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
   ]),
-  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume", "kinsmans", "garfield"], [
+  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume", "kinsmans", "garfield", "hi-cannon-loop", "lafayette-greenleaf"], [
     ("Polly's Pancake Parlor", "Breakfast", "meal", "pancake;breakfast", "672 Sugar Hill Rd, Sugar Hill, NH", (44.2213, -71.7749),
      "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish."),
     ("Iron Furnace Brewing", "Brewery", "beer", "pizza;sandwich", "115 Main St, Franconia, NH", (44.2315, -71.7550),
@@ -77,6 +97,7 @@ AREAS = {
      "Big, busy brewpub in North Woodstock; a post-hike classic."),
     ("Black Mtn. Burger Co.", "Restaurant", "meal", "burger", "264 Main St, Lincoln, NH", (44.0495, -71.6594),
      "Creative burgers and local beer; expect a wait on weekends."),
+    *LITTLETON_BETHLEHEM,
   ]),
   "kancamagus-west": ("the Kancamagus, Lincoln side", (44.0410, -71.5050), ["hancock", "greeley-ponds", "bonds", "owls-head"], [
     ("Gordi's Fish & Steak House", "Restaurant", "meal", "seafood;steak", "260 Main St, Lincoln, NH", (44.0457, -71.6740),
@@ -234,6 +255,7 @@ AREAS = {
      "Casual pub in a restored 1800s train station across from Bretton Woods: burgers and local beer."),
     ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
      "Brewery with a big menu, outdoor seating and live music most nights."),
+    *LITTLETON_BETHLEHEM,
   ]),
   "gorham": ("Gorham", (44.388, -71.165), ["moriah", "cabot"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
@@ -251,14 +273,17 @@ TRAIL_NAMES = {name for name, _, _ in BEER_TRAIL}
 FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun 'N Bowl", "Pop's Clam Shell",
                 "Lydia's Cafe", "Yum Yum Shop", "Almost There", "Munroe's Family Restaurant", "Eastern Depot Restaurant",
                 "Nonna's Kitchen", "Gordi's Fish & Steak House", "Benton's Sugar Shack", "Peach's Restaurant",
-                "Cafe Monte Alto", "Nonie's Restaurant & Bakery", "Rosie's Restaurant"}
+                "Cafe Monte Alto", "Nonie's Restaurant & Bakery", "Rosie's Restaurant",
+                "Littleton Freehouse Taproom & Eatery", "Super Secret Ice Cream"}
 # Picks open only part of the year: first and last month open. The page leaves them out otherwise.
 SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
 # Picks open only part of the day, from each place's own posted hours: the latest they close, and
 # for dinner-only places the time they open. The page leaves them out when you'd get there outside it.
 CLOSES = {"The Local": "20:00", "Karen's Bun 'N Bowl": "15:00", "Benton's Sugar Shack": "14:00", "Peach's Restaurant": "14:00",
           "Munroe's Family Restaurant": "14:00", "Blue Loon Bakery": "14:00",
-          "Cafe Monte Alto": "17:00"}
+          "Cafe Monte Alto": "17:00", "Littleton Freehouse Taproom & Eatery": "21:00", "Surf Noodle Bar": "21:00",
+          "Baltic Kitchen": "17:00", "Jack & Fin's": "16:00", "The Place Above the Notch": "14:00",
+          "Northern Frosty Bar": "20:00"}
 OPENS = {"Nonna's Kitchen": "16:00"}
 areas, hikes = {}, {}
 for key, (name, trailhead, hike_ids, places) in AREAS.items():

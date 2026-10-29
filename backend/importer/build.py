@@ -54,7 +54,7 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
     returns that callback.
     """
     elements = osm["elements"]
-    graph = build_graph(elements, hike["trails"], hike.get("join_gap_m", MAX_PIECE_GAP_M))
+    graph = build_graph(elements, hike["trails"], hike.get("join_gap_m", MAX_PIECE_GAP_M), hike.get("cross_join_m", 0))
 
     nodes, notes = [], []
     for spec in hike["waypoints"]:

@@ -872,11 +872,41 @@
       "book_mi": 14.6,
       "book_source": "https://bmhatfield.github.io/white-mountains/mount-isolation.html",
       "bbox": [44.195, -71.32, 44.225, -71.23],
+      "cross_join_m": 80,
       "trails": ["Rocky Branch Trail", "Isolation Trail", "Davis Path"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Rocky Branch Trail", "near": [44.214, -71.24]},
         {"label": "Mount Isolation", "peak": ["Mount Isolation"], "near": [44.2148, -71.3092]},
         {"label": "Trailhead", "trail_end": "Rocky Branch Trail", "near": [44.214, -71.24]}
+      ]
+    },
+    {
+      "id": "hi-cannon-loop",
+      "name": "Cannon Mountain via Hi-Cannon and Lonesome Lake",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.13, -71.713, 44.165, -71.675],
+      "trails": ["Lonesome Lake Trail", "Hi-Cannon Trail", "Kinsman Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]},
+        {"label": "Cannon Mountain", "peak": ["Cannon Mountain"], "near": [44.1565, -71.6981]},
+        {"label": "Lonesome Lake", "water": ["Lonesome Lake"], "near": [44.1385, -71.703]},
+        {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]}
+      ]
+    },
+    {
+      "id": "lafayette-greenleaf",
+      "name": "Mount Lafayette via the Greenleaf Trail",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.15, -71.69, 44.175, -71.635],
+      "trails": ["Greenleaf Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Greenleaf Trail", "near": [44.1680, -71.6813]},
+        {"label": "Mount Lafayette", "peak": ["Mount Lafayette"], "near": [44.1608, -71.6444]},
+        {"label": "Trailhead", "trail_end": "Greenleaf Trail", "near": [44.1680, -71.6813]}
       ]
     },
     {
@@ -888,11 +918,11 @@
       "book_mi": 9.6,
       "book_source": "https://www.trailtosummit.com/hike-mount-cabot/",
       "bbox": [44.49, -71.43, 44.515, -71.37],
-      "trails": ["York Pond Trail", "Bunnell Notch Trail", "Killkenny Ridge Trail"],
+      "trails": ["Bunnell Notch Trail", "Killkenny Ridge Trail"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "York Pond Trail", "near": [44.5021, -71.3791]},
+        {"label": "Trailhead", "trail_end": "Bunnell Notch Trail", "near": [44.5021, -71.3791]},
         {"label": "Mount Cabot", "peak": ["Mount Cabot"], "near": [44.506, -71.4144]},
-        {"label": "Trailhead", "trail_end": "York Pond Trail", "near": [44.5021, -71.3791]}
+        {"label": "Trailhead", "trail_end": "Bunnell Notch Trail", "near": [44.5021, -71.3791]}
       ]
     }
   ]

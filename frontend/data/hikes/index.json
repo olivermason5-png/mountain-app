@@ -701,6 +701,58 @@
    "climb_ft": 3530,
    "rock_mi": 0.4,
    "first_trail": "Lincoln Woods Trail"
+  },
+  {
+   "id": "isolation",
+   "name": "Mount Isolation",
+   "kind": "summit",
+   "trailhead": [
+    44.2048,
+    -71.2406
+   ],
+   "miles": 14.6,
+   "climb_ft": 4007,
+   "rock_mi": 0.5,
+   "first_trail": "Rocky Branch Trail"
+  },
+  {
+   "id": "hi-cannon-loop",
+   "name": "Cannon Mountain via Hi-Cannon and Lonesome Lake",
+   "kind": "summit",
+   "trailhead": [
+    44.1419,
+    -71.684
+   ],
+   "miles": 5.2,
+   "climb_ft": 2584,
+   "rock_mi": 1.9,
+   "first_trail": "Lonesome Lake Trail"
+  },
+  {
+   "id": "lafayette-greenleaf",
+   "name": "Mount Lafayette via the Greenleaf Trail",
+   "kind": "summit",
+   "trailhead": [
+    44.1703,
+    -71.6834
+   ],
+   "miles": 6.7,
+   "climb_ft": 3791,
+   "rock_mi": 2.9,
+   "first_trail": "Greenleaf Trail"
+  },
+  {
+   "id": "cabot",
+   "name": "Mount Cabot",
+   "kind": "summit",
+   "trailhead": [
+    44.4943,
+    -71.3609
+   ],
+   "miles": 9.6,
+   "climb_ft": 3385,
+   "rock_mi": 0,
+   "first_trail": "Bunnell Notch Trail"
   }
  ]
 }

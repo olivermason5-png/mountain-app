@@ -52,9 +52,12 @@ class TrailGraph:
     edge_tags: dict[tuple[int, int], dict]          # (node, next node) -> the trail's map tags
 
 
-def build_graph(elements: list[dict], trail_names: list[str], max_gap_m: float = MAX_PIECE_GAP_M) -> TrailGraph:
+def build_graph(elements: list[dict], trail_names: list[str], max_gap_m: float = MAX_PIECE_GAP_M,
+                cross_gap_m: float = 0) -> TrailGraph:
     """Network of the named trails only, so routes can't wander onto other paths. A trail's pieces that
-    stop within max_gap_m of each other are joined (a hike can raise it where the map leaves a stretch out)."""
+    stop within max_gap_m of each other are joined (a hike can raise it where the map leaves a stretch out),
+    and a trail's dead end within cross_gap_m of another listed trail is joined to it (a hike sets this
+    where the map draws a junction with the two trails stopping just short of each other)."""
     wanted = {_norm(n): n for n in trail_names}
     coords: dict[int, Point] = {}
     adjacency: dict[int, list[tuple[int, float]]] = {}
@@ -80,15 +83,19 @@ def build_graph(elements: list[dict], trail_names: list[str], max_gap_m: float =
         raise RouteError(f"No trail found named {', '.join(missing)}. "
                          "Run the names command to see the trail names mapped in this area.")
     for nodes in trail_nodes.values():
-        _join_pieces(nodes, coords, adjacency, edge_tags, max_gap_m)
+        _join_pieces(nodes, nodes, coords, adjacency, edge_tags, max_gap_m)
+    if cross_gap_m:
+        for nodes in trail_nodes.values():
+            _join_pieces(nodes, set(coords), coords, adjacency, edge_tags, cross_gap_m)
     return TrailGraph(coords, adjacency, trail_nodes, edge_tags)
 
 
-def _join_pieces(nodes: set[int], coords: dict[int, Point], adjacency: dict[int, list[tuple[int, float]]],
-                 edge_tags: dict[tuple[int, int], dict], max_gap_m: float) -> None:
-    """Joins each dead end of one trail to the nearest node of the same trail on a part of the
-    network it isn't already linked to, within max_gap_m: mappers sometimes leave a hair of
-    space where two pieces of a trail meet."""
+def _join_pieces(nodes: set[int], targets: set[int], coords: dict[int, Point],
+                 adjacency: dict[int, list[tuple[int, float]]], edge_tags: dict[tuple[int, int], dict],
+                 max_gap_m: float) -> None:
+    """Joins each dead end of one trail to the nearest of targets on a part of the network it isn't
+    already linked to, within max_gap_m: mappers sometimes leave a hair of space where two pieces of
+    a trail, or two trails, meet."""
     for end in [n for n in nodes if len(adjacency.get(n, [])) == 1]:
         reached, todo = {end}, [end]
         while todo:
@@ -96,7 +103,7 @@ def _join_pieces(nodes: set[int], coords: dict[int, Point], adjacency: dict[int,
                 if n not in reached:
                     reached.add(n)
                     todo.append(n)
-        other, meters = min(((n, haversine_m(coords[end], coords[n])) for n in nodes if n not in reached),
+        other, meters = min(((n, haversine_m(coords[end], coords[n])) for n in targets if n not in reached),
                             key=lambda t: t[1], default=(None, math.inf))
         if meters <= max_gap_m:
             adjacency[end].append((other, meters))

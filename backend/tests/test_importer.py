@@ -166,6 +166,17 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(route_nodes(graph, [10, 21])[0], [10, 11, 20, 21])
         self.assertNotIn(30, [n for n, _ in graph.adjacency[11]])
 
+    def test_a_hike_can_join_two_trails_that_stop_just_short_of_each_other(self):
+        def way(i, name, points):
+            return {"type": "way", "id": i, "nodes": [i * 10 + k for k in range(len(points))],
+                    "geometry": [{"lat": lat, "lon": lon} for lat, lon in points],
+                    "tags": {"highway": "path", "name": name}}
+        elements = [way(1, "Valley", [(44.0, -71.0), (44.0, -71.001)]),
+                    way(2, "Ridge", [(44.0, -71.0017), (44.0, -71.003)])]     # about 55 m on
+        with self.assertRaises(RouteError):
+            route_nodes(build_graph(elements, ["Valley", "Ridge"]), [10, 21])
+        self.assertEqual(route_nodes(build_graph(elements, ["Valley", "Ridge"], cross_gap_m=60), [10, 21])[0], [10, 11, 20, 21])
+
     def test_a_hike_can_be_marked_closed(self):
         data, _ = build_hike({**LOOP_HIKE, "closed": True}, OSM, elevations, "Simulated.", land_cover, no_tree_data)
         self.assertTrue(data["route"]["closed"])

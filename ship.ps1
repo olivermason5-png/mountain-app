@@ -8,6 +8,7 @@ Builds hikes, adds their swim spots and puts them live, in one command. Run it f
 
 It pushes only when every hike built, so a broken route never goes live.
 #>
+[CmdletBinding(PositionalBinding = $false)]   # every hike name goes to $Hikes, never to -Message
 param(
     [Parameter(ValueFromRemainingArguments = $true)] [string[]] $Hikes = @(),
     [switch] $Unzip,

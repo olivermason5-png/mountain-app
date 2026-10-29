@@ -224,6 +224,14 @@
   "cabot": {
    "name": "Mt. Cabot",
    "search": "cabot"
+  },
+  "hi-cannon-loop": {
+   "name": "Cannon Mtn.",
+   "page": "peaks/nhcannonmtn.php"
+  },
+  "lafayette-greenleaf": {
+   "name": "Mt. Lafayette",
+   "page": "peaks/nhmtlafayette.php"
   }
  }
 }

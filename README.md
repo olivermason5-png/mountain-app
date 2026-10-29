@@ -242,6 +242,9 @@ which helps when a trail name in `hikes.json` doesn't match the map.
 When two stops aren't connected, the build says where the trails come closest. Pieces of one trail
 that stop within 60 m of each other are joined; where the map leaves a longer stretch of a trail out,
 a hike can set `join_gap_m` (the Twins use 900 for an unmapped stretch of North Twin Trail).
+Where two listed trails stop just short of each other at a junction, `cross_join_m` joins a dead end to
+the nearest other listed trail within that distance (Isolation uses 80 where the Davis Path meets the
+Isolation Trail).
 A hike with `"closed": true` is rated Not recommended with "This route is officially closed." The
 Bonds and Owl's Head are marked closed because the Lincoln Woods Trail is closed for restoration from
 June through November 2026; when the Forest Service reopens it, remove the flag and rebuild them.
