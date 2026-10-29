@@ -75,7 +75,9 @@ class PageTests(unittest.TestCase):
         row = data["days"][0]["hikes"][0]
         self.assertEqual((row["name"], row["area"]), ("Test Loop", "Test Valley"))
         self.assertIn(row["level"], widget.LEVEL_LABELS)
-        page = guides.weekend_page(data, "https://example.com/subscribe")
+        page = guides.weekend_page(data, "https://example.com/subscribe", self.site)
+        self.assertIn('class="guide-headline"', page)
+        self.assertIn("Before you go", page)
         self.assertIn('href="/?hike=test-loop"', page)
         self.assertIn("Tuesday, October 13", page)
         self.assertIn("https://example.com/subscribe", page)

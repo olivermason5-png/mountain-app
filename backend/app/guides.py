@@ -269,10 +269,27 @@ def _hike_link(row: dict) -> str:
     return f'<a href="/?hike={html.escape(row["id"])}">{html.escape(row["name"])}</a>'
 
 
-def weekend_page(data: dict, signup: str | None = None) -> str:
+def weekend_page(data: dict, signup: str | None = None, frontend_dir: Path = FRONTEND_DIR) -> str:
     e = html.escape
-    parts = ['    <p class="guide-lede">Every hike on the site, rated for each day of the weekend for a typical day hike '
-             "starting at 8 AM. Tap a hike to change the start time, pace or gear, and to see the trail, food and swim spots.</p>"]
+    top = highlights(data, frontend_dir)
+    parts = ['    <p class="guide-lede">Every hike on the site, rated for each day of the weekend for a regular day hike '
+             "with an 8 AM start, so you can pick your peak over coffee. Tap a hike to change the start time, pace or gear.</p>"]
+    if top:
+        parts.append(f'    <p class="guide-headline">{e(top["headline"])}</p>')
+    parts.append('    <div class="weekend-body">')   # on a phone, the cards move below the ratings
+    if top:
+        cards = []
+        if top["food"]:
+            near = f' near {e(top["featured"]["area"])}' if top["featured"].get("area") else ""
+            cards.append(f'<div class="guide-card"><h3>After your hike</h3><p><strong>{e(top["food"]["name"])}</strong>{near}. '
+                         f'{e(top["food"]["why"])}</p></div>')
+        if top["fact"]:
+            fact = top["fact"]
+            source = fact["sources"][0] if fact.get("sources") else None
+            cite = f' <a class="guide-source" href="{e(source["url"])}">{e(source["name"])}</a>' if source else ""
+            cards.append(f'<div class="guide-card"><h3>Trail lore: {e(fact["title"])}</h3><p>{e(fact["text"])}{cite}</p></div>')
+        cards.append(f'<div class="guide-card"><h3>Before you go</h3><p>{e(top["tip"])} Leave your plan with someone.</p></div>')
+        parts.append(f'    <div class="guide-cards">{"".join(cards)}</div>')
     if not data["days"]:
         parts.append('    <p class="guide-empty">The weekend isn\'t in the forecast yet: ratings for Saturday open on Wednesday, '
                      "and for Sunday on Thursday. Until then, each hike's page rates today and the next few days.</p>")
@@ -283,6 +300,10 @@ def weekend_page(data: dict, signup: str | None = None) -> str:
         parts.append(f'    <details class="guide-day guide-fold"{" open" if i == 0 else ""}><summary><h2>{e(day["name"])}</h2>'
                      f'<p class="guide-sub">{len(good)} look good, {len(careful)} need care, {len(skip)} to skip, '
                      f'starting at {e(day["start"])}.</p></summary>')
+        pick = day_pick(day)
+        if pick:
+            parts.append(f'<p class="guide-pick"><span class="guide-pick-label">Our pick</span> {_hike_link(pick)}'
+                         f'<span class="guide-meta">{e(_meta(pick, "back by " + pick["back_by"]))}</span></p>')
         if good:
             by_area: dict[str, list] = {}
             for r in good:
@@ -299,6 +320,7 @@ def weekend_page(data: dict, signup: str | None = None) -> str:
             items = " · ".join(_hike_link(r) for r in skip)
             parts.append(f'<h3 class="guide-group">{_badge("SERIOUS")} Better another day</h3><p class="guide-skip">{items}</p>')
         parts.append("</details>")
+    parts.append("    </div>")
     if data["missing"]:
         parts.append(f'    <p class="guide-note">{data["missing"]} of {data["total"]} hikes couldn\'t be rated just now because the '
                      "weather service didn't answer; they'll be back on the next refresh.</p>")
@@ -409,23 +431,41 @@ def _weekday(day: dict) -> str:
     return day["name"].split(",")[0]
 
 
+def day_pick(day: dict) -> dict | None:
+    """A day's pick: the biggest climb among its Favorable hikes."""
+    return max((r for r in day["hikes"] if r["level"] == "FAVORABLE"), key=lambda r: r.get("climb_ft") or 0, default=None)
+
+
+def highlights(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict | None:
+    """What the weekend page and the email lead with: the headline, the weekend's featured hike, a place to
+    eat after it, a piece of trail lore and the season's tip. None before the weekend is in the forecast."""
+    if not data["days"]:
+        return None
+    first = date.fromisoformat(data["days"][0]["date"])
+    picks = [day_pick(d) for d in data["days"]]
+    best_day = next((i for i, p in enumerate(picks) if p), None)
+    featured = picks[best_day] if best_day is not None else None
+    if featured is None:
+        headline = "A stay-low weekend in the mountains"
+    elif best_day == 0:
+        headline = f"{_weekday(data['days'][0])}'s a go for {featured['name']}"
+    else:
+        headline = f"Hold out for {_weekday(data['days'][best_day])}: {featured['name']} looks good"
+    return {"headline": headline, "featured": featured,
+            "food": after_hike_pick(featured["id"], featured["back_by"], frontend_dir) if featured else None,
+            "fact": fun_fact([featured["id"]] if featured else [], first, frontend_dir), "tip": season_tip(first)}
+
+
 def email_draft(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict:
     """This weekend as a plain-text email the owner can paste into the newsletter tool: subject and body,
     written like one New England hiker telling another where to go."""
     url = f"{pages.SITE_URL}/weekend"
-    if not data["days"]:
+    top = highlights(data, frontend_dir)
+    if top is None:
         return {"subject": "This weekend in the mountains",
                 "body": "The weekend isn't in the forecast yet. Open this page again from Thursday on to get the email."}
-    first = date.fromisoformat(data["days"][0]["date"])
+    subject, featured = top["headline"], top["featured"]
     good_by_day = [[r for r in d["hikes"] if r["level"] == "FAVORABLE"] for d in data["days"]]
-    best_day = next((i for i, good in enumerate(good_by_day) if good), None)
-    featured = max(good_by_day[best_day], key=lambda r: r.get("climb_ft") or 0) if best_day is not None else None
-    if featured is None:
-        subject = "A stay-low weekend in the mountains"
-    elif best_day == 0:
-        subject = f"{_weekday(data['days'][0])}'s a go for {featured['name']}"
-    else:
-        subject = f"Hold out for {_weekday(data['days'][best_day])}: {featured['name']} looks good"
 
     lines = ["Morning, hikers.", "",
              "Here's how the weekend is shaping up in the mountains. Every hike on the site is rated for a regular "
@@ -454,15 +494,14 @@ def email_draft(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict:
             lines.append(f"Better another day: {'; '.join(r['name'] for r in skip[:6])}{more}.")
         lines.append("")
 
-    pick = after_hike_pick(featured["id"], featured["back_by"], frontend_dir) if featured else None
+    pick, fact = top["food"], top["fact"]
     if pick:
         near = f", near {featured['area']}" if featured.get("area") else ""
         lines += ["AFTER YOUR HIKE", f"{pick['name']}{near}. {pick['why']}", ""]
-    fact = fun_fact([featured["id"]] if featured else [], first, frontend_dir)
     if fact:
         source = fact["sources"][0] if fact.get("sources") else None
         lines += [f"TRAIL LORE: {fact['title']}", fact["text"]] + ([f"(Source: {source['name']}, {source['url']})"] if source else []) + [""]
-    lines += ["BEFORE YOU GO", season_tip(first),
+    lines += ["BEFORE YOU GO", top["tip"],
               f"Forecasts change, so check the morning you go and leave your plan with someone: {url}", "",
               "See you on the trail,", "Oliver", "Live Free or Hike"]
     return {"subject": subject, "body": "\n".join(lines)}
