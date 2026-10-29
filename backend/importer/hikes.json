@@ -856,7 +856,7 @@
       "book_mi": 18.0,
       "book_source": "https://sectionhiker.com/hiking-to-owls-head-mountain-in-september/",
       "bbox": [44.055, -71.625, 44.16, -71.57],
-      "trails": ["Lincoln Woods Trail", "Franconia Brook Trail", "Lincoln Brook Trail", "Owl's Head Path"],
+      "trails": ["Lincoln Woods Trail", "Franconia Brook Trail", "Lincoln Brook Trail", "Owls Head Path"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Lincoln Woods Trail", "near": [44.0638, -71.5878]},
         {"label": "Owl's Head", "peak": ["Owl's Head", "Owls Head"], "near": [44.1444, -71.605]},

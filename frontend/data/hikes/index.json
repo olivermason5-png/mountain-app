@@ -625,6 +625,19 @@
    "first_trail": "Starr King Trail"
   },
   {
+   "id": "twins",
+   "name": "North and South Twin",
+   "kind": "summit",
+   "trailhead": [
+    44.2379,
+    -71.5473
+   ],
+   "miles": 11.2,
+   "climb_ft": 3736,
+   "rock_mi": 4.3,
+   "first_trail": "North Twin Trail"
+  },
+  {
    "id": "galehead",
    "name": "Galehead Mountain",
    "kind": "summit",
@@ -662,6 +675,32 @@
    "climb_ft": 3136,
    "rock_mi": 0.2,
    "first_trail": "Carter-Moriah Trail"
+  },
+  {
+   "id": "bonds",
+   "name": "Bondcliff, Mount Bond and West Bond",
+   "kind": "summit",
+   "trailhead": [
+    44.0639,
+    -71.5879
+   ],
+   "miles": 23.0,
+   "climb_ft": 6631,
+   "rock_mi": 6.7,
+   "first_trail": "Lincoln Woods Trail"
+  },
+  {
+   "id": "owls-head",
+   "name": "Owl's Head",
+   "kind": "summit",
+   "trailhead": [
+    44.0639,
+    -71.5879
+   ],
+   "miles": 18.0,
+   "climb_ft": 3530,
+   "rock_mi": 0.4,
+   "first_trail": "Lincoln Woods Trail"
   }
  ]
 }
