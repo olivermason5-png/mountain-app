@@ -47,5 +47,39 @@ class VisitTests(unittest.TestCase):
         self.assertEqual(columns, ["week", "kind", "count"])
 
 
+class HikeViewTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        root = Path(self.folder.name)
+        self.db, self.hikes = root / "counts.sqlite", root / "hikes"
+        self.hikes.mkdir()
+        for hike in ("cannon", "welch-dickey"):
+            (self.hikes / f"{hike}.json").write_text("{}")
+        (self.hikes / "index.json").write_text(
+            '{"hikes": [{"id": "cannon", "name": "Cannon Mountain"}, {"id": "welch-dickey", "name": "Welch-Dickey Loop"}]}')
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def open(self, hike, day=date(2026, 10, 13)):
+        return visits.record_hike(hike, self.hikes, db_path=self.db, day=day)
+
+    def test_counts_by_month_with_names_most_first(self):
+        self.open("welch-dickey")
+        self.open("cannon")
+        self.open("cannon")
+        self.open("cannon", date(2026, 9, 30))
+        self.assertEqual(visits.hike_report("2026-10", self.hikes, self.db), [
+            {"hike": "cannon", "name": "Cannon Mountain", "count": 2},
+            {"hike": "welch-dickey", "name": "Welch-Dickey Loop", "count": 1}])
+        self.assertEqual(visits.hike_report("2026-09", self.hikes, self.db)[0]["count"], 1)
+
+    def test_only_built_hikes_are_counted(self):
+        self.assertFalse(self.open("not-built"))
+        self.assertFalse(self.open("../index"))
+        self.assertFalse(self.open(""))
+        self.assertEqual(visits.hike_report("2026-10", self.hikes, self.db), [])
+
+
 if __name__ == "__main__":
     unittest.main()

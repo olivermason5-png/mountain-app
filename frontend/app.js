@@ -287,11 +287,7 @@ function netcLink(where) {
 }
 
 function countTrailReportClick(action) {
-  const body = JSON.stringify({ hike: peak.netc.hike, action });
-  if (!navigator.sendBeacon?.("/v1/trail-report-clicks", new Blob([body], { type: "application/json" }))) {
-    fetch("/v1/trail-report-clicks", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
-      .catch(() => {});
-  }
+  sendCount("/v1/trail-report-clicks", { hike: peak.netc.hike, action });
 }
 
 function outbound(href, action, ...children) {
@@ -1617,11 +1613,7 @@ const counted = new Set();
 function countReferral(place, action) {
   if (!place.pick || !peak.foodArea || counted.has(`${place.name}|${action}`)) return;
   counted.add(`${place.name}|${action}`);
-  const body = JSON.stringify({ area: peak.foodArea, place: place.name, action });
-  if (!navigator.sendBeacon?.("/v1/referrals", new Blob([body], { type: "application/json" }))) {
-    fetch("/v1/referrals", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
-      .catch(() => {});
-  }
+  sendCount("/v1/referrals", { area: peak.foodArea, place: place.name, action });
 }
 
 function counting(link, place, action) {
@@ -3288,6 +3280,20 @@ function renderPicker(hikes, current) {
 // that browser (for your own visits); ?count=on starts again.
 const LAST_VISIT_KEY = "last-visit";
 const NO_COUNT_KEY = "no-count";
+const HIKES_OPENED_KEY = "hikes-opened";   // today's date and the hikes opened on it
+
+function localDate() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+function sendCount(path, data) {
+  const body = JSON.stringify(data);
+  if (!navigator.sendBeacon?.(path, new Blob([body], { type: "application/json" }))) {
+    fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
+      .catch(() => {});
+  }
+}
 
 function countVisit() {
   try {
@@ -3295,17 +3301,25 @@ function countVisit() {
     if (choice === "off") localStorage.setItem(NO_COUNT_KEY, "1");
     if (choice === "on") localStorage.removeItem(NO_COUNT_KEY);
     if (localStorage.getItem(NO_COUNT_KEY)) return;
-    const now = new Date();
-    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const today = localDate();
     const last = localStorage.getItem(LAST_VISIT_KEY);
     if (last === today) return;
     localStorage.setItem(LAST_VISIT_KEY, today);
-    const body = JSON.stringify({ kind: last ? "returning" : "new" });
-    if (!navigator.sendBeacon?.("/v1/visits", new Blob([body], { type: "application/json" }))) {
-      fetch("/v1/visits", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
-        .catch(() => {});
-    }
+    sendCount("/v1/visits", { kind: last ? "returning" : "new" });
   } catch {}  // storage blocked (private mode, strict settings): don't count rather than guess
+}
+
+// Counts a hike being opened, at most once a day per browser for each hike, the same way.
+function countHikeView(hikeId) {
+  try {
+    if (localStorage.getItem(NO_COUNT_KEY)) return;
+    const today = localDate();
+    const saved = JSON.parse(localStorage.getItem(HIKES_OPENED_KEY) ?? "null");
+    const opened = saved?.date === today ? saved.hikes : [];
+    if (opened.includes(hikeId)) return;
+    localStorage.setItem(HIKES_OPENED_KEY, JSON.stringify({ date: today, hikes: [...opened, hikeId] }));
+    sendCount("/v1/hike-views", { hike: hikeId });
+  } catch {}
 }
 
 async function start() {
@@ -3323,6 +3337,7 @@ async function start() {
   }
   allHikes = loaded.hikes;
   renderPicker(loaded.hikes, loaded.current);
+  if (loaded.current) countHikeView(loaded.current);
   if (loaded.down) {
     showWeatherDown(loaded.down);
     return;

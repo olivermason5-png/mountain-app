@@ -948,5 +948,694 @@
    "Kinsman Ridge Trail",
    "Lonesome Lake Trail"
   ]
- }
+ },
+ "food": [
+  {
+   "name": "Lafayette Lodge",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 0.1,
+   "drive_min": 1,
+   "location": [
+    44.1438,
+    -71.68396
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cafe 4080",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.3,
+   "drive_min": 3,
+   "location": [
+    44.15824,
+    -71.69831
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.cannonmt.com/amenities/food-drink",
+   "far": false
+  },
+  {
+   "name": "Tramway Country Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.0,
+   "drive_min": 4,
+   "location": [
+    44.16997,
+    -71.68866
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.cannonmt.com/amenities/food-drink",
+   "far": false
+  },
+  {
+   "name": "Dad's Restaurant & Lounge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    44.07707,
+    -71.68499
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Fresolone's Italian Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.7,
+   "drive_min": 10,
+   "location": [
+    44.07386,
+    -71.68419
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Harborside Cafe",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    44.07261,
+    -71.68575
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Porthole Pizza & Subs",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    44.07194,
+    -71.68591
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Oasis Beach Bar",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.8,
+   "drive_min": 11,
+   "location": [
+    44.07204,
+    -71.68647
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Notchview Country Kitchen",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.0,
+   "drive_min": 11,
+   "location": [
+    44.0692,
+    -71.68627
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Longhorn Palace",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.2,
+   "drive_min": 12,
+   "location": [
+    44.06671,
+    -71.68556
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mountaineer",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.06471,
+    -71.68593
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Brittany\u2019s Mountainside Food & Spirits",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.05055,
+    -71.65997
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "CJ\u2019S Penalty Box",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.05061,
+    -71.65983
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peppermint Saloon",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.04893,
+    -71.68588
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": "https://clarksbears.com/foodSaloon.php",
+   "far": false
+  },
+  {
+   "name": "Pullman's Lunch",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.04879,
+    -71.68608
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;sandwich",
+   "website": "https://clarksbears.com/foodPullmans.php",
+   "far": false
+  },
+  {
+   "name": "Common Man, Lincoln",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.05128,
+    -71.65957
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "regional",
+   "website": "https://www.thecman.com/",
+   "far": false
+  },
+  {
+   "name": "Honey's Convenience Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04977,
+    -71.65916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Governor's Pavilion",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.05539,
+    -71.6347
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Pub 32",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04993,
+    -71.6592
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Black Mtn. Burger Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04964,
+    -71.65927
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Popcorn Wagon",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04839,
+    -71.68594
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "popcorn",
+   "website": "https://clarksbears.com/foodPopcorn.php",
+   "far": false
+  },
+  {
+   "name": "Gordi's Fish and Steak House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 15,
+   "location": [
+    44.04911,
+    -71.6602
+   ],
+   "hours_text": "Sa,Su 12:00-24:00; Mo-Fr 16:00-24:00",
+   "hours": {
+    "Mo": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "16:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "steak_house",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Whistle Stop Snack Bar",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.5,
+   "drive_min": 14,
+   "location": [
+    44.04813,
+    -71.68607
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american;burger;ice_cream;sandwich",
+   "website": "https://clarksbears.com/foodWhistle.php",
+   "far": false
+  },
+  {
+   "name": "Sunny Day Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.6,
+   "drive_min": 15,
+   "location": [
+    44.04642,
+    -71.68595
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich;breakfast;pie",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Moose on the Run Cafe",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.6,
+   "drive_min": 15,
+   "location": [
+    44.04653,
+    -71.66613
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Enzo's Pizzeria and Restaurant",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.04571,
+    -71.66719
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Chieng's Garden",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.04576,
+    -71.66729
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "chinese",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Nachos Mexican Bar and Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.046,
+    -71.66684
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.04528,
+    -71.66771
+   ],
+   "hours_text": "Mo-Su 09:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/lincoln/159-main-street",
+   "far": false
+  },
+  {
+   "name": "Dutch Treat Bar & Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    44.22812,
+    -71.74916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
 }

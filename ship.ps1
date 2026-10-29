@@ -6,7 +6,7 @@ Builds hikes, adds their swim spots and puts them live, in one command. Run it f
     .\ship.ps1 -Unzip                       # just the unzip and push, for code changes with no new hike
     .\ship.ps1 twins -Message "Add the Twins"
 
-It pushes only when every hike built, so a broken route never goes live.
+It pushes only when every hike built and every test passes, so a broken route or page never goes live.
 #>
 [CmdletBinding(PositionalBinding = $false)]   # every hike name goes to $Hikes, never to -Message
 param(
@@ -39,6 +39,11 @@ try {
         if ($LASTEXITCODE -ne 0) {
             Write-Host "Some swim spots were skipped (the map servers may be busy); the hikes still go live." -ForegroundColor Yellow
         }
+    }
+    & $python -m unittest discover -s tests -q
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "`nA test failed, so nothing was pushed. Send the output above to get it fixed." -ForegroundColor Red
+        exit 1
     }
 } finally {
     Pop-Location

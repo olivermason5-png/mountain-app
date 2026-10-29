@@ -4,8 +4,12 @@ The browser remembers only the last day it opened the site (no ID, no cookie) an
 "new" or "returning" at most once a day. Only weekly totals are kept, in the same database file as
 the place counts (see referrals.py). A reload or a second visit the same day isn't counted again.
 
+Hikes opened are counted the same way, by month: at most once a day per browser for each hike.
+
 Print the last 8 weeks from the backend folder with: python -m app.visits
 """
+import json
+import re
 import sqlite3
 import sys
 from datetime import date, datetime, timedelta
@@ -23,6 +27,8 @@ def connect(db_path=None):
     db = sqlite3.connect(path)
     db.execute("""CREATE TABLE IF NOT EXISTS visits (
         week TEXT NOT NULL, kind TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (week, kind))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS hike_views (
+        month TEXT NOT NULL, hike TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (month, hike))""")
     return db
 
 
@@ -44,6 +50,36 @@ def record(kind, db_path=None, day=None):
             ON CONFLICT (week, kind) DO UPDATE SET count = count + 1""", (week_of(day or today()), kind))
     db.close()
     return True
+
+
+def record_hike(hike, hikes_dir, db_path=None, day=None):
+    """Adds one to this month's count of a hike being opened. False, and nothing counted, for a hike that isn't built."""
+    if not re.fullmatch(r"[a-z0-9-]{1,64}", hike) or not (Path(hikes_dir) / f"{hike}.json").is_file():
+        return False
+    month = (day or today()).strftime("%Y-%m")
+    with connect(db_path) as db:
+        db.execute("""INSERT INTO hike_views VALUES (?, ?, 1)
+            ON CONFLICT (month, hike) DO UPDATE SET count = count + 1""", (month, hike))
+    db.close()
+    return True
+
+
+def hike_names(hikes_dir):
+    """{hike id: name} for the built hikes, from their index."""
+    try:
+        return {h["id"]: h["name"] for h in json.loads((Path(hikes_dir) / "index.json").read_text(encoding="utf-8"))["hikes"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def hike_report(month, hikes_dir, db_path=None):
+    """How often each hike was opened in a month, most first: hike id, name and count."""
+    names = hike_names(hikes_dir)
+    db = connect(db_path)
+    rows = [{"hike": hike, "name": names.get(hike, hike), "count": count}
+            for hike, count in db.execute("SELECT hike, count FROM hike_views WHERE month = ?", (month,))]
+    db.close()
+    return sorted(rows, key=lambda r: (-r["count"], r["name"]))
 
 
 def report(weeks=8, db_path=None, day=None):

@@ -1,7 +1,9 @@
 // Keeps the site's own files on the phone, so saved hikes, the trail page and the first-aid guide open
 // with no signal. Online, every file comes fresh from the server (so updates show up at once) and the
 // copy kept here is refreshed; offline, the kept copy is used. Live weather and ratings (/v1/) are
-// never kept: offline, the hike page says so and points to saved hikes.
+// never kept: offline, the hike page says so and points to saved hikes. Nor are the pages drawn with
+// ratings in them (this weekend, the town guides) or the owner's stats, which would be stale or private.
+const NOT_KEPT = /^\/(v1|weekend|towns|stats)(\/|$)/;
 const CACHE = "live-free-or-hike-1";
 const SHELL = ["./", "index.html", "app.js", "styles.css", "trail.html", "trail.js", "first-aid.html", "manifest.json",
   "img/logo.svg", "img/icon-192.png", "img/topo.svg"];
@@ -18,7 +20,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/v1/")) return;
+  if (event.request.method !== "GET" || url.origin !== self.location.origin || NOT_KEPT.test(url.pathname)) return;
   event.respondWith(fetch(event.request)
     .then((response) => {
       if (response.ok) {

@@ -256,6 +256,54 @@ html { scroll-behavior: smooth; }
 .terms-page li { margin-bottom: 0.4rem; }
 .terms-updated { margin: 0; color: var(--ink-soft); font-size: 0.875rem; }
 .terms-back { margin: 2rem 0 1rem; }
+/* Guide pages: this weekend, the town guides and About */
+.guide-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+.guide-nav a { color: var(--sign-text); font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.guide-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guide-lede { font-size: 1.0625rem; color: var(--ink-soft); }
+.guide-day { margin-top: 1.5rem; padding: 1.1rem 1.25rem 0.6rem; background: var(--paper-card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.guide-day h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+.guide-sub, .guide-note, .guide-empty { color: var(--ink-soft); font-size: 0.9375rem; }
+.guide-group { display: flex; align-items: center; gap: 0.5rem; margin: 1.1rem 0 0.3rem; font: 600 1.0625rem/1.3 var(--font-sign); }
+.guide-area { margin: 0.8rem 0 0.15rem; font: 600 0.6875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.guide-list { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.guide-list li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.guide-list li:first-child { border-top: 0; }
+.guide-list a { font-weight: 600; text-underline-offset: 3px; }
+.guide-list .badge { margin-left: 0.35rem; vertical-align: 0.05rem; }
+.guide-meta { display: block; margin-top: 0.1rem; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
+.guide-kind { font-size: 0.8125rem; color: var(--ink-soft); }
+.guide-skip { font-size: 0.9375rem; }
+.guide-more { margin-top: 1.5rem; font-weight: 600; }
+.guide-fold > summary { list-style: none; cursor: pointer; position: relative; padding-right: 2rem; }
+.guide-fold > summary::-webkit-details-marker { display: none; }
+.guide-fold > summary::after {
+  content: ""; position: absolute; right: 0.3rem; top: 0.55rem; width: 0.55rem; height: 0.55rem;
+  border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); transition: transform 0.15s;
+}
+.guide-fold[open] > summary::after { transform: rotate(-135deg); top: 0.8rem; }
+.guide-fold > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: var(--radius); }
+.guide-fold:not([open]) { padding-bottom: 0.4rem; }
+@media (min-width: 48rem) {
+  .guide-list.cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .guide-list.cols li:nth-child(2) { border-top: 0; }
+}
+.signup {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+  margin-top: 1.75rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--sign); color: var(--sign-text);
+  border-bottom: 2px solid var(--brass);
+}
+.signup p { margin: 0; max-width: 46ch; }
+.signup-title { font-size: 1.35rem; margin: 0 0 0.25rem; color: var(--sign-text); }
+.signup-title::before { background: var(--brass); }
+.signup-button {
+  flex: none; padding: 0.6rem 1.2rem; border-radius: var(--radius); background: var(--sign-text); color: var(--sign);
+  font: 600 0.875rem/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+}
+.signup-button:hover { background: #f3ead0; }
+.town-links { margin-top: 1.5rem; font-size: 0.9375rem; }
+.town-links span { color: var(--ink-soft); }
+@media (max-width: 40rem) { .guide-day { padding: 0.9rem 1rem 0.4rem; } .masthead .guide-nav { width: 100%; } }
 .credits summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .credits p { margin: 0.5rem 0 0; }
 .sample-note { font-size: 0.875rem; color: var(--ink-soft); margin: 0.6rem 0 0; }

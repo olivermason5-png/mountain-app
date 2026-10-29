@@ -147,3 +147,7 @@ class TrailReportClickRequest(BaseModel):
 
 class VisitRequest(BaseModel):
     kind: Literal["new", "returning"]
+
+
+class HikeViewRequest(BaseModel):
+    hike: str = Field(max_length=64, description="Hike id from data/hikes/index.json")

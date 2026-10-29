@@ -1,0 +1,149 @@
+"""Tests for the weekend page, the town guides and the Friday email."""
+import json
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+from unittest import mock
+
+from app import guides, weather, widget
+from importer.__main__ import hike_summary
+from importer.build import build_hike
+from tests.test_importer import LOOP_HIKE, OSM, elevations, land_cover, no_tree_data
+from tests.test_weather import GRID, NOW, NWS_FORECAST, OPEN_METEO
+
+DAYS = [{"date": d, "label": d, "sunset": f"{d}T18:00:00-04:00"} for d in ("2026-10-16", "2026-10-17", "2026-10-18")]
+
+
+class StartTests(unittest.TestCase):
+    def test_saturday_and_sunday_start_at_8(self):
+        friday = datetime(2026, 10, 16, 7, 0, tzinfo=weather.TRAIL_TZ)
+        self.assertEqual(guides.weekend_starts(DAYS, friday), [(DAYS[1], "08:00"), (DAYS[2], "08:00")])
+
+    def test_today_starts_at_the_next_quarter_hour_or_is_left_out_after_11(self):
+        saturday = datetime(2026, 10, 17, 9, 5, tzinfo=weather.TRAIL_TZ)
+        self.assertEqual(guides.weekend_starts(DAYS[1:], saturday), [(DAYS[1], "09:15"), (DAYS[2], "08:00")])
+        self.assertEqual(guides.weekend_starts(DAYS[1:], saturday.replace(hour=12)), [(DAYS[2], "08:00")])
+
+    def test_drive_minutes_match_the_food_picks(self):
+        self.assertEqual(guides.drive_min((44.0, -71.5), (44.0, -71.5)), 5)
+        self.assertEqual(guides.drive_min((44.0, -71.5), (44.1, -71.5)), 15)
+
+
+class PageTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        root = Path(self.folder.name)
+        self.hikes, self.site = root / "hikes", root / "site"
+        self.hikes.mkdir()
+        (self.site / "data").mkdir(parents=True)
+        data, _ = build_hike(LOOP_HIKE, OSM, elevations, "Simulated elevation.", land_cover, no_tree_data)
+        (self.hikes / "test-loop.json").write_text(json.dumps(data))
+        self.entry = {"id": "test-loop", "name": "Test Loop", "kind": "summit", **hike_summary(data)}
+        (self.hikes / "index.json").write_text(json.dumps({"hikes": [self.entry]}))
+        (self.site / "data" / "food-picks.json").write_text(json.dumps({
+            "hikes": {"test-loop": "test-area"},
+            "areas": {"test-area": {"name": "Test Valley", "picks": [
+                {"name": "Chain Diner", "kind": "Diner", "address": "1 Main St", "why": "Fast.", "drive_min": 5},
+                {"name": "Mom's Kitchen", "kind": "Restaurant", "address": "2 Main St", "why": "Homemade.", "drive_min": 10,
+                 "family_owned": True}]}}}))
+        (self.site / "data" / "swim-spots.json").write_text(json.dumps({"test-loop": [
+            {"spot": {"id": "deep-pool", "name": "Deep Pool", "swimming_allowed": True}, "location": self.entry["trailhead"],
+             "details": "A clear pool.", "river": "Test River"},
+            {"spot": {"id": "no-swim", "name": "Reservoir", "swimming_allowed": False}, "location": self.entry["trailhead"]}]}))
+        weather._cache.clear()
+        weather._open_meteo.clear()
+        guides._memo.clear()
+
+    def tearDown(self):
+        self.folder.cleanup()
+        weather._cache.clear()
+        guides._memo.clear()
+
+    def fake_get(self, url):
+        if "open-meteo" in url:
+            return OPEN_METEO
+        if "points" in url:
+            return {"properties": {"forecastGridData": "grid", "forecast": "periods"}}
+        return {"grid": GRID, "periods": NWS_FORECAST}[url]
+
+    def test_weekend_rates_every_hike_and_writes_the_email(self):
+        # the fixture's forecast starts on a Tuesday, so count Tuesday as the weekend
+        with mock.patch.object(weather, "get_json", side_effect=self.fake_get), mock.patch.object(guides, "WEEKEND", (1,)):
+            data = guides.weekend(self.hikes, NOW, self.site)
+        self.assertEqual([d["name"] for d in data["days"]], ["Tuesday, October 13"])
+        row = data["days"][0]["hikes"][0]
+        self.assertEqual((row["name"], row["area"]), ("Test Loop", "Test Valley"))
+        self.assertIn(row["level"], widget.LEVEL_LABELS)
+        page = guides.weekend_page(data, "https://example.com/subscribe")
+        self.assertIn('href="/?hike=test-loop"', page)
+        self.assertIn("Tuesday, October 13", page)
+        self.assertIn("https://example.com/subscribe", page)
+        self.assertNotIn("Get it free", guides.weekend_page(data, None))
+        email = guides.email_draft(data, self.site)
+        self.assertIn("TUESDAY, OCTOBER 13", email["body"])
+        self.assertIn("/weekend", email["body"])
+        self.assertTrue(email["subject"])
+
+    def test_email_features_the_biggest_good_hike_and_a_place_to_eat(self):
+        good = {"id": "test-loop", "name": "Test Loop", "miles": 5.0, "climb_ft": 2000, "area": "Test Valley",
+                "level": "FAVORABLE", "back_by": "2:00 PM", "reason": None}
+        data = {"days": [{"name": "Saturday, October 17", "hikes": [good, {**good, "id": "x", "name": "Small Hill", "climb_ft": 300},
+                                                                    {**good, "id": "y", "name": "Windy Peak", "level": "SERIOUS"}]}]}
+        email = guides.email_draft(data, self.site)
+        self.assertEqual(email["subject"], "2 hikes look good Saturday")
+        self.assertLess(email["body"].index("- Test Loop"), email["body"].index("- Small Hill"))
+        self.assertIn("Better another day: Windy Peak.", email["body"])
+        self.assertIn("AFTER YOUR HIKE: Mom's Kitchen near Test Valley. Homemade.", email["body"])
+
+    def test_after_hike_pick_is_family_owned_first(self):
+        self.assertEqual(guides.after_hike_pick("test-loop", self.site)["name"], "Mom's Kitchen")
+        self.assertIsNone(guides.after_hike_pick("no-area", self.site))
+
+    def test_an_old_page_is_shown_while_a_new_one_is_drawn(self):
+        made = []
+        def make(now):
+            made.append(now)
+            return len(made)
+        with mock.patch.object(guides.time, "monotonic", return_value=1000.0):
+            self.assertEqual(guides._remember(("t",), make, NOW), 1)
+        with mock.patch.object(guides.time, "monotonic", return_value=1000.0 + guides.CACHE_S - 1):
+            self.assertEqual(guides._remember(("t",), make, NOW), 1)          # fresh: reused
+        with mock.patch.object(guides.time, "monotonic", return_value=1000.0 + guides.CACHE_S + 1), \
+                mock.patch.object(guides.threading, "Thread") as thread:
+            self.assertEqual(guides._remember(("t",), make, NOW), 1)          # stale: shown, redrawn behind
+            thread.assert_called_once()
+        with mock.patch.object(guides.time, "monotonic", return_value=1000.0 + guides.STALE_MAX_S + 1):
+            self.assertEqual(guides._remember(("t2",), make, NOW), 2)
+            guides._refreshing.clear()
+            self.assertEqual(guides._remember(("t",), make, NOW), 3)          # too old: drawn now
+
+    def test_no_weekend_in_the_forecast_says_when_it_opens(self):
+        with mock.patch.object(weather, "get_json", side_effect=self.fake_get), mock.patch.object(guides, "WEEKEND", ()):
+            data = guides.weekend(self.hikes, NOW, self.site)
+        self.assertEqual(data["days"], [])
+        self.assertIn("open on Wednesday", guides.weekend_page(data))
+        self.assertIn("from Thursday on", guides.email_draft(data)["body"])
+
+    def test_weather_outage_is_noted_not_fatal(self):
+        with mock.patch.object(weather, "get_json", side_effect=RuntimeError("down")):
+            data = guides.weekend(self.hikes, NOW, self.site)
+        self.assertEqual((data["days"], data["missing"]), ([], 1))
+        self.assertIn("couldn't be rated", guides.weekend_page(data))
+
+    def test_town_lists_nearby_hikes_food_family_first_and_swimmable_spots(self):
+        town = {"name": "Testville", "short": "Testville", "center": tuple(self.entry["trailhead"]), "area": "test-area",
+                "intro": "A test town."}
+        with mock.patch.object(weather, "get_json", side_effect=self.fake_get), mock.patch.dict(guides.TOWNS, {"testville": town}):
+            data = guides.town(self.hikes, "testville", NOW, self.site)
+            page = guides.town_page(data)
+        self.assertEqual([(h["id"], h["drive_min"], h["rated"]) for h in data["hikes"]], [("test-loop", 5, True)])
+        self.assertEqual([p["name"] for p in data["food"]], ["Mom's Kitchen", "Chain Diner"])
+        self.assertEqual([s["name"] for s in data["swims"]], ["Deep Pool"])
+        self.assertIn("Rated for today, starting 9:30 AM", page)
+        self.assertIn("family-owned", page)
+        self.assertIsNone(guides.town(self.hikes, "nowhere", NOW, self.site))
+
+
+if __name__ == "__main__":
+    unittest.main()

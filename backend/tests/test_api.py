@@ -106,6 +106,37 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(self.client.post("/v1/visits", json={"kind": "bot"}).status_code, 422)
             self.assertEqual(main.visits.report(1)[0]["returning"], 1)
 
+    def test_hike_views_are_counted(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"), \
+                mock.patch.object(main, "HIKES_DIR", Path(folder)):
+            (Path(folder) / "cannon.json").write_text("{}")
+            self.assertEqual(self.client.post("/v1/hike-views", json={"hike": "cannon"}).status_code, 204)
+            self.assertEqual(self.client.post("/v1/hike-views", json={"hike": "not-built"}).status_code, 404)
+            self.assertEqual(main.visits.hike_report(main.visits.today().strftime("%Y-%m"), Path(folder))[0]["count"], 1)
+
+    def test_stats_page_needs_the_key(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
+            with mock.patch.dict("os.environ", {}, clear=False):
+                main.os.environ.pop("STATS_KEY", None)
+                self.assertEqual(self.client.get("/stats?key=").status_code, 404)
+            with mock.patch.dict("os.environ", {"STATS_KEY": "s3cret"}):
+                self.assertEqual(self.client.get("/stats?key=wrong").status_code, 404)
+                page = self.client.get("/stats?key=s3cret&month=1999-01")
+                self.assertEqual(page.status_code, 200)
+                self.assertEqual(page.headers["cache-control"], "no-store")
+                self.assertIn("Visits by week", page.text)
+
+    def test_guide_pages(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main, "HIKES_DIR", Path(folder)), \
+                mock.patch.object(main.guides, "_memo", {}):
+            for path in ("/weekend", "/towns", "/towns/lincoln"):
+                page = self.client.get(path)
+                self.assertEqual(page.status_code, 200, path)
+                self.assertIn("styles.css?v=", page.text)
+            self.assertEqual(self.client.get("/towns/nowhere").status_code, 404)
+            self.assertIn("/towns/gorham", self.client.get("/sitemap.xml").text)
+        self.assertEqual(self.client.get("/stats/email?key=wrong").status_code, 404)
+
     def test_health(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)

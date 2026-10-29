@@ -52,11 +52,13 @@ def clock(hhmm: str) -> str:
 
 def rate(hike: dict, live: dict) -> dict | None:
     """The hike's rating for the typical outing, with the day and start it's for."""
+    chosen = plan_start(live["days"], datetime.fromisoformat(live["now"]))
+    return rate_on(hike, live, *chosen) if chosen else None
+
+
+def rate_on(hike: dict, live: dict, day: dict, start: str) -> dict:
+    """The hike's rating for the typical outing on a forecast day, starting at HH:MM."""
     now = datetime.fromisoformat(live["now"])
-    chosen = plan_start(live["days"], now)
-    if chosen is None:
-        return None
-    day, start = chosen
     sunset = datetime.fromisoformat(day["sunset"])
     begin = sunset.replace(hour=int(start[:2]), minute=int(start[3:]), second=0, microsecond=0)
     request = TripAssessRequest(

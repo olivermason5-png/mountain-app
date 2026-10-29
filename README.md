@@ -49,7 +49,7 @@ GitHub, including the hike files in `frontend/data/hikes`, then in Render choose
 pick the repository. Each push to GitHub updates the site. `.python-version` sets Python 3.13.
 
 `ship.ps1` builds hikes, adds their swim spots and pushes, in one command (from any folder by its full path, `C:\dev\mountain-app\ship.ps1`):
-`.\ship.ps1 twins galehead`. It pushes only when every hike built. Add `-Unzip` to first unzip the
+`.\ship.ps1 twins galehead`. It pushes only when every hike built and the tests pass. Add `-Unzip` to first unzip the
 newest `mountain-app*.zip` in Downloads, or run `.\ship.ps1 -Unzip` alone for code changes with no
 new hike. If Windows says running scripts is disabled, use
 `powershell -ExecutionPolicy Bypass -File .\ship.ps1 twins` instead.
@@ -84,6 +84,30 @@ your own browsers so your visits aren't counted (`?count=on` undoes it). To prin
 cd backend
 python -m app.visits
 ```
+
+## This weekend, town guides and the Friday email
+
+`/weekend` rates every built hike for this Saturday and Sunday (a typical day hike starting at 8 AM),
+grouped into good to go, go prepared and better another day. The weekend comes into the forecast on
+Wednesday for Saturday and Thursday for Sunday; before that the page says so. `/towns/lincoln`,
+`/towns/franconia`, `/towns/twin-mountain`, `/towns/north-conway` and `/towns/gorham` list the hikes
+within about 35 minutes rated for the next outing, the area's food picks (family-owned first) and swim
+spots; the towns are in `TOWNS` in `backend/app/guides.py`. Both are drawn on the server, redrawn at
+most every half hour, and listed in the sitemap so search engines find them.
+
+The Friday email is written from the weekend page: open `/stats/email?key=YOUR-KEY` (linked from the
+stats page) on Thursday or Friday and paste the subject and body into your newsletter tool. To show a
+signup box on the home page, the weekend page and the town guides, set `NEWSLETTER_URL` in Render to
+your newsletter's signup page (it must start with https://); without it, no box is shown.
+
+## Your stats page
+
+Everything above, plus how often each hike is opened (once a day per browser per hike), is on a private
+page: `https://livefreeorhike.com/stats?key=YOUR-KEY`. In Render, open the service, then Environment, and
+add `STATS_KEY` with a long password of your own as its value; the page uses whatever you set. Without
+`STATS_KEY`, or with the wrong key, the page answers Not Found. Use the arrows at the top for earlier
+months. Until `REFERRALS_DB` points at a kept disk (see above), the page says so, because the counts
+start over on every update.
 
 ## Trail reports
 

@@ -48,13 +48,20 @@ class PageTests(unittest.TestCase):
         self.assertIn(f"<loc>{pages.SITE_URL}/</loc>", xml)
         self.assertIn(f"<loc>{pages.SITE_URL}/?hike=welch-dickey</loc><lastmod>", xml)
         self.assertNotIn("not-built", xml)
+        self.assertIn(f"<loc>{pages.SITE_URL}/weekend</loc>", pages.sitemap(self.dir, ("/weekend",)))
 
     def test_the_real_page_has_the_title_that_gets_filled_in(self):
         index = Path(__file__).resolve().parents[2] / "frontend" / "index.html"
         self.assertEqual(index.read_text(encoding="utf-8").count(pages.TITLE_TAG), 1)
+        self.assertEqual(index.read_text(encoding="utf-8").count(pages.SIGNUP_MARK), 1)
+
+    def test_the_signup_box_goes_where_the_page_marks_it(self):
+        page = pages.page(f"{pages.TITLE_TAG}<main>{pages.SIGNUP_MARK}</main>", None, "<aside>Sign up</aside>")
+        self.assertIn("<main><aside>Sign up</aside></main>", page)
 
     def test_robots_points_to_the_sitemap(self):
         self.assertIn(f"Sitemap: {pages.SITE_URL}/sitemap.xml", pages.robots())
+        self.assertIn("Disallow: /stats", pages.robots())
 
 
 if __name__ == "__main__":
