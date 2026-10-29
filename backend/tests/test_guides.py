@@ -2,7 +2,7 @@
 import json
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from unittest import mock
 
@@ -85,20 +85,50 @@ class PageTests(unittest.TestCase):
         self.assertIn("/weekend", email["body"])
         self.assertTrue(email["subject"])
 
-    def test_email_features_the_biggest_good_hike_and_a_place_to_eat(self):
+    def test_email_features_the_biggest_good_hike_a_place_to_eat_and_lore(self):
+        (self.site / "data" / "stories.json").write_text(json.dumps({"hikes": {"test-loop": [
+            {"title": "Rock on", "text": "A big rock.", "sources": [{"name": "Rock Society", "url": "https://example.com/rock"}]}]}}))
         good = {"id": "test-loop", "name": "Test Loop", "miles": 5.0, "climb_ft": 2000, "area": "Test Valley",
                 "level": "FAVORABLE", "back_by": "2:00 PM", "reason": None}
-        data = {"days": [{"name": "Saturday, October 17", "hikes": [good, {**good, "id": "x", "name": "Small Hill", "climb_ft": 300},
-                                                                    {**good, "id": "y", "name": "Windy Peak", "level": "SERIOUS"}]}]}
-        email = guides.email_draft(data, self.site)
-        self.assertEqual(email["subject"], "2 hikes look good Saturday")
-        self.assertLess(email["body"].index("- Test Loop"), email["body"].index("- Small Hill"))
-        self.assertIn("Better another day: Windy Peak.", email["body"])
-        self.assertIn("AFTER YOUR HIKE: Mom's Kitchen near Test Valley. Homemade.", email["body"])
+        windy = {**good, "id": "y", "name": "Windy Peak", "level": "CAUTION", "reason": "Gusts near 50 mph."}
+        saturday = {"date": "2026-10-17", "name": "Saturday, October 17",
+                    "hikes": [good, {**good, "id": "x", "name": "Small Hill", "climb_ft": 300}, windy,
+                              {**good, "id": "z", "name": "Closed Hollow", "level": "NOT_RECOMMENDED"}]}
+        body = guides.email_draft({"days": [saturday]}, self.site)["body"]
+        self.assertEqual(guides.email_draft({"days": [saturday]}, self.site)["subject"], "Saturday's a go for Test Loop")
+        self.assertIn("SATURDAY, OCTOBER 17: 2 HIKES LOOK GOOD", body)
+        self.assertIn("The pick: Test Loop. 5.0 mi · 2,000 ft climb, back by 2:00 PM.", body)
+        self.assertIn("- Small Hill:", body)
+        self.assertIn("- Windy Peak: Gusts near 50 mph.", body)
+        self.assertIn("Better another day: Closed Hollow.", body)
+        self.assertIn("Mom's Kitchen, near Test Valley. Homemade.", body)
+        self.assertIn("TRAIL LORE: Rock on\nA big rock.\n(Source: Rock Society, https://example.com/rock)", body)
+        self.assertIn("headlamp", body)          # October's tip
+        self.assertTrue(body.endswith("Oliver\nLive Free or Hike"))
+
+    def test_email_subject_waits_for_the_better_day(self):
+        hike = {"id": "a", "name": "Big Peak", "miles": 8.0, "climb_ft": 3000, "area": None, "back_by": "3:00 PM", "reason": "Wet rock."}
+        days = [{"date": "2026-10-17", "name": "Saturday, October 17", "hikes": [{**hike, "level": "CAUTION"}]},
+                {"date": "2026-10-18", "name": "Sunday, October 18", "hikes": [{**hike, "level": "FAVORABLE"}]}]
+        self.assertEqual(guides.email_draft({"days": days}, self.site)["subject"], "Hold out for Sunday: Big Peak looks good")
+        self.assertEqual(guides.email_draft({"days": days[:1]}, self.site)["subject"], "A stay-low weekend in the mountains")
+
+    def test_each_month_has_a_tip(self):
+        for month in range(1, 13):
+            self.assertTrue(guides.season_tip(date(2026, month, 15)))
 
     def test_after_hike_pick_is_family_owned_first(self):
-        self.assertEqual(guides.after_hike_pick("test-loop", self.site)["name"], "Mom's Kitchen")
-        self.assertIsNone(guides.after_hike_pick("no-area", self.site))
+        self.assertEqual(guides.after_hike_pick("test-loop", frontend_dir=self.site)["name"], "Mom's Kitchen")
+        self.assertIsNone(guides.after_hike_pick("no-area", frontend_dir=self.site))
+
+    def test_after_hike_pick_is_open_when_you_get_there(self):
+        picks = json.loads((self.site / "data" / "food-picks.json").read_text())
+        picks["areas"]["test-area"]["picks"][1]["closes"] = "14:00"     # Mom's Kitchen: breakfast and lunch only
+        (self.site / "data" / "food-picks.json").write_text(json.dumps(picks))
+        self.assertEqual(guides.after_hike_pick("test-loop", "12:30 PM", self.site)["name"], "Mom's Kitchen")
+        self.assertEqual(guides.after_hike_pick("test-loop", "2:45 PM", self.site)["name"], "Chain Diner")
+        self.assertEqual(guides._minutes("12:05 AM"), 5)
+        self.assertEqual(guides._minutes("12:30 PM"), 750)
 
     def test_an_old_page_is_shown_while_a_new_one_is_drawn(self):
         made = []

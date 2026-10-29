@@ -27,6 +27,7 @@ WORKERS = 8              # forecasts fetched at once when a page needs many hike
 TOWN_DRIVE_MAX_MIN = 35  # hikes listed for a town: trailheads within about this drive
 WEEKEND = (5, 6)         # Saturday, Sunday
 EMAIL_PICKS = 5
+NEWSLETTER_NAME = "The Weekend 48"   # the Friday email: the NH 48 and the weekend's 48 hours
 
 TOWNS = {
     "lincoln": {"name": "Lincoln and North Woodstock", "short": "Lincoln", "center": (44.0459, -71.6705), "area": "kancamagus-west",
@@ -231,8 +232,8 @@ def _badge(level: str) -> str:
 def signup_box(url: str | None) -> str:
     if not url:
         return ""
-    return ('<aside class="signup"><div><h2 class="signup-title">The Friday email</h2>'
-            "<p>This weekend's best hikes, where to eat after and what to skip, in your inbox every Friday morning. Free.</p></div>"
+    return (f'<aside class="signup"><div><h2 class="signup-title">{NEWSLETTER_NAME}</h2>'
+            "<p>Every Friday morning: where the mountains look good this weekend, what to skip and where to eat after. Free.</p></div>"
             f'<a class="signup-button" href="{html.escape(url)}" target="_blank" rel="noopener">Get it free</a></aside>')
 
 
@@ -352,44 +353,116 @@ def towns_page(signup: str | None = None) -> str:
                  "/towns", "Town guides", "Town guides", "\n".join(b for b in body if b))
 
 
-def after_hike_pick(hike_id: str, frontend_dir: Path = FRONTEND_DIR) -> dict | None:
-    """The food pick for a hike's area that the site would suggest first: family-owned, then nearest."""
+STAY_MIN = 45   # time at the table, as on the hike page: a place has to be open this long after you arrive
+
+
+def _minutes(clock_text: str) -> int:
+    """'2:45 PM' or '14:45' as minutes after midnight."""
+    hours, minutes = map(int, clock_text.split()[0].split(":"))
+    if clock_text.endswith("PM") and hours != 12:
+        hours += 12
+    elif clock_text.endswith("AM") and hours == 12:
+        hours = 0
+    return hours * 60 + minutes
+
+
+def after_hike_pick(hike_id: str, back_by: str | None = None, frontend_dir: Path = FRONTEND_DIR) -> dict | None:
+    """The food pick for a hike's area that the site would suggest first: family-owned, then nearest. With
+    back_by, only places still open for a meal when you'd get there, by their posted hours."""
     areas_by_hike, areas = area_of(frontend_dir)
     picks = [p for p in areas.get(areas_by_hike.get(hike_id, ""), {}).get("picks", []) if p.get("choice") != "quick"]
+    if back_by:
+        arrive = _minutes(back_by)
+        picks = [p for p in picks
+                 if (not p.get("closes") or arrive + p["drive_min"] + STAY_MIN <= _minutes(p["closes"]))
+                 and (not p.get("opens") or _minutes(p["opens"]) <= arrive + p["drive_min"])]
     return min(picks, key=lambda p: (not p.get("family_owned"), p["drive_min"]), default=None)
 
 
+SEASON_TIPS = {   # by month: the one thing a New England hiker should pack or plan for
+    (12, 1, 2, 3): "Winter rules up high: microspikes or snowshoes, a puffy and spare mittens, and a headlamp. "
+                   "Daylight's short, so pick a turnaround time and stick to it.",
+    (4, 5): "It's mud season: high trails are soft and easy to damage, and ice hangs on near the summits. "
+            "Lower, drier routes are the kind choice this time of year.",
+    (6, 7, 8): "Afternoon storms build fast in the summer. Start early and be off the ridges by early afternoon "
+               "if the clouds start stacking up.",
+    (9,): "Fall days are crisp and getting shorter. Toss a warm layer and a headlamp in the pack, even if it's "
+          "shorts weather at the trailhead.",
+    (10, 11): "The sun's setting early now, around half past four by November. Carry a headlamp, a hat and gloves, "
+              "even when it feels mild in the parking lot.",
+}
+
+
+def season_tip(day: date) -> str:
+    return next(tip for months, tip in SEASON_TIPS.items() if day.month in months)
+
+
+def fun_fact(hike_ids: list[str], day: date, frontend_dir: Path = FRONTEND_DIR) -> dict | None:
+    """A piece of local lore for the email: from the first of hike_ids that has one, otherwise from any hike,
+    turning over week to week."""
+    stories = read_json(frontend_dir / "data" / "stories.json", {"hikes": {}}).get("hikes", {})
+    pool = next((stories[h] for h in hike_ids if stories.get(h)), None) or [s for h in sorted(stories) for s in stories[h]]
+    return pool[day.toordinal() // 7 % len(pool)] if pool else None
+
+
+def _weekday(day: dict) -> str:
+    return day["name"].split(",")[0]
+
+
 def email_draft(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict:
-    """This weekend as a plain-text email the owner can paste into the newsletter tool: subject and body."""
+    """This weekend as a plain-text email the owner can paste into the newsletter tool: subject and body,
+    written like one New England hiker telling another where to go."""
     url = f"{pages.SITE_URL}/weekend"
-    featured = None
-    lines = ["Here's how the weekend looks on New Hampshire's trails, rated for a typical day hike starting at 8 AM.", ""]
-    subject = "This weekend in the mountains"
-    for i, day in enumerate(data["days"]):
-        good = [r for r in day["hikes"] if r["level"] == "FAVORABLE"]
+    if not data["days"]:
+        return {"subject": "This weekend in the mountains",
+                "body": "The weekend isn't in the forecast yet. Open this page again from Thursday on to get the email."}
+    first = date.fromisoformat(data["days"][0]["date"])
+    good_by_day = [[r for r in d["hikes"] if r["level"] == "FAVORABLE"] for d in data["days"]]
+    best_day = next((i for i, good in enumerate(good_by_day) if good), None)
+    featured = max(good_by_day[best_day], key=lambda r: r.get("climb_ft") or 0) if best_day is not None else None
+    if featured is None:
+        subject = "A stay-low weekend in the mountains"
+    elif best_day == 0:
+        subject = f"{_weekday(data['days'][0])}'s a go for {featured['name']}"
+    else:
+        subject = f"Hold out for {_weekday(data['days'][best_day])}: {featured['name']} looks good"
+
+    lines = ["Morning, hikers.", "",
+             "Here's how the weekend is shaping up in the mountains. Every hike on the site is rated for a regular "
+             "day hike with an 8 AM start, so you can pick your peak over coffee.", ""]
+    for day, good in zip(data["days"], good_by_day):
         careful = [r for r in day["hikes"] if r["level"] == "CAUTION"]
         skip = [r for r in day["hikes"] if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
-        if i == 0:
-            subject = f"{len(good)} hikes look good {day['name'].split(',')[0]}" if good else f"A tough {day['name'].split(',')[0]} in the mountains"
-        lines.append(day["name"].upper())
+        count = f"{len(good)} {'hike looks' if len(good) == 1 else 'hikes look'} good" if good else "a tough day up high"
+        lines.append(f"{day['name'].upper()}: {count.upper()}")
         if good:
-            top = sorted(good, key=lambda r: -(r.get("climb_ft") or 0))[:EMAIL_PICKS]
-            lines.append(f"{len(good)} hikes look good. Big days worth a look:")
-            lines += [f"- {r['name']}: {_meta(r)}, back by {r['back_by']}" for r in top]
-            featured = featured or top[0]
+            ranked = sorted(good, key=lambda r: -(r.get("climb_ft") or 0))
+            pick, rest = ranked[0], ranked[1:EMAIL_PICKS]
+            lines.append(f"The pick: {pick['name']}. {_meta(pick)}, back by {pick['back_by']}.")
+            if rest:
+                lines.append("Also good:")
+                lines += [f"- {r['name']}: {_meta(r)}" for r in rest]
         else:
-            lines.append("No hike rates Favorable for a standard 8 AM start.")
+            lines.append("Nothing rates Favorable with an 8 AM start. A short walk to a waterfall or a later start might still work.")
         if careful:
-            lines.append(f"Go prepared: {'; '.join(r['name'] for r in careful[:6])}{' and more' if len(careful) > 6 else ''}.")
+            lines.append("Go prepared:")
+            lines += [f"- {r['name']}: {r['reason'] or _meta(r)}" for r in careful[:3]]
+            if len(careful) > 3:
+                lines.append(f"- and {len(careful) - 3} more on the site")
         if skip:
-            lines.append(f"Better another day: {'; '.join(r['name'] for r in skip[:6])}{' and more' if len(skip) > 6 else ''}.")
+            more = f" and {len(skip) - 6} more" if len(skip) > 6 else ""
+            lines.append(f"Better another day: {'; '.join(r['name'] for r in skip[:6])}{more}.")
         lines.append("")
-    pick = after_hike_pick(featured["id"], frontend_dir) if featured else None
+
+    pick = after_hike_pick(featured["id"], featured["back_by"], frontend_dir) if featured else None
     if pick:
-        near = f" near {featured['area']}" if featured.get("area") else ""
-        lines += [f"AFTER YOUR HIKE: {pick['name']}{near}. {pick['why']}", ""]
-    if not data["days"]:
-        lines += ["The weekend isn't in the forecast yet; send this from Thursday on.", ""]
-    lines += [f"Every hike, with your own start time and pace: {url}",
-              "Forecasts change, so check the morning you go, and leave your plan with someone.", "", "Oliver"]
+        near = f", near {featured['area']}" if featured.get("area") else ""
+        lines += ["AFTER YOUR HIKE", f"{pick['name']}{near}. {pick['why']}", ""]
+    fact = fun_fact([featured["id"]] if featured else [], first, frontend_dir)
+    if fact:
+        source = fact["sources"][0] if fact.get("sources") else None
+        lines += [f"TRAIL LORE: {fact['title']}", fact["text"]] + ([f"(Source: {source['name']}, {source['url']})"] if source else []) + [""]
+    lines += ["BEFORE YOU GO", season_tip(first),
+              f"Forecasts change, so check the morning you go and leave your plan with someone: {url}", "",
+              "See you on the trail,", "Oliver", "Live Free or Hike"]
     return {"subject": subject, "body": "\n".join(lines)}

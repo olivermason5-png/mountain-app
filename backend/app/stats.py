@@ -168,7 +168,7 @@ def page(data: dict, key: str, today_month: str, kept: bool) -> str:
             f"<header><p>{pages.SITE_NAME}</p><h1>Site stats</h1></header><main>"
             f'<nav>{link(month_before(month), f"&larr; {e(month_label(month_before(month)))}")}'
             f"<strong>{e(month_label(month))}</strong>{newer}</nav>"
-            f'{note}<p class="email-link"><a href="/stats/email?key={e(key)}">This weekend&rsquo;s Friday email, ready to paste &rarr;</a></p>'
+            f'{note}<p class="email-link"><a href="/stats/email?key={e(key)}">This weekend&rsquo;s newsletter, ready to paste &rarr;</a></p>'
             f"{tiles}{visits_html}{hikes_html}{places_html}{reports_html}"
             f"<footer>Totals only: the site keeps nothing about who visited. Your own browsers aren&rsquo;t counted "
             f"once you&rsquo;ve opened the site with <code>?count=off</code> on each.</footer>"
@@ -186,8 +186,10 @@ def email_page(draft: dict, key: str) -> str:
             f"<header><p>{pages.SITE_NAME}</p><h1>Friday email</h1></header><main>"
             f'<nav><a href="/stats?key={e(key)}">&larr; Stats</a><span></span></nav>'
             f"<section><h2>Ready to paste</h2>"
-            f'<p class="sub">Written from this weekend&rsquo;s ratings, refreshed every half hour. Copy the subject and body '
-            f"into your newsletter tool, add a line of your own at the top if you like, and send it Friday morning.</p>"
+            f'<p class="sub">Written from this weekend&rsquo;s ratings, refreshed every half hour. To send it: in Beehiiv, '
+            f"open Posts, then Start writing. Paste the subject as the title and the body below it, add a line of your own "
+            f"if you like, then Continue and schedule it for Friday at 7 AM. Publishing emails it to every subscriber "
+            f"and puts it on your newsletter&rsquo;s web page.</p>"
             f'<label for="subject">Subject</label><input id="subject" readonly value="{e(draft["subject"])}" onclick="this.select()">'
             f'<label for="body">Body</label><textarea id="body" readonly onclick="this.select()">{e(draft["body"])}</textarea>'
             f"</section></main></body></html>")
