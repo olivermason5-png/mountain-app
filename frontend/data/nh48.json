@@ -1,0 +1,344 @@
+{
+ "note": "The 48 New Hampshire peaks of the AMC Four Thousand Footer Club, highest first, with the hikes on this site that climb each one. Elevations as listed by Wikipedia's Four-thousand footers article (Tecumseh keeps its traditional 4,003 ft; a 2019 survey measured 3,997 ft, and it stays on the list).",
+ "source": "https://en.wikipedia.org/wiki/Four-thousand_footers",
+ "peaks": [
+  {
+   "name": "Mount Washington",
+   "ft": 6288,
+   "hikes": [
+    "washington"
+   ]
+  },
+  {
+   "name": "Mount Adams",
+   "ft": 5774,
+   "hikes": [
+    "adams"
+   ]
+  },
+  {
+   "name": "Mount Jefferson",
+   "ft": 5712,
+   "hikes": [
+    "jefferson"
+   ]
+  },
+  {
+   "name": "Mount Monroe",
+   "ft": 5384,
+   "hikes": [
+    "monroe"
+   ]
+  },
+  {
+   "name": "Mount Madison",
+   "ft": 5367,
+   "hikes": [
+    "madison"
+   ]
+  },
+  {
+   "name": "Mount Lafayette",
+   "ft": 5249,
+   "hikes": [
+    "franconia-ridge",
+    "lafayette-greenleaf"
+   ]
+  },
+  {
+   "name": "Mount Lincoln",
+   "ft": 5089,
+   "hikes": [
+    "franconia-ridge"
+   ]
+  },
+  {
+   "name": "South Twin Mountain",
+   "ft": 4902,
+   "hikes": [
+    "twins"
+   ]
+  },
+  {
+   "name": "Carter Dome",
+   "ft": 4832,
+   "hikes": [
+    "carters"
+   ]
+  },
+  {
+   "name": "Mount Moosilauke",
+   "ft": 4802,
+   "hikes": [
+    "moosilauke"
+   ]
+  },
+  {
+   "name": "Mount Eisenhower",
+   "ft": 4780,
+   "hikes": [
+    "eisenhower"
+   ]
+  },
+  {
+   "name": "North Twin Mountain",
+   "ft": 4761,
+   "hikes": [
+    "twins"
+   ]
+  },
+  {
+   "name": "Mount Carrigain",
+   "ft": 4700,
+   "hikes": [
+    "carrigain"
+   ]
+  },
+  {
+   "name": "Mount Bond",
+   "ft": 4698,
+   "hikes": [
+    "bonds"
+   ]
+  },
+  {
+   "name": "Middle Carter Mountain",
+   "ft": 4610,
+   "hikes": [
+    "carters"
+   ]
+  },
+  {
+   "name": "West Bond",
+   "ft": 4540,
+   "hikes": [
+    "bonds"
+   ]
+  },
+  {
+   "name": "Mount Garfield",
+   "ft": 4500,
+   "hikes": [
+    "garfield"
+   ]
+  },
+  {
+   "name": "Mount Liberty",
+   "ft": 4459,
+   "hikes": [
+    "liberty-flume"
+   ]
+  },
+  {
+   "name": "South Carter Mountain",
+   "ft": 4430,
+   "hikes": [
+    "carters"
+   ]
+  },
+  {
+   "name": "Wildcat Mountain",
+   "ft": 4422,
+   "hikes": [
+    "wildcats"
+   ]
+  },
+  {
+   "name": "Mount Hancock",
+   "ft": 4420,
+   "hikes": [
+    "hancock"
+   ]
+  },
+  {
+   "name": "South Kinsman Mountain",
+   "ft": 4358,
+   "hikes": [
+    "kinsmans"
+   ]
+  },
+  {
+   "name": "Mount Field",
+   "ft": 4340,
+   "hikes": [
+    "willey-range"
+   ]
+  },
+  {
+   "name": "Mount Osceola",
+   "ft": 4340,
+   "hikes": [
+    "osceola"
+   ]
+  },
+  {
+   "name": "Mount Flume",
+   "ft": 4328,
+   "hikes": [
+    "liberty-flume"
+   ]
+  },
+  {
+   "name": "South Hancock",
+   "ft": 4319,
+   "hikes": [
+    "hancock"
+   ]
+  },
+  {
+   "name": "Mount Pierce",
+   "ft": 4310,
+   "hikes": [
+    "pierce"
+   ]
+  },
+  {
+   "name": "North Kinsman Mountain",
+   "ft": 4293,
+   "hikes": [
+    "kinsmans"
+   ]
+  },
+  {
+   "name": "Mount Willey",
+   "ft": 4285,
+   "hikes": [
+    "willey-range"
+   ]
+  },
+  {
+   "name": "Bondcliff",
+   "ft": 4265,
+   "hikes": [
+    "bonds"
+   ]
+  },
+  {
+   "name": "Zealand Mountain",
+   "ft": 4260,
+   "hikes": [
+    "zealand-mountain"
+   ]
+  },
+  {
+   "name": "North Tripyramid",
+   "ft": 4180,
+   "hikes": [
+    "tripyramid"
+   ]
+  },
+  {
+   "name": "Mount Cabot",
+   "ft": 4170,
+   "hikes": [
+    "cabot"
+   ]
+  },
+  {
+   "name": "East Osceola",
+   "ft": 4156,
+   "hikes": [
+    "osceola"
+   ]
+  },
+  {
+   "name": "Middle Tripyramid",
+   "ft": 4140,
+   "hikes": [
+    "tripyramid"
+   ]
+  },
+  {
+   "name": "Cannon Mountain",
+   "ft": 4100,
+   "hikes": [
+    "cannon",
+    "hi-cannon-loop"
+   ]
+  },
+  {
+   "name": "Wildcat D",
+   "ft": 4070,
+   "hikes": [
+    "wildcats"
+   ]
+  },
+  {
+   "name": "Mount Hale",
+   "ft": 4054,
+   "hikes": [
+    "hale"
+   ]
+  },
+  {
+   "name": "Mount Jackson",
+   "ft": 4052,
+   "hikes": [
+    "jackson"
+   ]
+  },
+  {
+   "name": "Mount Tom",
+   "ft": 4051,
+   "hikes": [
+    "willey-range"
+   ]
+  },
+  {
+   "name": "Mount Moriah",
+   "ft": 4049,
+   "hikes": [
+    "moriah"
+   ]
+  },
+  {
+   "name": "Mount Passaconaway",
+   "ft": 4043,
+   "hikes": [
+    "passaconaway-whiteface"
+   ]
+  },
+  {
+   "name": "Owl's Head",
+   "ft": 4025,
+   "hikes": [
+    "owls-head"
+   ]
+  },
+  {
+   "name": "Galehead Mountain",
+   "ft": 4024,
+   "hikes": [
+    "galehead"
+   ]
+  },
+  {
+   "name": "Mount Whiteface",
+   "ft": 4020,
+   "hikes": [
+    "passaconaway-whiteface"
+   ]
+  },
+  {
+   "name": "Mount Waumbek",
+   "ft": 4006,
+   "hikes": [
+    "waumbek"
+   ]
+  },
+  {
+   "name": "Mount Isolation",
+   "ft": 4004,
+   "hikes": [
+    "isolation"
+   ]
+  },
+  {
+   "name": "Mount Tecumseh",
+   "ft": 4003,
+   "hikes": [
+    "tecumseh"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,12 @@
 """Web API and site. Run from the backend folder with: uvicorn app.main:app --reload"""
 import json
+import logging
 import os
 import re
+import threading
+import time
+from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response
@@ -16,8 +21,29 @@ from .schemas import (HikeViewRequest, ReferralRequest, SwimAssessRequest, Trail
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
+REFRESH_S = 25 * 60
+
+
+def keep_pages_fresh() -> None:
+    """Redraws the ratings and town guides every REFRESH_S, so the home page is always ready."""
+    while True:
+        try:
+            guides.refresh(HIKES_DIR)
+        except Exception:   # a bad hour at the weather service shouldn't stop the next refresh
+            logging.getLogger(__name__).exception("Couldn't refresh the ratings; trying again in 25 minutes.")
+        time.sleep(REFRESH_S)
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    # only on the live server (Render sets RENDER), not in tests or a local run
+    if os.environ.get("RENDER"):
+        threading.Thread(target=keep_pages_fresh, daemon=True).start()
+    yield
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="Mountain Conditions API",
     version="0.1.0",
     description="Hiking, trail running and swim conditions ratings for people and AI agents.",
@@ -109,6 +135,17 @@ def count_hike_view(request: HikeViewRequest) -> Response:
     return Response(status_code=204)
 
 
+@app.get("/v1/outlook", include_in_schema=False)
+def ratings_outlook() -> dict:
+    """Every hike's rating for each forecast day, in brief, for pages drawn in the browser."""
+    return guides.outlook(guides.ratings(HIKES_DIR))
+
+
+@app.get("/my48", response_class=HTMLResponse, include_in_schema=False)
+def my48() -> str:
+    return guides.my48_page(guides.signup_url())
+
+
 @app.get("/stats", response_class=HTMLResponse, include_in_schema=False)
 def owner_stats(key: str | None = None, month: str | None = None) -> Response:
     """The owner's private stats page, at /stats?key=STATS_KEY. Anyone else gets a plain Not Found."""
@@ -122,10 +159,15 @@ def owner_stats(key: str | None = None, month: str | None = None) -> Response:
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-def home(hike: str | None = None) -> str:
-    """The site, with its title and summary filled in for the hike in the address, for search and link previews."""
-    index_html = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
-    return pages.page(index_html, pages.load_hike(HIKES_DIR, hike), guides.signup_box(guides.signup_url()))
+def home(hike: str | None = None, day: str | None = None) -> str:
+    """Where to hike, for a day of the forecast; or with ?hike=, that hike's full page, its title and summary
+    filled in for search and link previews."""
+    found = pages.load_hike(HIKES_DIR, hike)
+    if found:
+        index_html = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
+        return pages.page(index_html, found, guides.signup_box(guides.signup_url()))
+    return guides.home_page(guides.ratings(HIKES_DIR), day, guides.built_hikes(HIKES_DIR), datetime.now(weather.TRAIL_TZ),
+                            guides.signup_url())
 
 
 @app.get("/widget", response_class=HTMLResponse, include_in_schema=False)

@@ -119,6 +119,48 @@ class PageTests(unittest.TestCase):
         for month in range(1, 13):
             self.assertTrue(guides.season_tip(date(2026, month, 15)))
 
+    def test_home_picks_one_hike_of_each_size(self):
+        def row(i, miles, climb, level="FAVORABLE"):
+            return {"id": i, "name": i.title(), "miles": miles, "climb_ft": climb, "area": "Test Valley",
+                    "level": level, "back_by": "1:00 PM", "reason": None}
+        day = {"date": "2026-10-31", "name": "Saturday, October 31", "label": "Saturday", "start": "8:00 AM",
+               "hikes": [row("pond", 2.0, 300), row("knob", 3.5, 1100), row("ridge", 6.0, 2500),
+                         row("dome", 10.0, 4000), row("hill", 5.0, 1800), row("peak", 9.0, 3500, "SERIOUS")]}
+        picks, more = guides.home_picks(day)
+        self.assertEqual([(label, r["id"]) for label, _, r in picks],
+                         [("Something easy", "knob"), ("A half day", "ridge"), ("A big day", "dome")])
+        self.assertEqual([r["id"] for r in more], ["hill", "pond"])
+        friday = datetime(2026, 10, 30, 9, 0, tzinfo=weather.TRAIL_TZ)
+        days = [{**day, "date": "2026-10-30", "label": "Today"}, day]
+        self.assertIs(guides.home_day(days, friday), day)                         # Thursday and Friday plan Saturday
+        self.assertIs(guides.home_day(days, friday.replace(day=27)), days[0])     # other days, the next outing
+        page = guides.home_page({"days": days, "missing": 0, "total": 6}, None, [{"id": "pond", "name": "Pond"}], friday)
+        self.assertIn("Where to hike on Saturday", page)
+        self.assertIn('href="/?hike=dome"', page)
+        self.assertIn("Better another day: Peak.", page)
+        self.assertIn("Every hike on Saturday", page)
+        self.assertIn('aria-current="page">Saturday', page)
+        self.assertIn('<option value="pond">Pond</option>', page)
+        nameless = guides.home_page({"days": [], "missing": 0, "total": 0}, None, [{"id": "no-name"}], friday)
+        self.assertIn('<option value="no-name">no-name</option>', nameless)
+        self.assertIn("Where to hike today", guides.home_page({"days": days, "missing": 0, "total": 6}, "2026-10-30", [], friday))
+        self.assertIn("isn't answering", guides.home_page({"days": [], "missing": 6, "total": 6}, None, [], friday))
+
+    def test_outlook_and_refresh(self):
+        with mock.patch.object(weather, "get_json", side_effect=self.fake_get):
+            rated = guides.ratings(self.hikes, NOW, self.site)
+            brief = guides.outlook(rated)
+            self.assertEqual(brief["days"][0]["label"], "Today")
+            self.assertIn(brief["days"][0]["hikes"]["test-loop"]["level"], widget.LEVEL_LABELS)
+            with mock.patch.object(guides, "ratings", wraps=guides.ratings) as ratings, \
+                    mock.patch.object(guides, "town", wraps=guides.town) as town:
+                guides.refresh(self.hikes)
+            self.assertTrue(ratings.call_args.kwargs["fresh"])
+            self.assertEqual(town.call_count, len(guides.TOWNS))
+        page = guides.my48_page()
+        self.assertIn('src="/my48.js', page)
+        self.assertIn('id="my48"', page)
+
     def test_after_hike_pick_is_family_owned_first(self):
         self.assertEqual(guides.after_hike_pick("test-loop", frontend_dir=self.site)["name"], "Mom's Kitchen")
         self.assertIsNone(guides.after_hike_pick("no-area", frontend_dir=self.site))

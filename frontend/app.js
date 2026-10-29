@@ -1309,8 +1309,10 @@ function bottleFinishes(result) {
 function renderWater(result) {
   const card = document.querySelector(".water");
   card.hidden = !result.water;
+  syncWidgets();
   if (!result.water) return;
   const { oz, bottles, bottle_oz: size, for_weight_lb: forLb, reserve_bottles: reserve } = result.water;
+  setPeek("water", `Carry ${oz} oz: ${bottles} bottle${bottles === 1 ? "" : "s"} of ${size} oz${reserve ? `, plus ${reserve} in reserve` : ""}`);
   document.getElementById("water-amount").replaceChildren(
     el("strong", {}, `${oz} oz`), ` · ${bottles} bottle${bottles === 1 ? "" : "s"} of ${size} oz`,
     reserve ? ` + ${reserve} in reserve` : "");
@@ -1722,6 +1724,7 @@ function renderFood(finish = lastFinish) {
   const fresh = pool.filter((p) => p.name !== lastSurprise);
   const pick = foodChoice === "surprise" ? (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))] : pool[0];
   if (foodChoice === "surprise") lastSurprise = pick?.name ?? null;
+  if (pick) setPeek("food-section", `${foodChoice === "surprise" ? "Something different" : "Our pick"}: ${pick.name}, about ${pick.drive_min} min`);
   const far = peak.food.filter((p) => p.far && notClosed(p) && (foodChoice === "surprise" || fitsChoice(p, foodChoice)))
     .sort(best)[0];
   const others = foodChoice === "surprise" ? [] : pool.filter((p) => p !== pick).slice(0, 5);
@@ -1810,6 +1813,7 @@ function renderBeer(finish = lastFinish) {
     lastBeerSurprise = featured.name;
   }
   const label = BEER_LABELS[beerChoice];
+  setPeek("beer", `${featured.name}, about ${featured.drive_min} min`);
   // Beer Trail stops carry the guidebook stamp; other members are green.
   const breweryCard = (b, text) => {
     const made = placeCard(b, text, finish);
@@ -1905,6 +1909,69 @@ function setUpBlazes() {
 function refreshBlazes() {
   for (const link of document.querySelectorAll("#blazes .blaze")) link.hidden = document.getElementById(link.dataset.for).hidden;
   document.getElementById("blazes").dispatchEvent(new Event("refresh"));
+  syncWidgets();
+}
+
+// ---------- My 48: tick off the NH 4,000-footers this hike climbs (the /my48 page shows all of them)
+
+const MY48_KEY = "my-48";   // {peak name: "YYYY-MM-DD" climbed}, shared with my48.js
+
+async function renderMy48Widget() {
+  const list = await getJson("data/nh48.json").catch(() => null);
+  const peaks = list?.peaks.filter((p) => p.hikes.includes(peak.id)) ?? [];
+  const section = document.getElementById("my48-widget");
+  section.hidden = !peaks.length;
+  syncWidgets();
+  if (!peaks.length) return;
+  const read = () => { try { return JSON.parse(localStorage.getItem(MY48_KEY) ?? "{}"); } catch { return {}; } };
+  const draw = () => {
+    const climbed = read();
+    const done = peaks.filter((p) => climbed[p.name]).length;
+    setPeek("my48-widget", done === peaks.length
+      ? `You've climbed ${peaks.length === 1 ? "it" : `all ${peaks.length}`}: ${peaks.map((p) => p.name).join(", ")}`
+      : `${peaks.length === 1 ? "A 4,000-footer" : `${peaks.length} of the 48`}: ${peaks.map((p) => p.name).join(", ")}`
+        + (done ? ` (${done} climbed)` : ""));
+    document.getElementById("my48-tick").replaceChildren(...peaks.map((p, i) => {
+      const box = el("input", { type: "checkbox", id: `tick-${i}` });
+      box.checked = Boolean(climbed[p.name]);
+      box.addEventListener("change", () => {
+        const now = read();
+        if (box.checked) now[p.name] = localDate(); else delete now[p.name];
+        try { localStorage.setItem(MY48_KEY, JSON.stringify(now)); } catch { /* storage is off */ }
+        draw();
+      });
+      return el("li", {}, box, el("label", { for: `tick-${i}` }, `${p.name}, ${p.ft.toLocaleString("en-US")} ft`));
+    }));
+  };
+  draw();
+}
+
+// ---------- widgets: the parts below the plan, each folded to one line until it's opened
+
+// A widget shows only when its part has something to show.
+function syncWidgets() {
+  for (const widget of document.querySelectorAll(".widget")) widget.hidden = document.getElementById(widget.dataset.for).hidden;
+}
+
+// The widget's one line: the most useful thing in it, for this hike and plan.
+function setPeek(id, text) {
+  const peek = document.getElementById(`${id}-peek`);
+  if (peek) peek.textContent = text;
+}
+
+// A link to something inside a folded widget (the blazes, "Your ticket", the ten essentials) opens it first.
+function openWidgetFor(hash) {
+  const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  const widget = target?.closest(".widget");
+  if (widget) widget.open = true;
+}
+
+function setUpWidgets() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) openWidgetFor(link.getAttribute("href"));
+  });
+  openWidgetFor(location.hash);
 }
 
 // ---------- share my plan
@@ -2096,7 +2163,8 @@ function tripPlanText(plan, details) {
     details.car ? `Car at the trailhead: ${details.car}` : null,
     details.cell ? `My cell: ${details.cell}` : null,
     backupLine(),
-    `The plan and conditions: ${window.location.href}`,
+    `Conditions for this hike: ${location.origin}/${peak.id === "sample" ? "" : `?hike=${encodeURIComponent(peak.id)}`}`,
+    "Planned with Live Free or Hike: free go or no-go calls for New Hampshire hikes.",
   ].filter(Boolean).join("\n");
 }
 
@@ -2348,6 +2416,7 @@ function renderPlanB(result) {
   refreshBlazes();
   if (!show) return;
   railChoice = Math.min(railChoice, trails.length - 1);
+  setPeek("rail", `${trails[0].name}: a flat walk nearby if the mountain is a no.`);
   const trail = trails[0];
   const code = result.top_reasons?.[0]?.code;
   const why = code === "THUNDER"
@@ -2498,6 +2567,7 @@ async function renderSwims(finish = null, day = null) {
   const target = document.getElementById("swim");
   if (!peak.swims.length) {
     target.replaceChildren(el("p", { class: "muted" }, "No swim spot is listed near this hike yet."));
+    setPeek("swim-section", "No swim spot is listed near this hike yet.");
     return;
   }
   const swims = [...peak.swims].sort((a, b) => a.drive_min - b.drive_min || (b.checked !== false) - (a.checked !== false));
@@ -2522,6 +2592,7 @@ async function renderSwims(finish = null, day = null) {
   }));
   if (run !== swimRun) return;
   openSwim = Math.min(openSwim, spots.length - 1);
+  setPeek("swim-section", `Nearest: ${spots[0].swim.spot.name}, about ${spots[0].swim.drive_min} min`);
 
   const rows = spots.map((spot, i) => swimRow(spot, i, finish, when(spot.swim)));
   const list = el("ol", { class: "stream", "data-flow": spots.some((s) => s.state === "high") ? "high"
@@ -3382,6 +3453,8 @@ async function start() {
   buildScene();
 
   setUpBlazes();
+  setUpWidgets();
+  renderMy48Widget();
   setUpDrawers();
   document.getElementById("share-plan").addEventListener("click", shareMyPlan);
   setUpTripDetails();

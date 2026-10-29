@@ -28,5 +28,17 @@ class SponsorTests(unittest.TestCase):
             self.assertIn(sponsor["place"], {p["name"] for p in picks[area]["picks"]}, area)
             self.assertLessEqual(set(sponsor), {"place", "offer", "website"}, area)
 
+
+class My48Tests(unittest.TestCase):
+    def test_the_48_are_all_there_and_each_has_a_hike_on_the_site(self):
+        hikes = {h["id"] for h in json.loads((ROOT / "backend/importer/hikes.json").read_text(encoding="utf-8"))["hikes"]}
+        peaks = json.loads((ROOT / "frontend/data/nh48.json").read_text(encoding="utf-8"))["peaks"]
+        self.assertEqual(len(peaks), 48)
+        self.assertEqual(len({p["name"] for p in peaks}), 48)
+        self.assertEqual([p["ft"] for p in peaks], sorted((p["ft"] for p in peaks), reverse=True))
+        for p in peaks:
+            self.assertTrue(p["hikes"] and set(p["hikes"]) <= hikes, p["name"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,7 +32,8 @@ class ApiTests(unittest.TestCase):
                     "high_point_ft": 2734, "route": {"profile": [[0, 1000], [4.4, 1100]]}}
             (Path(folder) / "welch-dickey.json").write_text(json.dumps(hike))
             (Path(folder) / "index.json").write_text(json.dumps({"hikes": [{"id": "welch-dickey"}]}))
-            with mock.patch.object(main, "HIKES_DIR", Path(folder)):
+            with mock.patch.object(main, "HIKES_DIR", Path(folder)), \
+                    mock.patch.object(main.guides, "ratings", return_value={"days": [], "missing": 0, "total": 0}):
                 page = self.client.get("/?hike=welch-dickey")
                 self.assertIn("<title>Welch-Dickey Loop conditions today", page.text)
                 self.assertEqual(page.headers["cache-control"], "no-cache")
@@ -53,10 +54,14 @@ class ApiTests(unittest.TestCase):
         return self.client.post("/v1/trips/assess", json=data)
 
     def test_site_is_served(self):
-        page = self.client.get("/")
+        with mock.patch.object(main.guides, "ratings", return_value={"days": [], "missing": 0, "total": 0}):
+            home = self.client.get("/")
+        self.assertEqual(home.status_code, 200)
+        self.assertIn("Where to hike", home.text)
+        self.assertEqual(home.headers["cache-control"], "no-cache")
+        page = self.client.get("/index.html")
         self.assertEqual(page.status_code, 200)
         self.assertIn("Your plan", page.text)
-        self.assertEqual(page.headers["cache-control"], "no-cache")
         data = self.client.get("/data/sample-peak.json")
         self.assertEqual(data.status_code, 200)
         self.assertEqual(data.json()["peak"]["name"], "Sample Peak")
@@ -129,11 +134,13 @@ class ApiTests(unittest.TestCase):
     def test_guide_pages(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(main, "HIKES_DIR", Path(folder)), \
                 mock.patch.object(main.guides, "_memo", {}):
-            for path in ("/weekend", "/towns", "/towns/lincoln"):
+            for path in ("/", "/?day=2026-10-31", "/?hike=not-built", "/weekend", "/towns", "/towns/lincoln"):
                 page = self.client.get(path)
                 self.assertEqual(page.status_code, 200, path)
                 self.assertIn("styles.css?v=", page.text)
             self.assertEqual(self.client.get("/towns/nowhere").status_code, 404)
+            self.assertEqual(self.client.get("/v1/outlook").json(), {"days": []})
+            self.assertIn("my48.js", self.client.get("/my48").text)
             self.assertIn("/towns/gorham", self.client.get("/sitemap.xml").text)
         self.assertEqual(self.client.get("/stats/email?key=wrong").status_code, 404)
 

@@ -256,6 +256,78 @@ html { scroll-behavior: smooth; }
 .terms-page li { margin-bottom: 0.4rem; }
 .terms-updated { margin: 0; color: var(--ink-soft); font-size: 0.875rem; }
 .terms-back { margin: 2rem 0 1rem; }
+/* Widgets: the parts below the plan, each one line until it's opened, so the page stays quiet */
+.widgets h2 { font-size: 1.5rem; }
+.widget-grid { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+@media (min-width: 48rem) { .widget-grid { grid-template-columns: 1fr 1fr; } .widget[open] { grid-column: 1 / -1; } }
+.widget[hidden] { display: none; }
+.widget { background: var(--paper-card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.widget > summary {
+  list-style: none; cursor: pointer; position: relative; display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.85rem 2.6rem 0.85rem 1rem; border-left: 4px solid var(--widget-color, var(--sign)); border-radius: var(--radius);
+}
+.widget > summary::-webkit-details-marker { display: none; }
+.widget:not([open]) > summary { height: 100%; }
+.widget > summary::after {
+  content: ""; position: absolute; right: 1.1rem; top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.35rem;
+  border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); transition: transform 0.15s;
+}
+.widget[open] > summary::after { transform: rotate(-135deg); margin-top: -0.1rem; }
+.widget > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.widget-name { font: 600 1.125rem/1.25 var(--font-sign); color: var(--ink); }
+.widget-peek { font-size: 0.875rem; color: var(--ink-soft); }
+.widget > section { margin: 0; padding: 0.25rem 1rem 1rem; }
+.widget > section > h2, .widget .water-title { display: none; }
+.widget[data-for="help"] { --widget-color: var(--serious); }
+.widget[data-for="water"] { --widget-color: var(--water); }
+.widget[data-for="rail"] { --widget-color: var(--oxblood); }
+.widget[data-for="swim-section"] { --widget-color: var(--stream); }
+.widget[data-for="food-section"] { --widget-color: #8b5a3c; }
+.widget[data-for="beer"] { --widget-color: var(--amber); }
+.widget[data-for="my48-widget"] { --widget-color: var(--brass); }
+.my48-tick { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0; }
+.my48-tick li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; }
+.my48-tick input, .my48-list input { width: 1.2rem; height: 1.2rem; accent-color: var(--favorable); flex: none; }
+
+/* My 48: the NH 4,000-footers checklist */
+.my48-progress { margin: 0.5rem 0 1.25rem; }
+.my48-count { margin: 0 0 0.4rem; font-size: 1.0625rem; }
+.my48-count strong { font: 600 2.6rem/1 var(--font-sign); color: var(--sign); margin-right: 0.15rem; }
+.my48-meter { height: 0.6rem; border-radius: 999px; background: var(--line); overflow: hidden; max-width: 32rem; }
+.my48-meter span { display: block; height: 100%; background: var(--favorable); border-radius: 999px; transition: width 0.3s; }
+.my48-share {
+  margin-top: 0.75rem; padding: 0.45rem 0.9rem; border: 1px solid var(--sign); border-radius: var(--radius); background: transparent;
+  color: var(--sign); font: 600 0.875rem/1.2 var(--font-body); cursor: pointer;
+}
+.my48-shared { font-size: 0.875rem; color: var(--ok-text); }
+.my48-done { font-weight: 600; color: var(--ok-text); }
+.my48-next, .my48-all { margin-top: 1.75rem; }
+.my48-next h2, .my48-all h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.my48-list { list-style: none; margin: 0.5rem 0; padding: 0; }
+.my48-list li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.my48-list label { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; cursor: pointer; }
+.my48-name { font-weight: 600; }
+.my48-ft { font-size: 0.875rem; color: var(--ink-soft); }
+.my48-side { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.my48-when { font-size: 0.8125rem; color: var(--ok-text); }
+.my48-hike { font-size: 0.875rem; }
+.my48-list li.climbed .my48-name { color: var(--ink-soft); }
+
+/* The offer to keep the site on the home screen, from the second visit */
+.install-bar {
+  position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; z-index: 50; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0.5rem 0.9rem; max-width: 40rem; margin: 0 auto; padding: 0.75rem 2.75rem 0.75rem 1rem; border-radius: var(--radius);
+  background: var(--sign); color: var(--sign-text); border-bottom: 2px solid var(--brass); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+.install-bar p { margin: 0; flex: 1 1 14rem; font-size: 0.9375rem; }
+.install-go {
+  padding: 0.45rem 0.9rem; border: 0; border-radius: var(--radius); background: var(--sign-text); color: var(--sign);
+  font: 600 0.875rem/1.2 var(--font-body); cursor: pointer;
+}
+.install-close {
+  position: absolute; top: 0.35rem; right: 0.5rem; width: 2rem; height: 2rem; border: 0; background: transparent;
+  color: var(--sign-text); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
 /* Guide pages: this weekend, the town guides and About */
 .guide-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
 .guide-nav a { color: var(--sign-text); font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
@@ -291,6 +363,40 @@ html { scroll-behavior: smooth; }
 .guide-pick-label {
   display: inline-block; margin-right: 0.4rem; padding: 0.1rem 0.45rem; border-radius: 3px; background: var(--favorable); color: #fff;
   font: 600 0.6875rem/1.4 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; vertical-align: 0.1rem;
+}
+/* The home page: one question, where to hike, with lots of room around the answer */
+.home-days { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.2rem 0 1rem; }
+.home-days a {
+  padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper-card);
+  color: var(--ink); font: 600 0.875rem/1.2 var(--font-body); text-decoration: none;
+}
+.home-days a[aria-current="page"] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
+.home-picks { display: grid; gap: 1rem; margin: 1.5rem 0 0.5rem; }
+@media (min-width: 48rem) { .home-picks { grid-template-columns: repeat(3, 1fr); } }
+.home-pick {
+  display: flex; flex-direction: column; gap: 0.35rem; padding: 1.2rem 1.25rem 1.1rem; border-radius: var(--radius);
+  background: var(--paper-card); border: 1px solid var(--line); border-top: 4px solid var(--favorable);
+  box-shadow: var(--shadow-soft); color: var(--ink); text-decoration: none; transition: transform 0.12s, box-shadow 0.12s;
+}
+.home-pick:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(22, 33, 27, 0.06), 0 14px 30px -18px rgba(22, 33, 27, 0.4); }
+.home-pick:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.home-pick-size { font: 600 0.6875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--favorable); }
+.home-pick-name { font: 600 1.45rem/1.15 var(--font-sign); color: var(--sign); }
+.home-pick-meta { font-size: 0.9375rem; color: var(--ink); }
+.home-pick-area { font-size: 0.8125rem; color: var(--ink-soft); }
+.home-pick-blurb { font-size: 0.875rem; color: var(--ink-soft); flex: 1; }
+.home-pick-go { margin-top: 0.4rem; color: var(--link); font-weight: 600; font-size: 0.9375rem; }
+.home-pick-go::after { content: " \2192"; }
+.home-more { margin-top: 2rem; }
+.home-more h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.home-skip { margin-top: 1rem; color: var(--ink-soft); }
+.home-tip { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.home-find { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1.75rem; }
+.home-find label { font-weight: 600; }
+.home-find select { min-width: 0; max-width: 100%; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); font: inherit; }
+.home-find button {
+  padding: 0.5rem 1rem; border: 0; border-radius: var(--radius); background: var(--sign); color: var(--sign-text);
+  font: 600 0.875rem/1.2 var(--font-body); cursor: pointer;
 }
 .guide-cards { display: grid; gap: 1rem; margin-top: 1.5rem; }
 @media (min-width: 48rem) { .guide-cards { grid-template-columns: repeat(3, 1fr); } }

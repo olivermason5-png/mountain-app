@@ -85,6 +85,28 @@ cd backend
 python -m app.visits
 ```
 
+## The home page and the hike page
+
+The home page (`/`) answers one question: where to hike. It rates every hike for a day of the forecast
+(Saturday on a Thursday or Friday, otherwise the next outing; the day buttons switch) and shows one good
+hike of each size (something easy, a half day, a big day), a few more, what to skip, and the full list
+folded underneath. Each hike opens its own page at `/?hike=<id>`, where the rating and plan come first and
+everything else (be prepared, water, Plan B, swim spots, food, beer) sits in widgets: one line each,
+opened with a tap, or opened for you when a link points inside one. `/index.html` is the hike page too,
+and is what opens offline.
+
+## My 48, sharing and the home screen
+
+`/my48` is a checklist of New Hampshire's 48 four-thousand-footers (`frontend/data/nh48.json`, with
+the hikes on the site that climb each one). It's kept only in the browser, like saved hikes, and shows
+which hikes would tick off the most peaks still to go and rate good to go on a chosen day, from
+`/v1/outlook` (every hike's rating for each forecast day, in brief). Each hike page has a My 48 widget
+for its own peaks. A shared plan ends with the hike's link, so the person it's sent to can find the
+site. From the second day someone visits, `install.js` offers to put the site on the home screen
+(an Install button where the browser allows it, the two taps on an iPhone), until it's installed or
+dismissed. On Render (where `RENDER` is set) the server redraws the ratings and town guides every 25
+minutes, so the home page never waits for the forecasts.
+
 ## This weekend, town guides and the Friday email
 
 `/weekend` rates every built hike for this Saturday and Sunday (a typical day hike starting at 8 AM),

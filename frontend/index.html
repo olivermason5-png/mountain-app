@@ -6,13 +6,14 @@
   <title>Peak conditions</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
+  <script src="install.js?v=128" defer></script>
   <meta name="theme-color" content="#1c3a2e">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=126">
-  <script src="app.js?v=126" defer></script>
+  <link rel="stylesheet" href="styles.css?v=128">
+  <script src="app.js?v=128" defer></script>
 </head>
 <body>
   <main class="page">
@@ -23,7 +24,7 @@
           <span class="brand-tag">New Hampshire hiking conditions</span></span>
       </a>
       <div class="masthead-tools">
-        <nav class="guide-nav" aria-label="Plan a trip"><a href="/weekend">This weekend</a><a href="/towns">Town guides</a></nav>
+        <nav class="guide-nav" aria-label="Plan a trip"><a href="/weekend">This weekend</a><a href="/my48">My 48</a><a href="/towns">Town guides</a></nav>
         <a class="saved-link" id="saved-link" href="trail.html" hidden></a>
         <nav class="hike-picker" id="hike-picker" aria-label="Hikes" hidden></nav>
       </div>
@@ -157,113 +158,136 @@
       </details>
     </section>
 
-    <section class="water" aria-labelledby="water-title" hidden>
-      <div class="water-head">
-        <h2 id="water-title" class="water-title">Water and heat</h2>
-        <p class="water-amount" id="water-amount" aria-live="polite"></p>
-      </div>
-      <div class="bottles" id="bottles"></div>
-      <p class="water-when" id="water-when" aria-live="polite"></p>
-      <div class="water-size">
-        <label class="water-weight">Your weight <span class="muted">(optional)</span>
-          <input type="number" name="weight" form="plan-form" min="50" max="500" step="1" inputmode="numeric"> lb
-        </label>
-        <p class="water-size-note" id="water-size-note"></p>
-      </div>
-      <div class="field water-heat">
-        <span class="field-head">
-          <label class="choice"><input type="checkbox" name="heat" form="plan-form"> Heat affects me more</label>
-          <button type="button" class="info" aria-label="What heat affects me more means" aria-expanded="false" aria-controls="heat-info">i</button>
-        </span>
-      </div>
-      <div class="info-text" id="heat-info" hidden>
-        <p>Heat ratings use <strong>WBGT</strong>, the heat-stress measure for exercise. It combines the temperature with humidity and with how much sun reaches each section, so an open ledge at noon rates hotter than the woods below it.</p>
-        <p>Choose <strong>Heat affects me more</strong> if you haven't been out in hot weather lately (the body takes 10 to 14 days to adjust), if heat has made you unwell before, or if a health condition or medicine makes heat harder on you. Ratings then use the stricter limits for people not used to heat, and this card adds a reserve bottle.</p>
-        <p>Extra water helps against dehydration, but it doesn't prevent heart trouble in heat; staying off open ground in the hottest hours does more. If a heart condition limits how much you should drink, follow your doctor's amount.</p>
-      </div>
-      <p class="water-tip">Sip a little every 20 minutes rather than a lot at once, and don't force down much more than you're sweating; overdoing it is risky too.</p>
-      <section class="heat-aid" id="heat-aid" aria-labelledby="heat-aid-title" hidden>
-        <h3 id="heat-aid-title">If the heat gets to you</h3>
-        <p><strong>Heat exhaustion:</strong> heavy sweating; cold, pale, clammy skin; a fast, weak pulse; muscle cramps; fainting. Stop and get into shade (the woods are cooler than open ledges), loosen your clothes, put a shirt or bandana soaked in a stream or your water on your skin, and sip water. Get medical help right away if you throw up, if it gets worse, or if it lasts more than an hour.</p>
-        <p><strong>Heat stroke</strong> is a medical emergency: a temperature of 103°F or higher; hot, red, dry or damp skin; a fast, strong pulse; confusion; passing out. Call 911 right away (text 911 if a call won't go through). Move the person to shade and cool them with wet cloths or water. Don't give them anything to drink.</p>
-        <p><strong>Heat cramps:</strong> heavy sweating with muscle pain or spasms. Stop, rest in the shade, and drink water or a sports drink; wait for the cramps to pass before going on. Get medical help right away if they last more than an hour, or if you're on a low-sodium diet or have heart problems.</p>
-        <p class="muted">From the CDC's guidance on heat-related illness. A bandana or buff to soak is worth packing.</p>
-      </section>
-    </section>
-
-    <section class="safety" id="help" aria-labelledby="safety-title">
-      <h2 id="safety-title">Be prepared</h2>
-      <div class="safety-grid">
-        <div class="kiosk">
-          <p class="kiosk-sign">Trailhead · Before you go</p>
-          <ol class="kiosk-steps">
-            <li><strong>Leave your plan</strong> with someone who'll call for help if you're late. <a href="#share-row">Leave my plan with someone</a> sends them your trails, trailhead and times.</li>
-            <li><strong>Keep your turnaround time.</strong> Most hikes take longer than people expect. Turn back on time, at the summit or not.</li>
-            <li><strong>Check the weather</strong> the morning you go, and turn back if it turns.</li>
-          </ol>
-          <p class="kiosk-code">The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
-        </div>
-        <div class="pack">
-          <div class="pack-head">
-            <h3 id="ten-essentials">The hikeSafe ten essentials</h3>
-            <p class="pack-count" id="pack-count" aria-live="polite">0 of 10 packed</p>
+    <section class="widgets" aria-labelledby="widgets-title">
+      <h2 id="widgets-title">More for this hike</h2>
+      <p class="section-intro">Open what you need: everything here is worked out for your plan above.</p>
+      <div class="widget-grid">
+      <details class="widget" data-for="help">
+        <summary><span class="widget-name">Be prepared</span><span class="widget-peek" id="help-peek">The ten essentials, and what to do if something goes wrong.</span></summary>
+        <section class="safety" id="help" aria-labelledby="safety-title">
+          <h2 id="safety-title">Be prepared</h2>
+          <div class="safety-grid">
+            <div class="kiosk">
+              <p class="kiosk-sign">Trailhead · Before you go</p>
+              <ol class="kiosk-steps">
+                <li><strong>Leave your plan</strong> with someone who'll call for help if you're late. <a href="#share-row">Leave my plan with someone</a> sends them your trails, trailhead and times.</li>
+                <li><strong>Keep your turnaround time.</strong> Most hikes take longer than people expect. Turn back on time, at the summit or not.</li>
+                <li><strong>Check the weather</strong> the morning you go, and turn back if it turns.</li>
+              </ol>
+              <p class="kiosk-code">The hikeSafe Hiker Responsibility Code: know before you go, leave your plans with someone, stay together, turn back in bad weather or when daylight runs short, and plan for emergencies.</p>
+            </div>
+            <div class="pack">
+              <div class="pack-head">
+                <h3 id="ten-essentials">The hikeSafe ten essentials</h3>
+                <p class="pack-count" id="pack-count" aria-live="polite">0 of 10 packed</p>
+              </div>
+              <p class="pack-lead">Carry these on every hike, at a minimum. Tap each one as it goes in your pack.</p>
+              <div class="pack-meter" aria-hidden="true"><span id="pack-meter"></span></div>
+              <ul class="essentials">
+                <li><label><input type="checkbox"><span class="patch" data-icon="map" aria-hidden="true"></span><span class="patch-name">Map</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="compass" aria-hidden="true"></span><span class="patch-name">Compass</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="warm" aria-hidden="true"></span><span class="patch-name">Warm clothing</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="food" aria-hidden="true"></span><span class="patch-name">Extra food and water</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="light" aria-hidden="true"></span><span class="patch-name">Flashlight or headlamp</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="fire" aria-hidden="true"></span><span class="patch-name">Matches or firestarters</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="aid" aria-hidden="true"></span><span class="patch-name">First aid kit and repair kit</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="whistle" aria-hidden="true"></span><span class="patch-name">Whistle</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="rain" aria-hidden="true"></span><span class="patch-name">Rain and wind jacket and pants</span></label></li>
+                <li><label><input type="checkbox"><span class="patch" data-icon="knife" aria-hidden="true"></span><span class="patch-name">Pocket knife</span></label></li>
+              </ul>
+            </div>
           </div>
-          <p class="pack-lead">Carry these on every hike, at a minimum. Tap each one as it goes in your pack.</p>
-          <div class="pack-meter" aria-hidden="true"><span id="pack-meter"></span></div>
-          <ul class="essentials">
-            <li><label><input type="checkbox"><span class="patch" data-icon="map" aria-hidden="true"></span><span class="patch-name">Map</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="compass" aria-hidden="true"></span><span class="patch-name">Compass</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="warm" aria-hidden="true"></span><span class="patch-name">Warm clothing</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="food" aria-hidden="true"></span><span class="patch-name">Extra food and water</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="light" aria-hidden="true"></span><span class="patch-name">Flashlight or headlamp</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="fire" aria-hidden="true"></span><span class="patch-name">Matches or firestarters</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="aid" aria-hidden="true"></span><span class="patch-name">First aid kit and repair kit</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="whistle" aria-hidden="true"></span><span class="patch-name">Whistle</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="rain" aria-hidden="true"></span><span class="patch-name">Rain and wind jacket and pants</span></label></li>
-            <li><label><input type="checkbox"><span class="patch" data-icon="knife" aria-hidden="true"></span><span class="patch-name">Pocket knife</span></label></li>
-          </ul>
-        </div>
+          <div class="trail-tag hike-safe-wide" id="hike-safe" hidden></div>
+          <div class="emergency rescue">
+            <div class="rescue-head">
+              <span class="rescue-badge" aria-hidden="true">911</span>
+              <h3 class="emergency-title">If something goes wrong</h3>
+            </div>
+            <div class="kit" id="kit">
+              <p><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911.</p>
+            </div>
+          </div>
+        </section>
+      </details>
+      <details class="widget" data-for="my48-widget" hidden>
+        <summary><span class="widget-name">My 48</span><span class="widget-peek" id="my48-widget-peek">New Hampshire 4,000-footers on this hike.</span></summary>
+        <section id="my48-widget" hidden>
+          <ul class="my48-tick" id="my48-tick"></ul>
+          <p class="data-note">Saved on this device only. <a href="/my48">See all 48, and which ones look good to go</a>.</p>
+        </section>
+      </details>
+      <details class="widget" data-for="water" hidden>
+        <summary><span class="widget-name">Water</span><span class="widget-peek" id="water-peek">How much to carry for your plan.</span></summary>
+        <section class="water" id="water" aria-labelledby="water-title" hidden>
+          <div class="water-head">
+            <h2 id="water-title" class="water-title">Water and heat</h2>
+            <p class="water-amount" id="water-amount" aria-live="polite"></p>
+          </div>
+          <div class="bottles" id="bottles"></div>
+          <p class="water-when" id="water-when" aria-live="polite"></p>
+          <div class="water-size">
+            <label class="water-weight">Your weight <span class="muted">(optional)</span>
+              <input type="number" name="weight" form="plan-form" min="50" max="500" step="1" inputmode="numeric"> lb
+            </label>
+            <p class="water-size-note" id="water-size-note"></p>
+          </div>
+          <div class="field water-heat">
+            <span class="field-head">
+              <label class="choice"><input type="checkbox" name="heat" form="plan-form"> Heat affects me more</label>
+              <button type="button" class="info" aria-label="What heat affects me more means" aria-expanded="false" aria-controls="heat-info">i</button>
+            </span>
+          </div>
+          <div class="info-text" id="heat-info" hidden>
+            <p>Heat ratings use <strong>WBGT</strong>, the heat-stress measure for exercise. It combines the temperature with humidity and with how much sun reaches each section, so an open ledge at noon rates hotter than the woods below it.</p>
+            <p>Choose <strong>Heat affects me more</strong> if you haven't been out in hot weather lately (the body takes 10 to 14 days to adjust), if heat has made you unwell before, or if a health condition or medicine makes heat harder on you. Ratings then use the stricter limits for people not used to heat, and this card adds a reserve bottle.</p>
+            <p>Extra water helps against dehydration, but it doesn't prevent heart trouble in heat; staying off open ground in the hottest hours does more. If a heart condition limits how much you should drink, follow your doctor's amount.</p>
+          </div>
+          <p class="water-tip">Sip a little every 20 minutes rather than a lot at once, and don't force down much more than you're sweating; overdoing it is risky too.</p>
+          <section class="heat-aid" id="heat-aid" aria-labelledby="heat-aid-title" hidden>
+            <h3 id="heat-aid-title">If the heat gets to you</h3>
+            <p><strong>Heat exhaustion:</strong> heavy sweating; cold, pale, clammy skin; a fast, weak pulse; muscle cramps; fainting. Stop and get into shade (the woods are cooler than open ledges), loosen your clothes, put a shirt or bandana soaked in a stream or your water on your skin, and sip water. Get medical help right away if you throw up, if it gets worse, or if it lasts more than an hour.</p>
+            <p><strong>Heat stroke</strong> is a medical emergency: a temperature of 103°F or higher; hot, red, dry or damp skin; a fast, strong pulse; confusion; passing out. Call 911 right away (text 911 if a call won't go through). Move the person to shade and cool them with wet cloths or water. Don't give them anything to drink.</p>
+            <p><strong>Heat cramps:</strong> heavy sweating with muscle pain or spasms. Stop, rest in the shade, and drink water or a sports drink; wait for the cramps to pass before going on. Get medical help right away if they last more than an hour, or if you're on a low-sodium diet or have heart problems.</p>
+            <p class="muted">From the CDC's guidance on heat-related illness. A bandana or buff to soak is worth packing.</p>
+          </section>
+        </section>
+      </details>
+      <details class="widget" data-for="rail" hidden>
+        <summary><span class="widget-name">Plan B: a rail trail</span><span class="widget-peek" id="rail-peek">A flat walk nearby if the mountain is a no.</span></summary>
+        <section class="rail" id="rail" aria-labelledby="rail-title" hidden>
+          <h2 id="rail-title">Plan B: a rail trail</h2>
+          <div id="rail-ticket"></div>
+        </section>
+      </details>
+      <details class="widget" data-for="swim-section">
+        <summary><span class="widget-name">Cool off after</span><span class="widget-peek" id="swim-section-peek">Swim spots on the way home.</span></summary>
+        <section id="swim-section" aria-labelledby="swim-title">
+          <h2 id="swim-title">Cool off after</h2>
+          <p class="section-intro">Rivers, lakes and ponds to cool off in on the way home, nearest first.</p>
+          <div id="swim" aria-live="polite"></div>
+        </section>
+      </details>
+      <details class="widget" data-for="food-section">
+        <summary><span class="widget-name">Eat after</span><span class="widget-peek" id="food-section-peek">Our pick nearby, open when you're back.</span></summary>
+        <section id="food-section" aria-labelledby="food-title">
+          <h2 id="food-title">Eat after</h2>
+          <div class="chips" id="food-choices" role="group" aria-label="What you feel like" hidden></div>
+          <div id="food" aria-live="polite"></div>
+        </section>
+      </details>
+      <details class="widget" data-for="beer" hidden>
+        <summary><span class="widget-name">Post-hike pint</span><span class="widget-peek" id="beer-peek">Local breweries near the trailhead.</span></summary>
+        <section class="beer" id="beer" aria-labelledby="beer-title" hidden>
+          <h2 id="beer-title">Post-hike pint</h2>
+          <p class="beer-intro">Independent breweries near this trailhead from the <a href="https://nhbrewers.org/">New Hampshire Brewers Association</a>: stops on the <a href="https://nhbrewers.org/nh-beer-trail/">NH Beer Trail</a>, and other member breweries worth a look.</p>
+          <div class="chips" id="beer-choices" role="group" aria-label="Which brewery" hidden></div>
+          <div id="beer-body" aria-live="polite"></div>
+          <p class="beer-support">Got the NH Beer Trail guidebook? Bring it: each participating brewery has a coupon in it. Get one from the <a href="https://www.nhbrewerassociationshop.com/">NH Brewers Association shop</a>, and see the association's <a href="https://nhbrewers.org/events/">events</a>.</p>
+          <p class="data-note">Drive times are rough. Many small taprooms open only late in the week, so check hours before you go. Many sell cans to go too: take a four-pack home rather than one more for the road, and plan a sober ride.</p>
+        </section>
+      </details>
       </div>
-      <div class="trail-tag hike-safe-wide" id="hike-safe" hidden></div>
-      <div class="emergency rescue">
-        <div class="rescue-head">
-          <span class="rescue-badge" aria-hidden="true">911</span>
-          <h3 class="emergency-title">If something goes wrong</h3>
-        </div>
-        <div class="kit" id="kit">
-          <p><strong>Call 911.</strong> If a call won't go through, text 911; New Hampshire accepts texts to 911.</p>
-        </div>
-      </div>
     </section>
-
-    <section class="rail" id="rail" aria-labelledby="rail-title" hidden>
-      <h2 id="rail-title">Plan B: a rail trail</h2>
-      <div id="rail-ticket"></div>
-    </section>
-
-    <section id="swim-section" aria-labelledby="swim-title">
-      <h2 id="swim-title">Cool off after</h2>
-      <p class="section-intro">Rivers, lakes and ponds to cool off in on the way home, nearest first.</p>
-      <div id="swim" aria-live="polite"></div>
-    </section>
-
-
-    <div class="eat-drink">
-    <section id="food-section" aria-labelledby="food-title">
-      <h2 id="food-title">Eat after</h2>
-      <div class="chips" id="food-choices" role="group" aria-label="What you feel like" hidden></div>
-      <div id="food" aria-live="polite"></div>
-    </section>
-
-    <section class="beer" id="beer" aria-labelledby="beer-title" hidden>
-      <h2 id="beer-title">Post-hike pint</h2>
-      <p class="beer-intro">Independent breweries near this trailhead from the <a href="https://nhbrewers.org/">New Hampshire Brewers Association</a>: stops on the <a href="https://nhbrewers.org/nh-beer-trail/">NH Beer Trail</a>, and other member breweries worth a look.</p>
-      <div class="chips" id="beer-choices" role="group" aria-label="Which brewery" hidden></div>
-      <div id="beer-body" aria-live="polite"></div>
-      <p class="beer-support">Got the NH Beer Trail guidebook? Bring it: each participating brewery has a coupon in it. Get one from the <a href="https://www.nhbrewerassociationshop.com/">NH Brewers Association shop</a>, and see the association's <a href="https://nhbrewers.org/events/">events</a>.</p>
-      <p class="data-note">Drive times are rough. Many small taprooms open only late in the week, so check hours before you go. Many sell cans to go too: take a four-pack home rather than one more for the road, and plan a sober ride.</p>
-    </section>
-    </div>
 
     <div class="fine-print">
       <p class="data-note" id="plan-note"></p>
