@@ -251,6 +251,16 @@ html { scroll-behavior: smooth; }
 .credits { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .credits summary { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .credits summary::-webkit-details-marker { display: none; }
+.footer-links { margin: 0.6rem 0 0; font-size: 0.8125rem; }
+.footer-links a { color: var(--ink-soft); text-underline-offset: 3px; }
+/* Terms, safety and privacy */
+.terms-page section { max-width: 70ch; }
+.terms-page h2 { margin: 1.6rem 0 0.4rem; font: 600 1.4rem/1.2 var(--font-sign); }
+.terms-page p, .terms-page li { line-height: 1.55; }
+.terms-page ul { padding-left: 1.2rem; }
+.terms-page li { margin-bottom: 0.4rem; }
+.terms-updated { margin: 0; color: var(--ink-soft); font-size: 0.875rem; }
+.terms-back { margin: 2rem 0 1rem; }
 .credits summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .credits p { margin: 0.5rem 0 0; }
 .sample-note { font-size: 0.875rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
@@ -877,6 +887,8 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .pick-why { margin: 0.3rem 0 0; color: #e6d8b0; font-size: 0.9375rem; }
 .pick-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
 .pick a, .pick .link-button { color: var(--sign-text); }
+.pick.partner { background: var(--wood-deep); box-shadow: inset 0 0 0 5px var(--wood-deep), inset 0 0 0 6.5px var(--sign-text); }
+.partner-note { margin: 0.5rem 0 0; font-size: 0.8125rem; color: #e6d8b0; }
 .link-button { font: inherit; padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; cursor: pointer; }
 /* More places as a flowing set of trail markers: each lifts on hover, turns trail-sign brown, and
    keeps a yellow ring once chosen. The beer list groups them by drive time, like trail-sign mileages. */

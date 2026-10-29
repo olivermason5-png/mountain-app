@@ -225,7 +225,7 @@ AREAS = {
     ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
      "Small nano brewery in Gorham, east of the trailhead on Route 2."),
   ]),
-  "twin-mountain": ("Twin Mountain", (44.24, -71.603), ["twins", "galehead"], [
+  "twin-mountain": ("Twin Mountain", (44.2378, -71.5477), ["twins", "galehead"], [
     ("Munroe's Family Restaurant", "Restaurant", "meal", "breakfast;sandwich", "633 US-3, Twin Mountain, NH", (44.2785, -71.5428),
      "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM."),
     ("YaYa's Market and Deli", "Deli", "quick", "sandwich;pizza", "130 Route 3 North, Twin Mountain, NH", (44.2745, -71.5402),

@@ -42,6 +42,13 @@ class ApiTests(unittest.TestCase):
                 self.assertIn("?hike=welch-dickey", xml.text)
         self.assertIn("Sitemap:", self.client.get("/robots.txt").text)
 
+    def test_widget_is_a_page_others_can_frame(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main, "HIKES_DIR", Path(folder)):
+            page = self.client.get("/widget?hikes=not-built")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("No hikes to show", page.text)
+        self.assertNotIn("x-frame-options", page.headers)
+
     def post_trip(self, data):
         return self.client.post("/v1/trips/assess", json=data)
 

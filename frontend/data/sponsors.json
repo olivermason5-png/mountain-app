@@ -1,0 +1,4 @@
+{
+ "note": "Local partners, by food area (the area keys in food-picks.json). Each partner must be one of that area's hand-picked places, so the site only features places it would recommend anyway. Example: \"pinkham-notch\": {\"place\": \"Big Day Brewing\", \"offer\": \"Show your trail boots for $1 off your first pint.\", \"website\": \"https://example.com\"}. offer and website are optional.",
+ "areas": {}
+}

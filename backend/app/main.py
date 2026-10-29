@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from risk_engine import RULES_VERSION
 
-from . import gauges, pages, referrals, service, visits, weather
+from . import gauges, pages, referrals, service, visits, weather, widget
 from .schemas import ReferralRequest, SwimAssessRequest, TrailReportClickRequest, TripAssessRequest, VisitRequest
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -102,6 +102,12 @@ def home(hike: str | None = None) -> str:
     """The site, with its title and summary filled in for the hike in the address, for search and link previews."""
     index_html = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
     return pages.page(index_html, pages.load_hike(HIKES_DIR, hike))
+
+
+@app.get("/widget", response_class=HTMLResponse, include_in_schema=False)
+def conditions_widget(hikes: str | None = None) -> str:
+    """Today's rating for up to four hikes, for other sites to show in an iframe: /widget?hikes=welch-dickey,cannon"""
+    return widget.page(widget.rated_hikes(HIKES_DIR, widget.hike_ids(hikes)))
 
 
 @app.get("/sitemap.xml", include_in_schema=False)

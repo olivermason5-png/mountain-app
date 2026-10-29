@@ -149,8 +149,10 @@ class RouteTests(unittest.TestCase):
         graph = build_graph(OSM["elements"], ["Loop Trail", "Spur Trail"])
         graph.adjacency[6] = [(n, m) for n, m in graph.adjacency[6] if n != 10]
         graph.adjacency[10] = [(n, m) for n, m in graph.adjacency[10] if n != 6]
-        with self.assertRaisesRegex(RouteError, "aren't connected"):
+        with self.assertRaisesRegex(RouteError, "aren't connected") as caught:
             route_nodes(graph, [1, 11])
+        gap = round(haversine_m(NODES[6], NODES[10]))
+        self.assertIn(f"closest the two parts come is {gap} m", str(caught.exception))
 
     def test_a_trails_pieces_left_a_few_meters_apart_are_joined(self):
         def way(i, name, points):

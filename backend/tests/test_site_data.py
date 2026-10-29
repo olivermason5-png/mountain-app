@@ -18,5 +18,15 @@ class TrailReportLinkTests(unittest.TestCase):
                 self.assertRegex(where["page"], r"^peaks/[a-z0-9]+\.php$", hike)
 
 
+
+class SponsorTests(unittest.TestCase):
+    def test_partners_are_hand_picked_places_in_their_area(self):
+        picks = json.loads((ROOT / "frontend/data/food-picks.json").read_text(encoding="utf-8"))["areas"]
+        sponsors = json.loads((ROOT / "frontend/data/sponsors.json").read_text(encoding="utf-8"))["areas"]
+        for area, sponsor in sponsors.items():
+            self.assertIn(area, picks)
+            self.assertIn(sponsor["place"], {p["name"] for p in picks[area]["picks"]}, area)
+            self.assertLessEqual(set(sponsor), {"place", "offer", "website"}, area)
+
 if __name__ == "__main__":
     unittest.main()

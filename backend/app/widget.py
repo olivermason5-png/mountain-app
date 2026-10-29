@@ -1,0 +1,138 @@
+"""The conditions widget: a small page that inns, outfitters and guide services put on their own sites
+in an iframe, showing today's rating for up to four nearby hikes, each linking to its full page here.
+
+Each hike is rated for the typical outing the site starts everyone with (hiking, a standard pace,
+shoes with good tread, no traction), starting at 8 AM, or at the next quarter hour later in the
+morning, or tomorrow at 8 AM once it's past 11. Drawn on the server, so the host page needs no script.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from . import pages, service, weather
+from .schemas import TripAssessRequest
+
+MAX_HIKES = 4
+FIRST_START = "08:00"
+LAST_START = "11:00"   # later than this, the widget rates tomorrow instead of a short day
+LEVEL_LABELS = {"FAVORABLE": "Favorable", "CAUTION": "Caution", "SERIOUS": "Serious",
+                "NOT_RECOMMENDED": "Not recommended", "UNKNOWN": "Unknown"}
+
+
+def hike_ids(text: str | None) -> list[str]:
+    """The plain hike ids asked for, in order, without repeats, at most MAX_HIKES."""
+    ids = []
+    for part in (text or "").split(","):
+        part = part.strip().lower()
+        if re.fullmatch(r"[a-z0-9-]+", part) and part not in ids:
+            ids.append(part)
+    return ids[:MAX_HIKES]
+
+
+def plan_start(days: list[dict], now: datetime) -> tuple[dict, str] | None:
+    """The day and HH:MM start to rate, or None without a forecast day to rate."""
+    next_quarter = now + timedelta(minutes=-now.minute % 15)
+    soonest = f"{next_quarter.hour:02d}:{next_quarter.minute:02d}"
+    today = next((d for d in days if d["date"] == now.date().isoformat()), None)
+    if today and next_quarter.date() == now.date() and soonest <= LAST_START:
+        return today, max(FIRST_START, soonest)
+    later = [d for d in days if d["date"] > now.date().isoformat()]
+    return (later[0], FIRST_START) if later else None
+
+
+def clock(hhmm: str) -> str:
+    """09:30 as 9:30 AM."""
+    hours, minutes = int(hhmm[:2]), int(hhmm[3:5])
+    return f"{hours % 12 or 12}:{minutes:02d} {'PM' if hours >= 12 else 'AM'}"
+
+
+def rate(hike: dict, live: dict) -> dict | None:
+    """The hike's rating for the typical outing, with the day and start it's for."""
+    now = datetime.fromisoformat(live["now"])
+    chosen = plan_start(live["days"], now)
+    if chosen is None:
+        return None
+    day, start = chosen
+    sunset = datetime.fromisoformat(day["sunset"])
+    begin = sunset.replace(hour=int(start[:2]), minute=int(start[3:]), second=0, microsecond=0)
+    request = TripAssessRequest(
+        now=now, route=hike["route"], forecast=live["forecast"], history=live["history"],
+        trip={"start": begin, "sunset": sunset, "activity": "hike",
+              "tread": "good", "traction": "none", "pace_factor": 1.0})
+    result = service.assess_trip(request.model_dump())
+    return {"level": result["level"], "when": f"{day['label']}, starting {clock(start)}",
+            "back_by": clock(result["est_finish"][11:16]),
+            "reason": result["top_reasons"][0]["message"] if result["top_reasons"] else None}
+
+
+def rated_hikes(hikes_dir: Path, ids: list[str], now: datetime | None = None) -> list[dict]:
+    """Each built hike asked for, with its rating, or with rating None when live weather is down."""
+    rows = []
+    for hike_id in ids:
+        path = hikes_dir / f"{hike_id}.json"
+        if not path.is_file():
+            continue
+        hike = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            rating = rate(hike, weather.hike_weather(hike, now))
+        except (RuntimeError, ValueError, KeyError):
+            rating = None
+        rows.append({"id": hike_id, "name": hike["name"], "rating": rating})
+    return rows
+
+
+STYLE = """
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2b24; background: #fbfaf5; }
+.box { border: 1px solid rgba(31,43,36,.15); border-radius: 10px; overflow: hidden; background: #fbfaf5; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 7px 12px; background: #4f3220; color: #f2d77e; }
+.head strong { font: 600 15px/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.head span { font-size: 12px; color: #f6ecd0; }
+.hike { display: block; padding: 9px 12px; border-top: 1px solid #dde3dc; color: inherit; text-decoration: none; }
+.hike:first-of-type { border-top: 0; }
+.hike:hover { background: #f3eedf; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.name { font-weight: 600; }
+.badge { flex: none; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.FAVORABLE { background: #e3f2e8; color: #174028; }
+.CAUTION { background: #fbefd6; color: #6b4508; }
+.SERIOUS { background: #fbe3dd; color: #8a2b1b; }
+.NOT_RECOMMENDED { background: #8c2318; color: #fff; }
+.UNKNOWN { background: #e9ecef; color: #333d36; }
+.meta, .reason { margin-top: 2px; font-size: 12.5px; color: #333d36; }
+.foot { padding: 6px 12px; font-size: 11.5px; color: #333d36; border-top: 1px solid #dde3dc; }
+.foot a { color: #173f59; }
+"""
+
+
+def page(rows: list[dict]) -> str:
+    """The widget's HTML, or a short note when none of the hikes asked for is built."""
+    def row(r: dict) -> str:
+        url = html.escape(f"{pages.SITE_URL}/?hike={r['id']}")
+        rating = r["rating"]
+        if rating is None:
+            body = '<div class="meta">Live conditions are unavailable right now. Tap for the forecast.</div>'
+            badge = '<span class="badge UNKNOWN">Unknown</span>'
+        else:
+            badge = f'<span class="badge {rating["level"]}">{LEVEL_LABELS[rating["level"]]}</span>'
+            body = (f'<div class="meta">{html.escape(rating["when"])} · back by {rating["back_by"]}</div>'
+                    + (f'<div class="reason">{html.escape(rating["reason"])}</div>' if rating["reason"] else ""))
+        return (f'<a class="hike" href="{url}" target="_blank" rel="noopener">'
+                f'<div class="row"><span class="name">{html.escape(r["name"])}</span>{badge}</div>{body}</a>')
+
+    hikes = "".join(row(r) for r in rows) or \
+        '<div class="hike">No hikes to show. Check the hike names in the widget code.</div>'
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<meta name="robots" content="noindex"><title>Hiking conditions | {pages.SITE_NAME}</title>'
+            f'<style>{STYLE}</style></head><body><div class="box">'
+            f'<div class="head"><strong>Hiking conditions</strong><span>for a typical day hike</span></div>'
+            f'{hikes}'
+            f'<div class="foot">Ratings by <a href="{html.escape(pages.SITE_URL)}/" target="_blank" rel="noopener">'
+            f'{pages.SITE_NAME}</a>. Conditions change; check before you go.</div>'
+            f'</div></body></html>')

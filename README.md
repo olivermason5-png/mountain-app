@@ -9,6 +9,7 @@ Hiking, trail running and swim conditions for people and AI agents.
 - `backend/tests/`: tests; `tests/fixtures/` holds example API requests
 - `backend/importer/`: builds hike files from OpenStreetMap trails, elevations, land cover and tree height maps; hikes are defined in `hikes.json`
 - `frontend/`: the peak page, served by the same server; `frontend/data/` holds sample peak data and built hikes
+- `ship.ps1`: builds hikes and puts them live in one command (see Put it online)
 - `tools/`: scripts that build the hand-made data files: the food picks (`make_picks.py`) and the
   topographic map behind the page (`make_topo.py`, which writes `frontend/img/topo.svg`)
 
@@ -46,6 +47,12 @@ Weather Service stops answering, the last forecast is shown for up to six hours,
 The site runs on [Render](https://render.com) from the settings in `render.yaml`. Push the project to
 GitHub, including the hike files in `frontend/data/hikes`, then in Render choose New > Blueprint and
 pick the repository. Each push to GitHub updates the site. `.python-version` sets Python 3.13.
+
+`ship.ps1` builds hikes, adds their swim spots and pushes, in one command (from any folder by its full path, `C:\dev\mountain-app\ship.ps1`):
+`.\ship.ps1 twins galehead`. It pushes only when every hike built. Add `-Unzip` to first unzip the
+newest `mountain-app*.zip` in Downloads, or run `.\ship.ps1 -Unzip` alone for code changes with no
+new hike. If Windows says running scripts is disabled, use
+`powershell -ExecutionPolicy Bypass -File .\ship.ps1 twins` instead.
 
 The free plan sleeps after 15 minutes without visitors (the next visit takes about a minute) and
 forgets saved files on every update, so the hiker counts below start over. Before launch, change
@@ -106,6 +113,27 @@ of climbing, and 30 more per mile on rock). It reads each hike's trailhead, mile
 from `data/hikes/index.json`, which any build writes for every built hike, so it appears after the
 next build. One hike can be kept as a backup: it's added to the plan left with someone and to the hike
 saved for the trail, so searchers know where else to look.
+
+## Conditions widget, local partners and terms
+
+`/widget?hikes=welch-dickey,cannon` is a small page that inns, outfitters and guide services put on
+their own sites, showing today's rating for up to four hikes, each linking to its page here:
+
+```
+<iframe src="https://live-free-or-hike.onrender.com/widget?hikes=welch-dickey,cannon" title="Hiking conditions"
+        width="100%" height="300" style="border:0" loading="lazy"></iframe>
+```
+
+It rates the typical outing (hiking, standard pace, good tread, no traction) starting at 8 AM, or the
+next quarter hour until 11, then tomorrow at 8. Allow about 90 px of height per hike plus 70.
+The server draws it (`backend/app/widget.py`), so the host page needs no script.
+
+`frontend/data/sponsors.json` names a local partner for a food area: one of that area's hand-picked
+places, with an optional offer for hikers and website. The Eat section shows it as a "Local partner"
+card under our pick. It's empty until a business signs on.
+
+`frontend/terms.html` covers the safety disclaimer, terms of use and privacy; it's linked in the
+footer of every page. Have a lawyer review it before charging partners.
 
 ## Search and link previews
 

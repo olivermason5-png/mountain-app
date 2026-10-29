@@ -180,11 +180,42 @@ def shortest_path(graph: TrailGraph, start: int, goal: int) -> list[int]:
                 heapq.heappush(heap, (nd, neighbor))
     if goal not in dist:
         raise RouteError("Two waypoints aren't connected by the listed trails. "
-                         "A connecting trail may be missing from the hike's trail list.")
+                         "A connecting trail may be missing from the hike's trail list."
+                         + _gap_note(graph, set(dist), goal))
     path = [goal]
     while path[-1] != start:
         path.append(prev[path[-1]])
     return path[::-1]
+
+
+def _reachable(graph: TrailGraph, start: int) -> set[int]:
+    reached, todo = {start}, [start]
+    while todo:
+        for n, _ in graph.adjacency.get(todo.pop(), []):
+            if n not in reached:
+                reached.add(n)
+                todo.append(n)
+    return reached
+
+
+def _trail_at(graph: TrailGraph, node: int) -> str:
+    neighbor = graph.adjacency[node][0][0]
+    return graph.edge_tags[(node, neighbor)].get("name", "an unnamed trail")
+
+
+def _gap_note(graph: TrailGraph, near_start: set[int], goal: int) -> str:
+    """Where the part of the network reached from the start comes closest to the part around the
+    goal, so a missing link can be found from the message alone. Gaps almost always start at a
+    trail's dead end, so only dead ends are measured from."""
+    near_goal = _reachable(graph, goal)
+    pairs = [(end, other) for here, there in ((near_start, near_goal), (near_goal, near_start))
+             for end in here if len(graph.adjacency.get(end, [])) == 1 for other in there]
+    if not pairs:
+        return ""
+    end, other = min(pairs, key=lambda p: haversine_m(graph.coords[p[0]], graph.coords[p[1]]))
+    lat, lon = graph.coords[end]
+    return (f" The closest the two parts come is {haversine_m(graph.coords[end], graph.coords[other]):.0f} m: "
+            f"{_trail_at(graph, end)} stops at {lat:.5f}, {lon:.5f}, near {_trail_at(graph, other)}.")
 
 
 def route_nodes(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[int], list[int]]:

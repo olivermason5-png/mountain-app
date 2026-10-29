@@ -1646,6 +1646,16 @@ function placeCard(place, label, finish) {
       place.website ? el("a", { href: place.website }, "Website") : null));
 }
 
+// A local business that supports the site (data/sponsors.json): always one of the area's own picks,
+// shown with its offer for hikers and labeled as a partner.
+function partnerCard(place, finish) {
+  const card = placeCard({ ...place, why: peak.sponsor.offer ?? place.why, website: peak.sponsor.website ?? place.website },
+    "Local partner", finish);
+  card.classList.add("partner");
+  card.append(el("p", { class: "partner-note" }, "Local partners help keep Live Free or Hike free. We only partner with places we'd send you to anyway."));
+  return card;
+}
+
 // A line under the choices before the plan is filled in, saying what the plan adds.
 function planNudge(adds) {
   return el("p", { class: "plan-nudge" }, `Fill in your plan above to see ${adds}.`);
@@ -1713,7 +1723,8 @@ function renderFood(finish = lastFinish) {
   const best = (a, b) => (b.pick === true) - (a.pick === true) || (b.family_owned === true) - (a.family_owned === true)
     || (openAt(b, arriveAt(b, finish)) === true) - (openAt(a, arriveAt(a, finish)) === true)
     || b.local - a.local || a.drive_min - b.drive_min;
-  const near = peak.food.filter((p) => !p.far && notClosed(p) && inSeason(p, finish ?? peak.now));
+  const partner = peak.sponsor && peak.food.find((p) => p.pick && p.name === peak.sponsor.place);
+  const near = peak.food.filter((p) => p !== partner && !p.far && notClosed(p) && inSeason(p, finish ?? peak.now));
   const pool = foodChoice === "surprise" ? near.filter((p) => p.local)
     : near.filter((p) => fitsChoice(p, foodChoice)).sort(best);
   const fresh = pool.filter((p) => p.name !== lastSurprise);
@@ -1731,6 +1742,7 @@ function renderFood(finish = lastFinish) {
   target.replaceChildren(...[
     finish ? null : planNudge("what's open when you're back"),
     card,
+    partner ? partnerCard(partner, finish) : null,
     far ? placeCard(far, "Worth the drive", finish) : null,
     others.length ? el("div", { class: "stops" },
       el("h3", {}, "More nearby"),
@@ -2819,9 +2831,11 @@ function elevationBands(hike, tempAt) {
 // repeats), and the NH Brewers Association breweries within a short drive, nearest first.
 async function foodPicks(hikeId) {
   const data = await getJson("data/food-picks.json").catch(() => null);
+  const sponsors = await getJson("data/sponsors.json").catch(() => null);
   const area = data?.areas[data.hikes[hikeId]];
   return {
     area: area ? data.hikes[hikeId] : null,
+    sponsor: area ? sponsors?.areas[data.hikes[hikeId]] ?? null : null,
     picks: (area?.picks ?? []).map((p) => ({ ...p, pick: true, local: true, landmark: false, far: false, hours: null })),
     breweries: area?.breweries ?? [],
   };
@@ -2844,6 +2858,7 @@ function hikeBasics(hike, swims, picks, netc) {
     food: withPicks(picks.picks, hike.food),
     breweries: picks.breweries,
     foodArea: picks.area,
+    sponsor: picks.sponsor,
     netc,
   };
 }

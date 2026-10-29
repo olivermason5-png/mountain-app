@@ -772,12 +772,12 @@
       "book_mi": 11.2,
       "book_source": "https://weirs.com/up-to-the-summits-of-the-twin-mountains/",
       "bbox": [44.18, -71.62, 44.25, -71.54],
-      "trails": ["North Twin Trail", "North Twin Spur"],
+      "trails": ["North Twin Trail", "North Twin Spur", "Twinway"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.24, -71.603]},
+        {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.2378, -71.5477]},
         {"label": "North Twin", "peak": ["North Twin Mountain", "North Twin"], "near": [44.2023, -71.558]},
         {"label": "South Twin", "peak": ["South Twin Mountain", "South Twin"], "near": [44.1873, -71.5548]},
-        {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.24, -71.603]}
+        {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.2378, -71.5477]}
       ]
     },
     {
