@@ -52,7 +52,7 @@ AREAS = {
     ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
      "Brewery with a big menu, outdoor seating and live music most nights."),
   ]),
-  "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington", "tuckerman-ravine", "carters", "wildcats"], [
+  "pinkham-notch": ("Pinkham Notch", (44.2572, -71.2533), ["washington", "tuckerman-ravine", "carters", "wildcats", "isolation"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
@@ -78,7 +78,7 @@ AREAS = {
     ("Black Mtn. Burger Co.", "Restaurant", "meal", "burger", "264 Main St, Lincoln, NH", (44.0495, -71.6594),
      "Creative burgers and local beer; expect a wait on weekends."),
   ]),
-  "kancamagus-west": ("the Kancamagus, Lincoln side", (44.0410, -71.5050), ["hancock", "greeley-ponds"], [
+  "kancamagus-west": ("the Kancamagus, Lincoln side", (44.0410, -71.5050), ["hancock", "greeley-ponds", "bonds", "owls-head"], [
     ("Gordi's Fish & Steak House", "Restaurant", "meal", "seafood;steak", "260 Main St, Lincoln, NH", (44.0457, -71.6740),
      "Family-owned seafood and steak house; half its owners are former Olympic skiers, and the walls are full of ski history."),
     ("Basecamp Brewing Co.", "Brewpub", "beer", "burger", "25 S Mountain Dr, Lincoln, NH", (44.0430, -71.6689),
@@ -235,13 +235,13 @@ AREAS = {
     ("Rek-Lis Brewing Company", "Brewery", "beer", "pizza", "2085 Main St, Bethlehem, NH", (44.2805, -71.6879),
      "Brewery with a big menu, outdoor seating and live music most nights."),
   ]),
-  "gorham": ("Gorham", (44.388, -71.165), ["moriah"], [
+  "gorham": ("Gorham", (44.388, -71.165), ["moriah", "cabot"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
      "Family Italian named for the chef's grandmother: fresh pasta made to order. Dinner from 4 PM, Wednesday to Sunday (to Saturday in winter)."),
     ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
-     "Small nano brewery in Gorham, a few minutes from the trailhead."),
+     "Small nano brewery in Gorham, on Glen Road just off Main Street."),
   ]),
 }
 

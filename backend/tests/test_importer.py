@@ -166,6 +166,23 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(route_nodes(graph, [10, 21])[0], [10, 11, 20, 21])
         self.assertNotIn(30, [n for n, _ in graph.adjacency[11]])
 
+    def test_a_hike_can_be_marked_closed(self):
+        data, _ = build_hike({**LOOP_HIKE, "closed": True}, OSM, elevations, "Simulated.", land_cover, no_tree_data)
+        self.assertTrue(data["route"]["closed"])
+        data, _ = build_hike(LOOP_HIKE, OSM, elevations, "Simulated.", land_cover, no_tree_data)
+        self.assertFalse(data["route"]["closed"])
+
+    def test_a_hike_can_bridge_a_longer_gap_the_map_left_out(self):
+        def way(i, points):
+            return {"type": "way", "id": i, "nodes": [i * 10 + k for k in range(len(points))],
+                    "geometry": [{"lat": lat, "lon": lon} for lat, lon in points],
+                    "tags": {"highway": "path", "name": "Ridge"}}
+        elements = [way(1, [(44.0, -71.0), (44.0, -71.001)]),
+                    way(2, [(44.0, -71.003), (44.0, -71.004)])]           # about 160 m on
+        with self.assertRaises(RouteError):
+            route_nodes(build_graph(elements, ["Ridge"]), [10, 21])
+        self.assertEqual(route_nodes(build_graph(elements, ["Ridge"], max_gap_m=200), [10, 21])[0], [10, 11, 20, 21])
+
     def test_trails_are_listed_in_the_order_walked_without_short_links(self):
         coords = {1: (44.0, -71.0), 2: (44.01, -71.0), 3: (44.0101, -71.0), 4: (44.02, -71.0), 5: (44.03, -71.0)}
         names = {(1, 2): "Lower Trail", (2, 3): "Link", (3, 4): "Ridge Trail", (4, 5): "Ridge Trail"}

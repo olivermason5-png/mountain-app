@@ -4,8 +4,8 @@
   "description": "New Hampshire hiking conditions: your plan rated section by section, and saved for the trail.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#a3b18a",
-  "theme_color": "#4f3220",
+  "background_color": "#f5f2ea",
+  "theme_color": "#1c3a2e",
   "icons": [
     { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },

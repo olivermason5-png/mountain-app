@@ -80,8 +80,8 @@ def main() -> None:
                     (index if number % INDEX_EVERY == INDEX_EVERY - 1 else normal).append(path_data(simplify(run, SIMPLIFY_PX)))
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{TILE}" height="{TILE}" viewBox="0 0 {TILE} {TILE}" '
            f'fill="none" stroke="{INK}" stroke-linejoin="round" stroke-linecap="round">'
-           f'<path stroke-opacity="0.07" stroke-width="1" d="{"".join(normal)}"/>'
-           f'<path stroke-opacity="0.12" stroke-width="1.6" d="{"".join(index)}"/></svg>\n')
+           f'<path stroke-opacity="0.045" stroke-width="1" d="{"".join(normal)}"/>'
+           f'<path stroke-opacity="0.075" stroke-width="1.6" d="{"".join(index)}"/></svg>\n')
     out = Path(__file__).resolve().parent.parent / "frontend" / "img" / "topo.svg"
     out.write_text(svg, encoding="utf-8")
     print(f"{out.name}: {len(normal)} contours, {len(index)} index contours, {len(svg) / 1024:.0f} KB")

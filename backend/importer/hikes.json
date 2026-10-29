@@ -772,6 +772,7 @@
       "book_mi": 11.2,
       "book_source": "https://weirs.com/up-to-the-summits-of-the-twin-mountains/",
       "bbox": [44.18, -71.62, 44.25, -71.54],
+      "join_gap_m": 900,
       "trails": ["North Twin Trail", "North Twin Spur", "Twinway"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "North Twin Trail", "near": [44.2378, -71.5477]},
@@ -824,6 +825,74 @@
         {"label": "Trailhead", "trail_end": "Carter-Moriah Trail", "near": [44.388, -71.165]},
         {"label": "Mount Moriah", "peak": ["Mount Moriah"], "near": [44.3403, -71.1315]},
         {"label": "Trailhead", "trail_end": "Carter-Moriah Trail", "near": [44.388, -71.165]}
+      ]
+    },
+    {
+      "id": "bonds",
+      "name": "Bondcliff, Mount Bond and West Bond",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "closed": true,
+      "book_mi": 23.0,
+      "book_source": "https://www.trailtosummit.com/post_type-post-p-4158/",
+      "bbox": [44.055, -71.6, 44.165, -71.515],
+      "trails": ["Lincoln Woods Trail", "Wilderness Trail", "Bondcliff Trail", "West Bond Spur"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Lincoln Woods Trail", "near": [44.0638, -71.5878]},
+        {"label": "Bondcliff", "peak": ["Bondcliff"], "near": [44.1403, -71.5408]},
+        {"label": "Mount Bond", "peak": ["Mount Bond"], "near": [44.153, -71.5312]},
+        {"label": "West Bond", "peak": ["West Bond"], "near": [44.1547, -71.5435]},
+        {"label": "Trailhead", "trail_end": "Lincoln Woods Trail", "near": [44.0638, -71.5878]}
+      ]
+    },
+    {
+      "id": "owls-head",
+      "name": "Owl's Head",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "closed": true,
+      "book_mi": 18.0,
+      "book_source": "https://sectionhiker.com/hiking-to-owls-head-mountain-in-september/",
+      "bbox": [44.055, -71.625, 44.16, -71.57],
+      "trails": ["Lincoln Woods Trail", "Franconia Brook Trail", "Lincoln Brook Trail", "Owl's Head Path"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Lincoln Woods Trail", "near": [44.0638, -71.5878]},
+        {"label": "Owl's Head", "peak": ["Owl's Head", "Owls Head"], "near": [44.1444, -71.605]},
+        {"label": "Trailhead", "trail_end": "Lincoln Woods Trail", "near": [44.0638, -71.5878]}
+      ]
+    },
+    {
+      "id": "isolation",
+      "name": "Mount Isolation",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 14.6,
+      "book_source": "https://bmhatfield.github.io/white-mountains/mount-isolation.html",
+      "bbox": [44.195, -71.32, 44.225, -71.23],
+      "trails": ["Rocky Branch Trail", "Isolation Trail", "Davis Path"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Rocky Branch Trail", "near": [44.214, -71.24]},
+        {"label": "Mount Isolation", "peak": ["Mount Isolation"], "near": [44.2148, -71.3092]},
+        {"label": "Trailhead", "trail_end": "Rocky Branch Trail", "near": [44.214, -71.24]}
+      ]
+    },
+    {
+      "id": "cabot",
+      "name": "Mount Cabot",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "book_mi": 9.6,
+      "book_source": "https://www.trailtosummit.com/hike-mount-cabot/",
+      "bbox": [44.49, -71.43, 44.515, -71.37],
+      "trails": ["York Pond Trail", "Bunnell Notch Trail", "Killkenny Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "York Pond Trail", "near": [44.5021, -71.3791]},
+        {"label": "Mount Cabot", "peak": ["Mount Cabot"], "near": [44.506, -71.4144]},
+        {"label": "Trailhead", "trail_end": "York Pond Trail", "near": [44.5021, -71.3791]}
       ]
     }
   ]

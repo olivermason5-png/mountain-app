@@ -607,6 +607,94 @@
     "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
     "river": "Moose Brook"
    }
+  ],
+  "bonds": [
+   {
+    "spot": {
+     "id": "lower-falls-kancamagus",
+     "name": "Lower Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Big pool and granite water slides on the Swift River, right off the Kancamagus in Albany. Parking fee; very busy on hot weekends, so go early.",
+    "location": [
+     44.0152,
+     -71.2448
+    ],
+    "source": "https://newenglandwaterfalls.com/waterfallsofthekancamagushighway.php",
+    "river": "Swift River"
+   }
+  ],
+  "owls-head": [
+   {
+    "spot": {
+     "id": "lower-falls-kancamagus",
+     "name": "Lower Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Big pool and granite water slides on the Swift River, right off the Kancamagus in Albany. Parking fee; very busy on hot weekends, so go early.",
+    "location": [
+     44.0152,
+     -71.2448
+    ],
+    "source": "https://newenglandwaterfalls.com/waterfallsofthekancamagushighway.php",
+    "river": "Swift River"
+   }
+  ],
+  "isolation": [
+   {
+    "spot": {
+     "id": "jackson-falls",
+     "name": "Jackson Falls",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "Pools and potholes on Wildcat Brook in Jackson village, free and town-owned. The rocks are very slippery, and summer weekends are busy.",
+    "location": [
+     44.1481,
+     -71.1812
+    ],
+    "source": "https://newenglandwaterfalls.com/nh-jacksonfalls.html",
+    "river": "Wildcat Brook"
+   }
+  ],
+  "cabot": [
+   {
+    "spot": {
+     "id": "moose-brook-state-park",
+     "name": "Moose Brook State Park",
+     "kind": "river",
+     "swimming_allowed": true,
+     "median_flow_cfs": null,
+     "depth_verified": false
+    },
+    "conditions": {
+     "advisories": []
+    },
+    "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+    "location": [
+     44.4078,
+     -71.2306
+    ],
+    "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+    "river": "Moose Brook"
+   }
   ]
  }
 }

@@ -88,24 +88,24 @@ def rated_hikes(hikes_dir: Path, ids: list[str], now: datetime | None = None) ->
 STYLE = """
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 14px/1.4 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2b24; background: #fbfaf5; }
-.box { border: 1px solid rgba(31,43,36,.15); border-radius: 10px; overflow: hidden; background: #fbfaf5; }
-.head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 7px 12px; background: #4f3220; color: #f2d77e; }
-.head strong { font: 600 15px/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-.head span { font-size: 12px; color: #f6ecd0; }
-.hike { display: block; padding: 9px 12px; border-top: 1px solid #dde3dc; color: inherit; text-decoration: none; }
+body { margin: 0; font: 14px/1.45 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: #16211b; background: #fdfcf8; }
+.box { max-width: 520px; border: 1px solid #e4dfd2; border-radius: 4px; overflow: hidden; background: #fdfcf8; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 12px; background: #1c3a2e; color: #e8dcb8; border-bottom: 2px solid #a07c43; }
+.head strong { font: 600 11px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.head span { font-size: 12px; color: #e8dcb8; opacity: .8; }
+.hike { display: block; padding: 10px 12px; border-top: 1px solid #e4dfd2; color: inherit; text-decoration: none; }
 .hike:first-of-type { border-top: 0; }
-.hike:hover { background: #f3eedf; }
+.hike:hover { background: #f5f2ea; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.name { font-weight: 600; }
-.badge { flex: none; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.name { font: 600 15px/1.25 Georgia, "Times New Roman", serif; }
+.badge { flex: none; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px; border-radius: 3px; }
 .FAVORABLE { background: #e3f2e8; color: #174028; }
 .CAUTION { background: #fbefd6; color: #6b4508; }
 .SERIOUS { background: #fbe3dd; color: #8a2b1b; }
 .NOT_RECOMMENDED { background: #8c2318; color: #fff; }
 .UNKNOWN { background: #e9ecef; color: #333d36; }
-.meta, .reason { margin-top: 2px; font-size: 12.5px; color: #333d36; }
-.foot { padding: 6px 12px; font-size: 11.5px; color: #333d36; border-top: 1px solid #dde3dc; }
+.meta, .reason { margin-top: 2px; font-size: 12.5px; color: #3d4740; }
+.foot { padding: 7px 12px; font-size: 11.5px; color: #3d4740; border-top: 1px solid #e4dfd2; }
 .foot a { color: #173f59; }
 """
 

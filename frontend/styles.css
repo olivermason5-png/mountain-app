@@ -1,11 +1,13 @@
 :root {
-  --ink: #1f2b24;
-  --ink-soft: #333d36;
-  --paper: #a3b18a;          /* sage: the page background */
+  --ink: #16211b;
+  --ink-soft: #3d4740;
+  --paper: #f5f2ea;          /* ivory: the page background */
   --panel: #ffffff;
-  --line: #dde3dc;
-  --sign: #4f3220;
-  --sign-text: #f2d77e;
+  --line: #e4dfd2;
+  --sign: #1c3a2e;           /* deep forest: the masthead, the hike's sign and the featured cards */
+  --sign-text: #e8dcb8;
+  --sign-rule: rgba(232, 220, 184, 0.38);   /* the fine line inset in each sign */
+  --brass: #a07c43;
   --stream: #509cbf;         /* swim spots: the water on the way down */
   --stream-deep: #2a6380;    /* its text color, dark enough to read */
   --stream-mist: #eaf4f8;
@@ -19,7 +21,7 @@
   --amber-text: #94600f;
   --amber-deep: #7a4c0f;
   --link: #173f59;
-  --ok-text: #174028;        /* green and red dark enough to read on the sage page */
+  --ok-text: #174028;        /* green and red dark enough to read on the ivory page */
   --error-text: #6e1f11;
   --water: #5b93b5;
   --water-deep: #2f5d74;
@@ -36,21 +38,20 @@
   --unknown: #4b5560;
   --unknown-bg: #e9ecef;
 
-  --wood-deep: #3a2416;
-  --wood-grain: rgba(255, 236, 190, 0.05);
-  --paper-card: #fbfaf5;     /* the plan, water and swim cards: paper, not screen white */
-  --paper-edge: rgba(31, 43, 36, 0.12);
+  --wood-deep: #12271e;
+  --paper-card: #fdfcf8;     /* the plan, water and swim cards */
+  --paper-edge: rgba(22, 33, 27, 0.11);
   --frost: rgba(250, 251, 248, 0.74);   /* today's numbers, laid on the hero's sky */
-  --shadow-soft: 0 1px 0 rgba(31, 43, 36, 0.05), 0 10px 28px -14px rgba(31, 43, 36, 0.35);
+  --shadow-soft: 0 1px 2px rgba(22, 33, 27, 0.05), 0 10px 26px -18px rgba(22, 33, 27, 0.3);
 
   --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
-  --font-sign: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
-  --radius: 6px;
+  --font-sign: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --radius: 4px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* The ground: sage, with a topographic map's contour lines drawn faintly into it. */
+/* The ground: ivory, with a topographic map's contour lines drawn faintly into it. */
 body {
   margin: 0;
   background-color: var(--paper);
@@ -65,13 +66,10 @@ body {
 /* Section headings are blazed in the color of their blaze in the bar at the top. */
 h2 {
   display: flex; align-items: center; gap: 0.7rem;
-  font: 600 1.75rem/1.15 var(--font-sign); letter-spacing: 0.02em; text-wrap: balance;
-  margin: 0 0 0.75rem;
+  font: 600 2rem/1.15 var(--font-sign); letter-spacing: -0.005em; text-wrap: balance;
+  margin: 0 0 0.85rem;
 }
-h2::before {
-  content: ""; flex: none; width: 0.7rem; height: 1.35rem; border-radius: 2px 3px 2px 3px; transform: rotate(-2deg);
-  background: var(--blaze-color, var(--sign)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
+h2::before { content: ""; flex: none; width: 0.22rem; height: 1.45rem; border-radius: 1px; background: var(--blaze-color, var(--sign)); }
 .visually-hidden::before { display: none; }
 #swim-title { --blaze-color: var(--stream); }
 #food-title { --blaze-color: #8b5a3c; }
@@ -93,24 +91,23 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Brown painted wood, carved light-yellow letters and a routed border line */
+/* The hike's sign: deep forest, ivory lettering and a fine inset line */
 .sign {
   background: var(--sign);
   color: var(--sign-text);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 1.75rem 2rem 1.5rem;
-  box-shadow: inset 0 0 0 10px var(--sign), inset 0 0 0 12px var(--sign-text);
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 10px var(--sign), inset 0 0 0 11px var(--sign-rule);
 }
 .sign-name {
-  font: 600 clamp(2.5rem, 7vw, 4.25rem)/1 var(--font-sign);
-  letter-spacing: 0.01em;
+  font: 600 clamp(2.3rem, 6vw, 3.75rem)/1.05 var(--font-sign);
+  letter-spacing: -0.01em;
   margin: 0;
 }
-.sign-elev { font: 500 1.6rem/1.2 var(--font-sign); margin: 0.35rem 0 0; }
+.sign-elev { font: 500 1.4rem/1.2 var(--font-sign); margin: 0.4rem 0 0; }
 .sign-range { margin: 0.25rem 0 0; }
 .sign-old {
-  margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid rgba(242, 215, 126, 0.35);
+  margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--sign-rule);
   max-width: 34rem; font-size: 0.9375rem; line-height: 1.4;
 }
 .sign-old + .sign-old { border-top: 0; padding-top: 0; margin-top: 0.3rem; }
@@ -121,7 +118,7 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 /* The picture clips to the rounded corners; the scene itself doesn't, so the details popup that
    follows your finger along the ridge can reach past the edge of a short (phone-sized) picture. */
 .scene {
-  position: relative; border-radius: 10px;
+  position: relative; border-radius: 6px;
   min-height: 23rem; padding: 1.25rem; display: flex; align-items: flex-start;
   background: #a9c6dc;
 }
@@ -160,8 +157,8 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 /* Local lore: small trail-sign cards, in the drawer under the mountain picture */
 .lore-cards { display: grid; gap: 0.6rem; }
 .lore-card {
-  padding: 0.9rem 1.1rem 0.85rem; background: var(--sign); color: var(--sign-text); border-radius: 10px;
-  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5px var(--sign-text);
+  padding: 0.9rem 1.1rem 0.85rem; background: var(--sign); color: var(--sign-text); border-radius: var(--radius);
+  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6px var(--sign-rule);
 }
 .story-kind { margin: 0; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
 .story-title { margin: 0.15rem 0 0.35rem; font: 600 1.35rem/1.2 var(--font-sign); }
@@ -177,41 +174,39 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 .scene-art .cloud { animation: drift 48s ease-in-out infinite alternate; }
 .scene-art .cloud:nth-child(even) { animation-duration: 62s; animation-direction: alternate-reverse; }
 @media (prefers-reduced-motion: reduce) { .scene-art .drop, .scene-art .cloud, .scene-art .scene-falls { animation: none; } }
-/* The masthead: the logo in the top left corner, the hike picker beside it */
-/* The masthead: a routed trailhead sign, the logo in its left corner and the hike picker beside it */
+/* The masthead: a letterhead bar, the logo and name on the left and the hike picker on the right */
 .masthead {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
-  margin: 0 0 0.75rem; padding: 0.7rem 1.1rem; border-radius: 12px; color: var(--sign-text);
-  background: repeating-linear-gradient(90deg, var(--wood-grain) 0 2px, transparent 2px 11px), var(--sign);
-  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5.5px var(--sign-text), var(--shadow-soft);
+  margin: 0 0 0.75rem; padding: 0.75rem 1.25rem; border-radius: var(--radius); color: var(--sign-text);
+  background: var(--sign); border-bottom: 2px solid var(--brass); box-shadow: var(--shadow-soft);
 }
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--sign-text); text-decoration: none; }
-.brand:focus-visible { outline: 2px solid var(--sign-text); outline-offset: 4px; border-radius: 999px; }
+.brand:focus-visible { outline: 2px solid var(--sign-text); outline-offset: 4px; border-radius: var(--radius); }
 .brand-logo { display: block; width: 3.1rem; height: 3.1rem; }
 .brand-text { display: flex; flex-direction: column; }
-.brand-name { font: 600 1.75rem/1 var(--font-sign); letter-spacing: 0.03em; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
-.brand-tag { margin-top: 0.2rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e6d6a6; }
+.brand-name { font: 600 1.6rem/1.05 var(--font-sign); letter-spacing: 0; }
+.brand-tag { margin-top: 0.25rem; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sign-text); opacity: 0.8; }
 .hike-picker { display: flex; align-items: center; gap: 0.6rem; }
 .masthead-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
 .saved-link {
-  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 999px;
-  background: var(--wood-deep); color: var(--sign-text); box-shadow: inset 0 0 0 1px rgba(242, 215, 126, 0.5); font: 600 0.9375rem/1.2 var(--font-sign); letter-spacing: 0.03em; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: var(--radius);
+  background: var(--wood-deep); color: var(--sign-text); box-shadow: inset 0 0 0 1px var(--sign-rule); font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 .saved-link[hidden] { display: none; }
 .saved-link::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--sign-text); }
-.hike-picker label { font: 600 0.8125rem/1.2 var(--font-sign); letter-spacing: 0.12em; text-transform: uppercase; color: #e6d6a6; }
-/* the hike picker as a junction sign: a yellow plank cut to an arrow */
+.hike-picker label { font: 600 0.6875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sign-text); opacity: 0.8; }
+/* the hike picker: an ivory field with a fine chevron */
 .hike-picker select {
-  min-width: 0; max-width: 100%; appearance: none; padding: 0.45rem 2.4rem 0.45rem 0.9rem; border: 0; cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0 100%);
-  background: var(--sign-text); color: var(--wood-deep); font: 600 1.05rem/1.2 var(--font-sign); letter-spacing: 0.03em;
+  min-width: 0; max-width: 100%; appearance: none; padding: 0.45rem 2.2rem 0.45rem 0.85rem; cursor: pointer;
+  border: 1px solid var(--sign-rule); border-radius: var(--radius); color: var(--ink); font: 600 1rem/1.2 var(--font-sign);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c3a2e' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 0.65rem;
 }
 .hike-picker select:focus-visible { outline: 2px solid var(--sign-text); outline-offset: 3px; }
 .hike-picker[hidden] { display: none; }
-/* Trail blazes: a bar that stays at the top, one painted blaze per part of the page */
+/* The section bar: stays at the top, one marked link per part of the page */
 .blazes {
   position: sticky; top: 0; z-index: 20; display: flex; gap: 0.25rem 1rem; margin: 0 -1.25rem 0.9rem; padding: 0.5rem 1.25rem;
-  overflow-x: auto; scrollbar-width: none; background: rgba(163, 177, 138, 0.97); border-bottom: 1px solid rgba(31, 43, 36, 0.18);
+  overflow-x: auto; scrollbar-width: none; background: rgba(245, 242, 234, 0.96); border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .blazes::-webkit-scrollbar { display: none; }
@@ -223,21 +218,21 @@ code { font-size: 0.9em; background: #eef1ec; padding: 0.1em 0.35em; border-radi
 }
 .blaze {
   display: inline-flex; align-items: center; gap: 0.4rem; flex: none; padding: 0.15rem 0.1rem;
-  font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; color: var(--ink); text-decoration: none;
+  font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none;
 }
 .blaze[hidden] { display: none; }
-/* a painted blaze: a slightly rough upright rectangle, like paint on bark */
+/* each part's mark: a slim upright bar in its color */
 .blaze-mark {
-  width: 0.55rem; height: 0.95rem; border-radius: 2px 1px 2px 1px; background: var(--mark);
-  box-shadow: 0 0 0 1.5px rgba(31, 43, 36, 0.35); transform: rotate(-3deg); transition: transform 0.2s ease;
+  width: 0.2rem; height: 0.85rem; border-radius: 1px; background: var(--mark);
+  box-shadow: 0 0 0 1px rgba(22, 33, 27, 0.18); transition: transform 0.2s ease;
 }
-.blaze:hover .blaze-mark, .blaze[aria-current] .blaze-mark { transform: rotate(0) scale(1.18); }
+.blaze:hover .blaze-mark, .blaze[aria-current] .blaze-mark { transform: scaleY(1.2); }
 .blaze-marker {
-  position: absolute; left: 0; bottom: 0.15rem; height: 3px; width: 0; border-radius: 2px; background: var(--ink);
+  position: absolute; left: 0; bottom: 0.15rem; height: 2px; width: 0; border-radius: 1px; background: var(--sign);
   transition: transform 0.35s ease, width 0.35s ease;
 }
 .blaze:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
-.blaze-plan { --mark: var(--sign-text); }
+.blaze-plan { --mark: var(--brass); }
 .blaze-rail { --mark: var(--oxblood); }
 .blaze-mountain { --mark: #ffffff; }
 .blaze-swim { --mark: var(--stream); }
@@ -273,7 +268,7 @@ html { scroll-behavior: smooth; }
 /* The hero: the hike's own mountain opens the page, with its trail sign, any trail alert and today's
    numbers laid on the sky, and the slider and drawers about the mountain right under it. */
 .hero { margin-top: 0; }
-.hero .scene { min-height: 34rem; border-radius: 18px; box-shadow: var(--shadow-soft); }
+.hero .scene { min-height: 34rem; border-radius: 6px; box-shadow: var(--shadow-soft); }
 /* the ridges and trail (the lower 62% of the drawing, which is 41.7% as tall as it is wide) stay
    clear of the boxes: when the sign, alerts and numbers need more room, the picture grows taller */
 @media (min-width: 40.01rem) { .hero .scene { padding-bottom: calc(41.7% * 0.62 + 1rem); } }
@@ -285,12 +280,12 @@ html { scroll-behavior: smooth; }
 .now-head { flex: 0 1 auto; min-width: 0; }
 .hero .sign {
   max-width: 100%; padding: 1rem 1.35rem 0.9rem;
-  box-shadow: inset 0 0 0 7px var(--sign), inset 0 0 0 8.5px var(--sign-text), 0 12px 30px -12px rgba(20, 16, 10, 0.55);
+  box-shadow: inset 0 0 0 7px var(--sign), inset 0 0 0 8px var(--sign-rule), 0 14px 32px -16px rgba(12, 20, 16, 0.55);
 }
 .hero .sign-name { font-size: clamp(1.9rem, 4.4vw, 3rem); }
 .hero .sign-elev { font-size: 1.3rem; }
 .hero .alerts {
-  margin-top: 0.6rem; max-width: 30rem; padding: 0.45rem 0.75rem; border-radius: 10px;
+  margin-top: 0.6rem; max-width: 30rem; padding: 0.45rem 0.75rem; border-radius: 6px;
   background: var(--frost); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 /* Trail alerts: the plan's warnings one at a time, like a news ticker, right under the sign:
@@ -305,7 +300,7 @@ html { scroll-behavior: smooth; }
 .alerts-count { grid-area: 1 / 3; }
 .alerts-tag {
   grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.6rem;
-  font: 700 0.9375rem/1.2 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase; color: var(--error-text);
+  font: 700 0.75rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--error-text);
 }
 .alerts-dot {
   width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #c0321e;
@@ -332,7 +327,7 @@ html { scroll-behavior: smooth; }
 .verdict {
   --tone: var(--unknown); --tone-soft: var(--unknown-bg);
   margin: 1rem 0 1.1rem; padding: 1.1rem 1.35rem 1.15rem; border: 1px solid var(--line);
-  border-left: 6px solid var(--tone); border-radius: 16px;
+  border-left: 6px solid var(--tone); border-radius: 6px;
   /* faint contour lines in the corner, like a topo map, over a wash of the rating's color */
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140' fill='none' stroke='%231f2b24' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M200 6c-30 4-52 22-70 40s-40 30-70 30'/%3E%3Cpath d='M200 26c-24 4-40 18-56 34s-36 28-62 28'/%3E%3Cpath d='M200 46c-18 4-30 14-42 27s-30 24-52 24'/%3E%3Cpath d='M200 66c-12 3-20 10-29 20s-22 19-40 19'/%3E%3Cpath d='M200 86c-8 2-13 7-19 14s-14 13-26 13'/%3E%3C/svg%3E") no-repeat right top / 18rem auto,
@@ -383,15 +378,15 @@ html { scroll-behavior: smooth; }
 .plan-sentence .choice {
   min-height: 0; margin: 0 0.1em; padding: 0 1em 0 0.15em; font: inherit; font-weight: 600; line-height: 1.35;
   color: var(--sign); border: 0; border-bottom: 2px dashed var(--sign); border-radius: 5px 5px 0 0; cursor: pointer;
-  background: rgba(79, 50, 32, 0.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234f3220' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.15em center / 0.6em;
+  background: rgba(28, 58, 46, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c3a2e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.15em center / 0.6em;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.plan-sentence .choice::placeholder { color: rgba(79, 50, 32, 0.45); font-weight: 500; }
+.plan-sentence .choice::placeholder { color: rgba(28, 58, 46, 0.45); font-weight: 500; }
 .plan-sentence .choice:hover, .plan-sentence .choice:focus { background-color: #f3eee2; border-bottom-style: solid; outline: none; }
 .plan-sentence .choice:focus-visible { box-shadow: 0 2px 0 var(--sign); }
 .plan-sentence .choice[aria-invalid="true"] { color: var(--serious); border-bottom-color: var(--serious); }
 .plan-sentence .choice[aria-expanded="true"] { background-color: #f3eee2; border-bottom-style: solid; cursor: text; }
-/* The list under a part of the plan: a small card in the plan card's own cream and trail-sign brown. */
+/* The list under a part of the plan: a small card in the plan card's own cream and the sign's forest. */
 .plan-menu {
   position: absolute; z-index: 5; max-width: 100%; max-height: 15rem; overflow-y: auto; margin: 0; padding: 0.3rem;
   list-style: none; font-size: 1rem; line-height: 1.3; background: #fbf8f0; color: var(--ink);
@@ -422,11 +417,11 @@ html { scroll-behavior: smooth; }
 .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--ink-soft); }
 .share-row[hidden] { display: none; }
 .share-plan {
-  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 1rem; border: 0; border-radius: 999px;
-  font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.04em; color: var(--sign-text); background: var(--sign); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.15rem; border: 0; border-radius: var(--radius);
+  font: 600 0.8125rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sign-text); background: var(--sign); cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.share-plan:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31, 43, 36, 0.2); }
+.share-plan:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(22, 33, 27, 0.22); }
 .share-plan:disabled { opacity: 0.6; cursor: progress; }
 .share-plan:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* The line to the hike's trail reports on New England Trail Conditions, louder when our forecast
@@ -448,23 +443,23 @@ html { scroll-behavior: smooth; }
 /* the turnaround time and any footwear warning, full width under the day's strip */
 .verdict-notes { grid-column: 1 / -1; display: grid; gap: 0.45rem; margin: 0; }
 .verdict-notes:empty { display: none; }
-.verdict-turnaround, .verdict-ankle { margin: 0; padding: 0.55rem 0.8rem; border-radius: 10px; font-size: 0.9375rem; max-width: 72ch; }
+.verdict-turnaround, .verdict-ankle { margin: 0; padding: 0.55rem 0.8rem; border-radius: 6px; font-size: 0.9375rem; max-width: 72ch; }
 .verdict-turnaround { background: #eef3f6; border-left: 3px solid var(--water-deep); color: var(--ink); }
 .verdict-ankle { background: var(--caution-bg); border-left: 3px solid var(--caution); color: var(--ink); }
 .verdict-ankle strong { color: var(--caution); }
 .reality { grid-column: 1 / -1; }
 /* how hard it really is: the climb, the rock and the steepest mile, under the day's strip */
-.reality { margin: 0; padding: 0.85rem 1rem 0.8rem; border-radius: 12px; background: #f3eedf; border: 1px solid var(--paper-edge); }
-.reality-title { margin: 0 0 0.5rem; font: 600 1.05rem/1.2 var(--font-sign); letter-spacing: 0.04em; text-transform: uppercase; color: var(--sign); }
+.reality { margin: 0; padding: 0.85rem 1rem 0.8rem; border-radius: 6px; background: #f3eedf; border: 1px solid var(--paper-edge); }
+.reality-title { margin: 0 0 0.6rem; font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
 .reality-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0.6rem 1.25rem; }
 .reality-fact { display: grid; gap: 0.1rem; min-width: 0; }
 .reality-value { font: 600 1.35rem/1.15 var(--font-sign); color: var(--ink); }
 .reality-label { font-size: 0.875rem; color: var(--ink-soft); }
 .reality-note { margin: 0.65rem 0 0; font-size: 0.875rem; color: var(--ink); max-width: 70ch; }
 /* Not feeling it? The other hikes a short drive away, easier, similar or bigger, one of which can be kept as a backup */
-.nearby { grid-column: 1 / -1; margin: 0; padding: 0.85rem 1rem 0.5rem; border-radius: 12px; background: var(--paper-card); border: 1px solid var(--paper-edge); }
+.nearby { grid-column: 1 / -1; margin: 0; padding: 0.85rem 1rem 0.5rem; border-radius: 6px; background: var(--paper-card); border: 1px solid var(--paper-edge); }
 .nearby-intro { margin: 0; font-size: 0.875rem; color: var(--ink-soft); max-width: 70ch; }
-.nearby-label { margin: 0.75rem 0 0.2rem; font: 600 0.8rem/1.2 var(--font-sign); letter-spacing: 0.05em; text-transform: uppercase; color: var(--sign); }
+.nearby-label { margin: 0.85rem 0 0.25rem; font: 600 0.6875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
 .nearby-group ul { margin: 0; padding: 0; list-style: none; }
 .nearby-hike { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
 .nearby-about { flex: 1 1 15rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; }
@@ -479,35 +474,31 @@ html { scroll-behavior: smooth; }
 #safety-title { --blaze-color: var(--serious); }
 .safety-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.25rem; align-items: start; }
 
-/* the trailhead kiosk: a routed wood sign over a paper board */
-.kiosk { min-width: 0; overflow: hidden; border-radius: 14px; background: var(--paper-card); border: 1px solid var(--paper-edge); box-shadow: var(--shadow-soft); }
+/* the trailhead kiosk: a forest header over a paper board */
+.kiosk { min-width: 0; overflow: hidden; border-radius: 6px; background: var(--paper-card); border: 1px solid var(--paper-edge); box-shadow: var(--shadow-soft); }
 .kiosk-sign {
-  margin: 0; padding: 0.75rem 1.2rem; color: var(--sign-text); text-transform: uppercase; letter-spacing: 0.08em;
-  font: 600 1.2rem/1.1 var(--font-sign); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
-  background: repeating-linear-gradient(90deg, var(--wood-grain) 0 2px, transparent 2px 11px), var(--sign);
-  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5.5px var(--sign-text);
+  margin: 0; padding: 0.85rem 1.25rem; color: var(--sign-text); text-transform: uppercase; letter-spacing: 0.14em;
+  font: 600 0.8125rem/1.2 var(--font-body); background: var(--sign); border-bottom: 2px solid var(--brass);
 }
 .kiosk-steps { list-style: none; counter-reset: step; margin: 0; padding: 1.1rem 1.25rem 0.4rem; }
 .kiosk-steps li { counter-increment: step; position: relative; margin: 0 0 0.9rem; padding-left: 2.6rem; max-width: 60ch; }
-.kiosk-steps li::before {   /* each step on its own painted blaze */
-  content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.6rem; height: 2rem; border-radius: 2px 3px;
-  display: grid; place-items: center; transform: rotate(-3deg);
-  background: var(--sign-text); color: var(--sign); font: 600 1.05rem/1 var(--font-sign);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.35);
+.kiosk-steps li::before {   /* each step numbered in a serif, over a fine brass rule */
+  content: counter(step); position: absolute; left: 0; top: -0.1rem; width: 1.8rem; padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--brass); text-align: center; color: var(--sign); font: 600 1.35rem/1.1 var(--font-sign);
 }
 .kiosk-code { margin: 0; padding: 0.75rem 1.25rem 1rem; border-top: 1px dashed var(--paper-edge); font-size: 0.875rem; color: var(--ink-soft); }
 
 /* the pack: canvas, with a stitched edge */
 .pack {
-  min-width: 0; padding: 1.1rem 1.25rem 1.25rem; border-radius: 14px; background: #f3eedf; box-shadow: var(--shadow-soft);
-  outline: 1.5px dashed rgba(79, 50, 32, 0.28); outline-offset: -7px;
+  min-width: 0; padding: 1.1rem 1.25rem 1.25rem; border-radius: 6px; background: #f1ece0; box-shadow: var(--shadow-soft);
+  outline: 1px dashed rgba(160, 124, 67, 0.45); outline-offset: -7px;
 }
 .pack-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
 .pack h3 { margin: 0; font: 600 1.35rem/1.15 var(--font-sign); }
 .pack-count { margin: 0; font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em; color: var(--sign); }
 .pack-count.done { color: var(--favorable); }
 .pack-lead { margin: 0.35rem 0 0.7rem; font-size: 0.875rem; color: var(--ink-soft); }
-.pack-meter { height: 0.55rem; margin: 0 0 1rem; border-radius: 999px; background: rgba(79, 50, 32, 0.12); overflow: hidden; }
+.pack-meter { height: 0.55rem; margin: 0 0 1rem; border-radius: 999px; background: rgba(28, 58, 46, 0.1); overflow: hidden; }
 .pack-meter span {
   display: block; width: 0; height: 100%; border-radius: inherit; transition: width 0.35s ease;
   background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px), var(--favorable);
@@ -537,15 +528,15 @@ html { scroll-behavior: smooth; }
 .hike-safe-text { flex: 1 1 22rem; min-width: 0; }
 .hike-safe-text p:last-child { margin-bottom: 0; }
 .trail-tag .hike-safe-get {
-  flex: none; padding: 0.55rem 1.1rem; border-radius: 999px; text-decoration: none;
-  background: var(--sign-text); color: var(--sign); font: 600 1rem/1.2 var(--font-sign); letter-spacing: 0.03em;
+  flex: none; padding: 0.6rem 1.15rem; border-radius: var(--radius); text-decoration: none;
+  background: var(--sign-text); color: var(--sign); font: 600 0.8125rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase;
   box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.5); transition: transform 0.18s ease;
 }
 .trail-tag .hike-safe-get:hover, .trail-tag .hike-safe-get:focus-visible { transform: translateY(-2px); }
 
 /* the rescue card, with a 911 sign in rescue red */
 .safety > .rescue {
-  margin-top: 1.25rem; padding: 1.1rem 1.25rem; border-radius: 14px; border-left: 6px solid var(--serious);
+  margin-top: 1.25rem; padding: 1.1rem 1.25rem; border-radius: 6px; border-left: 4px solid var(--serious);
   background: var(--paper-card); box-shadow: var(--shadow-soft);
 }
 .rescue-head { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 0.75rem; }
@@ -585,7 +576,7 @@ html { scroll-behavior: smooth; }
 /* today's numbers: a frosted strip on the hero's sky, like a summit register */
 .now-stats {
   flex: 0 1 auto; display: grid; grid-template-columns: repeat(3, auto); gap: 0.55rem 1.4rem; margin: 0; padding: 0.8rem 1.05rem;
-  border-radius: 14px; background: var(--frost); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 6px; background: var(--frost); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 8px 24px -16px rgba(20, 30, 40, 0.5);
 }
 .now-stats div { min-width: 0; }
@@ -617,7 +608,7 @@ html { scroll-behavior: smooth; }
 .drawer-tab[hidden], .drawer[hidden] { display: none; }
 .drawer-tab {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; position: relative; padding: 0.6rem 2.4rem 0.65rem 0.95rem;
-  border: 1px solid rgba(31, 43, 36, 0.28); border-radius: 12px; background: rgba(255, 255, 255, 0.35); color: var(--ink);
+  border: 1px solid rgba(31, 43, 36, 0.28); border-radius: 6px; background: rgba(255, 255, 255, 0.35); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .drawer-tab::after {
@@ -627,7 +618,7 @@ html { scroll-behavior: smooth; }
 .drawer-tab:hover { background: rgba(255, 255, 255, 0.6); }
 .drawer-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .drawer-tab[aria-expanded="true"] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
-.drawer-tab[aria-expanded="true"] .fold-note { color: #e6d8b0; }
+.drawer-tab[aria-expanded="true"] .fold-note { color: var(--sign-text); }
 .drawer-tab[aria-expanded="true"]::after { margin-top: -0.05rem; transform: rotate(-135deg); }
 .drawer-name { font: 600 1.15rem/1.2 var(--font-sign); letter-spacing: 0.03em; }
 .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
@@ -636,7 +627,7 @@ html { scroll-behavior: smooth; }
 .drawer.open .drawer-inner { visibility: visible; transition: none; }
 .drawer.open .drawer-inner > * { margin-top: 0.75rem; }
 /* the temperature ladder: summit to trailhead, cold to warm */
-.ladder, #route { border-radius: 14px; background: rgba(255, 255, 255, 0.55); }
+.ladder, #route { border-radius: 6px; background: rgba(255, 255, 255, 0.55); }
 #route { padding: 0.9rem 1.1rem; }
 .ladder { position: relative; list-style: none; margin: 0; padding: 0.9rem 1.1rem; }
 .ladder::before {
@@ -700,7 +691,7 @@ body.weather-down .now > :not(.now-head):not(.weather-note) { display: none; }
 /* Water to bring: a row of drawn bottles, filled to what you'll drink */
 .water {
   margin-top: 1.25rem; background: var(--paper-card); border: 1px solid var(--paper-edge);
-  border-radius: 16px; padding: 1rem 1.25rem; box-shadow: var(--shadow-soft);
+  border-radius: 6px; padding: 1rem 1.25rem; box-shadow: var(--shadow-soft);
 }
 .water-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
 .water-title { font: 600 1.35rem/1.2 var(--font-sign); margin: 0; }
@@ -764,15 +755,15 @@ input[type="time"], input[type="number"], select {
   padding: 0.45rem 0.6rem; min-height: 2.5rem;
 }
 
-/* Hike Safe card: a small trail sign, like the one on the scene */
+/* Hike Safe card: a small forest sign, like the one on the scene */
 .trail-tag {
-  margin-top: 1rem; padding: 0.8rem 1rem 0.85rem; border-radius: 8px; max-width: 30rem;
+  margin-top: 1rem; padding: 0.8rem 1rem 0.85rem; border-radius: var(--radius); max-width: 30rem;
   background: var(--sign); color: var(--sign-text); font-size: 0.875rem;
-  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6.5px var(--sign-text);
+  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6px var(--sign-rule);
 }
 .trail-tag[hidden] { display: none; }
 .trail-tag p { margin: 0 0 0.4rem; }
-.trail-tag-name { font: 600 1.25rem/1.1 var(--font-sign); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55); }
+.trail-tag-name { font: 600 1.3rem/1.15 var(--font-sign); }
 .trail-tag a { color: var(--sign-text); font-weight: 600; }
 .data-note { font-size: 0.8125rem; color: var(--ink-soft); margin: 1rem 0 0; }
 .error { color: var(--error-text); font-weight: 500; }
@@ -831,7 +822,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
   animation: pool-ring 2.8s ease-out infinite;
 }
 @keyframes pool-ring { from { opacity: 0.75; transform: scale(0.75); } to { opacity: 0; transform: scale(1.7); } }
-.pool-body { grid-column: 2; min-width: 0; padding: 0.35rem 0.8rem; border-radius: 18px 18px 18px 6px; transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+.pool-body { grid-column: 2; min-width: 0; padding: 0.35rem 0.8rem; border-radius: 6px; transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 .pool-row.open .pool-body { padding: 0.6rem 0.95rem 0.85rem; background: var(--paper-card); box-shadow: inset 0 0 0 1px var(--paper-edge), var(--shadow-soft); }
 .pool-head {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; width: 100%; padding: 0; border: 0;
@@ -872,26 +863,26 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; }
 .chips[hidden] { display: none; }
 .chip {
-  font: inherit; font-size: 0.875rem; padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid #b9c3bb; background: var(--panel); color: var(--ink);
+  font: inherit; font-size: 0.875rem; padding: 0.35rem 0.85rem; border-radius: var(--radius); cursor: pointer;
+  border: 1px solid #d6cfbf; background: var(--panel); color: var(--ink);
 }
 .chip[aria-pressed="true"] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
-/* Places to eat: small trail signs, like the Hike Safe card */
+/* Places to eat: small forest signs, like the Hike Safe card */
 .pick {
-  background: var(--sign); color: var(--sign-text); border-radius: 8px; padding: 0.85rem 1.1rem 0.9rem;
-  margin-bottom: 0.75rem; box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6.5px var(--sign-text);
+  background: var(--sign); color: var(--sign-text); border-radius: var(--radius); padding: 0.95rem 1.2rem 1rem;
+  margin-bottom: 0.75rem; box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 6px var(--sign-rule);
 }
-.pick-label { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #e6d8b0; }
-.pick h3 { margin: 0.15rem 0 0.2rem; font: 600 1.45rem/1.15 var(--font-sign); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55); }
-.pick-line { margin: 0; color: #f6efdc; }
-.pick-why { margin: 0.3rem 0 0; color: #e6d8b0; font-size: 0.9375rem; }
+.pick-label { margin: 0; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--sign-text); opacity: 0.8; }
+.pick h3 { margin: 0.2rem 0 0.25rem; font: 600 1.5rem/1.15 var(--font-sign); }
+.pick-line { margin: 0; color: #f4efe2; }
+.pick-why { margin: 0.35rem 0 0; color: var(--sign-text); font-size: 0.9375rem; }
 .pick-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
 .pick a, .pick .link-button { color: var(--sign-text); }
-.pick.partner { background: var(--wood-deep); box-shadow: inset 0 0 0 5px var(--wood-deep), inset 0 0 0 6.5px var(--sign-text); }
-.partner-note { margin: 0.5rem 0 0; font-size: 0.8125rem; color: #e6d8b0; }
+.pick.partner { background: var(--wood-deep); box-shadow: inset 0 0 0 5px var(--wood-deep), inset 0 0 0 6px var(--brass); }
+.partner-note { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--sign-text); opacity: 0.85; }
 .link-button { font: inherit; padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; cursor: pointer; }
-/* More places as a flowing set of trail markers: each lifts on hover, turns trail-sign brown, and
-   keeps a yellow ring once chosen. The beer list groups them by drive time, like trail-sign mileages. */
+/* More places as a flowing set of trail markers: each lifts on hover, turns sign forest, and
+   keeps an ivory ring once chosen. The beer list groups them by drive time, like trail-sign mileages. */
 .stops h3 { margin: 1rem 0 0.5rem; font: 600 1.15rem/1.2 var(--font-sign); }
 .stops-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .stop {
@@ -906,30 +897,30 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
   background: var(--sign); color: var(--sign-text); border-color: var(--sign);
 }
 .stop:hover, .stop:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31, 43, 36, 0.22); }
-.stop:hover .stop-meta, .stop:focus-visible .stop-meta, .stop[aria-pressed="true"] .stop-meta { color: #e6d8b0; }
+.stop:hover .stop-meta, .stop:focus-visible .stop-meta, .stop[aria-pressed="true"] .stop-meta { color: var(--sign-text); }
 .stop[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--sign-text); }
 .stop[aria-pressed="true"]:hover, .stop[aria-pressed="true"]:focus-visible {
   box-shadow: inset 0 0 0 2px var(--sign-text), 0 6px 14px rgba(31, 43, 36, 0.22);
 }
 .stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .stops-hint { margin: 0.6rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
-/* Brewers Association members off the Beer Trail: the same marker in forest green instead of sign brown. */
-.stop.member { --blaze: #2d4a34; border-left-color: var(--blaze); }
+/* Brewers Association members off the Beer Trail: the same marker in slate instead of sign forest. */
+.stop.member { --blaze: #2b3d4f; border-left-color: var(--blaze); }
 .stop.member:hover, .stop.member:focus-visible, .stop.member[aria-pressed="true"] { background: var(--blaze); border-color: var(--blaze); }
-.pick.member { background: #2d4a34; box-shadow: inset 0 0 0 5px #2d4a34, inset 0 0 0 6.5px var(--sign-text); }
-/* NH Beer Trail stops: amber, with a hop cone, so they stand apart from both the brown that marks a
-   chosen place and the green of other members. Chosen, they fill with deep amber and keep the ring. */
+.pick.member { background: #2b3d4f; box-shadow: inset 0 0 0 5px #2b3d4f, inset 0 0 0 6px var(--sign-rule); }
+/* NH Beer Trail stops: amber, with a hop cone, so they stand apart from both the forest that marks a
+   chosen place and the slate of other members. Chosen, they fill with deep amber and keep the ring. */
 .hop { width: 0.75em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 .stop.trail { --blaze: var(--amber); border-left-color: var(--blaze); }
 .stop.trail .stop-name { display: inline-flex; align-items: center; gap: 0.3rem; }
 .stop.trail .hop { color: var(--amber-text); transition: color 0.18s ease; }
 .stop.trail:hover, .stop.trail:focus-visible, .stop.trail[aria-pressed="true"] { background: var(--amber-deep); border-color: var(--amber-deep); }
 .stop.trail:hover .hop, .stop.trail:focus-visible .hop, .stop.trail[aria-pressed="true"] .hop { color: var(--sign-text); }
-.pick.trail { background: var(--amber-deep); box-shadow: inset 0 0 0 5px var(--amber-deep), inset 0 0 0 6.5px var(--sign-text); }
+.pick.trail { background: var(--amber-deep); box-shadow: inset 0 0 0 5px var(--amber-deep), inset 0 0 0 6px var(--sign-rule); }
 .trail-stamp {
   float: right; display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.4rem 0.75rem; padding: 0.2rem 0.55rem;
   border: 1.5px dashed var(--sign-text); border-radius: 4px; transform: rotate(-2deg);
-  font: 600 0.8125rem/1.2 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sign-text);
+  font: 600 0.6875rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sign-text);
 }
 .stops-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
 .stops-key span::before {
@@ -939,7 +930,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .stops-key span { display: inline-flex; align-items: center; }
 .stops-key .key-trail::before { background: var(--amber); }
 .stops-key .key-trail .hop { margin-right: 0.3rem; color: var(--amber-text); }
-.stops-key .key-member::before { background: #2d4a34; }
+.stops-key .key-member::before { background: #2b3d4f; }
 .stops-by-time { margin-top: 0.25rem; }
 .stops-row { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.6rem 0; }
 .stops-row + .stops-row { border-top: 1px dashed rgba(31, 43, 36, 0.3); }
@@ -965,8 +956,8 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .fine-print { margin-top: 1.25rem; }
 .fine-print p:empty { display: none; }
 .beer-all {
-  display: none; margin: 0.6rem 0 0; padding: 0.45rem 1rem; border: 1.5px solid var(--sign); border-radius: 999px;
-  background: var(--panel); color: var(--sign); font: 600 0.9375rem/1.2 var(--font-sign); letter-spacing: 0.03em; cursor: pointer;
+  display: none; margin: 0.6rem 0 0; padding: 0.5rem 1rem; border: 1px solid var(--sign); border-radius: var(--radius);
+  background: var(--panel); color: var(--sign); font: 600 0.8125rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
 }
 .beer-all:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -1094,7 +1085,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .first-aid { margin: 1rem 0 0; }
 .first-aid h3 { margin: 0 0 0.3rem; font: 600 1.35rem/1.2 var(--font-sign); }
 .first-aid-note { margin: 0 0 0.6rem; font-size: 0.875rem; color: var(--ink-soft); max-width: 44rem; }
-.first-aid details { margin: 0 0 0.45rem; border-radius: 10px; background: rgba(255, 255, 255, 0.5); }
+.first-aid details { margin: 0 0 0.45rem; border-radius: 6px; background: rgba(255, 255, 255, 0.5); }
 .first-aid summary {
   position: relative; padding: 0.6rem 2.4rem 0.6rem 0.9rem; cursor: pointer; list-style: none;
   font: 600 1.05rem/1.25 var(--font-sign); letter-spacing: 0.02em;
@@ -1105,7 +1096,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
 }
 .first-aid details[open] summary::after { margin-top: -0.05rem; transform: rotate(-135deg); }
-.first-aid summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+.first-aid summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
 /* the international first-aid sign, a white cross on green, beside the heading */
 .first-aid-head { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; }
 .first-aid-head h3 { margin: 0; }
@@ -1129,7 +1120,7 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .trail-offline { margin: 0 0 0.8rem; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--sign); color: var(--sign-text); font-weight: 600; }
 .trail-offline[hidden] { display: none; }
 .saved-empty { max-width: 40rem; }
-.saved-hike { margin: 0 0 1.25rem; padding: 1rem 1.2rem 1.1rem; border-radius: 14px; background: var(--panel); box-shadow: 0 2px 10px rgba(31, 43, 36, 0.1); }
+.saved-hike { margin: 0 0 1.25rem; padding: 1rem 1.2rem 1.1rem; border-radius: 6px; background: var(--panel); box-shadow: var(--shadow-soft); }
 .saved-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; }
 .saved-head h2 { margin: 0; font: 600 1.6rem/1.1 var(--font-sign); }
 .saved-when { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--ink-soft); }

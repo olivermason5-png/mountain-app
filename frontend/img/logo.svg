@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <!-- Live Free or Hike: a White Mountain trail marker pointing the way, with two peaks, the higher one capped with snow -->
-  <path d="M4 14 H50 L61 32 L50 50 H4 Q2 50 2 48 V16 Q2 14 4 14Z" fill="#4f3220"/>
-  <path d="M8.5 18.5 H47.6 L56 32 L47.6 45.5 H8.5Z" fill="none" stroke="#f2d77e" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M12 41 L22 28 L27 34 L34 24 L45 41Z" fill="#f2d77e"/>
+  <path d="M4 14 H50 L61 32 L50 50 H4 Q2 50 2 48 V16 Q2 14 4 14Z" fill="#1c3a2e"/>
+  <path d="M8.5 18.5 H47.6 L56 32 L47.6 45.5 H8.5Z" fill="none" stroke="#e8dcb8" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 41 L22 28 L27 34 L34 24 L45 41Z" fill="#e8dcb8"/>
   <path d="M34 24 L37.8 29.8 L35.4 28.8 L33.6 30.6 L31.4 29.2Z" fill="#ffffff"/>
 </svg>

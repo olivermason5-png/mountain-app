@@ -208,6 +208,22 @@
   "moriah": {
    "name": "Mt. Moriah",
    "search": "moriah"
+  },
+  "bonds": {
+   "name": "Mt. Bond",
+   "search": "bond"
+  },
+  "owls-head": {
+   "name": "Owl's Head",
+   "search": "owl"
+  },
+  "isolation": {
+   "name": "Mt. Isolation",
+   "search": "isolation"
+  },
+  "cabot": {
+   "name": "Mt. Cabot",
+   "search": "cabot"
   }
  }
 }

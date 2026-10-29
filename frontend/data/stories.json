@@ -876,6 +876,70 @@
      }
     ]
    }
+  ],
+  "bonds": [
+   {
+    "kind": "Strange but true",
+    "title": "Named for a star photographer",
+    "text": "The Bonds are named for George Phillips Bond, a Harvard astronomer who surveyed the White Mountains. In 1850 he took the first photograph ever made of a star, Vega, and with his father he discovered Hyperion, one of Saturn's moons. The walk in follows an old logging railroad bed that trains used until 1948.",
+    "sources": [
+     {
+      "name": "Wikipedia: George Phillips Bond",
+      "url": "https://en.wikipedia.org/wiki/George_Phillips_Bond"
+     },
+     {
+      "name": "Trail to Summit: Mount Bond, Bondcliff and West Bond",
+      "url": "https://www.trailtosummit.com/post_type-post-p-4158/"
+     }
+    ]
+   }
+  ],
+  "owls-head": [
+   {
+    "kind": "Strange but true",
+    "title": "The summit that moved",
+    "text": "For years everyone climbed to the same spot on Owl's Head. Then in 2005, hikers discovered the true high point was a different spot about 0.2 miles north. Owl's Head is also the only one of New Hampshire's 48 four-thousand-footers without an official trail to the top. One unofficial shortcut is nicknamed for Brutus, a big black dog who couldn't climb the steep rock slide.",
+    "sources": [
+     {
+      "name": "Wikipedia: Owl's Head",
+      "url": "https://en.wikipedia.org/wiki/Owl%27s_Head_(Franconia,_New_Hampshire)"
+     },
+     {
+      "name": "Section Hiker: Hiking to Owl's Head",
+      "url": "https://sectionhiker.com/hiking-to-owls-head-mountain-in-september/"
+     }
+    ]
+   }
+  ],
+  "isolation": [
+   {
+    "kind": "Strange but true",
+    "title": "Made the list by 3 feet",
+    "text": "Mount Isolation is 4,003 feet tall, so it made New Hampshire's 4,000-footer list by just 3 feet. True to its name, it's one of the most remote peaks in the White Mountains, deep in a wilderness area, and many hikers save it for last.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Isolation",
+      "url": "https://en.wikipedia.org/wiki/Mount_Isolation"
+     }
+    ]
+   }
+  ],
+  "cabot": [
+   {
+    "kind": "Strange but true",
+    "title": "A cabin near the top of the north",
+    "text": "Mount Cabot is the northernmost of New Hampshire's 4,000-footers, named for the explorer Sebastian Cabot. Just below the summit stands a cabin first built for a fire warden who watched for smoke from a tower on top. The tower is gone, but the cabin is still free for hikers, kept up by a local Boy Scout troop.",
+    "sources": [
+     {
+      "name": "Wikipedia: Mount Cabot",
+      "url": "https://en.wikipedia.org/wiki/Mount_Cabot"
+     },
+     {
+      "name": "Section Hiker: Cabot Cabin",
+      "url": "https://sectionhiker.com/cabot-cabin/"
+     }
+    ]
+   }
   ]
  }
 }

@@ -2430,7 +2430,7 @@
      "cuisine": null,
      "address": "20 Glen Rd, Gorham, NH",
      "drive_min": 5,
-     "why": "Small nano brewery in Gorham, a few minutes from the trailhead.",
+     "why": "Small nano brewery in Gorham, on Glen Road just off Main Street.",
      "beer_trail": false,
      "family_owned": false
     }
@@ -2469,6 +2469,7 @@
   "tuckerman-ravine": "pinkham-notch",
   "carters": "pinkham-notch",
   "wildcats": "pinkham-notch",
+  "isolation": "pinkham-notch",
   "franconia-ridge": "franconia-notch",
   "cannon": "franconia-notch",
   "lonesome-lake": "franconia-notch",
@@ -2479,6 +2480,8 @@
   "garfield": "franconia-notch",
   "hancock": "kancamagus-west",
   "greeley-ponds": "kancamagus-west",
+  "bonds": "kancamagus-west",
+  "owls-head": "kancamagus-west",
   "tecumseh": "waterville-campton",
   "osceola": "waterville-campton",
   "welch-dickey": "waterville-campton",
@@ -2505,6 +2508,7 @@
   "waumbek": "jefferson",
   "twins": "twin-mountain",
   "galehead": "twin-mountain",
-  "moriah": "gorham"
+  "moriah": "gorham",
+  "cabot": "gorham"
  }
 }

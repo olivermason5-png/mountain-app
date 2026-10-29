@@ -8,7 +8,7 @@ from . import canopy, landcover
 from .estimate import estimate_sections, rock_outlines
 from .food import nearby_food
 from .route import (
-    METERS_PER_MILE, build_graph, build_sections, cumulative_miles, haversine_m, resample, resolve_waypoint,
+    MAX_PIECE_GAP_M, METERS_PER_MILE, build_graph, build_sections, cumulative_miles, haversine_m, resample, resolve_waypoint,
     route_nodes,
 )
 
@@ -54,7 +54,7 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
     returns that callback.
     """
     elements = osm["elements"]
-    graph = build_graph(elements, hike["trails"])
+    graph = build_graph(elements, hike["trails"], hike.get("join_gap_m", MAX_PIECE_GAP_M))
 
     nodes, notes = [], []
     for spec in hike["waypoints"]:
@@ -108,7 +108,7 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
         "route": {
             "id": hike["id"],
             "name": hike["name"],
-            "closed": False,
+            "closed": hike.get("closed", False),
             "radar_gap": False,
             "segments": segments,
             "waypoints": waypoints,

@@ -120,7 +120,7 @@ saved for the trail, so searchers know where else to look.
 their own sites, showing today's rating for up to four hikes, each linking to its page here:
 
 ```
-<iframe src="https://live-free-or-hike.onrender.com/widget?hikes=welch-dickey,cannon" title="Hiking conditions"
+<iframe src="https://livefreeorhike.com/widget?hikes=welch-dickey,cannon" title="Hiking conditions"
         width="100%" height="300" style="border:0" loading="lazy"></iframe>
 ```
 
@@ -140,8 +140,9 @@ footer of every page. Have a lawyer review it before charging partners.
 Each hike has its own address, `/?hike=<hike-id>`. The server fills in that page's title and summary
 (from the built hike file), so Google and text-message or social-media previews show the hike's name
 and distance. `/sitemap.xml` lists every built hike for search engines, and `/robots.txt` points to it.
-Links use `https://live-free-or-hike.onrender.com` unless `SITE_URL` is set: once the site has its own
-domain, set `SITE_URL` in Render (the service's Environment page) to it, like `https://livefreeorhike.com`.
+Links use `https://livefreeorhike.com`, or `SITE_URL` when it's set (Render, the service's Environment
+page). The domain is registered at Porkbun: an A record for the root to 216.24.57.1 and a CNAME for `www`
+to `live-free-or-hike.onrender.com`.
 
 ## Swim spots
 
@@ -238,6 +239,12 @@ python -m importer build
 
 `python -m importer names <hike-id>` lists the trail, summit, water and waterfall names mapped near a hike,
 which helps when a trail name in `hikes.json` doesn't match the map.
+When two stops aren't connected, the build says where the trails come closest. Pieces of one trail
+that stop within 60 m of each other are joined; where the map leaves a longer stretch of a trail out,
+a hike can set `join_gap_m` (the Twins use 900 for an unmapped stretch of North Twin Trail).
+A hike with `"closed": true` is rated Not recommended with "This route is officially closed." The
+Bonds and Owl's Head are marked closed because the Lincoln Woods Trail is closed for restoration from
+June through November 2026; when the Forest Service reopens it, remove the flag and rebuild them.
 
 Map trails measure shorter than guidebooks, because map lines cut across small bends and
 switchbacks. A hike with `book_mi` (its published round-trip distance, with `book_source`) is

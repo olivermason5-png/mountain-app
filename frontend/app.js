@@ -1935,9 +1935,9 @@ async function postcard(plan) {
   const c = canvas.getContext("2d");
   const css = getComputedStyle(document.documentElement);
   const token = (name) => css.getPropertyValue(name).trim();
-  await Promise.all(['600 120px "Barlow Condensed"', '400 40px "Public Sans"', '600 40px "Public Sans"']
+  await Promise.all(['600 120px "Source Serif 4"', '400 40px "Public Sans"', '600 40px "Public Sans"']
     .map((font) => document.fonts.load(font).catch(() => null)));
-  const sign = '"Barlow Condensed", "Arial Narrow", sans-serif';
+  const sign = '"Source Serif 4", Georgia, serif';
   const body = '"Public Sans", "Segoe UI", sans-serif';
   const text = (words, x, y, font, color, { align = "left", spacing = 0 } = {}) => {
     c.font = font;
@@ -1947,7 +1947,7 @@ async function postcard(plan) {
     c.fillText(words, x, y);
     c.letterSpacing = "0px";
   };
-  const card = (x, y, w, h, fill, r = 28) => {
+  const card = (x, y, w, h, fill, r = 10) => {
     c.fillStyle = fill;
     c.beginPath();
     c.roundRect(x, y, w, h, r);
@@ -1956,7 +1956,7 @@ async function postcard(plan) {
   const level = plan.level.toLowerCase().replace("_", "-");
   const tone = token(`--${level === "not-recommended" ? "not-recommended-bg" : level}`);
 
-  // sage, with faint contour lines in the corner like the plan card
+  // ivory, with faint contour lines in the corner like the page
   c.fillStyle = token("--paper");
   c.fillRect(0, 0, W, H);
   c.strokeStyle = "rgba(31, 43, 36, 0.09)";

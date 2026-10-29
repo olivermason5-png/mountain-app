@@ -13,7 +13,7 @@ import os
 from datetime import date
 from pathlib import Path
 
-SITE_URL = os.environ.get("SITE_URL", "https://live-free-or-hike.onrender.com").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://livefreeorhike.com").rstrip("/")
 SITE_NAME = "Live Free or Hike"
 HOME_TITLE = f"{SITE_NAME}: New Hampshire hiking conditions"
 HOME_DESCRIPTION = ("Should you go today? Hike-by-hike conditions for New Hampshire's mountains: a go or no-go call "
