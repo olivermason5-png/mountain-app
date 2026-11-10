@@ -36,6 +36,12 @@ def _norm(name: str) -> str:
     return name.strip().lower()
 
 
+def way_key(way_id: int) -> str:
+    """How a hike lists a stretch of path the map leaves unnamed, such as a short summit spur: "OSM way"
+    and its id, which the names command shows."""
+    return f"osm way {way_id}"
+
+
 def haversine_m(a: Point, b: Point) -> float:
     lat1, lon1 = map(math.radians, a)
     lat2, lon2 = map(math.radians, b)
@@ -57,7 +63,8 @@ def build_graph(elements: list[dict], trail_names: list[str], max_gap_m: float =
     """Network of the named trails only, so routes can't wander onto other paths. A trail's pieces that
     stop within max_gap_m of each other are joined (a hike can raise it where the map leaves a stretch out),
     and a trail's dead end within cross_gap_m of another listed trail is joined to it (a hike sets this
-    where the map draws a junction with the two trails stopping just short of each other)."""
+    where the map draws a junction with the two trails stopping just short of each other). A trail
+    listed as "OSM way" and an id is that one stretch of path, for the paths the map leaves unnamed."""
     wanted = {_norm(n): n for n in trail_names}
     coords: dict[int, Point] = {}
     adjacency: dict[int, list[tuple[int, float]]] = {}
@@ -69,7 +76,9 @@ def build_graph(elements: list[dict], trail_names: list[str], max_gap_m: float =
             continue
         name = _norm(tags.get("name", ""))
         if name not in wanted:
-            continue
+            name = way_key(el["id"])   # an unnamed stretch, listed by its map id
+            if name not in wanted:
+                continue
         for node_id, g in zip(el["nodes"], el["geometry"]):
             coords[node_id] = (g["lat"], g["lon"])
             trail_nodes[name].add(node_id)
@@ -109,6 +118,21 @@ def _join_pieces(nodes: set[int], targets: set[int], coords: dict[int, Point],
             adjacency[end].append((other, meters))
             adjacency.setdefault(other, []).append((end, meters))
             edge_tags[(end, other)] = edge_tags[(other, end)] = edge_tags[(end, adjacency[end][0][0])]
+
+
+def paths_near(elements: list[dict], point: Point, within_m: float) -> list[tuple[str, float]]:
+    """The paths that pass within within_m of a point, nearest first, each with how close it comes: by
+    name, or for an unnamed path as "OSM way" and its id, the way a hike lists it."""
+    closest: dict[str, float] = {}
+    for el in elements:
+        tags = el.get("tags", {})
+        if el.get("type") != "way" or tags.get("highway") not in TRAIL_HIGHWAYS:
+            continue
+        label = tags.get("name") or way_key(el["id"]).replace("osm way", "OSM way")
+        meters = min(haversine_m(point, (g["lat"], g["lon"])) for g in el["geometry"])
+        if meters <= within_m and meters < closest.get(label, math.inf):
+            closest[label] = meters
+    return sorted(closest.items(), key=lambda t: t[1])
 
 
 def nearest_node(graph: TrailGraph, point: Point, candidates=None) -> tuple[int, float]:

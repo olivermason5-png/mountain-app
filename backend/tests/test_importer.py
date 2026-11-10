@@ -15,7 +15,7 @@ from unittest import mock
 from app import service
 from importer.build import build_hike, trails_in_order
 from importer.route import (
-    MAX_SNAP_M, RouteError, build_graph, climb_ft, cumulative_miles, haversine_m, resample,
+    MAX_SNAP_M, RouteError, build_graph, climb_ft, cumulative_miles, haversine_m, paths_near, resample,
     resolve_waypoint, route_nodes,
 )
 from importer import __main__ as cli
@@ -176,6 +176,17 @@ class RouteTests(unittest.TestCase):
         with self.assertRaises(RouteError):
             route_nodes(build_graph(elements, ["Valley", "Ridge"]), [10, 21])
         self.assertEqual(route_nodes(build_graph(elements, ["Valley", "Ridge"], cross_gap_m=60), [10, 21])[0], [10, 11, 20, 21])
+
+    def test_an_unnamed_summit_spur_can_be_listed_by_its_map_id(self):
+        spur = {"type": "way", "id": 555, "nodes": [11, 12], "tags": {"highway": "path"},
+                "geometry": [{"lat": 44.0, "lon": -71.001}, {"lat": 44.001, "lon": -71.001}]}
+        elements = [{"type": "way", "id": 1, "nodes": [10, 11], "tags": {"highway": "path", "name": "Ridge"},
+                     "geometry": [{"lat": 44.0, "lon": -71.0}, {"lat": 44.0, "lon": -71.001}]}, spur]
+        self.assertNotIn(12, build_graph(elements, ["Ridge"]).coords)
+        self.assertEqual(route_nodes(build_graph(elements, ["Ridge", "OSM way 555"]), [10, 12])[0], [10, 11, 12])
+        near = paths_near(elements, (44.001, -71.001), MAX_SNAP_M)
+        self.assertEqual([label for label, _ in near], ["OSM way 555", "Ridge"])
+        self.assertLess(near[0][1], 1)
 
     def test_a_hike_can_be_marked_closed(self):
         data, _ = build_hike({**LOOP_HIKE, "closed": True}, OSM, elevations, "Simulated.", land_cover, no_tree_data)

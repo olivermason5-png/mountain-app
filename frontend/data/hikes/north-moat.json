@@ -1,0 +1,1564 @@
+{
+ "id": "north-moat",
+ "name": "North Moat Mountain",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 1601,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "north-moat",
+  "name": "North Moat Mountain",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Moat Mountain Trail, climbing to North Moat Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.37,
+    "gain_ft": 967,
+    "elev_low_ft": 686,
+    "elev_high_ft": 1601
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Moat Mountain Trail, descending from North Moat Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 2.37,
+    "gain_ft": 32,
+    "elev_low_ft": 686,
+    "elev_high_ft": 1601
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "North Moat Mountain",
+    "mi": 2.37,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 4.73
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    686
+   ],
+   [
+    0.05,
+    686
+   ],
+   [
+    0.11,
+    712
+   ],
+   [
+    0.16,
+    751
+   ],
+   [
+    0.22,
+    758
+   ],
+   [
+    0.27,
+    797
+   ],
+   [
+    0.32,
+    804
+   ],
+   [
+    0.38,
+    827
+   ],
+   [
+    0.43,
+    846
+   ],
+   [
+    0.49,
+    823
+   ],
+   [
+    0.54,
+    817
+   ],
+   [
+    0.59,
+    823
+   ],
+   [
+    0.65,
+    801
+   ],
+   [
+    0.7,
+    804
+   ],
+   [
+    0.76,
+    814
+   ],
+   [
+    0.81,
+    827
+   ],
+   [
+    0.86,
+    827
+   ],
+   [
+    0.92,
+    830
+   ],
+   [
+    0.97,
+    843
+   ],
+   [
+    1.03,
+    850
+   ],
+   [
+    1.08,
+    856
+   ],
+   [
+    1.13,
+    863
+   ],
+   [
+    1.19,
+    873
+   ],
+   [
+    1.24,
+    883
+   ],
+   [
+    1.29,
+    892
+   ],
+   [
+    1.34,
+    925
+   ],
+   [
+    1.39,
+    935
+   ],
+   [
+    1.45,
+    951
+   ],
+   [
+    1.5,
+    968
+   ],
+   [
+    1.56,
+    991
+   ],
+   [
+    1.61,
+    994
+   ],
+   [
+    1.66,
+    1047
+   ],
+   [
+    1.72,
+    1093
+   ],
+   [
+    1.77,
+    1119
+   ],
+   [
+    1.83,
+    1093
+   ],
+   [
+    1.88,
+    1102
+   ],
+   [
+    1.93,
+    1122
+   ],
+   [
+    1.99,
+    1220
+   ],
+   [
+    2.04,
+    1217
+   ],
+   [
+    2.1,
+    1283
+   ],
+   [
+    2.15,
+    1352
+   ],
+   [
+    2.2,
+    1424
+   ],
+   [
+    2.26,
+    1490
+   ],
+   [
+    2.31,
+    1490
+   ],
+   [
+    2.37,
+    1601
+   ],
+   [
+    2.42,
+    1490
+   ],
+   [
+    2.47,
+    1490
+   ],
+   [
+    2.53,
+    1424
+   ],
+   [
+    2.58,
+    1352
+   ],
+   [
+    2.64,
+    1283
+   ],
+   [
+    2.69,
+    1217
+   ],
+   [
+    2.74,
+    1220
+   ],
+   [
+    2.8,
+    1122
+   ],
+   [
+    2.85,
+    1102
+   ],
+   [
+    2.91,
+    1093
+   ],
+   [
+    2.96,
+    1119
+   ],
+   [
+    3.01,
+    1093
+   ],
+   [
+    3.07,
+    1047
+   ],
+   [
+    3.12,
+    994
+   ],
+   [
+    3.18,
+    991
+   ],
+   [
+    3.23,
+    968
+   ],
+   [
+    3.28,
+    951
+   ],
+   [
+    3.34,
+    935
+   ],
+   [
+    3.39,
+    925
+   ],
+   [
+    3.45,
+    892
+   ],
+   [
+    3.5,
+    883
+   ],
+   [
+    3.55,
+    873
+   ],
+   [
+    3.61,
+    863
+   ],
+   [
+    3.66,
+    856
+   ],
+   [
+    3.72,
+    850
+   ],
+   [
+    3.77,
+    843
+   ],
+   [
+    3.82,
+    830
+   ],
+   [
+    3.87,
+    827
+   ],
+   [
+    3.92,
+    827
+   ],
+   [
+    3.97,
+    814
+   ],
+   [
+    4.03,
+    804
+   ],
+   [
+    4.08,
+    801
+   ],
+   [
+    4.14,
+    823
+   ],
+   [
+    4.19,
+    817
+   ],
+   [
+    4.24,
+    823
+   ],
+   [
+    4.3,
+    846
+   ],
+   [
+    4.35,
+    827
+   ],
+   [
+    4.41,
+    804
+   ],
+   [
+    4.46,
+    797
+   ],
+   [
+    4.51,
+    758
+   ],
+   [
+    4.57,
+    751
+   ],
+   [
+    4.62,
+    712
+   ],
+   [
+    4.68,
+    686
+   ],
+   [
+    4.73,
+    686
+   ]
+  ],
+  "path": [
+   [
+    44.07166,
+    -71.1706
+   ],
+   [
+    44.07207,
+    -71.17136
+   ],
+   [
+    44.07195,
+    -71.17196
+   ],
+   [
+    44.07123,
+    -71.17189
+   ],
+   [
+    44.07064,
+    -71.17236
+   ],
+   [
+    44.07018,
+    -71.17311
+   ],
+   [
+    44.06958,
+    -71.17364
+   ],
+   [
+    44.06962,
+    -71.17459
+   ],
+   [
+    44.06916,
+    -71.17533
+   ],
+   [
+    44.06855,
+    -71.17582
+   ],
+   [
+    44.0682,
+    -71.17665
+   ],
+   [
+    44.06778,
+    -71.17743
+   ],
+   [
+    44.06734,
+    -71.17813
+   ],
+   [
+    44.067,
+    -71.17896
+   ],
+   [
+    44.06645,
+    -71.1796
+   ],
+   [
+    44.0664,
+    -71.18057
+   ],
+   [
+    44.06635,
+    -71.18157
+   ],
+   [
+    44.06606,
+    -71.18246
+   ],
+   [
+    44.06579,
+    -71.18337
+   ],
+   [
+    44.0654,
+    -71.18419
+   ],
+   [
+    44.06526,
+    -71.18517
+   ],
+   [
+    44.06516,
+    -71.18616
+   ],
+   [
+    44.06502,
+    -71.18714
+   ],
+   [
+    44.065,
+    -71.18814
+   ],
+   [
+    44.06502,
+    -71.18913
+   ],
+   [
+    44.06497,
+    -71.19012
+   ],
+   [
+    44.06492,
+    -71.19111
+   ],
+   [
+    44.06473,
+    -71.19206
+   ],
+   [
+    44.06453,
+    -71.19302
+   ],
+   [
+    44.0643,
+    -71.19396
+   ],
+   [
+    44.06401,
+    -71.19488
+   ],
+   [
+    44.06403,
+    -71.19587
+   ],
+   [
+    44.06417,
+    -71.19686
+   ],
+   [
+    44.06416,
+    -71.19785
+   ],
+   [
+    44.064,
+    -71.19882
+   ],
+   [
+    44.06407,
+    -71.19981
+   ],
+   [
+    44.06368,
+    -71.20048
+   ],
+   [
+    44.06309,
+    -71.20104
+   ],
+   [
+    44.06257,
+    -71.20174
+   ],
+   [
+    44.06193,
+    -71.20217
+   ],
+   [
+    44.06128,
+    -71.2026
+   ],
+   [
+    44.06061,
+    -71.20293
+   ],
+   [
+    44.05995,
+    -71.20335
+   ],
+   [
+    44.05926,
+    -71.20362
+   ],
+   [
+    44.05855,
+    -71.20381
+   ],
+   [
+    44.05926,
+    -71.20362
+   ],
+   [
+    44.05995,
+    -71.20335
+   ],
+   [
+    44.06061,
+    -71.20293
+   ],
+   [
+    44.06128,
+    -71.2026
+   ],
+   [
+    44.06193,
+    -71.20217
+   ],
+   [
+    44.06257,
+    -71.20174
+   ],
+   [
+    44.06309,
+    -71.20104
+   ],
+   [
+    44.06368,
+    -71.20048
+   ],
+   [
+    44.06407,
+    -71.19981
+   ],
+   [
+    44.064,
+    -71.19882
+   ],
+   [
+    44.06416,
+    -71.19785
+   ],
+   [
+    44.06417,
+    -71.19686
+   ],
+   [
+    44.06403,
+    -71.19587
+   ],
+   [
+    44.06401,
+    -71.19488
+   ],
+   [
+    44.0643,
+    -71.19396
+   ],
+   [
+    44.06453,
+    -71.19302
+   ],
+   [
+    44.06473,
+    -71.19206
+   ],
+   [
+    44.06492,
+    -71.19111
+   ],
+   [
+    44.06497,
+    -71.19012
+   ],
+   [
+    44.06502,
+    -71.18913
+   ],
+   [
+    44.065,
+    -71.18814
+   ],
+   [
+    44.06502,
+    -71.18714
+   ],
+   [
+    44.06516,
+    -71.18616
+   ],
+   [
+    44.06526,
+    -71.18517
+   ],
+   [
+    44.0654,
+    -71.18419
+   ],
+   [
+    44.06579,
+    -71.18337
+   ],
+   [
+    44.06606,
+    -71.18246
+   ],
+   [
+    44.06635,
+    -71.18157
+   ],
+   [
+    44.0664,
+    -71.18057
+   ],
+   [
+    44.06645,
+    -71.1796
+   ],
+   [
+    44.067,
+    -71.17896
+   ],
+   [
+    44.06734,
+    -71.17813
+   ],
+   [
+    44.06778,
+    -71.17743
+   ],
+   [
+    44.0682,
+    -71.17665
+   ],
+   [
+    44.06855,
+    -71.17582
+   ],
+   [
+    44.06916,
+    -71.17533
+   ],
+   [
+    44.06962,
+    -71.17459
+   ],
+   [
+    44.06958,
+    -71.17364
+   ],
+   [
+    44.07018,
+    -71.17311
+   ],
+   [
+    44.07064,
+    -71.17236
+   ],
+   [
+    44.07123,
+    -71.17189
+   ],
+   [
+    44.07195,
+    -71.17196
+   ],
+   [
+    44.07207,
+    -71.17136
+   ],
+   [
+    44.07166,
+    -71.1706
+   ]
+  ],
+  "trails": [
+   "Moat Mountain Trail"
+  ]
+ },
+ "food": [
+  {
+   "name": "The Valley Vegan",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.4,
+   "drive_min": 3,
+   "location": [
+    44.06985,
+    -71.14251
+   ],
+   "hours_text": "Mo-Sa 08:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "breakfast",
+   "website": "https://www.valleyveganbakery.com/",
+   "far": false
+  },
+  {
+   "name": "Moat Mountain Smoke House & Brewing Company",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.4,
+   "drive_min": 3,
+   "location": [
+    44.06848,
+    -71.14359
+   ],
+   "hours_text": "Th-Tu 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "We": [],
+    "Th": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://moatmountain.com",
+   "far": false
+  },
+  {
+   "name": "Lobster Trap",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 4,
+   "location": [
+    44.05082,
+    -71.15494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 4,
+   "location": [
+    44.07491,
+    -71.13909
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Trails End Ice Cream Shop",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.6,
+   "drive_min": 4,
+   "location": [
+    44.07485,
+    -71.13914
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Scarecrow Pub & Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.09348,
+    -71.15044
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "grill",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "May Kelly\u2019s Cottage",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.9,
+   "drive_min": 4,
+   "location": [
+    44.05899,
+    -71.13658
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bagels Plus",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.9,
+   "drive_min": 4,
+   "location": [
+    44.0589,
+    -71.1363
+   ],
+   "hours_text": "Su 06:30-13:00; Mo-Sa 06:30-14:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:30",
+      "14:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:30",
+      "13:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "http://www.bagelsplusnh.com/",
+   "far": false
+  },
+  {
+   "name": "Delaney's Hole in the Wall",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.0,
+   "drive_min": 4,
+   "location": [
+    44.05825,
+    -71.13572
+   ],
+   "hours_text": "We-Mo 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Tu": [],
+    "We": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.delaneys.com/",
+   "far": false
+  },
+  {
+   "name": "Elvio's Pizzeria",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.1,
+   "drive_min": 5,
+   "location": [
+    44.0568,
+    -71.1334
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Tuckerman's Restaurant & Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.2,
+   "drive_min": 5,
+   "location": [
+    44.09958,
+    -71.14742
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "http://www.tuckermanstavern.com/",
+   "far": false
+  },
+  {
+   "name": "Joseph's Spaghetti Shed",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.3,
+   "drive_min": 5,
+   "location": [
+    44.09683,
+    -71.20196
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Bangkok Cafe",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.05408,
+    -71.12851
+   ],
+   "hours_text": "Mo-Su 11:30-21:30; Tu off; Fr,Sa 12:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ],
+    "Tu": [],
+    "We": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:30"
+     ]
+    ]
+   },
+   "cuisine": "thai",
+   "website": "https://www.facebook.com/bangkokcafenorthconway/",
+   "far": false
+  },
+  {
+   "name": "Chef's Market Bistro",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.05381,
+    -71.12871
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "bistro",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Ben & Jerry's",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.05273,
+    -71.12924
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Ledge Brewing Company",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.10353,
+    -71.15316
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://ledgebrewing.com/",
+   "far": false
+  },
+  {
+   "name": "Flatbread Company",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.4,
+   "drive_min": 5,
+   "location": [
+    44.05423,
+    -71.12976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://flatbreadcompany.com/",
+   "far": false
+  },
+  {
+   "name": "Sap House Meadery",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 5,
+   "location": [
+    44.05306,
+    -71.12821
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cheese Louise",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05284,
+    -71.12823
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Hooligans",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05299,
+    -71.12712
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Saco River Brewing",
+   "kind": "Pub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05293,
+    -71.12823
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sport Thoma",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.10762,
+    -71.1619
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Met",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05277,
+    -71.12806
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin' Donuts",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.10692,
+    -71.16073
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/bartlett/539-nh-rt-16/302/345911",
+   "far": false
+  },
+  {
+   "name": "Horsefeathers",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05289,
+    -71.12745
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Breetos",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05303,
+    -71.12762
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "burritos",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Frontside Coffee Roasters",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.05332,
+    -71.12772
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Cafe Italia",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.6,
+   "drive_min": 6,
+   "location": [
+    44.05156,
+    -71.12646
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Beef & Ski Restaurant and Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.6,
+   "drive_min": 6,
+   "location": [
+    44.05183,
+    -71.12652
+   ],
+   "hours_text": "We-Su 11:30-20:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": "american",
+   "website": "https://nhbeefandski.com/",
+   "far": false
+  },
+  {
+   "name": "Vito Marcello Italian Cafe and Market",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.6,
+   "drive_min": 6,
+   "location": [
+    44.05146,
+    -71.12577
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 15.4,
+   "drive_min": 34,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  }
+ ]
+}

@@ -1,0 +1,1044 @@
+{
+ "id": "potash",
+ "name": "Mount Potash",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2661,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "potash",
+  "name": "Mount Potash",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Potash Mountain Trail, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.99,
+    "gain_ft": 1358,
+    "elev_low_ft": 1263,
+    "elev_high_ft": 2621
+   },
+   {
+    "id": "s2",
+    "name": "Open ledges on Potash Mountain Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 92,
+    "elev_low_ft": 2569,
+    "elev_high_ft": 2661
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on Potash Mountain Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 52,
+    "elev_low_ft": 2569,
+    "elev_high_ft": 2661
+   },
+   {
+    "id": "s4",
+    "name": "Woods on Potash Mountain Trail, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.93,
+    "gain_ft": 33,
+    "elev_low_ft": 1263,
+    "elev_high_ft": 2621
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Potash",
+    "mi": 2.1,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 4.19
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1296
+   ],
+   [
+    0.05,
+    1263
+   ],
+   [
+    0.11,
+    1316
+   ],
+   [
+    0.16,
+    1306
+   ],
+   [
+    0.22,
+    1299
+   ],
+   [
+    0.27,
+    1312
+   ],
+   [
+    0.32,
+    1312
+   ],
+   [
+    0.38,
+    1345
+   ],
+   [
+    0.43,
+    1381
+   ],
+   [
+    0.49,
+    1391
+   ],
+   [
+    0.54,
+    1437
+   ],
+   [
+    0.59,
+    1486
+   ],
+   [
+    0.65,
+    1503
+   ],
+   [
+    0.7,
+    1516
+   ],
+   [
+    0.76,
+    1555
+   ],
+   [
+    0.81,
+    1555
+   ],
+   [
+    0.86,
+    1598
+   ],
+   [
+    0.92,
+    1617
+   ],
+   [
+    0.97,
+    1647
+   ],
+   [
+    1.02,
+    1693
+   ],
+   [
+    1.07,
+    1726
+   ],
+   [
+    1.12,
+    1742
+   ],
+   [
+    1.18,
+    1844
+   ],
+   [
+    1.23,
+    1932
+   ],
+   [
+    1.29,
+    1926
+   ],
+   [
+    1.34,
+    2028
+   ],
+   [
+    1.39,
+    2031
+   ],
+   [
+    1.45,
+    2126
+   ],
+   [
+    1.5,
+    2188
+   ],
+   [
+    1.56,
+    2198
+   ],
+   [
+    1.61,
+    2185
+   ],
+   [
+    1.66,
+    2257
+   ],
+   [
+    1.72,
+    2280
+   ],
+   [
+    1.77,
+    2444
+   ],
+   [
+    1.83,
+    2569
+   ],
+   [
+    1.88,
+    2569
+   ],
+   [
+    1.93,
+    2621
+   ],
+   [
+    1.99,
+    2569
+   ],
+   [
+    2.04,
+    2661
+   ],
+   [
+    2.1,
+    2657
+   ],
+   [
+    2.15,
+    2661
+   ],
+   [
+    2.2,
+    2569
+   ],
+   [
+    2.26,
+    2621
+   ],
+   [
+    2.31,
+    2569
+   ],
+   [
+    2.37,
+    2569
+   ],
+   [
+    2.42,
+    2444
+   ],
+   [
+    2.47,
+    2280
+   ],
+   [
+    2.53,
+    2257
+   ],
+   [
+    2.58,
+    2185
+   ],
+   [
+    2.64,
+    2198
+   ],
+   [
+    2.69,
+    2188
+   ],
+   [
+    2.74,
+    2126
+   ],
+   [
+    2.8,
+    2031
+   ],
+   [
+    2.85,
+    2028
+   ],
+   [
+    2.91,
+    1926
+   ],
+   [
+    2.96,
+    1932
+   ],
+   [
+    3.0,
+    1844
+   ],
+   [
+    3.06,
+    1742
+   ],
+   [
+    3.11,
+    1726
+   ],
+   [
+    3.16,
+    1693
+   ],
+   [
+    3.22,
+    1647
+   ],
+   [
+    3.27,
+    1617
+   ],
+   [
+    3.33,
+    1598
+   ],
+   [
+    3.38,
+    1555
+   ],
+   [
+    3.43,
+    1555
+   ],
+   [
+    3.49,
+    1516
+   ],
+   [
+    3.54,
+    1503
+   ],
+   [
+    3.6,
+    1486
+   ],
+   [
+    3.65,
+    1437
+   ],
+   [
+    3.7,
+    1391
+   ],
+   [
+    3.76,
+    1381
+   ],
+   [
+    3.81,
+    1345
+   ],
+   [
+    3.87,
+    1312
+   ],
+   [
+    3.92,
+    1312
+   ],
+   [
+    3.97,
+    1299
+   ],
+   [
+    4.03,
+    1306
+   ],
+   [
+    4.08,
+    1316
+   ],
+   [
+    4.14,
+    1263
+   ],
+   [
+    4.19,
+    1296
+   ]
+  ],
+  "path": [
+   [
+    43.99416,
+    -71.3694
+   ],
+   [
+    43.99345,
+    -71.36938
+   ],
+   [
+    43.99332,
+    -71.37009
+   ],
+   [
+    43.99355,
+    -71.37104
+   ],
+   [
+    43.99365,
+    -71.37192
+   ],
+   [
+    43.9931,
+    -71.37248
+   ],
+   [
+    43.99255,
+    -71.37311
+   ],
+   [
+    43.99218,
+    -71.37391
+   ],
+   [
+    43.9916,
+    -71.37415
+   ],
+   [
+    43.99092,
+    -71.37447
+   ],
+   [
+    43.99039,
+    -71.37514
+   ],
+   [
+    43.98995,
+    -71.37593
+   ],
+   [
+    43.98991,
+    -71.37692
+   ],
+   [
+    43.9897,
+    -71.37777
+   ],
+   [
+    43.98915,
+    -71.37843
+   ],
+   [
+    43.98862,
+    -71.3791
+   ],
+   [
+    43.98847,
+    -71.38001
+   ],
+   [
+    43.98863,
+    -71.38098
+   ],
+   [
+    43.98872,
+    -71.38195
+   ],
+   [
+    43.98868,
+    -71.38295
+   ],
+   [
+    43.98863,
+    -71.38395
+   ],
+   [
+    43.98848,
+    -71.38488
+   ],
+   [
+    43.9879,
+    -71.38458
+   ],
+   [
+    43.98739,
+    -71.38481
+   ],
+   [
+    43.98684,
+    -71.38506
+   ],
+   [
+    43.98621,
+    -71.38459
+   ],
+   [
+    43.98586,
+    -71.38375
+   ],
+   [
+    43.98551,
+    -71.38378
+   ],
+   [
+    43.98492,
+    -71.38404
+   ],
+   [
+    43.98474,
+    -71.38493
+   ],
+   [
+    43.98423,
+    -71.3856
+   ],
+   [
+    43.98385,
+    -71.3864
+   ],
+   [
+    43.98344,
+    -71.38721
+   ],
+   [
+    43.98296,
+    -71.38784
+   ],
+   [
+    43.98245,
+    -71.38847
+   ],
+   [
+    43.98187,
+    -71.38903
+   ],
+   [
+    43.98126,
+    -71.38953
+   ],
+   [
+    43.98078,
+    -71.39025
+   ],
+   [
+    43.98125,
+    -71.39069
+   ],
+   [
+    43.98194,
+    -71.39081
+   ],
+   [
+    43.98125,
+    -71.39069
+   ],
+   [
+    43.98078,
+    -71.39025
+   ],
+   [
+    43.98126,
+    -71.38953
+   ],
+   [
+    43.98187,
+    -71.38903
+   ],
+   [
+    43.98245,
+    -71.38847
+   ],
+   [
+    43.98296,
+    -71.38784
+   ],
+   [
+    43.98344,
+    -71.38721
+   ],
+   [
+    43.98385,
+    -71.3864
+   ],
+   [
+    43.98423,
+    -71.3856
+   ],
+   [
+    43.98474,
+    -71.38493
+   ],
+   [
+    43.98492,
+    -71.38404
+   ],
+   [
+    43.98551,
+    -71.38378
+   ],
+   [
+    43.98586,
+    -71.38375
+   ],
+   [
+    43.98621,
+    -71.38459
+   ],
+   [
+    43.98684,
+    -71.38506
+   ],
+   [
+    43.98739,
+    -71.38481
+   ],
+   [
+    43.9879,
+    -71.38458
+   ],
+   [
+    43.98848,
+    -71.38488
+   ],
+   [
+    43.98863,
+    -71.38395
+   ],
+   [
+    43.98868,
+    -71.38295
+   ],
+   [
+    43.98872,
+    -71.38195
+   ],
+   [
+    43.98863,
+    -71.38098
+   ],
+   [
+    43.98847,
+    -71.38001
+   ],
+   [
+    43.98862,
+    -71.3791
+   ],
+   [
+    43.98915,
+    -71.37843
+   ],
+   [
+    43.9897,
+    -71.37777
+   ],
+   [
+    43.98991,
+    -71.37692
+   ],
+   [
+    43.98995,
+    -71.37593
+   ],
+   [
+    43.99039,
+    -71.37514
+   ],
+   [
+    43.99092,
+    -71.37447
+   ],
+   [
+    43.9916,
+    -71.37415
+   ],
+   [
+    43.99218,
+    -71.37391
+   ],
+   [
+    43.99255,
+    -71.37311
+   ],
+   [
+    43.9931,
+    -71.37248
+   ],
+   [
+    43.99365,
+    -71.37192
+   ],
+   [
+    43.99355,
+    -71.37104
+   ],
+   [
+    43.99332,
+    -71.37009
+   ],
+   [
+    43.99345,
+    -71.36938
+   ],
+   [
+    43.99416,
+    -71.3694
+   ]
+  ],
+  "trails": [
+   "Downes Brook Trail",
+   "Potash Mountain Trail",
+   "Downes Brook Trail"
+  ]
+ },
+ "food": [
+  {
+   "name": "Cabin Fever",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    44.07706,
+    -71.28702
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Coyote Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.3,
+   "drive_min": 16,
+   "location": [
+    43.9477,
+    -71.50167
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Legends 1291 Sports Bar",
+   "kind": "Bar",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.4,
+   "drive_min": 16,
+   "location": [
+    43.95024,
+    -71.50494
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Olde Waterville Pizza Co.",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.4,
+   "drive_min": 16,
+   "location": [
+    43.95037,
+    -71.50528
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Village Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.4,
+   "drive_min": 16,
+   "location": [
+    43.95077,
+    -71.50461
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Hacienda Mexicana",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.4,
+   "drive_min": 16,
+   "location": [
+    43.95081,
+    -71.50479
+   ],
+   "hours_text": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "mexican",
+   "website": "https://haciendawv.com",
+   "far": false
+  },
+  {
+   "name": "Jugtown Country Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.4,
+   "drive_min": 16,
+   "location": [
+    43.95087,
+    -71.50507
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "La Tasse Caf\u00e9",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.4,
+   "drive_min": 16,
+   "location": [
+    43.9505,
+    -71.5053
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "cafe",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    43.96456,
+    -71.52867
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "waffle",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sunnyside Timber Lodge",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    43.9592,
+    -71.53757
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Schwendi H\u00fctte",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    43.95941,
+    -71.54912
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "hot_dog;burger;american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 21.7,
+   "drive_min": 48,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 25.5,
+   "drive_min": 57,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

@@ -768,6 +768,19 @@
    "first_trail": "Webster-Jackson Trail"
   },
   {
+   "id": "north-moat",
+   "name": "North Moat Mountain",
+   "kind": "summit",
+   "trailhead": [
+    44.0717,
+    -71.1706
+   ],
+   "miles": 4.7,
+   "climb_ft": 999,
+   "rock_mi": 0,
+   "first_trail": "Moat Mountain Trail"
+  },
+  {
    "id": "crawford",
    "name": "Mount Crawford",
    "kind": "summit",
@@ -792,6 +805,32 @@
    "climb_ft": 1398,
    "rock_mi": 0,
    "first_trail": "Mount Kinsman Trail"
+  },
+  {
+   "id": "hedgehog",
+   "name": "Mount Hedgehog",
+   "kind": "summit",
+   "trailhead": [
+    43.9939,
+    -71.3693
+   ],
+   "miles": 3.4,
+   "climb_ft": 1237,
+   "rock_mi": 0,
+   "first_trail": "UNH Trail"
+  },
+  {
+   "id": "potash",
+   "name": "Mount Potash",
+   "kind": "summit",
+   "trailhead": [
+    43.9942,
+    -71.3694
+   ],
+   "miles": 4.2,
+   "climb_ft": 1535,
+   "rock_mi": 0.3,
+   "first_trail": "Downes Brook Trail"
   },
   {
    "id": "cabot",

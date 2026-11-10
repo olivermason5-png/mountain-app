@@ -4,7 +4,8 @@ Run from the backend folder:
   python -m importer build                  build every hike in hikes.json
   python -m importer build welch-dickey     build one hike
   python -m importer build --no-places      build without downloading places to eat; saved ones are kept
-  python -m importer names welch-dickey     list the trail, summit, water and waterfall names mapped near a hike
+  python -m importer names welch-dickey     list the trail, summit, water and waterfall names mapped near a hike,
+                                            and the paths near each summit (unnamed ones by OSM way id)
   python -m importer compare welch-dickey   show the estimated sections next to the ones in hikes.json
 Add --refresh to download fresh map data instead of using the saved copy, and
 --elevation usgs for more detailed (but much slower) USGS elevations.
@@ -20,7 +21,7 @@ from pathlib import Path
 
 from . import canopy, food, landcover, sources
 from .build import build_hike
-from .route import TRAIL_HIGHWAYS, RouteError
+from .route import MAX_SNAP_M, TRAIL_HIGHWAYS, RouteError, paths_near
 
 HERE = Path(__file__).resolve().parent
 HIKES_FILE = HERE / "hikes.json"
@@ -94,6 +95,14 @@ def show_names(hike: dict, refresh: bool) -> None:
     print("  Summits: " + (", ".join(peaks) or "none"))
     print("  Water:   " + (", ".join(water) or "none"))
     print("  Falls:   " + (", ".join(falls) or "none"))
+    # The paths up each summit, unnamed ones too: a short spur to the top is often left unnamed, and
+    # a hike can list it by its OSM way id.
+    for el in elements:
+        tags = el.get("tags", {})
+        if el["type"] == "node" and tags.get("natural") == "peak" and "name" in tags:
+            near = paths_near(elements, (el["lat"], el["lon"]), MAX_SNAP_M)
+            print(f"  Paths near {tags['name']}: "
+                  + (", ".join(f"{label} {meters:.0f} m" for label, meters in near) or f"none within {MAX_SNAP_M} m"))
 
 
 def show_progress(what: str):

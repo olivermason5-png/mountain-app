@@ -287,7 +287,9 @@ python -m importer build
 ```
 
 `python -m importer names <hike-id>` lists the trail, summit, water and waterfall names mapped near a hike,
-which helps when a trail name in `hikes.json` doesn't match the map.
+which helps when a trail name in `hikes.json` doesn't match the map. It also lists the paths within 500 m
+of each summit; the map often leaves a short spur to the top unnamed, and a hike lists such a path in
+`trails` by its id, as `"OSM way 123456789"`.
 When two stops aren't connected, the build says where the trails come closest. Pieces of one trail
 that stop within 60 m of each other are joined; where the map leaves a longer stretch of a trail out,
 a hike can set `join_gap_m` (the Twins use 900 for an unmapped stretch of North Twin Trail).

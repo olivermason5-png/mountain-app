@@ -999,11 +999,11 @@
       "kind": "summit",
       "region": "White Mountains",
       "state": "NH",
-      "bbox": [43.978, -71.385, 44.012, -71.335],
+      "bbox": [43.965, -71.385, 44.012, -71.335],
       "trails": ["UNH Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "UNH Trail", "near": [44.0005, -71.3746]},
-        {"label": "Mount Hedgehog", "peak": ["Mount Hedgehog", "Hedgehog Mountain"], "near": [43.9902, -71.35]},
+        {"label": "Mount Hedgehog", "peak": ["Mount Hedgehog", "Hedgehog Mountain"], "near": [43.9746, -71.3671]},
         {"label": "Trailhead", "trail_end": "UNH Trail", "near": [44.0005, -71.3746]}
       ]
     },
@@ -1014,11 +1014,11 @@
       "region": "White Mountains",
       "state": "NH",
       "bbox": [43.978, -71.41, 44.012, -71.37],
-      "trails": ["Mount Potash Trail"],
+      "trails": ["Downes Brook Trail", "Potash Mountain Trail"],
       "waypoints": [
-        {"label": "Trailhead", "trail_end": "Mount Potash Trail", "near": [44.0016, -71.3874]},
-        {"label": "Mount Potash", "peak": ["Mount Potash"], "near": [43.9932, -71.396]},
-        {"label": "Trailhead", "trail_end": "Mount Potash Trail", "near": [44.0016, -71.3874]}
+        {"label": "Trailhead", "trail_end": "Downes Brook Trail", "near": [44.0005, -71.3746]},
+        {"label": "Mount Potash", "peak": ["Potash Mountain", "Mount Potash"], "near": [43.9823, -71.3909]},
+        {"label": "Trailhead", "trail_end": "Downes Brook Trail", "near": [44.0005, -71.3746]}
       ]
     },
     {
