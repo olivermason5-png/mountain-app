@@ -31,6 +31,30 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(widget.plan_start(DAYS[:1], at("15:00")))
 
 
+class PlainReasonTests(unittest.TestCase):
+    def reason(self, code, message):
+        return widget.plain_reason({"code": code, "message": message})
+
+    def test_reasons_read_like_advice(self):
+        self.assertEqual(self.reason("FOOTING", "Wet surfaces likely on open rock (tread: good, traction: none)."),
+                         "Wet rock up high: wear boots with good tread and take the slabs slow.")
+        self.assertEqual(self.reason("FOOTING", "Ice likely on the trail (tread: good, traction: none)."),
+                         "Ice likely on the trail: bring microspikes and take it slow.")
+        self.assertEqual(self.reason("FOOTING", "Snow likely on open rock (tread: good, traction: none)."),
+                         "Snow on the open rock up high: bring microspikes and warm layers.")
+        self.assertEqual(self.reason("DAYLIGHT", "Estimated finish 3:33 PM is less than 60 minutes before sunset (4:28 PM)."),
+                         "You'd finish within an hour of sunset (4:28 PM): start earlier, and pack a headlamp.")
+        self.assertEqual(self.reason("DAYLIGHT", "Estimated finish 5:10 PM is after sunset (4:28 PM)."),
+                         "You'd finish after dark (sunset 4:28 PM): start earlier or pick a shorter hike.")
+        self.assertEqual(self.reason("COLD", "Feels-like temperature near -4°F at 4,170 ft."),
+                         "Feels like -4°F up high: warm layers, a hat and mittens.")
+        self.assertEqual(self.reason("WIND", "Wind 28 mph, gusts 47 mph above treeline around 1:00 PM."),
+                         "Gusts to 47 mph above treeline around 1:00 PM: dress for the wind, or turn back at treeline.")
+        self.assertEqual(self.reason("CLOSED", "This route is officially closed."), "The trail is closed for now.")
+        self.assertEqual(self.reason("ALERT", "National Weather Service Wind Advisory in effect."),
+                         "National Weather Service Wind Advisory in effect.")
+
+
 class PageTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()

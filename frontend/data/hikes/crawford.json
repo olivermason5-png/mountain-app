@@ -1,0 +1,1284 @@
+{
+ "id": "crawford",
+ "name": "Mount Crawford",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2936,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "crawford",
+  "name": "Mount Crawford",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Ledges in thin woods on Davis Path",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 1014,
+    "elev_high_ft": 1024
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Davis Path, climbing",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.73,
+    "gain_ft": 1758,
+    "elev_low_ft": 1014,
+    "elev_high_ft": 2772
+   },
+   {
+    "id": "s3",
+    "name": "Open ledges on Davis Path",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 138,
+    "elev_low_ft": 2772,
+    "elev_high_ft": 2910
+   },
+   {
+    "id": "s4",
+    "name": "Woods on Davis Path",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.17,
+    "gain_ft": 26,
+    "elev_low_ft": 2910,
+    "elev_high_ft": 2936
+   },
+   {
+    "id": "s5",
+    "name": "Woods on Davis Path",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 2881,
+    "elev_high_ft": 2936
+   },
+   {
+    "id": "s6",
+    "name": "Open ledges on Davis Path",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 2740,
+    "elev_high_ft": 2881
+   },
+   {
+    "id": "s7",
+    "name": "Woods on Davis Path, descending",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.73,
+    "gain_ft": 0,
+    "elev_low_ft": 1014,
+    "elev_high_ft": 2740
+   },
+   {
+    "id": "s8",
+    "name": "Ledges in thin woods on Davis Path",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 3,
+    "elev_low_ft": 1014,
+    "elev_high_ft": 1024
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Crawford",
+    "mi": 2.19,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 4.38
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1017
+   ],
+   [
+    0.05,
+    1024
+   ],
+   [
+    0.11,
+    1014
+   ],
+   [
+    0.16,
+    1014
+   ],
+   [
+    0.22,
+    1027
+   ],
+   [
+    0.27,
+    1027
+   ],
+   [
+    0.32,
+    1050
+   ],
+   [
+    0.38,
+    1073
+   ],
+   [
+    0.43,
+    1076
+   ],
+   [
+    0.49,
+    1109
+   ],
+   [
+    0.54,
+    1125
+   ],
+   [
+    0.59,
+    1145
+   ],
+   [
+    0.65,
+    1191
+   ],
+   [
+    0.7,
+    1214
+   ],
+   [
+    0.76,
+    1280
+   ],
+   [
+    0.81,
+    1293
+   ],
+   [
+    0.86,
+    1352
+   ],
+   [
+    0.92,
+    1430
+   ],
+   [
+    0.97,
+    1463
+   ],
+   [
+    1.03,
+    1578
+   ],
+   [
+    1.08,
+    1578
+   ],
+   [
+    1.13,
+    1690
+   ],
+   [
+    1.19,
+    1696
+   ],
+   [
+    1.24,
+    1785
+   ],
+   [
+    1.3,
+    1867
+   ],
+   [
+    1.35,
+    1952
+   ],
+   [
+    1.4,
+    2051
+   ],
+   [
+    1.46,
+    2100
+   ],
+   [
+    1.51,
+    2215
+   ],
+   [
+    1.57,
+    2326
+   ],
+   [
+    1.62,
+    2421
+   ],
+   [
+    1.67,
+    2539
+   ],
+   [
+    1.73,
+    2602
+   ],
+   [
+    1.78,
+    2661
+   ],
+   [
+    1.84,
+    2740
+   ],
+   [
+    1.89,
+    2772
+   ],
+   [
+    1.94,
+    2864
+   ],
+   [
+    2.0,
+    2881
+   ],
+   [
+    2.05,
+    2910
+   ],
+   [
+    2.11,
+    2923
+   ],
+   [
+    2.17,
+    2936
+   ],
+   [
+    2.22,
+    2936
+   ],
+   [
+    2.28,
+    2923
+   ],
+   [
+    2.33,
+    2910
+   ],
+   [
+    2.39,
+    2881
+   ],
+   [
+    2.44,
+    2864
+   ],
+   [
+    2.49,
+    2772
+   ],
+   [
+    2.55,
+    2740
+   ],
+   [
+    2.6,
+    2661
+   ],
+   [
+    2.66,
+    2602
+   ],
+   [
+    2.71,
+    2539
+   ],
+   [
+    2.76,
+    2421
+   ],
+   [
+    2.82,
+    2326
+   ],
+   [
+    2.87,
+    2215
+   ],
+   [
+    2.93,
+    2100
+   ],
+   [
+    2.98,
+    2051
+   ],
+   [
+    3.03,
+    1952
+   ],
+   [
+    3.09,
+    1867
+   ],
+   [
+    3.14,
+    1785
+   ],
+   [
+    3.2,
+    1696
+   ],
+   [
+    3.25,
+    1690
+   ],
+   [
+    3.3,
+    1578
+   ],
+   [
+    3.36,
+    1578
+   ],
+   [
+    3.41,
+    1463
+   ],
+   [
+    3.47,
+    1430
+   ],
+   [
+    3.52,
+    1352
+   ],
+   [
+    3.57,
+    1293
+   ],
+   [
+    3.63,
+    1280
+   ],
+   [
+    3.68,
+    1214
+   ],
+   [
+    3.74,
+    1191
+   ],
+   [
+    3.79,
+    1145
+   ],
+   [
+    3.84,
+    1125
+   ],
+   [
+    3.9,
+    1109
+   ],
+   [
+    3.95,
+    1076
+   ],
+   [
+    4.01,
+    1073
+   ],
+   [
+    4.06,
+    1050
+   ],
+   [
+    4.11,
+    1027
+   ],
+   [
+    4.17,
+    1027
+   ],
+   [
+    4.22,
+    1014
+   ],
+   [
+    4.28,
+    1014
+   ],
+   [
+    4.33,
+    1024
+   ],
+   [
+    4.38,
+    1017
+   ]
+  ],
+  "path": [
+   [
+    44.11873,
+    -71.35377
+   ],
+   [
+    44.11942,
+    -71.35396
+   ],
+   [
+    44.12015,
+    -71.354
+   ],
+   [
+    44.12058,
+    -71.35347
+   ],
+   [
+    44.12087,
+    -71.35255
+   ],
+   [
+    44.12083,
+    -71.35184
+   ],
+   [
+    44.1204,
+    -71.35109
+   ],
+   [
+    44.12002,
+    -71.35025
+   ],
+   [
+    44.12037,
+    -71.34937
+   ],
+   [
+    44.12092,
+    -71.34873
+   ],
+   [
+    44.12149,
+    -71.34813
+   ],
+   [
+    44.12212,
+    -71.34769
+   ],
+   [
+    44.12273,
+    -71.34732
+   ],
+   [
+    44.123,
+    -71.3464
+   ],
+   [
+    44.12333,
+    -71.34552
+   ],
+   [
+    44.12371,
+    -71.34467
+   ],
+   [
+    44.1241,
+    -71.34389
+   ],
+   [
+    44.12468,
+    -71.34332
+   ],
+   [
+    44.12521,
+    -71.34269
+   ],
+   [
+    44.12591,
+    -71.34243
+   ],
+   [
+    44.1266,
+    -71.34214
+   ],
+   [
+    44.12723,
+    -71.34163
+   ],
+   [
+    44.12786,
+    -71.34115
+   ],
+   [
+    44.12814,
+    -71.34023
+   ],
+   [
+    44.12831,
+    -71.3394
+   ],
+   [
+    44.12824,
+    -71.33864
+   ],
+   [
+    44.12797,
+    -71.33787
+   ],
+   [
+    44.12833,
+    -71.33713
+   ],
+   [
+    44.12878,
+    -71.33637
+   ],
+   [
+    44.12898,
+    -71.33541
+   ],
+   [
+    44.12891,
+    -71.33452
+   ],
+   [
+    44.12931,
+    -71.33382
+   ],
+   [
+    44.12989,
+    -71.33329
+   ],
+   [
+    44.13052,
+    -71.33286
+   ],
+   [
+    44.13124,
+    -71.33287
+   ],
+   [
+    44.13192,
+    -71.33279
+   ],
+   [
+    44.13253,
+    -71.33225
+   ],
+   [
+    44.13303,
+    -71.33158
+   ],
+   [
+    44.13371,
+    -71.33134
+   ],
+   [
+    44.13402,
+    -71.33055
+   ],
+   [
+    44.13447,
+    -71.32979
+   ],
+   [
+    44.13447,
+    -71.32979
+   ],
+   [
+    44.13402,
+    -71.33055
+   ],
+   [
+    44.13371,
+    -71.33134
+   ],
+   [
+    44.13303,
+    -71.33158
+   ],
+   [
+    44.13253,
+    -71.33225
+   ],
+   [
+    44.13192,
+    -71.33279
+   ],
+   [
+    44.13124,
+    -71.33287
+   ],
+   [
+    44.13052,
+    -71.33286
+   ],
+   [
+    44.12989,
+    -71.33329
+   ],
+   [
+    44.12931,
+    -71.33382
+   ],
+   [
+    44.12891,
+    -71.33452
+   ],
+   [
+    44.12898,
+    -71.33541
+   ],
+   [
+    44.12878,
+    -71.33637
+   ],
+   [
+    44.12833,
+    -71.33713
+   ],
+   [
+    44.12797,
+    -71.33787
+   ],
+   [
+    44.12824,
+    -71.33864
+   ],
+   [
+    44.12831,
+    -71.3394
+   ],
+   [
+    44.12814,
+    -71.34023
+   ],
+   [
+    44.12786,
+    -71.34115
+   ],
+   [
+    44.12723,
+    -71.34163
+   ],
+   [
+    44.1266,
+    -71.34214
+   ],
+   [
+    44.12591,
+    -71.34243
+   ],
+   [
+    44.12521,
+    -71.34269
+   ],
+   [
+    44.12468,
+    -71.34332
+   ],
+   [
+    44.1241,
+    -71.34389
+   ],
+   [
+    44.12371,
+    -71.34467
+   ],
+   [
+    44.12333,
+    -71.34552
+   ],
+   [
+    44.123,
+    -71.3464
+   ],
+   [
+    44.12273,
+    -71.34732
+   ],
+   [
+    44.12212,
+    -71.34769
+   ],
+   [
+    44.12149,
+    -71.34813
+   ],
+   [
+    44.12092,
+    -71.34873
+   ],
+   [
+    44.12037,
+    -71.34937
+   ],
+   [
+    44.12002,
+    -71.35025
+   ],
+   [
+    44.1204,
+    -71.35109
+   ],
+   [
+    44.12083,
+    -71.35184
+   ],
+   [
+    44.12087,
+    -71.35255
+   ],
+   [
+    44.12058,
+    -71.35347
+   ],
+   [
+    44.12015,
+    -71.354
+   ],
+   [
+    44.11942,
+    -71.35396
+   ],
+   [
+    44.11873,
+    -71.35377
+   ]
+  ],
+  "trails": [
+   "Davis Path"
+  ]
+ },
+ "food": [
+  {
+   "name": "Cabin Fever",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.4,
+   "drive_min": 10,
+   "location": [
+    44.07706,
+    -71.28702
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Matty B's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.6,
+   "drive_min": 15,
+   "location": [
+    44.0834,
+    -71.23118
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Joseph's Spaghetti Shed",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.7,
+   "drive_min": 17,
+   "location": [
+    44.09683,
+    -71.20196
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "White Mountain Cider Company",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.9,
+   "drive_min": 18,
+   "location": [
+    44.10408,
+    -71.1955
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Island Chef",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.0,
+   "drive_min": 18,
+   "location": [
+    44.10529,
+    -71.19389
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McSheffrey's Up North",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.1,
+   "drive_min": 18,
+   "location": [
+    44.12828,
+    -71.18999
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://mcsheffreysnh.com/",
+   "far": false
+  },
+  {
+   "name": "Kringle's Pizza, Subs, and Market",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.3,
+   "drive_min": 18,
+   "location": [
+    44.12318,
+    -71.18719
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.kringlesnh.com/",
+   "far": false
+  },
+  {
+   "name": "The Shannon Door Pub & Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.3,
+   "drive_min": 19,
+   "location": [
+    44.14773,
+    -71.19072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.shannondoor.com/",
+   "far": false
+  },
+  {
+   "name": "Patch's Deli and Market",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.10952,
+    -71.18523
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Red Fox Bar and Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.14048,
+    -71.18801
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Madeline's Coffee Shop and Sandwich Deli",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.14737,
+    -71.18415
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Grant's Shop 'n Save",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.11015,
+    -71.18011
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Red Parka Steakhouse & Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.11027,
+    -71.18164
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "El Reparo",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.11109,
+    -71.18034
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": "https://www.elreparomexicanretaurantnh.com/menu",
+   "far": false
+  },
+  {
+   "name": "DQ Grill & Chill",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.11035,
+    -71.17866
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream;burger",
+   "website": "https://www.dairyqueen.com/locations/nh/glen/749-nh-rte-16302/118",
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.11017,
+    -71.17931
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Autumn Nomad Cafe",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.14709,
+    -71.18043
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.autumnnomad.com/",
+   "far": false
+  },
+  {
+   "name": "Iammy's Ice Cream",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.1447,
+    -71.17986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Yesterday's Restraunt",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.8,
+   "drive_min": 20,
+   "location": [
+    44.14554,
+    -71.18019
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Christmas Farm Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.1,
+   "drive_min": 20,
+   "location": [
+    44.15015,
+    -71.17512
+   ],
+   "hours_text": "Th-Mo 17:00-20:45;Tu-We off",
+   "hours": {
+    "Mo": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Tu": [],
+    "We": [],
+    "Th": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Fr": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Sa": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Su": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://christmasfarminnrestaurant.com/",
+   "far": false
+  },
+  {
+   "name": "The Sunrise Shack",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    44.11234,
+    -71.16916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "breakfast",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 13.5,
+   "drive_min": 30,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 22.0,
+   "drive_min": 49,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

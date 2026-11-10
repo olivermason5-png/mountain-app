@@ -742,6 +742,58 @@
    "first_trail": "Greenleaf Trail"
   },
   {
+   "id": "avalon",
+   "name": "Mount Avalon",
+   "kind": "summit",
+   "trailhead": [
+    44.218,
+    -71.4115
+   ],
+   "miles": 3.5,
+   "climb_ft": 1433,
+   "rock_mi": 0,
+   "first_trail": "Avalon Trail"
+  },
+  {
+   "id": "webster",
+   "name": "Mount Webster",
+   "kind": "summit",
+   "trailhead": [
+    44.215,
+    -71.4081
+   ],
+   "miles": 4.7,
+   "climb_ft": 2101,
+   "rock_mi": 0,
+   "first_trail": "Webster-Jackson Trail"
+  },
+  {
+   "id": "crawford",
+   "name": "Mount Crawford",
+   "kind": "summit",
+   "trailhead": [
+    44.1187,
+    -71.3538
+   ],
+   "miles": 4.4,
+   "climb_ft": 1925,
+   "rock_mi": 0.6,
+   "first_trail": "Davis Path"
+  },
+  {
+   "id": "bald-peak",
+   "name": "Bald Peak",
+   "kind": "summit",
+   "trailhead": [
+    44.165,
+    -71.766
+   ],
+   "miles": 4.8,
+   "climb_ft": 1398,
+   "rock_mi": 0,
+   "first_trail": "Mount Kinsman Trail"
+  },
+  {
    "id": "cabot",
    "name": "Mount Cabot",
    "kind": "summit",

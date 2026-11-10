@@ -95,13 +95,16 @@ everything else (be prepared, water, Plan B, swim spots, food, beer) sits in wid
 opened with a tap, or opened for you when a link points inside one. `/index.html` is the hike page too,
 and is what opens offline.
 
-## My 48, sharing and the home screen
+## Peak lists: My 48 and the 52 With a View, sharing and the home screen
 
-`/my48` is a checklist of New Hampshire's 48 four-thousand-footers (`frontend/data/nh48.json`, with
-the hikes on the site that climb each one). It's kept only in the browser, like saved hikes, and shows
+`/my48` and `/my52` are checklists of New Hampshire's 48 four-thousand-footers (`frontend/data/nh48.json`)
+and the 52 With a View (`frontend/data/nh52wav.json`, as revised in 2025), each peak with the hikes on the
+site that climb it and the date the hiker climbed it, which they can change. A 52 With a View peak with no
+hikes listed shows as coming soon; add its hike to hikes.json and its id to the peak. It's kept only in the browser, like saved hikes, and shows
 which hikes would tick off the most peaks still to go and rate good to go on a chosen day, from
-`/v1/outlook` (every hike's rating for each forecast day, in brief). Each hike page has a My 48 widget
-for its own peaks. A shared plan ends with the hike's link, so the person it's sent to can find the
+`/v1/outlook` (every hike's rating for each forecast day, in brief). Each hike page has a Peak lists widget
+for its own peaks on either list, and a link to the same map area on AllTrails (its explore page, by map
+box; nothing is read from AllTrails). A shared plan ends with the hike's link, so the person it's sent to can find the
 site. From the second day someone visits, `install.js` offers to put the site on the home screen
 (an Install button where the browser allows it, the two taps on an iPhone), until it's installed or
 dismissed. On Render (where `RENDER` is set) the server redraws the ratings and town guides every 25

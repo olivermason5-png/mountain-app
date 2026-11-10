@@ -60,7 +60,7 @@ LITTLETON_BETHLEHEM = [
 ]
 
 AREAS = {
-  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson", "monroe", "hale", "zealand-mountain"], [
+  "crawford-notch": ("Crawford Notch", (44.2183, -71.4113), ["pierce", "eisenhower", "jackson", "willard", "arethusa-falls", "zealand-falls", "willey-range", "jefferson", "monroe", "hale", "zealand-mountain", "avalon", "webster", "crawford"], [
     ("AMC Highland Center", "Lodge café", "meal", None, "US-302, Bretton Woods, NH", (44.2201, -71.4121),
      "Right at the trailheads: a café for lunch and a hearty dinner open to the public."),
     ("Fabyan's Station", "Pub", "beer", "burger;pizza", "US-302, Bretton Woods, NH", (44.2638, -71.4578),
@@ -88,7 +88,7 @@ AREAS = {
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
   ]),
-  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume", "kinsmans", "garfield", "hi-cannon-loop", "lafayette-greenleaf"], [
+  "franconia-notch": ("Franconia Notch", (44.1422, -71.6812), ["franconia-ridge", "cannon", "lonesome-lake", "pemigewasset", "artists-bluff", "liberty-flume", "kinsmans", "garfield", "hi-cannon-loop", "lafayette-greenleaf", "bald-peak"], [
     ("Polly's Pancake Parlor", "Breakfast", "meal", "pancake;breakfast", "672 Sugar Hill Rd, Sugar Hill, NH", (44.2213, -71.7749),
      "Pancakes made to order since 1938. Breakfast and lunch only, so it suits an early finish."),
     ("Iron Furnace Brewing", "Brewery", "beer", "pizza;sandwich", "115 Main St, Franconia, NH", (44.2315, -71.7550),
@@ -123,7 +123,7 @@ AREAS = {
     ("Six Burner Bistro", "Restaurant", "meal", "american", "13 Main St, Plymouth, NH", (43.7535, -71.6875),
      "Cozy bistro in Plymouth for a sit-down dinner on the way home."),
   ]),
-  "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain", "dianas-baths", "table", "sabbaday-falls"], [
+  "conway": ("Conway and the Kancamagus east", (44.0300, -71.3400), ["chocorua", "carrigain", "dianas-baths", "table", "sabbaday-falls", "hedgehog", "potash"], [
     ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
      "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
     ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
@@ -215,7 +215,7 @@ AREAS = {
     ("Harlow's Pub", "Pub", "beer", "american", "3 School St, Peterborough, NH", (42.8766, -71.9504),
      "Friendly pub in downtown Peterborough with live music on weekends."),
   ]),
-  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north"], [
+  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north", "north-moat"], [
     ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
      "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
     ("Delaney's Hole in the Wall", "Pub", "meal", "sushi;american", "2966 White Mountain Hwy, North Conway, NH", (44.0585, -71.1358),
@@ -246,7 +246,7 @@ AREAS = {
     ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
      "Small nano brewery in Gorham, east of the trailhead on Route 2."),
   ]),
-  "twin-mountain": ("Twin Mountain", (44.2378, -71.5477), ["twins", "galehead"], [
+  "twin-mountain": ("Twin Mountain", (44.2378, -71.5477), ["twins", "galehead", "middle-sugarloaf"], [
     ("Munroe's Family Restaurant", "Restaurant", "meal", "breakfast;sandwich", "633 US-3, Twin Mountain, NH", (44.2785, -71.5428),
      "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM."),
     ("YaYa's Market and Deli", "Deli", "quick", "sandwich;pizza", "130 Route 3 North, Twin Mountain, NH", (44.2745, -71.5402),

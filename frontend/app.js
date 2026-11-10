@@ -325,6 +325,22 @@ function renderReportLine(result = null) {
     outbound(NETC_POST_URL, "post", "Hiked it lately? Post what you found"));
 }
 
+// A quiet link to the same stretch of map on AllTrails, for hikers who like its photos and reviews.
+// Only the map area is passed (AllTrails' explore page takes a box, not a name); nothing is read back.
+function renderAllTrailsLine() {
+  const line = document.getElementById("alltrails-line");
+  const path = peak.route?.path ?? [];
+  line.hidden = !path.length;
+  if (!path.length) return;
+  const lats = path.map((p) => p[0]), lons = path.map((p) => p[1]);
+  const pad = 0.01;
+  const box = { b_tl_lat: Math.max(...lats) + pad, b_tl_lng: Math.min(...lons) - pad,
+    b_br_lat: Math.min(...lats) - pad, b_br_lng: Math.max(...lons) + pad };
+  const query = Object.entries(box).map(([k, v]) => `${k}=${v.toFixed(4)}`).join("&");
+  line.replaceChildren(el("a", { href: `https://www.alltrails.com/explore?${query}`, target: "_blank", rel: "noopener" },
+    "Photos and reviews of this area on AllTrails", el("span", { "aria-hidden": "true" }, " ↗")));
+}
+
 function renderTripAlerts(result) {
   renderAlerts(result.top_reasons.map((r) => ({ label: ALERT_LABELS[r.code] ?? "Heads up", text: alertText(r.message) })));
 }
@@ -1912,35 +1928,45 @@ function refreshBlazes() {
   syncWidgets();
 }
 
-// ---------- My 48: tick off the NH 4,000-footers this hike climbs (the /my48 page shows all of them)
+// ---------- Peak lists: tick off the NH 48 and 52 With a View peaks this hike climbs, with the date
+// (the /my48 and /my52 pages show the whole lists)
 
-const MY48_KEY = "my-48";   // {peak name: "YYYY-MM-DD" climbed}, shared with my48.js
+const PEAK_LISTS = [   // shared with lists.js: the same storage keys
+  { key: "my-48", data: "data/nh48.json", name: "the 48" },
+  { key: "my-52wav", data: "data/nh52wav.json", name: "the 52 With a View" },
+];
 
-async function renderMy48Widget() {
-  const list = await getJson("data/nh48.json").catch(() => null);
-  const peaks = list?.peaks.filter((p) => p.hikes.includes(peak.id)) ?? [];
-  const section = document.getElementById("my48-widget");
-  section.hidden = !peaks.length;
+function readPeakList(key) {
+  try { return JSON.parse(localStorage.getItem(key) ?? "{}"); } catch { return {}; }
+}
+
+async function renderPeakListsWidget() {
+  const loaded = await Promise.all(PEAK_LISTS.map((l) => getJson(l.data).catch(() => null)));
+  const peaks = PEAK_LISTS.flatMap((l, i) => (loaded[i]?.peaks ?? []).filter((p) => p.hikes.includes(peak.id)).map((p) => ({ ...p, list: l })));
+  document.getElementById("my48-widget").hidden = !peaks.length;
   syncWidgets();
   if (!peaks.length) return;
-  const read = () => { try { return JSON.parse(localStorage.getItem(MY48_KEY) ?? "{}"); } catch { return {}; } };
+  const save = (p, date) => {
+    const climbed = readPeakList(p.list.key);
+    if (date) climbed[p.name] = date; else delete climbed[p.name];
+    try { localStorage.setItem(p.list.key, JSON.stringify(climbed)); } catch { /* storage is off */ }
+    draw();
+  };
   const draw = () => {
-    const climbed = read();
-    const done = peaks.filter((p) => climbed[p.name]).length;
-    setPeek("my48-widget", done === peaks.length
-      ? `You've climbed ${peaks.length === 1 ? "it" : `all ${peaks.length}`}: ${peaks.map((p) => p.name).join(", ")}`
-      : `${peaks.length === 1 ? "A 4,000-footer" : `${peaks.length} of the 48`}: ${peaks.map((p) => p.name).join(", ")}`
-        + (done ? ` (${done} climbed)` : ""));
+    const done = peaks.filter((p) => readPeakList(p.list.key)[p.name]).length;
+    const lists = [...new Set(peaks.map((p) => p.list.name))].join(" and ");
+    setPeek("my48-widget", `${peaks.map((p) => p.name).join(", ")}: on ${lists}`
+      + (done ? (done === peaks.length ? ". All climbed." : ` (${done} climbed)`) : ""));
+    const today = localDate();
     document.getElementById("my48-tick").replaceChildren(...peaks.map((p, i) => {
+      const climbed = readPeakList(p.list.key)[p.name];
       const box = el("input", { type: "checkbox", id: `tick-${i}` });
-      box.checked = Boolean(climbed[p.name]);
-      box.addEventListener("change", () => {
-        const now = read();
-        if (box.checked) now[p.name] = localDate(); else delete now[p.name];
-        try { localStorage.setItem(MY48_KEY, JSON.stringify(now)); } catch { /* storage is off */ }
-        draw();
-      });
-      return el("li", {}, box, el("label", { for: `tick-${i}` }, `${p.name}, ${p.ft.toLocaleString("en-US")} ft`));
+      box.checked = Boolean(climbed);
+      box.addEventListener("change", () => save(p, box.checked ? today : null));
+      const date = climbed ? el("input", { type: "date", class: "my48-date", value: climbed, max: today, "aria-label": `Date you climbed ${p.name}` }) : null;
+      date?.addEventListener("change", () => { if (date.value) save(p, date.value); });
+      return el("li", {}, box, el("label", { for: `tick-${i}` }, `${p.name}, ${p.ft.toLocaleString("en-US")} ft`,
+        el("span", { class: "my48-ft" }, ` · ${p.list.name}`)), date);
     }));
   };
   draw();
@@ -3444,6 +3470,7 @@ async function start() {
   renderNow();
   renderBands();
   renderReportLine();
+  renderAllTrailsLine();
   renderForecast();
   renderRoute();
   renderHikeSafe();
@@ -3454,7 +3481,7 @@ async function start() {
 
   setUpBlazes();
   setUpWidgets();
-  renderMy48Widget();
+  renderPeakListsWidget();
   setUpDrawers();
   document.getElementById("share-plan").addEventListener("click", shareMyPlan);
   setUpTripDetails();

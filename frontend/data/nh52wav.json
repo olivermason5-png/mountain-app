@@ -1,0 +1,306 @@
+{
+ "note": "New Hampshire's 52 With a View: peaks under 4,000 ft with great views, as revised in 2025 (Bald Peak, Owl's Head on Cherry Mountain and Iron Mountain in; Blueberry, Mount Martha and Starr King out), highest first, with the hikes on this site that climb each one. Peaks with no hikes listed aren't on the site yet.",
+ "source": "https://www.newenglandwaterfalls.com/52withaview.php",
+ "peaks": [
+  {
+   "name": "Sandwich Dome",
+   "ft": 3980,
+   "hikes": []
+  },
+  {
+   "name": "Mount Webster",
+   "ft": 3910,
+   "hikes": [
+    "webster"
+   ]
+  },
+  {
+   "name": "Mount Horn",
+   "ft": 3905,
+   "hikes": []
+  },
+  {
+   "name": "Shelburne Moriah",
+   "ft": 3735,
+   "hikes": []
+  },
+  {
+   "name": "Sugarloaf (Stratford)",
+   "ft": 3710,
+   "hikes": []
+  },
+  {
+   "name": "North Baldface",
+   "ft": 3610,
+   "hikes": []
+  },
+  {
+   "name": "South Baldface",
+   "ft": 3570,
+   "hikes": []
+  },
+  {
+   "name": "Mount Success",
+   "ft": 3565,
+   "hikes": []
+  },
+  {
+   "name": "Mount Chocorua",
+   "ft": 3500,
+   "hikes": [
+    "chocorua"
+   ]
+  },
+  {
+   "name": "Stairs Mountain",
+   "ft": 3463,
+   "hikes": []
+  },
+  {
+   "name": "Jennings Peak",
+   "ft": 3460,
+   "hikes": []
+  },
+  {
+   "name": "Mount Avalon",
+   "ft": 3442,
+   "hikes": [
+    "avalon"
+   ]
+  },
+  {
+   "name": "North Percy",
+   "ft": 3430,
+   "hikes": []
+  },
+  {
+   "name": "Mount Resolution",
+   "ft": 3415,
+   "hikes": []
+  },
+  {
+   "name": "Magalloway Mountain",
+   "ft": 3383,
+   "hikes": []
+  },
+  {
+   "name": "Mount Tremont",
+   "ft": 3371,
+   "hikes": []
+  },
+  {
+   "name": "Middle Sister",
+   "ft": 3340,
+   "hikes": []
+  },
+  {
+   "name": "Kearsarge North",
+   "ft": 3268,
+   "hikes": [
+    "kearsarge-north"
+   ]
+  },
+  {
+   "name": "Owl's Head (Cherry Mountain)",
+   "ft": 3258,
+   "hikes": []
+  },
+  {
+   "name": "Smarts Mountain",
+   "ft": 3238,
+   "hikes": []
+  },
+  {
+   "name": "Mount Paugus",
+   "ft": 3198,
+   "hikes": []
+  },
+  {
+   "name": "North Moat Mountain",
+   "ft": 3196,
+   "hikes": [
+    "north-moat"
+   ]
+  },
+  {
+   "name": "Imp Face",
+   "ft": 3165,
+   "hikes": []
+  },
+  {
+   "name": "Mount Monadnock",
+   "ft": 3165,
+   "hikes": [
+    "monadnock"
+   ]
+  },
+  {
+   "name": "Mount Cardigan",
+   "ft": 3155,
+   "hikes": [
+    "cardigan"
+   ]
+  },
+  {
+   "name": "Mount Crawford",
+   "ft": 3119,
+   "hikes": [
+    "crawford"
+   ]
+  },
+  {
+   "name": "North Doublehead",
+   "ft": 3053,
+   "hikes": []
+  },
+  {
+   "name": "Eagle Crag",
+   "ft": 3030,
+   "hikes": []
+  },
+  {
+   "name": "Mount Parker",
+   "ft": 3004,
+   "hikes": []
+  },
+  {
+   "name": "Mount Shaw",
+   "ft": 2990,
+   "hikes": [
+    "shaw"
+   ]
+  },
+  {
+   "name": "Rogers Ledge",
+   "ft": 2965,
+   "hikes": []
+  },
+  {
+   "name": "Mount Eastman",
+   "ft": 2939,
+   "hikes": []
+  },
+  {
+   "name": "Mount Kearsarge",
+   "ft": 2930,
+   "hikes": [
+    "kearsarge"
+   ]
+  },
+  {
+   "name": "Mount Cube",
+   "ft": 2909,
+   "hikes": []
+  },
+  {
+   "name": "Stinson Mountain",
+   "ft": 2900,
+   "hikes": []
+  },
+  {
+   "name": "Mount Willard",
+   "ft": 2865,
+   "hikes": [
+    "willard"
+   ]
+  },
+  {
+   "name": "Black Mountain (Benton)",
+   "ft": 2830,
+   "hikes": []
+  },
+  {
+   "name": "South Moat Mountain",
+   "ft": 2770,
+   "hikes": []
+  },
+  {
+   "name": "Welch and Dickey",
+   "ft": 2734,
+   "hikes": [
+    "welch-dickey"
+   ]
+  },
+  {
+   "name": "Iron Mountain",
+   "ft": 2723,
+   "hikes": []
+  },
+  {
+   "name": "Mount Potash",
+   "ft": 2680,
+   "hikes": [
+    "potash"
+   ]
+  },
+  {
+   "name": "Mount Israel",
+   "ft": 2630,
+   "hikes": []
+  },
+  {
+   "name": "Table Mountain",
+   "ft": 2610,
+   "hikes": [
+    "table"
+   ]
+  },
+  {
+   "name": "Mount Roberts",
+   "ft": 2582,
+   "hikes": []
+  },
+  {
+   "name": "Mount Pemigewasset",
+   "ft": 2557,
+   "hikes": [
+    "pemigewasset"
+   ]
+  },
+  {
+   "name": "Mount Hayes",
+   "ft": 2555,
+   "hikes": []
+  },
+  {
+   "name": "Middle Sugarloaf",
+   "ft": 2539,
+   "hikes": [
+    "middle-sugarloaf"
+   ]
+  },
+  {
+   "name": "Mount Hedgehog",
+   "ft": 2532,
+   "hikes": [
+    "hedgehog"
+   ]
+  },
+  {
+   "name": "Bald Peak",
+   "ft": 2465,
+   "hikes": [
+    "bald-peak"
+   ]
+  },
+  {
+   "name": "Pine Mountain",
+   "ft": 2404,
+   "hikes": []
+  },
+  {
+   "name": "Mount Morgan",
+   "ft": 2220,
+   "hikes": [
+    "morgan-percival"
+   ]
+  },
+  {
+   "name": "Mount Percival",
+   "ft": 2212,
+   "hikes": [
+    "morgan-percival"
+   ]
+  }
+ ]
+}

@@ -232,6 +232,38 @@
   "lafayette-greenleaf": {
    "name": "Mt. Lafayette",
    "page": "peaks/nhmtlafayette.php"
+  },
+  "avalon": {
+   "name": "Avalon",
+   "search": "avalon"
+  },
+  "webster": {
+   "name": "Webster",
+   "search": "webster"
+  },
+  "north-moat": {
+   "name": "Moat",
+   "search": "moat"
+  },
+  "middle-sugarloaf": {
+   "name": "Sugarloaf",
+   "search": "sugarloaf"
+  },
+  "crawford": {
+   "name": "Crawford",
+   "search": "crawford"
+  },
+  "bald-peak": {
+   "name": "Bald Peak",
+   "search": "bald"
+  },
+  "hedgehog": {
+   "name": "Hedgehog",
+   "search": "hedgehog"
+  },
+  "potash": {
+   "name": "Potash",
+   "search": "potash"
   }
  }
 }

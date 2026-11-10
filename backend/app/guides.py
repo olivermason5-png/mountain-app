@@ -47,7 +47,7 @@ TOWNS = {
                         "north end of Pinkham Notch."},
 }
 LEVEL_ORDER = ("FAVORABLE", "CAUTION", "SERIOUS", "NOT_RECOMMENDED")
-PATHS = ("/weekend", "/my48", "/towns", *(f"/towns/{slug}" for slug in TOWNS))   # for the sitemap
+PATHS = ("/weekend", "/my48", "/my52", "/towns", *(f"/towns/{slug}" for slug in TOWNS))   # for the sitemap
 
 _memo: dict[tuple, tuple[float, object]] = {}
 _refreshing: set[tuple] = set()
@@ -296,7 +296,7 @@ def shell(title: str, description: str, path: str, heading: str, tag: str, body:
             f'        <img class="brand-logo" src="/img/logo.svg" alt="" width="58" height="58">\n'
             f'        <span class="brand-text"><span class="brand-name">{pages.SITE_NAME}</span>\n'
             f'          <span class="brand-tag">{html.escape(tag)}</span></span>\n      </a>\n'
-            f'      <nav class="guide-nav"><a href="/weekend">This weekend</a><a href="/my48">My 48</a><a href="/towns">Towns</a></nav>\n'
+            f'      <nav class="guide-nav"><a href="/weekend">This weekend</a><a href="/my48">My lists</a><a href="/towns">Towns</a></nav>\n'
             f"    </header>\n    <h1 class=\"trail-title\">{html.escape(heading)}</h1>\n{body}\n"
             f'    <p class="footer-links"><a href="/about.html">About</a> · <a href="/terms.html">Terms, safety and privacy</a></p>\n'
             f"  </main>\n</body>\n</html>\n")
@@ -461,17 +461,24 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
                  "\n".join(b for b in body if b))
 
 
-def my48_page(signup: str | None = None) -> str:
-    """The NH 48 checklist. The peaks and the day's ratings are drawn in the browser (my48.js), because
-    which peaks you've climbed is kept only on your own device."""
-    body = ['    <p class="guide-lede">Tick off New Hampshire\'s 48 four-thousand-footers as you climb them, and see which '
-            "of the ones you have left look good to go. Your list is saved on this device only: no account, nothing sent anywhere.</p>",
-            '    <div id="my48" class="my48" aria-live="polite"><p class="guide-note">Loading the 48…</p></div>',
-            '    <noscript><p class="guide-note">My 48 needs JavaScript to keep your list on this device.</p></noscript>',
+PEAK_LISTS = {   # as in lists.js: the heading, the page's tag line and what it tracks
+    "48": ("/my48", "My 48", "The NH 4,000-footers", "New Hampshire's 48 four-thousand-footers"),
+    "52": ("/my52", "My 52 With a View", "The NH 52 With a View", "New Hampshire's 52 With a View"),
+}
+
+
+def lists_page(which: str = "48", signup: str | None = None) -> str:
+    """The peak-list checklists, the 48 or the 52 With a View first. The peaks and the day's ratings are
+    drawn in the browser (lists.js), because which peaks you've climbed is kept only on your own device."""
+    path, heading, tag, what = PEAK_LISTS[which]
+    body = [f'    <p class="guide-lede">Tick off {what} as you climb them, with the date you did each one, and see which '
+            "of the ones you have left look good to go. Your lists are saved on this device only: no account, nothing sent anywhere.</p>",
+            f'    <div id="my-lists" class="my48" data-list="{which}" aria-live="polite"><p class="guide-note">Loading your list…</p></div>',
+            '    <noscript><p class="guide-note">Your lists need JavaScript to be kept on this device.</p></noscript>',
             signup_box(signup), _town_links()]
-    return shell(f"My 48: track the NH 4,000-footers | {pages.SITE_NAME}",
-                 "Check off New Hampshire's 48 4,000-footers and see which peaks you have left look good this weekend.",
-                 "/my48", "My 48", "The NH 4,000-footers", "\n".join(b for b in body if b), script="my48.js")
+    return shell(f"{heading}: track {what} | {pages.SITE_NAME}",
+                 f"Check off {what}, with the date you climbed each, and see which peaks you have left look good this weekend.",
+                 path, heading, tag, "\n".join(b for b in body if b), script="lists.js")
 
 
 def town_page(data: dict, signup: str | None = None) -> str:

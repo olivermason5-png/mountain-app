@@ -3236,5 +3236,80 @@
    "river": null,
    "lake": "Echo Lake"
   }
+ ],
+ "avalon": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
+ ],
+ "webster": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
+ ],
+ "bald-peak": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
  ]
 }

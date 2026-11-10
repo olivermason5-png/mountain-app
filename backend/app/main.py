@@ -143,7 +143,12 @@ def ratings_outlook() -> dict:
 
 @app.get("/my48", response_class=HTMLResponse, include_in_schema=False)
 def my48() -> str:
-    return guides.my48_page(guides.signup_url())
+    return guides.lists_page("48", guides.signup_url())
+
+
+@app.get("/my52", response_class=HTMLResponse, include_in_schema=False)
+def my52() -> str:
+    return guides.lists_page("52", guides.signup_url())
 
 
 @app.get("/stats", response_class=HTMLResponse, include_in_schema=False)

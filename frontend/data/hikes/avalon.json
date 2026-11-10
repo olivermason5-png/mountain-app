@@ -1,0 +1,835 @@
+{
+ "id": "avalon",
+ "name": "Mount Avalon",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 3333,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "avalon",
+  "name": "Mount Avalon",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Avalon Trail, climbing to Mount Avalon",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.77,
+    "gain_ft": 1433,
+    "elev_low_ft": 1900,
+    "elev_high_ft": 3333
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Avalon Trail, descending from Mount Avalon",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.72,
+    "gain_ft": 0,
+    "elev_low_ft": 1900,
+    "elev_high_ft": 3333
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Mount Avalon",
+    "mi": 1.74,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 3.49
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1900
+   ],
+   [
+    0.05,
+    1936
+   ],
+   [
+    0.11,
+    1949
+   ],
+   [
+    0.16,
+    1969
+   ],
+   [
+    0.22,
+    1978
+   ],
+   [
+    0.27,
+    1998
+   ],
+   [
+    0.32,
+    2044
+   ],
+   [
+    0.38,
+    2090
+   ],
+   [
+    0.43,
+    2123
+   ],
+   [
+    0.49,
+    2169
+   ],
+   [
+    0.54,
+    2211
+   ],
+   [
+    0.59,
+    2264
+   ],
+   [
+    0.65,
+    2313
+   ],
+   [
+    0.7,
+    2359
+   ],
+   [
+    0.76,
+    2402
+   ],
+   [
+    0.81,
+    2467
+   ],
+   [
+    0.85,
+    2477
+   ],
+   [
+    0.91,
+    2467
+   ],
+   [
+    0.96,
+    2493
+   ],
+   [
+    1.02,
+    2510
+   ],
+   [
+    1.07,
+    2572
+   ],
+   [
+    1.12,
+    2569
+   ],
+   [
+    1.18,
+    2612
+   ],
+   [
+    1.23,
+    2661
+   ],
+   [
+    1.29,
+    2657
+   ],
+   [
+    1.34,
+    2710
+   ],
+   [
+    1.39,
+    2789
+   ],
+   [
+    1.45,
+    2890
+   ],
+   [
+    1.5,
+    2946
+   ],
+   [
+    1.56,
+    3136
+   ],
+   [
+    1.61,
+    3205
+   ],
+   [
+    1.66,
+    3232
+   ],
+   [
+    1.72,
+    3333
+   ],
+   [
+    1.77,
+    3333
+   ],
+   [
+    1.83,
+    3232
+   ],
+   [
+    1.88,
+    3205
+   ],
+   [
+    1.93,
+    3136
+   ],
+   [
+    1.99,
+    2946
+   ],
+   [
+    2.04,
+    2890
+   ],
+   [
+    2.1,
+    2789
+   ],
+   [
+    2.15,
+    2710
+   ],
+   [
+    2.2,
+    2657
+   ],
+   [
+    2.26,
+    2661
+   ],
+   [
+    2.31,
+    2612
+   ],
+   [
+    2.37,
+    2569
+   ],
+   [
+    2.42,
+    2572
+   ],
+   [
+    2.47,
+    2510
+   ],
+   [
+    2.53,
+    2493
+   ],
+   [
+    2.57,
+    2467
+   ],
+   [
+    2.62,
+    2477
+   ],
+   [
+    2.68,
+    2467
+   ],
+   [
+    2.73,
+    2402
+   ],
+   [
+    2.79,
+    2359
+   ],
+   [
+    2.84,
+    2313
+   ],
+   [
+    2.89,
+    2264
+   ],
+   [
+    2.95,
+    2211
+   ],
+   [
+    3.0,
+    2169
+   ],
+   [
+    3.06,
+    2123
+   ],
+   [
+    3.11,
+    2090
+   ],
+   [
+    3.16,
+    2044
+   ],
+   [
+    3.22,
+    1998
+   ],
+   [
+    3.27,
+    1978
+   ],
+   [
+    3.33,
+    1969
+   ],
+   [
+    3.38,
+    1949
+   ],
+   [
+    3.43,
+    1936
+   ],
+   [
+    3.49,
+    1900
+   ]
+  ],
+  "path": [
+   [
+    44.21796,
+    -71.41149
+   ],
+   [
+    44.2174,
+    -71.41195
+   ],
+   [
+    44.21734,
+    -71.41287
+   ],
+   [
+    44.21732,
+    -71.41384
+   ],
+   [
+    44.21732,
+    -71.41477
+   ],
+   [
+    44.21714,
+    -71.41559
+   ],
+   [
+    44.21682,
+    -71.41648
+   ],
+   [
+    44.2166,
+    -71.41742
+   ],
+   [
+    44.21622,
+    -71.41825
+   ],
+   [
+    44.2158,
+    -71.41907
+   ],
+   [
+    44.2154,
+    -71.41986
+   ],
+   [
+    44.21486,
+    -71.42052
+   ],
+   [
+    44.21473,
+    -71.42139
+   ],
+   [
+    44.21442,
+    -71.42228
+   ],
+   [
+    44.21442,
+    -71.42328
+   ],
+   [
+    44.2144,
+    -71.42426
+   ],
+   [
+    44.21424,
+    -71.42515
+   ],
+   [
+    44.21392,
+    -71.42602
+   ],
+   [
+    44.21386,
+    -71.42702
+   ],
+   [
+    44.21338,
+    -71.42774
+   ],
+   [
+    44.2131,
+    -71.42865
+   ],
+   [
+    44.21257,
+    -71.42933
+   ],
+   [
+    44.212,
+    -71.42993
+   ],
+   [
+    44.21144,
+    -71.43056
+   ],
+   [
+    44.21084,
+    -71.4311
+   ],
+   [
+    44.21028,
+    -71.43169
+   ],
+   [
+    44.20957,
+    -71.4317
+   ],
+   [
+    44.20893,
+    -71.43126
+   ],
+   [
+    44.20862,
+    -71.43041
+   ],
+   [
+    44.20822,
+    -71.42968
+   ],
+   [
+    44.20786,
+    -71.42885
+   ],
+   [
+    44.2075,
+    -71.42803
+   ],
+   [
+    44.20684,
+    -71.42766
+   ],
+   [
+    44.20684,
+    -71.42766
+   ],
+   [
+    44.2075,
+    -71.42803
+   ],
+   [
+    44.20786,
+    -71.42885
+   ],
+   [
+    44.20822,
+    -71.42968
+   ],
+   [
+    44.20862,
+    -71.43041
+   ],
+   [
+    44.20893,
+    -71.43126
+   ],
+   [
+    44.20957,
+    -71.4317
+   ],
+   [
+    44.21028,
+    -71.43169
+   ],
+   [
+    44.21084,
+    -71.4311
+   ],
+   [
+    44.21144,
+    -71.43056
+   ],
+   [
+    44.212,
+    -71.42993
+   ],
+   [
+    44.21257,
+    -71.42933
+   ],
+   [
+    44.2131,
+    -71.42865
+   ],
+   [
+    44.21338,
+    -71.42774
+   ],
+   [
+    44.21386,
+    -71.42702
+   ],
+   [
+    44.21392,
+    -71.42602
+   ],
+   [
+    44.21424,
+    -71.42515
+   ],
+   [
+    44.2144,
+    -71.42426
+   ],
+   [
+    44.21442,
+    -71.42328
+   ],
+   [
+    44.21442,
+    -71.42228
+   ],
+   [
+    44.21473,
+    -71.42139
+   ],
+   [
+    44.21486,
+    -71.42052
+   ],
+   [
+    44.2154,
+    -71.41986
+   ],
+   [
+    44.2158,
+    -71.41907
+   ],
+   [
+    44.21622,
+    -71.41825
+   ],
+   [
+    44.2166,
+    -71.41742
+   ],
+   [
+    44.21682,
+    -71.41648
+   ],
+   [
+    44.21714,
+    -71.41559
+   ],
+   [
+    44.21732,
+    -71.41477
+   ],
+   [
+    44.21732,
+    -71.41384
+   ],
+   [
+    44.21734,
+    -71.41287
+   ],
+   [
+    44.2174,
+    -71.41195
+   ],
+   [
+    44.21796,
+    -71.41149
+   ]
+  ],
+  "trails": [
+   "Avalon Trail"
+  ]
+ },
+ "food": [
+  {
+   "name": "Latitude 44",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.4,
+   "drive_min": 8,
+   "location": [
+    44.24702,
+    -71.46794
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Switchback Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    44.24518,
+    -71.47072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "international;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Peaks Caf\u00e9",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    44.24515,
+    -71.47069
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Crystal Hills",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    44.24515,
+    -71.47076
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.7,
+   "drive_min": 8,
+   "location": [
+    44.2595,
+    -71.45986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://wafflecabin.com/nh/bretton-woods/",
+   "far": false
+  },
+  {
+   "name": "Irving",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.0,
+   "drive_min": 9,
+   "location": [
+    44.26462,
+    -71.45976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "White Mountain Trading Post",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.1,
+   "drive_min": 16,
+   "location": [
+    44.26931,
+    -71.53649
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Mountain Bean",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.1,
+   "drive_min": 18,
+   "location": [
+    44.26613,
+    -71.56126
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Munroe's Family Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    44.26642,
+    -71.56274
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 10.5,
+   "drive_min": 23,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 18.0,
+   "drive_min": 40,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  }
+ ]
+}

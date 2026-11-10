@@ -68,7 +68,37 @@ def rate_on(hike: dict, live: dict, day: dict, start: str) -> dict:
     result = service.assess_trip(request.model_dump())
     return {"level": result["level"], "when": f"{day['label']}, starting {clock(start)}",
             "back_by": clock(result["est_finish"][11:16]),
-            "reason": result["top_reasons"][0]["message"] if result["top_reasons"] else None}
+            "reason": plain_reason(result["top_reasons"][0]) if result["top_reasons"] else None}
+
+
+_WHERE = {"the trail": "the trail", "open rock": "the open rock up high"}
+
+
+def plain_reason(reason: dict) -> str:
+    """The rating's main reason in everyday words, with what to do about it, for the widget, the guide
+    pages and the newsletter. The hike page shows the full detail."""
+    code, message = reason["code"], reason["message"]
+    if code == "FOOTING" and (m := re.match(r"(Wet surfaces|Snow|Ice) likely on (the trail|open rock)", message)):
+        ground, where = m.groups()
+        if ground == "Wet surfaces":
+            return ("Wet rock up high: wear boots with good tread and take the slabs slow." if where == "open rock"
+                    else "Wet, slick trail: wear boots with good tread.")
+        if ground == "Snow":
+            return f"Snow on {_WHERE[where]}: bring microspikes and warm layers."
+        return f"Ice likely on {_WHERE[where]}: bring microspikes and take it slow."
+    if code == "DAYLIGHT":
+        if m := re.search(r"after sunset \(([^)]+)\)", message):
+            return f"You'd finish after dark (sunset {m.group(1)}): start earlier or pick a shorter hike."
+        if m := re.search(r"less than (\d+) minutes before sunset \(([^)]+)\)", message):
+            within = "an hour" if m.group(1) == "60" else f"{m.group(1)} minutes"
+            return f"You'd finish within {within} of sunset ({m.group(2)}): start earlier, and pack a headlamp."
+    if code == "COLD" and (m := re.match(r"Feels-like temperature near (-?\d+)°F", message)):
+        return f"Feels like {m.group(1)}°F up high: warm layers, a hat and mittens."
+    if code == "WIND" and (m := re.match(r"Wind \d+ mph, gusts (\d+) mph above treeline around (.+)\.$", message)):
+        return f"Gusts to {m.group(1)} mph above treeline around {m.group(2)}: dress for the wind, or turn back at treeline."
+    if code == "CLOSED":
+        return "The trail is closed for now."
+    return message
 
 
 def rated_hikes(hikes_dir: Path, ids: list[str], now: datetime | None = None) -> list[dict]:

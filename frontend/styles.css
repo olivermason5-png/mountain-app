@@ -287,7 +287,7 @@ html { scroll-behavior: smooth; }
 .widget[data-for="my48-widget"] { --widget-color: var(--brass); }
 .my48-tick { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0; }
 .my48-tick li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; }
-.my48-tick input, .my48-list input { width: 1.2rem; height: 1.2rem; accent-color: var(--favorable); flex: none; }
+.my48-tick input[type="checkbox"], .my48-list input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--favorable); flex: none; }
 
 /* My 48: the NH 4,000-footers checklist */
 .my48-progress { margin: 0.5rem 0 1.25rem; }
@@ -312,6 +312,22 @@ html { scroll-behavior: smooth; }
 .my48-when { font-size: 0.8125rem; color: var(--ok-text); }
 .my48-hike { font-size: 0.875rem; }
 .my48-list li.climbed .my48-name { color: var(--ink-soft); }
+.my48-date {
+  padding: 0.2rem 0.35rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+  color: var(--ink); font: 500 0.8125rem/1.2 var(--font-body);
+}
+.my48-tick .my48-date { margin-left: auto; }
+.my48-soon { font-size: 0.8125rem; color: var(--ink-soft); }
+.list-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.25rem 0 1rem; border-bottom: 1px solid var(--line); }
+.list-tabs a {
+  display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.55rem 0.9rem; margin-bottom: -1px;
+  border-bottom: 3px solid transparent; color: var(--ink-soft); font: 600 1rem/1.2 var(--font-body); text-decoration: none;
+}
+.list-tabs a[aria-current="page"] { color: var(--sign); border-bottom-color: var(--sign); }
+.list-tab-count { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
+.alltrails-line { margin: 0.35rem 0 0; font-size: 0.875rem; }
+.alltrails-line a { color: var(--ink-soft); text-underline-offset: 3px; }
+.alltrails-line[hidden] { display: none; }
 
 /* The offer to keep the site on the home screen, from the second visit */
 .install-bar {

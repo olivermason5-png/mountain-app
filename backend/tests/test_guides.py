@@ -157,9 +157,10 @@ class PageTests(unittest.TestCase):
                 guides.refresh(self.hikes)
             self.assertTrue(ratings.call_args.kwargs["fresh"])
             self.assertEqual(town.call_count, len(guides.TOWNS))
-        page = guides.my48_page()
-        self.assertIn('src="/my48.js', page)
-        self.assertIn('id="my48"', page)
+        page = guides.lists_page("52")
+        self.assertIn('src="/lists.js', page)
+        self.assertIn('data-list="52"', page)
+        self.assertIn("<h1 class=\"trail-title\">My 52 With a View</h1>", page)
 
     def test_after_hike_pick_is_family_owned_first(self):
         self.assertEqual(guides.after_hike_pick("test-loop", frontend_dir=self.site)["name"], "Mom's Kitchen")

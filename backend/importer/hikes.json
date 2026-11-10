@@ -910,6 +910,118 @@
       ]
     },
     {
+      "id": "avalon",
+      "name": "Mount Avalon",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.198, -71.445, 44.228, -71.398],
+      "trails": ["Avalon Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Avalon Trail", "near": [44.2183, -71.4113]},
+        {"label": "Mount Avalon", "peak": ["Mount Avalon"], "near": [44.2108, -71.4253]},
+        {"label": "Trailhead", "trail_end": "Avalon Trail", "near": [44.2183, -71.4113]}
+      ]
+    },
+    {
+      "id": "webster",
+      "name": "Mount Webster",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.165, -71.425, 44.225, -71.37],
+      "trails": ["Webster-Jackson Trail", "Webster-Jackson Trail (Mount Webster Branch)", "Webster Cliff Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Webster-Jackson Trail", "near": [44.2131, -71.4085]},
+        {"label": "Mount Webster", "peak": ["Mount Webster"], "near": [44.1766, -71.3853]},
+        {"label": "Trailhead", "trail_end": "Webster-Jackson Trail", "near": [44.2131, -71.4085]}
+      ]
+    },
+    {
+      "id": "north-moat",
+      "name": "North Moat Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.045, -71.22, 44.085, -71.155],
+      "trails": ["Moat Mountain Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0733, -71.1677]},
+        {"label": "North Moat Mountain", "peak": ["North Moat Mountain", "North Moat"], "near": [44.0587, -71.2053]},
+        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0733, -71.1677]}
+      ]
+    },
+    {
+      "id": "middle-sugarloaf",
+      "name": "Middle Sugarloaf",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.24, -71.53, 44.275, -71.49],
+      "trails": ["Sugarloaf Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Sugarloaf Trail", "near": [44.2647, -71.5022]},
+        {"label": "Middle Sugarloaf", "peak": ["Middle Sugarloaf", "Middle Sugarloaf Mountain"], "near": [44.2533, -71.5128]},
+        {"label": "Trailhead", "trail_end": "Sugarloaf Trail", "near": [44.2647, -71.5022]}
+      ]
+    },
+    {
+      "id": "crawford",
+      "name": "Mount Crawford",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.108, -71.368, 44.148, -71.318],
+      "trails": ["Davis Path"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Davis Path", "near": [44.1187, -71.3541]},
+        {"label": "Mount Crawford", "peak": ["Mount Crawford"], "near": [44.1364, -71.3322]},
+        {"label": "Trailhead", "trail_end": "Davis Path", "near": [44.1187, -71.3541]}
+      ]
+    },
+    {
+      "id": "bald-peak",
+      "name": "Bald Peak",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.135, -71.8, 44.168, -71.75],
+      "trails": ["Mount Kinsman Trail", "Bald Knob Spur"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Kinsman Trail", "near": [44.1565, -71.786]},
+        {"label": "Bald Peak", "peak": ["Bald Peak"], "near": [44.1447, -71.7615]},
+        {"label": "Trailhead", "trail_end": "Mount Kinsman Trail", "near": [44.1565, -71.786]}
+      ]
+    },
+    {
+      "id": "hedgehog",
+      "name": "Mount Hedgehog",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.978, -71.385, 44.012, -71.335],
+      "trails": ["UNH Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "UNH Trail", "near": [44.0005, -71.3746]},
+        {"label": "Mount Hedgehog", "peak": ["Mount Hedgehog", "Hedgehog Mountain"], "near": [43.9902, -71.35]},
+        {"label": "Trailhead", "trail_end": "UNH Trail", "near": [44.0005, -71.3746]}
+      ]
+    },
+    {
+      "id": "potash",
+      "name": "Mount Potash",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.978, -71.41, 44.012, -71.37],
+      "trails": ["Mount Potash Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Potash Trail", "near": [44.0016, -71.3874]},
+        {"label": "Mount Potash", "peak": ["Mount Potash"], "near": [43.9932, -71.396]},
+        {"label": "Trailhead", "trail_end": "Mount Potash Trail", "near": [44.0016, -71.3874]}
+      ]
+    },
+    {
       "id": "cabot",
       "name": "Mount Cabot",
       "kind": "summit",

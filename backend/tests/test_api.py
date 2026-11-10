@@ -140,7 +140,8 @@ class ApiTests(unittest.TestCase):
                 self.assertIn("styles.css?v=", page.text)
             self.assertEqual(self.client.get("/towns/nowhere").status_code, 404)
             self.assertEqual(self.client.get("/v1/outlook").json(), {"days": []})
-            self.assertIn("my48.js", self.client.get("/my48").text)
+            self.assertIn('data-list="48"', self.client.get("/my48").text)
+            self.assertIn('data-list="52"', self.client.get("/my52").text)
             self.assertIn("/towns/gorham", self.client.get("/sitemap.xml").text)
         self.assertEqual(self.client.get("/stats/email?key=wrong").status_code, 404)
 

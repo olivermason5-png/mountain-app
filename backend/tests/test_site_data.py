@@ -40,5 +40,15 @@ class My48Tests(unittest.TestCase):
             self.assertTrue(p["hikes"] and set(p["hikes"]) <= hikes, p["name"])
 
 
+    def test_the_52_with_a_view_are_all_there_and_their_hikes_exist(self):
+        hikes = {h["id"] for h in json.loads((ROOT / "backend/importer/hikes.json").read_text(encoding="utf-8"))["hikes"]}
+        peaks = json.loads((ROOT / "frontend/data/nh52wav.json").read_text(encoding="utf-8"))["peaks"]
+        self.assertEqual(len(peaks), 52)
+        self.assertEqual(len({p["name"] for p in peaks}), 52)
+        self.assertEqual([p["ft"] for p in peaks], sorted((p["ft"] for p in peaks), reverse=True))
+        for p in peaks:
+            self.assertLessEqual(set(p["hikes"]), hikes, p["name"])
+            self.assertLess(p["ft"], 4000, p["name"])
+
 if __name__ == "__main__":
     unittest.main()
