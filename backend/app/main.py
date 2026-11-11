@@ -164,15 +164,15 @@ def owner_stats(key: str | None = None, month: str | None = None) -> Response:
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-def home(hike: str | None = None, day: str | None = None) -> str:
-    """Where to hike, for a day of the forecast; or with ?hike=, that hike's full page, its title and summary
-    filled in for search and link previews."""
+def home(hike: str | None = None, day: str | None = None, near: str | None = None) -> str:
+    """Where to hike, for a day of the forecast, anywhere or with ?near= near a town; or with ?hike=, that
+    hike's full page, its title and summary filled in for search and link previews."""
     found = pages.load_hike(HIKES_DIR, hike)
     if found:
         index_html = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
         return pages.page(index_html, found, guides.signup_box(guides.signup_url()))
     return guides.home_page(guides.ratings(HIKES_DIR), day, guides.built_hikes(HIKES_DIR), datetime.now(weather.TRAIL_TZ),
-                            guides.signup_url())
+                            guides.signup_url(), near)
 
 
 @app.get("/widget", response_class=HTMLResponse, include_in_schema=False)
@@ -189,7 +189,7 @@ def weekend_page() -> str:
 
 @app.get("/towns", response_class=HTMLResponse, include_in_schema=False)
 def towns_page() -> str:
-    return guides.towns_page(guides.signup_url())
+    return guides.towns_page(guides.signup_url(), guides.ratings(HIKES_DIR), guides.built_hikes(HIKES_DIR))
 
 
 @app.get("/towns/{slug}", response_class=HTMLResponse, include_in_schema=False)

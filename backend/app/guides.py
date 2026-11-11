@@ -270,10 +270,38 @@ def signup_box(url: str | None) -> str:
             f'<a class="signup-button" href="{html.escape(url)}" target="_blank" rel="noopener">Get it free</a></aside>')
 
 
-def _town_links(current: str | None = None) -> str:
-    links = " · ".join(f'<a href="/towns/{slug}">{html.escape(t["short"])}</a>' if slug != current
-                       else f'<strong>{html.escape(t["short"])}</strong>' for slug, t in TOWNS.items())
-    return f'<p class="town-links"><span>Town guides:</span> {links}</p>'
+def area_chips(current: str | None, link, anywhere: str | None = None) -> str:
+    """The row of areas to pick where you're staying from, the current one marked: link(slug) is each
+    chip's address, and anywhere, if given, the address of an "Anywhere" chip that clears the choice."""
+    marked = ' aria-current="page"'
+    chips = ([f'<a href="{html.escape(anywhere)}"{marked if current is None else ""}>Anywhere</a>'] if anywhere else []) + [
+        f'<a href="{html.escape(link(slug))}"{marked if slug == current else ""}>{html.escape(t["short"])}</a>'
+        for slug, t in TOWNS.items()]
+    return f'<nav class="area-chips" aria-label="Where you\'re staying"><span>Staying near</span>{"".join(chips)}</nav>'
+
+
+def near_town(slug: str, hikes: list[dict]) -> dict[str, int]:
+    """{hike id: drive minutes} for the built hikes whose trailheads are within a short drive of a town."""
+    center = TOWNS[slug]["center"]
+    minutes = {h["id"]: drive_min(center, h["trailhead"]) for h in hikes if h.get("trailhead")}
+    return {hike_id: m for hike_id, m in minutes.items() if m <= TOWN_DRIVE_MAX_MIN}
+
+
+def pick_cards(picks: list[tuple[str, str, dict]]) -> str:
+    """The home page's cards, one good hike of each size: its size, name, miles, climb and back-by time,
+    with the drive when there's a town to drive from, or else its area."""
+    e = html.escape
+    nbsp = "\u00a0"   # keeps "2:45 PM" on one line
+    cards = []
+    for label, blurb, r in picks:
+        where = (f'{r["drive_min"]} min drive' if "drive_min" in r else f'Near {r["area"]}' if r.get("area") else "")
+        cards.append(
+            f'<a class="home-pick" href="/?hike={e(r["id"])}"><span class="home-pick-size">{e(label)}</span>'
+            f'<span class="home-pick-name">{e(r["name"])}</span>'
+            f'<span class="home-pick-meta">{e(_meta(r, "back by " + r["back_by"].replace(" ", nbsp)))}</span>'
+            + (f'<span class="home-pick-area">{e(where)}</span>' if where else "")
+            + f'<span class="home-pick-blurb">{e(blurb)}</span><span class="home-pick-go">See the plan</span></a>')
+    return f'    <div class="home-picks">{"".join(cards)}</div>'
 
 
 def shell(title: str, description: str, path: str, heading: str, tag: str, body: str, script: str | None = None) -> str:
@@ -296,7 +324,7 @@ def shell(title: str, description: str, path: str, heading: str, tag: str, body:
             f'        <img class="brand-logo" src="/img/logo.svg" alt="" width="58" height="58">\n'
             f'        <span class="brand-text"><span class="brand-name">{pages.SITE_NAME}</span>\n'
             f'          <span class="brand-tag">{html.escape(tag)}</span></span>\n      </a>\n'
-            f'      <nav class="guide-nav"><a href="/weekend">This weekend</a><a href="/my48">My lists</a><a href="/towns">Towns</a></nav>\n'
+            f'      <nav class="guide-nav"><a href="/weekend">This weekend</a><a href="/my48">My lists</a><a href="/towns">Areas</a></nav>\n'
             f"    </header>\n    <h1 class=\"trail-title\">{html.escape(heading)}</h1>\n{body}\n"
             f'    <p class="footer-links"><a href="/about.html">About</a> · <a href="/terms.html">Terms, safety and privacy</a></p>\n'
             f"  </main>\n</body>\n</html>\n")
@@ -336,7 +364,7 @@ def weekend_page(data: dict, signup: str | None = None, frontend_dir: Path = FRO
     if data["missing"]:
         parts.append(f'    <p class="guide-note">{data["missing"]} of {data["total"]} hikes couldn\'t be rated just now because the '
                      "weather service didn't answer; they'll be back on the next refresh.</p>")
-    parts += [signup_box(signup), _town_links()]
+    parts += [area_chips(None, lambda slug: f"/towns/{slug}"), signup_box(signup)]
     return shell(f"Hiking this weekend in New Hampshire | {pages.SITE_NAME}",
                  "Which New Hampshire hikes look good this Saturday and Sunday, rated from the mountain forecast for a typical day hike.",
                  "/weekend", "This weekend in the mountains", "This weekend's conditions", "\n".join(p for p in parts if p))
@@ -412,9 +440,18 @@ def home_picks(day: dict) -> tuple[list[tuple[str, str, dict]], list[dict]]:
     return picks, [r for r in good if r["id"] not in chosen][:5]
 
 
-def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetime, signup: str | None = None) -> str:
+def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetime, signup: str | None = None,
+              near: str | None = None) -> str:
+    """Where to hike on a day, anywhere or, with near, within a short drive of the town you're staying in."""
     e = html.escape
     days = rated["days"]
+    town = TOWNS.get(near) if near else None
+    if town:
+        close = near_town(near, hikes)
+        days = [{**d, "hikes": [{**r, "drive_min": close[r["id"]]} for r in d["hikes"] if r["id"] in close]} for d in days]
+    else:
+        near = None
+    place = f" near {town['short']}" if town else ""
     finder = ('<form class="home-find" action="/" method="get"><label for="home-hike">Know where you\'re going?</label>'
               '<select id="home-hike" name="hike">'
               + "".join(f'<option value="{e(h["id"])}">{e(h.get("name") or h["id"])}</option>'
@@ -428,39 +465,40 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     day = next((d for d in days if d["date"] == day_date), None) or home_day(days, now)
     when = _when(day)
     picks, more = home_picks(day)
+    def day_link(d: dict) -> str:
+        return f'/?day={d["date"]}' + (f"&near={near}" if near else "")
     good = [r for r in day["hikes"] if r["level"] == "FAVORABLE"]
     skip = [r for r in day["hikes"] if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
 
     current = ' aria-current="page"'
-    tabs = "".join(f'<a href="/?day={d["date"]}"{current if d is day else ""}>{e(d["label"])}</a>' for d in days)
-    body = [f'    <nav class="home-days" aria-label="Day">{tabs}</nav>',
-            f'    <p class="guide-lede">{len(good)} {"hike looks" if len(good) == 1 else "hikes look"} good {e(when)}, '
+    tabs = "".join(f'<a href="{e(day_link(d))}"{current if d is day else ""}>{e(d["label"])}</a>' for d in days)
+    chips = area_chips(near, lambda slug: f'/?day={day["date"]}&near={slug}', anywhere=f'/?day={day["date"]}')
+    body = [f'    <nav class="home-days" aria-label="Day">{tabs}</nav>', chips,
+            f'    <p class="guide-lede">{len(good)} {"hike looks" if len(good) == 1 else "hikes look"} good{e(place)} {e(when)}, '
             f'rated from the mountain forecast for a regular day hike starting at {e(day["start"])}'
             f'{", with microspikes" if widget.typical_traction(date.fromisoformat(day["date"])) != "none" else ""}.</p>' if good else
-            f'    <p class="guide-lede">It\'s a tough day up high {e(when)}: nothing rates good to go with a {e(day["start"])} start. '
+            f'    <p class="guide-lede">It\'s a tough day up high{e(place)} {e(when)}: nothing rates good to go with a {e(day["start"])} start. '
             "Open a hike to try a later start, or look at another day.</p>"]
     if picks:
-        nbsp = "\u00a0"   # keeps "2:45 PM" on one line
-        cards = "".join(
-            f'<a class="home-pick" href="/?hike={e(r["id"])}"><span class="home-pick-size">{e(label)}</span>'
-            f'<span class="home-pick-name">{e(r["name"])}</span>'
-            f'<span class="home-pick-meta">{e(_meta(r, "back by " + r["back_by"].replace(" ", nbsp)))}</span>'
-            + (f'<span class="home-pick-area">Near {e(r["area"])}</span>' if r.get("area") else "")
-            + f'<span class="home-pick-blurb">{e(blurb)}</span><span class="home-pick-go">See the plan</span></a>'
-            for label, blurb, r in picks)
-        body.append(f'    <div class="home-picks">{cards}</div>')
+        body.append(pick_cards(picks))
+    if town:
+        body.append(f'    <p class="guide-more"><a href="/towns/{e(near)}">The {e(town["short"])} guide: where to eat after and swim spots</a></p>')
     if more:
-        items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(_meta(r))}</span></li>' for r in more)
-        body.append(f'    <section class="home-more"><h2>More good hikes {e(when)}</h2><ul class="guide-list cols">{items}</ul></section>')
+        items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(_meta(r, *_drive(r)))}</span></li>' for r in more)
+        body.append(f'    <section class="home-more"><h2>More good hikes{e(place)} {e(when)}</h2><ul class="guide-list cols">{items}</ul></section>')
     if skip:
         names = [r["name"] for r in skip[:2]] + ([f"{len(skip) - 2} more"] if len(skip) > 2 else [])
         listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
         body.append(f'    <p class="home-skip">Better another day: {e(listed)}.</p>')
-    body.append(day_section(day, title=f"Every hike {when}", open_=False, pick=False))
+    body.append(day_section(day, title=f"Every hike{place} {when}", open_=False, pick=False))
     body.append(f'    <p class="home-tip"><strong>Before you go:</strong> {e(season_tip(date.fromisoformat(day["date"])))}</p>')
-    body += [finder, signup_box(signup), _town_links()]
-    return shell(pages.HOME_TITLE, pages.HOME_DESCRIPTION, "/", f"Where to hike {when}", "New Hampshire hiking conditions",
+    body += [finder, signup_box(signup)]
+    return shell(pages.HOME_TITLE, pages.HOME_DESCRIPTION, "/", f"Where to hike{place} {when}", "New Hampshire hiking conditions",
                  "\n".join(b for b in body if b))
+
+
+def _drive(row: dict) -> list[str]:
+    return [f'{row["drive_min"]} min drive'] if "drive_min" in row else []
 
 
 PEAK_LISTS = {   # as in lists.js: the heading, the page's tag line and what it tracks
@@ -477,55 +515,103 @@ def lists_page(which: str = "48", signup: str | None = None) -> str:
             "of the ones you have left look good to go. Your lists are saved on this device only: no account, nothing sent anywhere.</p>",
             f'    <div id="my-lists" class="my48" data-list="{which}" aria-live="polite"><p class="guide-note">Loading your list…</p></div>',
             '    <noscript><p class="guide-note">Your lists need JavaScript to be kept on this device.</p></noscript>',
-            signup_box(signup), _town_links()]
+            signup_box(signup)]
     return shell(f"{heading}: track {what} | {pages.SITE_NAME}",
                  f"Check off {what}, with the date you climbed each, and see which peaks you have left look good this weekend.",
                  path, heading, tag, "\n".join(b for b in body if b), script="lists.js")
 
 
 def town_page(data: dict, signup: str | None = None) -> str:
+    """A town's guide: where you're staying picked at the top, the day's best nearby hikes as cards, the
+    rest by rating with the drive, then where to eat after and where to swim."""
     e = html.escape
-    rows = []
-    for r in data["hikes"]:
-        badge = _badge(r["level"]) if r["rated"] else '<span class="badge badge-small level-UNKNOWN">Unknown</span>'
-        extra = [f'{r["drive_min"]} min drive'] + ([f'back by {r["back_by"]}'] if r["rated"] else [])
-        rows.append(f'<li>{_hike_link(r)} {badge}<span class="guide-meta">{e(_meta(r, *extra))}</span></li>')
+    rated = [r for r in data["hikes"] if r["rated"]]
+    picks, _ = home_picks({"hikes": rated})
+    chosen = {r["id"] for _, _, r in picks}
+    good = [r for r in rated if r["level"] == "FAVORABLE" and r["id"] not in chosen]
+    careful = [r for r in rated if r["level"] == "CAUTION"]
+    skip = [r for r in rated if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
+    unrated = [r for r in data["hikes"] if not r["rated"]]
     when = data["when"] or ""
     when = when[0].lower() + when[1:] if when.startswith(("Today", "Tomorrow")) else when
-    hikes = (f'<p class="guide-sub">Rated for {e(when)}, for a typical day hike. '
-             f"Drive times are rough.</p>" if data["when"] else "") + \
-        (f'<ul class="guide-list">{"".join(rows)}</ul>' if rows else '<p class="guide-empty">No hikes on the site start near here yet.</p>')
-    food = "".join(
-        f'<li><strong>{e(p["name"])}</strong> <span class="guide-kind">{e(p["kind"])}'
-        f'{" · family-owned" if p.get("family_owned") else ""}</span>'
-        f'<span class="guide-meta">{e(p["why"])} {e(p["address"])}.</span></li>' for p in data["food"])
-    swims = "".join(
-        f'<li><a href="/?hike={e(s["hike"])}">{e(s["name"])}</a> <span class="guide-kind">{s["drive_min"]} min drive</span>'
-        f'<span class="guide-meta">{e(s["details"] or (s["river"] or ""))}</span></li>' for s in data["swims"])
-    body = [f'    <p class="guide-lede">{e(data["intro"])}</p>',
-            f'    <section class="guide-day"><h2>Hikes near {e(data["short"])}</h2>{hikes}</section>']
-    if food:
-        body.append(f'    <section class="guide-day"><h2>After your hike</h2><p class="guide-sub">Our picks, family-owned first. '
-                    f'Hours change, so check before you go.</p><ul class="guide-list">{food}</ul></section>')
-    if swims:
-        body.append(f'    <section class="guide-day"><h2>Swim spots</h2><p class="guide-sub">Tap one for its hike\'s page, which '
-                    f'checks the water against the nearest river gauge. Swim where it\'s allowed, never alone.</p><ul class="guide-list">{swims}</ul></section>')
-    body += [f'    <p class="guide-more"><a href="/weekend">See this weekend\'s ratings for every hike</a></p>',
-             signup_box(signup), _town_links(data["slug"])]
+
+    body = [area_chips(data["slug"], lambda slug: f"/towns/{slug}"),
+            f'    <p class="guide-lede">{e(data["intro"])}</p>']
+    if data["hikes"]:
+        count = f'{len(data["hikes"])} hikes start within about {TOWN_DRIVE_MAX_MIN} minutes'
+        body.append(f'    <p class="guide-sub">{count}' + (f', rated for {e(when)}. Drive times are rough.' if when else ".") + "</p>")
+    else:
+        body.append('    <p class="guide-empty">No hikes on the site start near here yet.</p>')
+    if picks:
+        body += ['    <h2 class="area-heading">Our picks nearby</h2>', pick_cards(picks)]
+    elif rated:
+        body.append('    <p class="home-skip">Nothing nearby rates good to go for a typical start. Open a hike to try a later '
+                    'start, or see <a href="/weekend">the weekend</a>.</p>')
+    groups = []
+    if good:
+        items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(_meta(r, *_drive(r), "back by " + r["back_by"]))}</span></li>'
+                        for r in good)
+        groups.append(f'<h3 class="guide-group">{_badge("FAVORABLE")} More good to go</h3><ul class="guide-list cols">{items}</ul>')
+    if careful:
+        items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(" · ".join(_drive(r) + [r["reason"] or _meta(r)]))}</span></li>'
+                        for r in careful)
+        groups.append(f'<h3 class="guide-group">{_badge("CAUTION")} Go prepared</h3><ul class="guide-list cols">{items}</ul>')
+    if skip:
+        groups.append(f'<h3 class="guide-group">{_badge("SERIOUS")} Better another day</h3>'
+                      f'<p class="guide-skip">{" · ".join(_hike_link(r) for r in skip)}</p>')
+    if unrated:
+        groups.append('<h3 class="guide-group">Not rated right now</h3>'
+                      f'<p class="guide-skip">{" · ".join(_hike_link(r) for r in unrated)}</p>')
+    if groups:
+        body.append(f'    <details class="guide-day guide-fold"><summary><h2>Every hike near {e(data["short"])}</h2>'
+                    f'<p class="guide-sub">{len(good) + len(chosen)} look good, {len(careful)} need care, {len(skip)} to skip.</p>'
+                    f'</summary>{"".join(groups)}</details>')
+    if data["food"]:
+        cards = "".join(
+            f'<div class="area-food"><p class="area-food-kind">{e(p["kind"])}'
+            + ('<span class="area-food-tag">Family-owned</span>' if p.get("family_owned") else "") + "</p>"
+            f'<p class="area-food-name">{e(p["name"])}</p><p class="area-food-why">{e(p["why"])}</p>'
+            f'<p class="area-food-where">{e(p["address"])}</p></div>' for p in data["food"])
+        body.append(f'    <h2 class="area-heading">After your hike</h2><p class="guide-sub">Our picks, family-owned first. '
+                    f'Hours change, so check before you go.</p><div class="area-foods">{cards}</div>')
+    if data["swims"]:
+        swims = "".join(
+            f'<li><a href="/?hike={e(s["hike"])}">{e(s["name"])}</a> <span class="guide-kind">{s["drive_min"]} min drive</span>'
+            f'<span class="guide-meta">{e(s["details"] or (s["river"] or ""))}</span></li>' for s in data["swims"])
+        body.append(f'    <h2 class="area-heading">Swim spots</h2><p class="guide-sub">Tap one for its hike\'s page, which '
+                    f'checks the water against the nearest river gauge. Swim where it\'s allowed, never alone.</p>'
+                    f'<ul class="guide-list area-swims">{swims}</ul>')
+    body += [f'    <p class="guide-more"><a href="/weekend">See this weekend\'s ratings for every hike</a></p>', signup_box(signup)]
     return shell(f"Hiking near {data['short']}, NH: today's conditions | {pages.SITE_NAME}",
                  f"Hikes near {data['name']}, NH rated for today's mountain forecast, with places to eat after and swim spots.",
-                 f"/towns/{data['slug']}", f"Hiking near {data['name']}", "Town guide", "\n".join(b for b in body if b))
+                 f"/towns/{data['slug']}", f"Hiking near {data['name']}", "Area guide", "\n".join(b for b in body if b))
 
 
-def towns_page(signup: str | None = None) -> str:
-    items = "".join(f'<li><a href="/towns/{slug}">{html.escape(t["name"])}</a><span class="guide-meta">{html.escape(t["intro"])}</span></li>'
-                    for slug, t in TOWNS.items())
-    body = ['    <p class="guide-lede">Pick where you\'re staying: each guide rates the hikes nearby for the next outing, '
-            "with our food picks and swim spots.</p>",
-            f'    <section class="guide-day"><ul class="guide-list">{items}</ul></section>', signup_box(signup)]
-    return shell(f"White Mountains town guides for hikers | {pages.SITE_NAME}",
+def towns_page(signup: str | None = None, rated: dict | None = None, hikes: list[dict] | None = None) -> str:
+    """The area guides as cards, each with how many hikes start nearby and, when the ratings are in, how
+    many look good on the next outing."""
+    e = html.escape
+    day = rated["days"][0] if rated and rated.get("days") else None
+    levels = {r["id"]: r["level"] for r in day["hikes"]} if day else {}
+    cards = []
+    for slug, t in TOWNS.items():
+        close = near_town(slug, hikes or [])
+        good = sum(1 for hike_id in close if levels.get(hike_id) == "FAVORABLE")
+        counts = []
+        if close:
+            counts.append(f'{len(close)} {"hike" if len(close) == 1 else "hikes"} within {TOWN_DRIVE_MAX_MIN} min')
+        if day and close:
+            counts.append(f'{good} {"looks" if good == 1 else "look"} good {_when(day)}')
+        cards.append(f'<a class="area-card" href="/towns/{slug}"><span class="area-card-name">{e(t["short"])}</span>'
+                     + (f'<span class="area-card-full">{e(t["name"])}</span>' if t["name"] != t["short"] else "")
+                     + (f'<span class="area-card-count">{e(" · ".join(counts))}</span>' if counts else "")
+                     + f'<span class="area-card-intro">{e(t["intro"])}</span><span class="home-pick-go">Open the guide</span></a>')
+    body = ['    <p class="guide-lede">Pick where you\'re staying. Each guide rates the hikes within a short drive for the next '
+            "outing, with where to eat after and where to swim.</p>",
+            f'    <div class="area-cards">{"".join(cards)}</div>', signup_box(signup)]
+    return shell(f"White Mountains area guides for hikers | {pages.SITE_NAME}",
                  "Hikes rated for today, places to eat after and swim spots near Lincoln, Franconia, Twin Mountain, North Conway and Gorham.",
-                 "/towns", "Town guides", "Town guides", "\n".join(b for b in body if b))
+                 "/towns", "Area guides", "Area guides", "\n".join(b for b in body if b))
 
 
 STAY_MIN = 45   # time at the table, as on the hike page: a place has to be open this long after you arrive

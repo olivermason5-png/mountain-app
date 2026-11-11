@@ -124,19 +124,23 @@ site. From the second day someone visits, `install.js` offers to put the site on
 dismissed. On Render (where `RENDER` is set) the server redraws the ratings and town guides every 25
 minutes, so the home page never waits for the forecasts.
 
-## This weekend, town guides and the Friday email
+## This weekend, area guides and the Friday email
 
 `/weekend` rates every built hike for this Saturday and Sunday (a typical day hike starting at 8 AM),
 grouped into good to go, go prepared and better another day. The weekend comes into the forecast on
-Wednesday for Saturday and Thursday for Sunday; before that the page says so. `/towns/lincoln`,
-`/towns/franconia`, `/towns/twin-mountain`, `/towns/north-conway` and `/towns/gorham` list the hikes
-within about 35 minutes rated for the next outing, the area's food picks (family-owned first) and swim
-spots; the towns are in `TOWNS` in `backend/app/guides.py`. Both are drawn on the server, redrawn at
-most every half hour, and listed in the sitemap so search engines find them.
+Wednesday for Saturday and Thursday for Sunday; before that the page says so. The area guides ("Areas" in
+the menu, at `/towns`) are one card per place to stay, with how many hikes start nearby and how many look
+good. Each guide (`/towns/lincoln`, `/towns/franconia`, `/towns/twin-mountain`, `/towns/north-conway`,
+`/towns/gorham`) opens with a "Staying near" row to switch places, then the day's best hikes within about
+35 minutes as cards (one easy, one half day, one big day, with the drive), every other nearby hike folded
+by rating, the area's food picks as cards (family-owned first) and swim spots. The same "Staying near" row
+on the home page narrows it to one place (`/?near=lincoln`), keeping the day tabs. The places are in
+`TOWNS` in `backend/app/guides.py`. The pages are drawn on the server, redrawn at most every half hour,
+and listed in the sitemap so search engines find them.
 
 The Friday email is written from the weekend page: open `/stats/email?key=YOUR-KEY` (linked from the
 stats page) on Thursday or Friday and paste the subject and body into your newsletter tool. To show a
-signup box on the home page, the weekend page and the town guides, set `NEWSLETTER_URL` in Render to
+signup box on the home page, the weekend page and the area guides, set `NEWSLETTER_URL` in Render to
 your newsletter's signup page (it must start with https://); without it, no box is shown.
 
 ## Your stats page

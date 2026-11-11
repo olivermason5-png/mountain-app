@@ -146,6 +146,27 @@ class PageTests(unittest.TestCase):
         self.assertIn("Where to hike today", guides.home_page({"days": days, "missing": 0, "total": 6}, "2026-10-30", [], friday))
         self.assertIn("isn't answering", guides.home_page({"days": [], "missing": 6, "total": 6}, None, [], friday))
 
+    def test_home_can_narrow_to_where_you_are_staying(self):
+        def row(i, miles, climb):
+            return {"id": i, "name": i.title(), "miles": miles, "climb_ft": climb, "area": "Test Valley",
+                    "level": "FAVORABLE", "back_by": "1:00 PM", "reason": None}
+        town = {"name": "Testville", "short": "Testville", "center": (44.0, -71.5), "area": "test-area", "intro": "A test town."}
+        day = {"date": "2026-10-31", "name": "Saturday, October 31", "label": "Saturday", "start": "8:00 AM",
+               "hikes": [row("close", 3.0, 900), row("far", 3.5, 1000)]}
+        hikes = [{"id": "close", "trailhead": [44.01, -71.5]}, {"id": "far", "trailhead": [45.0, -71.5]}]
+        friday = datetime(2026, 10, 30, 9, 0, tzinfo=weather.TRAIL_TZ)
+        with mock.patch.dict(guides.TOWNS, {"testville": town}):
+            near = guides.home_page({"days": [day]}, None, hikes, friday, near="testville")
+            anywhere = guides.home_page({"days": [day]}, None, hikes, friday, near="nowhere")   # unknown: everywhere
+        self.assertIn("Where to hike near Testville on Saturday", near)
+        self.assertIn('href="/?hike=close"', near)
+        self.assertNotIn('href="/?hike=far"', near)
+        self.assertIn("5 min drive", near)
+        self.assertIn('href="/towns/testville"', near)
+        self.assertIn('href="/?day=2026-10-31&amp;near=testville"', near)                  # the day tabs keep the place
+        self.assertIn('href="/?hike=far"', anywhere)
+        self.assertIn('aria-current="page">Anywhere</a>', anywhere)
+
     def test_outlook_and_refresh(self):
         with mock.patch.object(weather, "get_json", side_effect=self.fake_get):
             rated = guides.ratings(self.hikes, NOW, self.site)
@@ -215,8 +236,16 @@ class PageTests(unittest.TestCase):
         self.assertEqual([(h["id"], h["drive_min"], h["rated"]) for h in data["hikes"]], [("test-loop", 5, True)])
         self.assertEqual([p["name"] for p in data["food"]], ["Mom's Kitchen", "Chain Diner"])
         self.assertEqual([s["name"] for s in data["swims"]], ["Deep Pool"])
-        self.assertIn("Rated for today, starting 9:30 AM", page)
-        self.assertIn("family-owned", page)
+        self.assertIn("rated for today, starting 9:30 AM", page)
+        self.assertIn("Family-owned", page)
+        self.assertIn('aria-current="page">Testville</a>', page)                 # where you're staying, marked
+        self.assertIn("Every hike near Testville", page)
+        entries = [{**self.entry}]
+        with mock.patch.dict(guides.TOWNS, {"testville": town}):
+            index = guides.towns_page(None, {"days": [{"label": "Today", "name": "Tuesday, October 13", "date": "2026-10-13",
+                                                       "hikes": [{"id": "test-loop", "level": "FAVORABLE"}]}]}, entries)
+        self.assertIn("1 hike within 35 min · 1 looks good today", index)
+        self.assertIn('href="/towns/testville"', index)
         self.assertIsNone(guides.town(self.hikes, "nowhere", NOW, self.site))
 
 
