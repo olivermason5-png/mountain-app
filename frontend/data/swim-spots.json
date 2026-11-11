@@ -3591,5 +3591,310 @@
     }
    }
   }
+ ],
+ "middle-sugarloaf": [
+  {
+   "spot": {
+    "id": "echo-lake-beach",
+    "name": "Echo Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Echo Lake. Has a fee. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.17786,
+    -71.694721
+   ],
+   "source": "https://www.openstreetmap.org/way/404365154",
+   "checked": false,
+   "river": null,
+   "lake": "Echo Lake"
+  }
+ ],
+ "stinson": [
+  {
+   "spot": {
+    "id": "swimming-hole-on-the-baker-river",
+    "name": "Swimming hole on the Baker River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Baker River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.801358,
+    -71.832506
+   ],
+   "source": "https://www.openstreetmap.org/node/12106046542",
+   "checked": false,
+   "river": "Baker River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01076000",
+    "name": "BAKER RIVER NEAR RUMNEY, NH",
+    "location": [
+     43.795626,
+     -71.845359
+    ],
+    "median_flow_cfs": {
+     "1": 177.0,
+     "2": 121.5,
+     "3": 304.0,
+     "4": 592.0,
+     "5": 318.0,
+     "6": 126.0,
+     "7": 84.5,
+     "8": 49.5,
+     "9": 39.1,
+     "10": 85.0,
+     "11": 184.5,
+     "12": 222.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "edna-maude-beach",
+    "name": "Edna-Maude Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.742765,
+    -71.53245
+   ],
+   "source": "https://www.openstreetmap.org/node/4310085924",
+   "checked": false,
+   "river": null,
+   "lake": null
+  }
+ ],
+ "israel": [
+  {
+   "spot": {
+    "id": "sandwich-town-beach",
+    "name": "Sandwich Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 10,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Barville Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.782126,
+    -71.4727
+   ],
+   "source": "https://www.openstreetmap.org/way/318865488",
+   "checked": false,
+   "river": null,
+   "lake": "Barville Pond"
+  },
+  {
+   "spot": {
+    "id": "birch-beach",
+    "name": "Birch Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.743044,
+    -71.531066
+   ],
+   "source": "https://www.openstreetmap.org/node/4310085925",
+   "checked": false,
+   "river": null,
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "bearcamp-beach",
+    "name": "Bearcamp Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 15,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Meadow Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.81773,
+    -71.361906
+   ],
+   "source": "https://www.openstreetmap.org/way/931640947",
+   "checked": false,
+   "river": "Meadow Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "center-harbor-town-beach",
+    "name": "Center Harbor Town Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 20,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Lake Kanasatka. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.707901,
+    -71.460709
+   ],
+   "source": "https://www.openstreetmap.org/way/1220406198",
+   "checked": false,
+   "river": null,
+   "lake": "Lake Kanasatka"
+  }
+ ],
+ "iron": [
+  {
+   "spot": {
+    "id": "beach-on-the-saco-river",
+    "name": "Beach on the Saco River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 25,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Saco River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.994813,
+    -71.119064
+   ],
+   "source": "https://www.openstreetmap.org/way/170993785",
+   "checked": false,
+   "river": "Saco River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01064500",
+    "name": "Saco River near Conway, NH",
+    "location": [
+     43.990833,
+     -71.090556
+    ],
+    "median_flow_cfs": {
+     "1": 594.0,
+     "2": 388.5,
+     "3": 836.0,
+     "4": 1965.0,
+     "5": 1565.0,
+     "6": 651.0,
+     "7": 398.5,
+     "8": 273.5,
+     "9": 207.0,
+     "10": 353.0,
+     "11": 685.5,
+     "12": 750.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "conway-lake-public-beach",
+    "name": "Conway Lake Public Beach",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Mill Brook. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.985298,
+    -71.052113
+   ],
+   "source": "https://www.openstreetmap.org/way/1382103542",
+   "checked": false,
+   "river": "Mill Brook",
+   "lake": null
+  },
+  {
+   "spot": {
+    "id": "geneva-beach",
+    "name": "Geneva Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.94135,
+    -71.134207
+   ],
+   "source": "https://www.openstreetmap.org/way/845866156",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "porridge-shore-beach",
+    "name": "Porridge Shore Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.942226,
+    -71.126087
+   ],
+   "source": "https://www.openstreetmap.org/way/845866169",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  }
  ]
 }

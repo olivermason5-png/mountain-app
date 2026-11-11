@@ -39,6 +39,8 @@ from .food import DRIVE_MPH, ROAD_FACTOR
 from .route import METERS_PER_MILE, Point, haversine_m
 from .sources import USER_AGENT, fetch_overpass
 
+SWIM_TIMEOUT_S = 60
+
 HERE = Path(__file__).resolve().parent
 HIKES_FILE = HERE / "hikes.json"
 SPOTS_FILE = HERE.parents[1] / "frontend" / "data" / "swim-spots.json"
@@ -274,7 +276,9 @@ def with_picks(hike: dict, existing: list[dict], picks: list[dict]) -> list[dict
 
 def build(hike: dict, existing: list[dict]) -> list[dict]:
     trailhead = tuple(hike["waypoints"][0]["near"])
-    elements = fetch_overpass(swim_query(trailhead))["elements"]
+    # Swim spots are optional, so a busy map server gets one short try per server instead of holding
+    # up a push; ship.ps1 still puts the hikes live, and the next run tries again.
+    elements = fetch_overpass(swim_query(trailhead), attempts_per_server=1, timeout_s=SWIM_TIMEOUT_S)["elements"]
     spots = merge(existing, found_spots(elements, trailhead))
     # Every river spot without a gauge gets one, if its river has one: hand-added spots too, once
     # they name their river.
