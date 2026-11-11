@@ -1,7 +1,7 @@
 """Planning pages drawn on the server from the same forecasts and ratings as each hike's page, so they
 read without scripts and show up in search: this weekend's hikes (/weekend) and a guide to each base
 town (/towns/<town>). Every hike is rated for the site's typical outing (hiking at a standard pace,
-shoes with good tread, no traction), starting at 8 AM.
+shoes with good tread, microspikes from October through May), starting at 8 AM.
 
 The weekend page also gives the owner a ready-to-send Friday email (email_draft).
 """
@@ -309,8 +309,9 @@ def _hike_link(row: dict) -> str:
 def weekend_page(data: dict, signup: str | None = None, frontend_dir: Path = FRONTEND_DIR) -> str:
     e = html.escape
     top = highlights(data, frontend_dir)
+    spikes = " and microspikes" if data["days"] and widget.typical_traction(date.fromisoformat(data["days"][0]["date"])) != "none" else ""
     parts = ['    <p class="guide-lede">Every hike on the site, rated for each day of the weekend for a regular day hike '
-             "with an 8 AM start, so you can pick your peak over coffee. Tap a hike to change the start time, pace or gear.</p>"]
+             f"with an 8 AM start{spikes}, so you can pick your peak over coffee. Tap a hike to change the start time, pace or gear.</p>"]
     if top:
         parts.append(f'    <p class="guide-headline">{e(top["headline"])}</p>')
     parts.append('    <div class="weekend-body">')   # on a phone, the cards move below the ratings
@@ -434,7 +435,8 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     tabs = "".join(f'<a href="/?day={d["date"]}"{current if d is day else ""}>{e(d["label"])}</a>' for d in days)
     body = [f'    <nav class="home-days" aria-label="Day">{tabs}</nav>',
             f'    <p class="guide-lede">{len(good)} {"hike looks" if len(good) == 1 else "hikes look"} good {e(when)}, '
-            f'rated from the mountain forecast for a regular day hike starting at {e(day["start"])}.</p>' if good else
+            f'rated from the mountain forecast for a regular day hike starting at {e(day["start"])}'
+            f'{", with microspikes" if widget.typical_traction(date.fromisoformat(day["date"])) != "none" else ""}.</p>' if good else
             f'    <p class="guide-lede">It\'s a tough day up high {e(when)}: nothing rates good to go with a {e(day["start"])} start. '
             "Open a hike to try a later start, or look at another day.</p>"]
     if picks:

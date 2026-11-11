@@ -6,7 +6,7 @@ from unittest import mock
 from app import service, weather
 from app.weather import (
     TRAIL_TZ, build_days, build_forecast, build_history, build_periods, build_uv, expand_hourly,
-    freezing_level_ft, high_point, parse_duration, sun_elevation_deg,
+    freezing_level_ft, high_point, parse_duration, snow_cover, snow_points, sun_elevation_deg,
 )
 
 NOW = datetime(2026, 10, 13, 9, 30, tzinfo=TRAIL_TZ)
@@ -168,6 +168,52 @@ class HistoryAndDaysTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in periods], ["Today", "Tonight"])
         self.assertEqual(periods[0]["wind"], "5 to 10 mph NW")
         self.assertEqual(periods[1]["precip_pct"], 0)
+
+
+class SnowTests(unittest.TestCase):
+    ROUTE = {"route": {"profile": [[0, 1000], [1, 1600], [2, 2300], [3, 3000], [4, 1000]],
+                       "path": [[44.0, -71.0], [44.01, -71.0], [44.02, -71.0], [44.03, -71.0], [44.0, -71.0]]}}
+
+    def place(self, depth, unit="m"):
+        times = [(NOW.replace(minute=0) + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in (-1, 0, 1)]
+        return {"hourly": {"time": times, "snow_depth": [depth, depth, 9.9]}, "hourly_units": {"snow_depth": unit}}
+
+    def test_checks_the_high_point_first_then_the_trailhead_and_the_way_up(self):
+        self.assertEqual(snow_points(self.ROUTE), [(44.03, -71.0, 3000), (44.0, -71.0, 1000),
+                                                   (44.01, -71.0, 1600), (44.02, -71.0, 2300)])
+
+    def test_finds_the_snow_line_and_the_depth_up_high(self):
+        points = snow_points(self.ROUTE)
+        snow = snow_cover([self.place(0.30), self.place(0.0), self.place(0.0), self.place(0.05)], points, NOW)
+        self.assertEqual(snow, {"snow_on_ground_above_ft": 2300, "snow_depth_in": 12})   # the later hour isn't used
+        bare = snow_cover([self.place(0.0)] * 4, points, NOW)
+        self.assertEqual(bare, {"snow_on_ground_above_ft": None, "snow_depth_in": 0})
+        self.assertEqual(snow_cover([self.place(1.0, "ft")] * 4, points, NOW)["snow_depth_in"], 12)
+
+    def test_missing_depths_leave_the_snow_unknown(self):
+        points = snow_points(self.ROUTE)
+        self.assertIsNone(snow_cover([self.place(0.3)], points, NOW))                  # not every point answered
+        self.assertIsNone(snow_cover([{"hourly": {"time": []}}] * 4, points, NOW))
+        self.assertIsNone(snow_cover([self.place(0.3, "furlongs")] * 4, points, NOW))
+
+    def test_snow_reaches_the_rating(self):
+        answers = {"points": {"properties": {"forecastGridData": "grid", "forecast": "periods"}},
+                   "grid": GRID, "periods": NWS_FORECAST}
+        top = {**OPEN_METEO, "hourly": {**OPEN_METEO["hourly"], "snow_depth": [0.25] * len(OPEN_METEO["hourly"]["time"])},
+               "hourly_units": {"snow_depth": "m"}}
+        snowy = [top, self.place(0.25)]   # the high point, then the trailhead
+
+        def fake_get(url):
+            return snowy if "open-meteo" in url else answers["points" if "points" in url else url]
+
+        weather._cache.clear()
+        weather._open_meteo.clear()
+        with mock.patch.object(weather, "get_json", side_effect=fake_get):
+            data = weather.hike_weather(HikeWeatherTests.HIKE, NOW)
+        weather._cache.clear()
+        self.assertEqual(data["history"]["snow_on_ground_above_ft"], 1000)
+        self.assertEqual(data["history"]["snow_depth_in"], 10)
+        self.assertIn("Snow on the ground", data["sources"])
 
 
 class HikeWeatherTests(unittest.TestCase):

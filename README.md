@@ -35,12 +35,23 @@ Then open http://127.0.0.1:8000 for the peak page, or http://127.0.0.1:8000/docs
 for the API docs.
 
 The page fetches the live National Weather Service forecast for each hike (cached for an hour),
-so the server needs internet. Open-Meteo (recent rain, sunrise, sunset, UV) is optional: its free
+so the server needs internet. Open-Meteo (recent rain, sunrise, sunset, UV, and snow on the ground) is optional: its free
 service limits how often it's asked, and Render's servers share addresses with other apps, so it sometimes
 says "too many requests". Then the server works out sunrise and sunset itself, takes recent rain from the
 nearest weather station (or rates the rock as possibly wet, and says so), and leaves UV out. If the National
 Weather Service stops answering, the last forecast is shown for up to six hours, with a note. Swim spots for each hike are listed in `frontend/data/swim-spots.json`
 (see Swim spots below).
+
+## Snow and ice
+
+In the same request, Open-Meteo gives the weather models' snow depth at four points on each hike: the
+high point, the trailhead and two points on the way up. The lowest of them with an inch or more is the
+snow line, and the rating treats every section that reaches it as snowy; the depth at the high point
+decides snowshoes (8 in or more). The rating then says what to wear on your feet (`traction_needed`:
+snowshoes, then crampons for ice on open rock, or microspikes), and the hike page shows it with the snow
+line and depth, marked as a model estimate. From October through May the site's typical outing carries
+microspikes, as hikers here do, so the home page, guides, lists and widget rate snowy hikes for a hiker
+with them. See RULES.md.
 
 ## Put it online
 
@@ -173,7 +184,7 @@ their own sites, showing today's rating for up to four hikes, each linking to it
         width="100%" height="300" style="border:0" loading="lazy"></iframe>
 ```
 
-It rates the typical outing (hiking, standard pace, good tread, no traction) starting at 8 AM, or the
+It rates the typical outing (hiking, standard pace, good tread, microspikes from October through May) starting at 8 AM, or the
 next quarter hour until 11, then tomorrow at 8. Allow about 90 px of height per hike plus 70.
 The server draws it (`backend/app/widget.py`), so the host page needs no script.
 
@@ -253,7 +264,7 @@ names with Abenaki partners before adding them.
 ## The plan sentence
 
 The hike page opens with a typical plan filled in (hiking, the first day offered, 8 AM or the next
-start ahead today, a standard pace, good shoes, no traction), so the hike is rated right away. Once a
+start ahead today, a standard pace, good shoes, microspikes from October through May), so the hike is rated right away. Once a
 visitor changes the plan, their usual way of going (activity, start time, pace, shoes and traction,
 not the day) is remembered in their browser and filled in on their next visit instead. Weight and
 "heat affects me more" are remembered too. Nothing is sent to the server.

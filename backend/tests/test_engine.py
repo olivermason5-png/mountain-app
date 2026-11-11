@@ -100,6 +100,20 @@ class RatingTests(unittest.TestCase):
         self.assertEqual(result.level, Level.NOT_RECOMMENDED)
         self.assertIn("Rain shell", result.gear)
 
+    def test_snow_on_the_ground_up_high_calls_for_traction_and_deep_snow_for_snowshoes(self):
+        snowy = replace(DRY_HISTORY, snow_on_ground_above_ft=2000, snow_depth_in=4)
+        result = run(history=snowy, reports=(), trip=replace(TRIP, traction=Traction.MICROSPIKES))
+        self.assertEqual(segment(result, "s1").ground, Ground.DRY)     # tops out below the snow line
+        self.assertEqual(segment(result, "s2").ground, Ground.SNOW)
+        self.assertEqual(segment(result, "s2").level, Level.CAUTION)   # with microspikes
+        self.assertEqual(result.traction_needed, ("microspikes",))
+        self.assertNotIn("Snowshoes", result.gear)
+        deep = run(history=replace(snowy, snow_depth_in=14), reports=())
+        self.assertEqual(deep.traction_needed, ("snowshoes", "microspikes"))
+        self.assertIn("Snowshoes", deep.gear)
+        self.assertEqual(to_dict(deep)["traction_needed"], ["snowshoes", "microspikes"])
+        self.assertEqual(run().traction_needed, ())                    # no snow or ice: nothing needed
+
     def test_refreeze_makes_ice_and_suggests_crampons(self):
         refreeze = replace(DRY_HISTORY, precip_48h_in=0.5, min_temp_since_precip_f=34)
         trip = replace(TRIP, traction=Traction.MICROSPIKES)
@@ -108,6 +122,7 @@ class RatingTests(unittest.TestCase):
         self.assertEqual(ledges.ground, Ground.ICE)
         self.assertEqual(ledges.level, Level.SERIOUS)
         self.assertIn("crampons", ledges.hazards[0].change_if)
+        self.assertEqual(result.traction_needed, ("crampons",))
         self.assertIn("Crampons", result.gear)
 
     def test_high_gusts_above_treeline(self):

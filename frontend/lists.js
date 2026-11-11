@@ -13,6 +13,9 @@ const PEAK_LISTS = {
     note: "The 52 With a View as revised in 2025. Peaks without a Hike link aren't on the site yet; they're being added. List from ",
     sourceName: "New England Waterfalls" },
 };
+// The months the site's ratings assume microspikes, as hikers here carry them (TRACTION_MONTHS in the
+// risk engine's config).
+const WINTER_MONTHS = new Set([10, 11, 12, 1, 2, 3, 4, 5]);
 const LEVELS = { FAVORABLE: "Good to go", CAUTION: "Caution", SERIOUS: "Serious", NOT_RECOMMENDED: "Not recommended" };
 
 function readClimbed(key) {
@@ -187,7 +190,8 @@ async function startLists() {
     });
     const all = make("section", { class: "my48-all" },
       make("h2", {}, `All ${config.total}, highest first`),
-      make("p", { class: "guide-sub" }, day ? `Ratings are for ${when(day).replace(/^on /, "")}, for a regular day hike starting at ${day.start}. `
+      make("p", { class: "guide-sub" }, day ? `Ratings are for ${when(day).replace(/^on /, "")}, for a regular day hike starting at ${day.start}`
+        + `${WINTER_MONTHS.has(Number(day.date.slice(5, 7))) ? ", with microspikes" : ""}. `
         + "Tick a peak and set the date you climbed it." : "Tick a peak and set the date you climbed it."),
       make("ol", { class: "my48-list" }, rows),
       make("p", { class: "guide-note" }, config.note, make("a", { href: list.source }, config.sourceName), "."));

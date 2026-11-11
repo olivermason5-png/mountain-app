@@ -1,6 +1,6 @@
 """Live weather for a hike: the National Weather Service forecast at its high point, plus
-the last two days of rain, sunrise and sunset, and the UV index from Open-Meteo, and the
-sun's height worked out for every forecast hour.
+the last two days of rain, sunrise and sunset, the UV index and snow on the ground from Open-Meteo,
+and the sun's height worked out for every forecast hour.
 
 Returned in the shapes the risk engine takes, so the page can send them straight
 to /v1/trips/assess and /v1/swims/assess.
@@ -36,6 +36,11 @@ RETRYABLE = (OSError, http.client.HTTPException)
 FT_PER_M = 3.28084
 WET_HOUR_IN = 0.01      # an hour with at least this much rain counts as wet
 FREEZING_RAIN = ("freezing_rain", "freezing_drizzle")
+# Snow on the ground, from the weather models' snow depth at points up the route: the trailhead, the
+# high point and two points between, so the snow line is known to about a third of the climb.
+SNOW_SAMPLES = 4
+SNOW_COVER_IN = 1.0     # this much on the ground counts as snow underfoot (starting value)
+SNOW_DEPTH_TO_IN = {"m": 39.3701, "cm": 0.393701, "mm": 0.0393701, "ft": 12.0, "inch": 1.0, "in": 1.0}
 
 UNIT_CONVERSIONS = {
     "wmoUnit:degC": lambda c: c * 9 / 5 + 32,      # to °F
@@ -291,24 +296,26 @@ def assumed_history(forecast: dict) -> dict:
             "ref_elev_ft": first["ref_elev_ft"], "snow_on_ground_above_ft": None}
 
 
-def open_meteo(lat: float, lon: float) -> dict | None:
-    """Open-Meteo's recent rain, sunrise, sunset and UV, reused for two hours; None when it can't be had.
-    After it says it's been asked too often (its free service is shared, and busy), it's left alone a while."""
-    key = f"{lat:.4f},{lon:.4f}"
+def open_meteo(points: list[tuple[float, float]]) -> list[dict] | None:
+    """Open-Meteo's recent rain, sunrise, sunset, UV and snow depth at each point, the high point first,
+    in one request, reused for two hours; None when it can't be had. After it says it's been asked too
+    often (its free service is shared, and busy), it's left alone a while."""
+    key = ";".join(f"{lat:.4f},{lon:.4f}" for lat, lon in points)
     cached = _open_meteo.get(key)
     if cached and time.monotonic() - cached[0] < OPEN_METEO_CACHE_S:
         return cached[1]
     if time.monotonic() < _open_meteo_paused_until[0]:
         return cached[1] if cached else None
     try:
-        om = get_json(open_meteo_url(lat, lon))
+        answer = get_json(open_meteo_url(points))
     except RateLimited:
         _open_meteo_paused_until[0] = time.monotonic() + RATE_LIMIT_PAUSE_S
         return cached[1] if cached else None
     except RuntimeError:
         return cached[1] if cached else None
-    _open_meteo[key] = (time.monotonic(), om)
-    return om
+    places = answer if isinstance(answer, list) else [answer]   # one place comes back on its own, several as a list
+    _open_meteo[key] = (time.monotonic(), places)
+    return places
 
 
 def high_point(hike: dict) -> tuple[float, float]:
@@ -318,10 +325,45 @@ def high_point(hike: dict) -> tuple[float, float]:
     return lat, lon
 
 
-def open_meteo_url(lat: float, lon: float) -> str:
+def snow_points(hike: dict) -> list[tuple[float, float, float]]:
+    """Where to check for snow on the ground, as (latitude, longitude, elevation in feet): the high point
+    first, then the trailhead and the points on the way up nearest to a third and two thirds of the climb."""
+    profile, path = hike["route"]["profile"], hike["route"]["path"]
+    top = max(range(len(profile)), key=lambda k: profile[k][1])
+    low, high = profile[0][1], profile[top][1]
+    picks = [top, 0]
+    for share in (1 / 3, 2 / 3)[:SNOW_SAMPLES - 2]:
+        target = low + share * (high - low)
+        picks.append(min(range(top + 1), key=lambda k: abs(profile[k][1] - target)))
+    unique = list(dict.fromkeys(picks))
+    return [(path[i][0], path[i][1], profile[i][1]) for i in unique]
+
+
+def snow_cover(places: list[dict], points: list[tuple[float, float, float]], now: datetime) -> dict | None:
+    """Snow on the ground up the route: the lowest checked elevation with snow (the snow line, or None
+    with no snow found) and the depth at the high point in inches. None if the depths didn't come back."""
+    if len(places) != len(points):
+        return None
+    depths = []
+    for place in places:
+        hourly = place.get("hourly", {})
+        values, unit = hourly.get("snow_depth"), place.get("hourly_units", {}).get("snow_depth")
+        if not values or unit not in SNOW_DEPTH_TO_IN:
+            return None
+        hours = [(t, v) for t, v in zip(hourly["time"], values) if v is not None and _local(t) <= now]
+        if not hours:
+            return None
+        depths.append(max(hours[-1][1], 0.0) * SNOW_DEPTH_TO_IN[unit])
+    snowy = [elev for (_, _, elev), depth in zip(points, depths) if depth >= SNOW_COVER_IN]
+    return {"snow_on_ground_above_ft": round(min(snowy)) if snowy else None,
+            "snow_depth_in": round(depths[0])}
+
+
+def open_meteo_url(points: list[tuple[float, float]]) -> str:
     query = urllib.parse.urlencode({
-        "latitude": f"{lat:.4f}", "longitude": f"{lon:.4f}",
-        "hourly": "precipitation,temperature_2m,uv_index", "daily": "sunrise,sunset",
+        "latitude": ",".join(f"{lat:.4f}" for lat, _ in points),
+        "longitude": ",".join(f"{lon:.4f}" for _, lon in points),
+        "hourly": "precipitation,temperature_2m,uv_index,snow_depth", "daily": "sunrise,sunset",
         "past_days": 2, "forecast_days": 4, "timezone": "America/New_York",
         "temperature_unit": "fahrenheit", "precipitation_unit": "inch",
     })
@@ -356,7 +398,9 @@ def _fetch_weather(hike: dict, now: datetime) -> dict:
     point = get_json(NWS_POINTS_URL.format(lat=lat, lon=lon))["properties"]
     grid = get_json(point["forecastGridData"])
     forecast = get_json(point["forecast"])
-    om = open_meteo(lat, lon)
+    checks = snow_points(hike)
+    places = open_meteo([(p_lat, p_lon) for p_lat, p_lon, _ in checks])
+    om = places[0] if places else None
     periods = build_periods(forecast)
     built = build_forecast(grid, now, (lat, lon), build_uv(om) if om else {})
     notices = []
@@ -375,6 +419,9 @@ def _fetch_weather(hike: dict, now: datetime) -> dict:
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError):
             history = assumed_history(built)
             notices.append("Recent rain couldn't be checked, so the rating assumes the rock may be wet.")
+    snow = snow_cover(places, checks, now) if places else None
+    if snow:
+        history = {**history, **snow}
     return {
         "now": now.isoformat(),
         "forecast": built,
@@ -385,5 +432,6 @@ def _fetch_weather(hike: dict, now: datetime) -> dict:
         "wind_dir": forecast["properties"]["periods"][0].get("windDirection", ""),
         "notice": " ".join(notices),
         "sources": "Forecast and recent weather from the National Weather Service."
-                   + (" Recent rain, sunrise, sunset and UV index from Open-Meteo." if om else ""),
+                   + (" Recent rain, sunrise, sunset and UV index from Open-Meteo." if om else "")
+                   + (" Snow on the ground estimated from weather models, through Open-Meteo." if snow else ""),
     }

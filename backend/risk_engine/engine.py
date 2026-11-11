@@ -328,8 +328,23 @@ def _route_hazards(route: Route, alerts: Iterable[str], trip: Trip,
     return hazards
 
 
+def _traction_needed(route: Route, segments: list[SegmentAssessment], history: RecentHistory) -> tuple[str, ...]:
+    """What to wear on your feet for the snow and ice expected on the route, most needed first: snowshoes
+    for deep snow up high, then crampons for ice on open rock, or else microspikes for any snow or ice."""
+    by_id = {s.id: s for s in route.segments}
+    rated = [(by_id[a.segment_id], a.ground) for a in segments if a.ground is not None]
+    if not any(g >= Ground.SNOW for _, g in rated):
+        return ()
+    needed = []
+    if (history.snow_depth_in or 0) >= C.SNOWSHOE_DEPTH_IN:
+        needed.append("snowshoes")
+    icy_rock = any(g is Ground.ICE and seg.surface is not Surface.TRAIL for seg, g in rated)
+    needed.append("crampons" if icy_rock else "microspikes")
+    return tuple(needed)
+
+
 def _gear(route: Route, segments: list[SegmentAssessment], any_precip: bool,
-          trip: Trip, max_uv: float) -> list[str]:
+          trip: Trip, max_uv: float, traction: tuple[str, ...] = ()) -> list[str]:
     by_id = {s.id: s for s in route.segments}
     rated = [(by_id[a.segment_id], a) for a in segments if a.ground is not None]
     exposed_ground = [a.ground for seg, a in rated if seg.surface is not Surface.TRAIL]
@@ -347,6 +362,8 @@ def _gear(route: Route, segments: list[SegmentAssessment], any_precip: bool,
         gear.append("Microspikes")
     if any(g is Ground.ICE for g in exposed_ground):
         gear.append("Crampons")
+    if "snowshoes" in traction:
+        gear.append("Snowshoes")
     if max_uv >= C.UV_PROTECT_INDEX:
         gear.append(f"Sunscreen, sunglasses, and a hat (UV index up to {max_uv:.0f} on open sections)")
     return gear
@@ -447,6 +464,7 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
     worst = max(known, default=None)
     has_unknown = any(a.level is None for a in assessments)
     overall = None if has_unknown and worst is not Level.NOT_RECOMMENDED else worst
+    traction = _traction_needed(route, assessments, history)
 
     return TripAssessment(
         level=overall,
@@ -455,13 +473,14 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
         route_hazards=route_hazards,
         est_finish=finish,
         latest_start=latest_start,
-        gear=_gear(route, assessments, any_precip, trip, max_uv),
+        gear=_gear(route, assessments, any_precip, trip, max_uv, traction),
         water_by_segment=_water_by_segment(route, forecast, trip, assessments),
         water_for_lb=trip.weight_lb or C.WATER_REFERENCE_LB,
         water_reserve_bottles=C.WATER_RESERVE_BOTTLES if trip.heat_sensitive or any(
             h.code == "HEAT" for a in assessments for h in a.hazards) else 0,
         forecast_age_min=int(forecast_age.total_seconds() // 60),
         rules_version=C.RULES_VERSION,
+        traction_needed=traction,
     )
 
 
@@ -506,6 +525,7 @@ def to_dict(assessment: TripAssessment) -> dict:
             "water_oz": None if assessment.water_by_segment is None else round(assessment.water_by_segment[i], 1),
         } for i, s in enumerate(assessment.segments)],
         "gear": assessment.gear,
+        "traction_needed": list(assessment.traction_needed),
         "water": None if assessment.water_oz is None else {
             "oz": round(assessment.water_oz),
             "bottles": math.ceil(round(assessment.water_oz) / C.BOTTLE_OZ),

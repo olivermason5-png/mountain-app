@@ -6,7 +6,7 @@ Each value is labeled with its basis:
                    and incident data; not yet validated
 """
 
-RULES_VERSION = "1.4.0"
+RULES_VERSION = "1.5.0"
 
 NOTICE = (
     "Informational only. Mountain conditions change quickly and forecasts can be "
@@ -65,6 +65,10 @@ MODEL_PRECIP_SPREAD = 0.30
 # Months when traction is on the gear list regardless of forecast
 # (White Mountains shoulder and winter season practice)
 TRACTION_MONTHS = frozenset({10, 11, 12, 1, 2, 3, 4, 5})
+
+# Snowshoes once the snow on the ground up high is deeper than about boot top, where hikers on foot
+# sink in and leave postholes (starting value)
+SNOWSHOE_DEPTH_IN = 8
 
 # Heat stress, as wet bulb globe temperature (WBGT, F): the measure used for exercise in heat,
 # combining air temperature, humidity and sun. Limits from the WBGT activity table in the MSD

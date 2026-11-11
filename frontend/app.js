@@ -1035,7 +1035,7 @@ function renderVerdict(result, day) {
       el("span", { class: "verdict-length" }, `A ${duration(finish - start)} hike, starting ${clock(result.segments[0].enter)}`),
       el("span", { class: "verdict-spare" }, note)),
     daylightStrip(start, finish, sunrise, sunset),
-    el("div", { class: "verdict-notes" }, turnaround(finish, day), ankleWarning()),
+    el("div", { class: "verdict-notes" }, winterNote(result), turnaround(finish, day), ankleWarning()),
     realityCheck(),
     nearbyHikes());
 }
@@ -1189,6 +1189,24 @@ function turnaround(finish, day) {
   return el("p", { class: "verdict-turnaround" },
     el("strong", {}, "Turnaround: "), `leave the summit by ${clock(addMinutes(day.sunset, -descentMin))} to be down by sunset, `
       + `and if you're not there by then, turn back anyway. The way down takes about ${duration(descentMin * 60000)}.`);
+}
+
+// Snow and ice: how far down the snow reaches and how deep it is up high, from the weather models'
+// snow depth, and what to wear on your feet for what the rating expects on the route.
+const TRACTION_WORDS = { snowshoes: "snowshoes", microspikes: "microspikes", crampons: "crampons for the icy open rock" };
+
+function winterNote(result) {
+  const need = result.traction_needed ?? [];
+  const { snow_on_ground_above_ft: line, snow_depth_in: depth } = peak.history ?? {};
+  const snowy = line != null;
+  if (!need.length && !snowy) return null;
+  const words = need.map((t) => TRACTION_WORDS[t]);
+  const trailhead = peak.route.profile[0][1];
+  const where = line <= trailhead ? "from the trailhead up" : `from about ${feet(Math.round(line / 100) * 100)} up`;
+  const parts = [snowy ? `Snow on the ground ${where}${depth ? `, about ${depth} in near the top` : ""}.` : "Snow or ice likely on the way."];
+  if (words.length) parts.push(`Bring ${words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0]}.`);
+  if (snowy) parts.push("The depth is a weather-model estimate, so check recent trail reports too.");
+  return el("p", { class: "verdict-winter" }, el("strong", {}, "Snow and ice: "), parts.join(" "));
 }
 
 // A length of time as "2 h 35 min", "3 h" or "45 min", to the nearest 5 minutes.
@@ -2827,7 +2845,15 @@ let tripSeq = 0;
 
 // Before a plan is filled in, the alert line still warns about today's conditions: it rates a typical
 // outing (the first day offered, starting at 8 AM or the next start ahead, a standard pace, good shoes,
-// no traction) and shows only its alerts, with no rating. A plan, once complete, takes over the line.
+// microspikes in the months hikers here carry them) and shows only its alerts, with no rating. A plan,
+// once complete, takes over the line.
+// The typical outing's traction: microspikes from October through May, as the rating's gear list says
+// (TRACTION_MONTHS in the risk engine's config), otherwise none.
+const TRACTION_MONTHS = new Set([10, 11, 12, 1, 2, 3, 4, 5]);
+function typicalTraction(date) {
+  return TRACTION_MONTHS.has(Number(date.slice(5, 7))) ? "microspikes" : "none";
+}
+
 // The typical outing's first day and start: 8 AM, or the next start still ahead today.
 function typicalStart() {
   const [date] = PLAN_CHOICES.day.options[0] ?? [];
@@ -2835,7 +2861,7 @@ function typicalStart() {
 }
 
 // Fills every empty part of the plan with the typical outing (hiking, the first day offered, its
-// typical start, a standard pace, good shoes, no traction), so the page rates the hike as soon as it
+// typical start, a standard pace, good shoes, its traction), so the page rates the hike as soon as it
 // opens. A pace remembered from an earlier visit is kept. The note says it's a starting point, until
 // the plan is changed.
 function fillTypicalPlan(form, usual = false) {
@@ -2843,7 +2869,7 @@ function fillTypicalPlan(form, usual = false) {
   if (!date) return;
   const [h, m] = start.split(":").map(Number);
   const typical = { activity: "hike", day: date, time: `${h % 12 || 12}:${String(m).padStart(2, "0")}`,
-                    half: h >= 12 ? "pm" : "am", pace: "1", tread: "good", ankle: "low", traction: "none" };
+                    half: h >= 12 ? "pm" : "am", pace: "1", tread: "good", ankle: "low", traction: typicalTraction(date) };
   for (const key of PLAN_ORDER) {
     if (!form.elements[key].value) form.elements[key].value = typical[key];
     showChoice(form, key);
@@ -2863,7 +2889,7 @@ async function conditionAlerts(form) {
   if (!day) return;
   try {
     const result = await postJson("/v1/trips/assess", tripRequest({
-      start: withClock(day.sunset, start), sunset: day.sunset, activity: "hike", tread: "good", traction: "none",
+      start: withClock(day.sunset, start), sunset: day.sunset, activity: "hike", tread: "good", traction: typicalTraction(date),
       weight_lb: null, pace_factor: 1, heat_sensitive: false,
     }));
     if (seq === tripSeq && missingChoices(form).length) {

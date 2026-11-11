@@ -118,6 +118,7 @@ class RecentHistory:
     min_temp_since_precip_f: float   # at ref_elev_ft
     ref_elev_ft: float
     snow_on_ground_above_ft: float | None = None
+    snow_depth_in: float | None = None    # on the ground at the route's high point
 
 
 @dataclass(frozen=True)
@@ -175,6 +176,7 @@ class TripAssessment:
     water_reserve_bottles: int       # extra bottles to carry, beyond what to drink
     forecast_age_min: int
     rules_version: str
+    traction_needed: tuple[str, ...] = ()   # what to wear on your feet for snow and ice, most needed first
 
     @property
     def water_oz(self) -> float | None:

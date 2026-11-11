@@ -2,7 +2,8 @@
 in an iframe, showing today's rating for up to four nearby hikes, each linking to its full page here.
 
 Each hike is rated for the typical outing the site starts everyone with (hiking, a standard pace,
-shoes with good tread, no traction), starting at 8 AM, or at the next quarter hour later in the
+shoes with good tread, and microspikes from October through May, when hikers here carry them),
+starting at 8 AM, or at the next quarter hour later in the
 morning, or tomorrow at 8 AM once it's past 11. Drawn on the server, so the host page needs no script.
 """
 from __future__ import annotations
@@ -10,8 +11,10 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+
+from risk_engine.config import TRACTION_MONTHS
 
 from . import pages, service, weather
 from .schemas import TripAssessRequest
@@ -56,6 +59,11 @@ def rate(hike: dict, live: dict) -> dict | None:
     return rate_on(hike, live, *chosen) if chosen else None
 
 
+def typical_traction(day: date) -> str:
+    """The typical outing's traction: microspikes in the months hikers here carry them, otherwise none."""
+    return "microspikes" if day.month in TRACTION_MONTHS else "none"
+
+
 def rate_on(hike: dict, live: dict, day: dict, start: str) -> dict:
     """The hike's rating for the typical outing on a forecast day, starting at HH:MM."""
     now = datetime.fromisoformat(live["now"])
@@ -64,7 +72,7 @@ def rate_on(hike: dict, live: dict, day: dict, start: str) -> dict:
     request = TripAssessRequest(
         now=now, route=hike["route"], forecast=live["forecast"], history=live["history"],
         trip={"start": begin, "sunset": sunset, "activity": "hike",
-              "tread": "good", "traction": "none", "pace_factor": 1.0})
+              "tread": "good", "traction": typical_traction(begin.date()), "pace_factor": 1.0})
     result = service.assess_trip(request.model_dump())
     return {"level": result["level"], "when": f"{day['label']}, starting {clock(start)}",
             "back_by": clock(result["est_finish"][11:16]),

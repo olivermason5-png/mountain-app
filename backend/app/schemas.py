@@ -69,6 +69,7 @@ class HistoryIn(BaseModel):
     min_temp_since_precip_f: float
     ref_elev_ft: float
     snow_on_ground_above_ft: float | None = None
+    snow_depth_in: float | None = Field(default=None, ge=0, description="Snow on the ground at the route's high point")
 
 
 class TrailReportIn(BaseModel):

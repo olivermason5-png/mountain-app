@@ -1,7 +1,7 @@
 import json
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from unittest import mock
 
@@ -34,6 +34,11 @@ class PlanTests(unittest.TestCase):
 class PlainReasonTests(unittest.TestCase):
     def reason(self, code, message):
         return widget.plain_reason({"code": code, "message": message})
+
+    def test_the_typical_outing_carries_microspikes_from_october_through_may(self):
+        self.assertEqual(widget.typical_traction(date(2026, 11, 14)), "microspikes")
+        self.assertEqual(widget.typical_traction(date(2026, 5, 30)), "microspikes")
+        self.assertEqual(widget.typical_traction(date(2026, 7, 4)), "none")
 
     def test_reasons_read_like_advice(self):
         self.assertEqual(self.reason("FOOTING", "Wet surfaces likely on open rock (tread: good, traction: none)."),

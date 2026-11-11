@@ -1,4 +1,4 @@
-# Risk Engine Rules (v1.4.0)
+# Risk Engine Rules (v1.5.0)
 
 Scope: hiking, trail running, and swimming in the White Mountains. The engine rates a planned trip section by section, for the hours the user is expected to be on each section, then rates the trip as a whole. The website and the public API both call this one engine, so people and AI agents always get the same answer.
 
@@ -22,7 +22,7 @@ The engine never outputs the word "safe."
 |---|---|
 | Route | Ordered segments, each with length, elevation gain, low and high elevation, surface (trail, slab, scramble), whether it is above treeline, and how much sun reaches it (shade, partial, open; by default open above treeline and shade below). Route-level flags for official closure and radar coverage gaps. |
 | Forecast | Hourly temperature (at a reference elevation), wind and gusts at the route's high point, precipitation probability, freezing level, thunder probability, visibility, freezing rain flag; and, when available, dew point, cloud cover, the sun's height and the UV index. Issue time, source models, and how much the models disagree. |
-| Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, observed snow line if known. |
+| Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, and, when known, the snow line (the lowest elevation with snow on the ground) and the snow depth at the route's high point. The website estimates both from the weather models' snow depth at the trailhead, the high point and two points between. |
 | Trail reports | Time, elevation, and observed surface: dry, wet, snow, or ice. |
 | Trip | Start time, sunset, activity, shoe tread (good, worn, unknown), traction (none, microspikes, crampons, unknown), pace factor, body weight (optional, for water), and whether heat affects the hiker more. |
 | Alerts | Active National Weather Service alerts for the area. |
@@ -100,9 +100,13 @@ Each segment starts at High and drops one level for each of these: forecast olde
 - The trip's rating is the worst of its segments and route hazards. If any segment is Unknown, the trip is Unknown, unless something else already makes it Not recommended.
 - The trip's confidence is its lowest segment confidence.
 
+## Traction
+
+The output names what to wear on your feet for the snow and ice it expects on the route, most needed first. With no snow or ice expected on any segment, nothing. Otherwise, snowshoes when the snow on the ground at the high point is 8 in or deeper; then crampons when ice is expected on slabs or ledges, or else microspikes.
+
 ## Gear list
 
-Always a headlamp with spare batteries. Then, when the condition applies: a rain shell (precipitation expected); an insulating layer, hat, and gloves (any section above treeline, or wind chill of 40°F or below); footwear with good tread (wet, snow, or ice on slabs or ledges); microspikes (October through May, or snow or ice anywhere); crampons (ice on slabs or ledges); sunscreen, sunglasses, and a hat (UV index 3 or more while on a section open to the sun).
+Always a headlamp with spare batteries. Then, when the condition applies: a rain shell (precipitation expected); an insulating layer, hat, and gloves (any section above treeline, or wind chill of 40°F or below); footwear with good tread (wet, snow, or ice on slabs or ledges); microspikes (October through May, or snow or ice anywhere); crampons (ice on slabs or ledges); snowshoes (when the traction above calls for them); sunscreen, sunglasses, and a hat (UV index 3 or more while on a section open to the sun).
 
 ## Drinking water
 
@@ -110,7 +114,7 @@ Each hour on each section, a hiker of 154 lb drinks 17 oz in mild conditions, ri
 
 ## Output
 
-Every response includes the rules version, rating, confidence, forecast age, estimated finish, latest start, the top three reasons with what would change them, per-segment detail, the gear list, and a notice that the rating is informational. API terms should require agents to pass on the rating, confidence, and notice together.
+Every response includes the rules version, rating, confidence, forecast age, estimated finish, latest start, the top three reasons with what would change them, per-segment detail, the traction needed, the gear list, and a notice that the rating is informational. API terms should require agents to pass on the rating, confidence, and notice together.
 
 ## Swimming
 
