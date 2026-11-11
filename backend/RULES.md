@@ -22,7 +22,7 @@ The engine never outputs the word "safe."
 |---|---|
 | Route | Ordered segments, each with length, elevation gain, low and high elevation, surface (trail, slab, scramble), whether it is above treeline, and how much sun reaches it (shade, partial, open; by default open above treeline and shade below). Route-level flags for official closure and radar coverage gaps. |
 | Forecast | Hourly temperature (at a reference elevation), wind and gusts at the route's high point, precipitation probability, freezing level, thunder probability, visibility, freezing rain flag; and, when available, dew point, cloud cover, the sun's height and the UV index. Issue time, source models, and how much the models disagree. |
-| Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, and, when known, the snow line (the lowest elevation with snow on the ground) and the snow depth at the route's high point. The website estimates both from the weather models' snow depth at the trailhead, the high point and two points between. |
+| Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, and, when known, the snow line (the lowest elevation with snow on the ground) and the snow depth at the route's highest point below treeline (wind scours open summits, so the depth there says little). The website estimates both from the weather models' snow depth at the trailhead, the high point and two points between. |
 | Trail reports | Time, elevation, and observed surface: dry, wet, snow, or ice. |
 | Trip | Start time, sunset, activity, shoe tread (good, worn, unknown), traction (none, microspikes, crampons, unknown), pace factor, body weight (optional, for water), and whether heat affects the hiker more. |
 | Alerts | Active National Weather Service alerts for the area. |
@@ -80,6 +80,7 @@ WBGT in shade is 0.7 × wet-bulb temperature + 0.3 × air temperature, with the 
 | Hazard | Rating |
 |---|---|
 | Official closure | Not recommended |
+| Route through avalanche terrain (such as Tuckerman Ravine), November through May | Serious, with a link to the Mount Washington Avalanche Center forecast |
 | NWS Blizzard, High Wind, Ice Storm, or Winter Storm Warning | Not recommended |
 | Any other NWS Warning | Serious |
 | NWS Watch or Advisory | Caution |
@@ -102,7 +103,7 @@ Each segment starts at High and drops one level for each of these: forecast olde
 
 ## Traction
 
-The output names what to wear on your feet for the snow and ice it expects on the route, most needed first. With no snow or ice expected on any segment, nothing. Otherwise, snowshoes when the snow on the ground at the high point is 8 in or deeper; then crampons when ice is expected on slabs or ledges, or else microspikes.
+The output names what to wear on your feet for the snow and ice it expects on the route, most needed first. With no snow or ice expected on any segment, nothing. Otherwise, snowshoes when the snow on the ground at the highest point below treeline is 8 in or deeper; then crampons when ice is expected on slabs or ledges, or else microspikes.
 
 ## Gear list
 
@@ -164,7 +165,7 @@ Water quality at most wild spots is estimated from rain, not measured, so those 
 
 ## Not covered yet
 
-Stream crossings on hiking routes, avalanche terrain, user fitness or medical conditions, hunting seasons, closures missing from the input feed, and wildlife.
+Stream crossings on hiking routes, avalanche danger itself (the engine flags avalanche terrain and sends hikers to the avalanche forecast, but doesn't rate the snowpack), user fitness or medical conditions, hunting seasons, closures missing from the input feed, and wildlife.
 
 ## Running the tests
 

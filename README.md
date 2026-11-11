@@ -46,12 +46,15 @@ Weather Service stops answering, the last forecast is shown for up to six hours,
 
 In the same request, Open-Meteo gives the weather models' snow depth at four points on each hike: the
 high point, the trailhead and two points on the way up. The lowest of them with an inch or more is the
-snow line, and the rating treats every section that reaches it as snowy; the depth at the high point
-decides snowshoes (8 in or more). The rating then says what to wear on your feet (`traction_needed`:
+snow line, and the rating treats every section that reaches it as snowy; the depth at the highest point
+checked below treeline decides snowshoes (8 in or more), since wind scours the open summits. The rating then says what to wear on your feet (`traction_needed`:
 snowshoes, then crampons for ice on open rock, or microspikes), and the hike page shows it with the snow
 line and depth, marked as a model estimate. From October through May the site's typical outing carries
 microspikes, as hikers here do, so the home page, guides, lists and widget rate snowy hikes for a hiker
-with them. See RULES.md.
+with them, and say so wherever the rating shows. Hikes through avalanche terrain set `"avalanche_terrain": true`
+in `hikes.json` (Mount Washington and Tuckerman Ravine, by the Tuckerman Ravine Trail): from November
+through May they rate Serious at best and the page links the Mount Washington Avalanche Center forecast.
+See RULES.md.
 
 ## Put it online
 

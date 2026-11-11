@@ -28,7 +28,7 @@ def build_segment(s: Data) -> Segment:
 def build_route(d: Data) -> Route:
     segments = tuple(build_segment(s) for s in d["segments"])
     return Route(id=d["id"], name=d["name"], segments=segments,
-                 closed=d["closed"], radar_gap=d["radar_gap"])
+                 closed=d["closed"], avalanche_terrain=d.get("avalanche_terrain", False), radar_gap=d["radar_gap"])
 
 
 def build_forecast(d: Data) -> Forecast:

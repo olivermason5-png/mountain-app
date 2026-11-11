@@ -36,6 +36,7 @@ class RouteIn(BaseModel):
     name: str
     segments: list[SegmentIn] = Field(min_length=1)
     closed: bool = False
+    avalanche_terrain: bool = Field(default=False, description="The route crosses avalanche terrain")
     radar_gap: bool = False
 
 
@@ -69,7 +70,7 @@ class HistoryIn(BaseModel):
     min_temp_since_precip_f: float
     ref_elev_ft: float
     snow_on_ground_above_ft: float | None = None
-    snow_depth_in: float | None = Field(default=None, ge=0, description="Snow on the ground at the route's high point")
+    snow_depth_in: float | None = Field(default=None, ge=0, description="Snow on the ground at the route's highest point below treeline")
 
 
 class TrailReportIn(BaseModel):

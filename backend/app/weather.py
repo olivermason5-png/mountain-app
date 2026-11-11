@@ -325,9 +325,20 @@ def high_point(hike: dict) -> tuple[float, float]:
     return lat, lon
 
 
-def snow_points(hike: dict) -> list[tuple[float, float, float]]:
-    """Where to check for snow on the ground, as (latitude, longitude, elevation in feet): the high point
-    first, then the trailhead and the points on the way up nearest to a third and two thirds of the climb."""
+def _above_treeline(route: dict, mi: float) -> bool:
+    """Whether the route is above treeline at a mile, from its sections in order."""
+    end = 0.0
+    for segment in route.get("segments", []):
+        end += segment["length_mi"]
+        if mi <= end + 1e-6:
+            return segment["above_treeline"]
+    return False
+
+
+def snow_points(hike: dict) -> list[tuple[float, float, float, bool]]:
+    """Where to check for snow on the ground, as (latitude, longitude, elevation in feet, above treeline):
+    the high point first, then the trailhead and the points on the way up nearest to a third and two
+    thirds of the climb."""
     profile, path = hike["route"]["profile"], hike["route"]["path"]
     top = max(range(len(profile)), key=lambda k: profile[k][1])
     low, high = profile[0][1], profile[top][1]
@@ -336,12 +347,14 @@ def snow_points(hike: dict) -> list[tuple[float, float, float]]:
         target = low + share * (high - low)
         picks.append(min(range(top + 1), key=lambda k: abs(profile[k][1] - target)))
     unique = list(dict.fromkeys(picks))
-    return [(path[i][0], path[i][1], profile[i][1]) for i in unique]
+    return [(path[i][0], path[i][1], profile[i][1], _above_treeline(hike["route"], profile[i][0])) for i in unique]
 
 
-def snow_cover(places: list[dict], points: list[tuple[float, float, float]], now: datetime) -> dict | None:
+def snow_cover(places: list[dict], points: list[tuple[float, float, float, bool]], now: datetime) -> dict | None:
     """Snow on the ground up the route: the lowest checked elevation with snow (the snow line, or None
-    with no snow found) and the depth at the high point in inches. None if the depths didn't come back."""
+    with no snow found) and the depth in inches at the highest point checked below treeline, since wind
+    scours the open summits and the models' depth up there says little about the snow underfoot.
+    None if the depths didn't come back."""
     if len(places) != len(points):
         return None
     depths = []
@@ -354,9 +367,10 @@ def snow_cover(places: list[dict], points: list[tuple[float, float, float]], now
         if not hours:
             return None
         depths.append(max(hours[-1][1], 0.0) * SNOW_DEPTH_TO_IN[unit])
-    snowy = [elev for (_, _, elev), depth in zip(points, depths) if depth >= SNOW_COVER_IN]
+    snowy = [elev for (_, _, elev, _), depth in zip(points, depths) if depth >= SNOW_COVER_IN]
+    wooded = [(elev, depth) for (_, _, elev, open_), depth in zip(points, depths) if not open_]
     return {"snow_on_ground_above_ft": round(min(snowy)) if snowy else None,
-            "snow_depth_in": round(depths[0])}
+            "snow_depth_in": round(max(wooded)[1] if wooded else depths[0])}
 
 
 def open_meteo_url(points: list[tuple[float, float]]) -> str:
@@ -399,7 +413,7 @@ def _fetch_weather(hike: dict, now: datetime) -> dict:
     grid = get_json(point["forecastGridData"])
     forecast = get_json(point["forecast"])
     checks = snow_points(hike)
-    places = open_meteo([(p_lat, p_lon) for p_lat, p_lon, _ in checks])
+    places = open_meteo([(p_lat, p_lon) for p_lat, p_lon, _, _ in checks])
     om = places[0] if places else None
     periods = build_periods(forecast)
     built = build_forecast(grid, now, (lat, lon), build_uv(om) if om else {})

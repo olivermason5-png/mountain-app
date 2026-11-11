@@ -69,12 +69,15 @@ def rate_on(hike: dict, live: dict, day: dict, start: str) -> dict:
     now = datetime.fromisoformat(live["now"])
     sunset = datetime.fromisoformat(day["sunset"])
     begin = sunset.replace(hour=int(start[:2]), minute=int(start[3:]), second=0, microsecond=0)
+    traction = typical_traction(begin.date())
     request = TripAssessRequest(
         now=now, route=hike["route"], forecast=live["forecast"], history=live["history"],
         trip={"start": begin, "sunset": sunset, "activity": "hike",
-              "tread": "good", "traction": typical_traction(begin.date()), "pace_factor": 1.0})
+              "tread": "good", "traction": traction, "pace_factor": 1.0})
     result = service.assess_trip(request.model_dump())
-    return {"level": result["level"], "when": f"{day['label']}, starting {clock(start)}",
+    # Wherever the rating shows, it says when it counts on microspikes, so a hiker without them knows.
+    return {"level": result["level"],
+            "when": f"{day['label']}, starting {clock(start)}" + (", with microspikes" if traction != "none" else ""),
             "back_by": clock(result["est_finish"][11:16]),
             "reason": plain_reason(result["top_reasons"][0]) if result["top_reasons"] else None}
 
@@ -106,6 +109,8 @@ def plain_reason(reason: dict) -> str:
         return f"Gusts to {m.group(1)} mph above treeline around {m.group(2)}: dress for the wind, or turn back at treeline."
     if code == "CLOSED":
         return "The trail is closed for now."
+    if code == "AVALANCHE":
+        return "Crosses avalanche terrain: read the Mount Washington Avalanche Center forecast first."
     return message
 
 

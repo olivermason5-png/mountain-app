@@ -11,6 +11,7 @@
   "id": "washington",
   "name": "Mount Washington",
   "closed": false,
+  "avalanche_terrain": true,
   "radar_gap": false,
   "segments": [
    {

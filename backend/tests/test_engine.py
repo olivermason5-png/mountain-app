@@ -114,6 +114,18 @@ class RatingTests(unittest.TestCase):
         self.assertEqual(to_dict(deep)["traction_needed"], ["snowshoes", "microspikes"])
         self.assertEqual(run().traction_needed, ())                    # no snow or ice: nothing needed
 
+    def test_avalanche_terrain_is_serious_at_best_in_the_snow_months(self):
+        ravine = replace(ROUTE, avalanche_terrain=True)
+        result = run(route=ravine, trip=replace(TRIP, start=START.replace(month=12), sunset=SUNSET.replace(month=12)),
+                     forecast=make_forecast())
+        codes = {h.code: h for h in result.route_hazards}
+        self.assertIn("AVALANCHE", codes)
+        self.assertEqual(codes["AVALANCHE"].level, Level.SERIOUS)
+        self.assertIn("mountwashingtonavalanchecenter.org", codes["AVALANCHE"].message)
+        summer = run(route=ravine, trip=replace(TRIP, start=START.replace(month=7), sunset=SUNSET.replace(month=7)))
+        self.assertNotIn("AVALANCHE", {h.code for h in summer.route_hazards})
+        self.assertNotIn("AVALANCHE", {h.code for h in run().route_hazards})   # not avalanche terrain
+
     def test_refreeze_makes_ice_and_suggests_crampons(self):
         refreeze = replace(DRY_HISTORY, precip_48h_in=0.5, min_temp_since_precip_f=34)
         trip = replace(TRIP, traction=Traction.MICROSPIKES)

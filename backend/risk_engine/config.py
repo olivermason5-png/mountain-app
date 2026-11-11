@@ -66,6 +66,12 @@ MODEL_PRECIP_SPREAD = 0.30
 # (White Mountains shoulder and winter season practice)
 TRACTION_MONTHS = frozenset({10, 11, 12, 1, 2, 3, 4, 5})
 
+# Months a route through avalanche terrain is rated Serious at best and sends hikers to the avalanche
+# forecast: snow can load the ravines from November, and the Mount Washington Avalanche Center forecasts
+# into spring (starting value, on the cautious side)
+AVALANCHE_MONTHS = frozenset({11, 12, 1, 2, 3, 4, 5})
+AVALANCHE_FORECAST_URL = "https://www.mountwashingtonavalanchecenter.org/"
+
 # Snowshoes once the snow on the ground up high is deeper than about boot top, where hikers on foot
 # sink in and leave postholes (starting value)
 SNOWSHOE_DEPTH_IN = 8

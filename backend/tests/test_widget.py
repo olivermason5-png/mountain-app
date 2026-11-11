@@ -86,7 +86,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in rows], ["test-loop"])
         rating = rows[0]["rating"]
         self.assertIn(rating["level"], widget.LEVEL_LABELS)
-        self.assertEqual(rating["when"], "Today, starting 9:30 AM")
+        self.assertEqual(rating["when"], "Today, starting 9:30 AM, with microspikes")   # October
         html = widget.page(rows)
         self.assertIn("/?hike=test-loop", html)
         self.assertIn(widget.LEVEL_LABELS[rating["level"]], html)

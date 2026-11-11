@@ -116,6 +116,7 @@
       "book_mi": 7.8,
       "book_source": "https://www.trailfinder.info/trails/trail/mount-washington-pinkham-notch-trailhead",
       "bbox": [44.242, -71.318, 44.286, -71.238],
+      "avalanche_terrain": true,
       "trails": ["Tuckerman Ravine Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]},
@@ -503,6 +504,7 @@
       "book_mi": 4.8,
       "book_source": "https://fs.usda.gov/r09/whitemountain/recreation/hermit-lake-shelters",
       "bbox": [44.245, -71.3, 44.27, -71.24],
+      "avalanche_terrain": true,
       "trails": ["Tuckerman Ravine Trail"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]},

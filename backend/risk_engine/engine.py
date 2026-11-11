@@ -303,6 +303,12 @@ def _route_hazards(route: Route, alerts: Iterable[str], trip: Trip,
     hazards = []
     if route.closed:
         hazards.append(Hazard("CLOSED", Level.NOT_RECOMMENDED, "This route is officially closed."))
+    if route.avalanche_terrain and trip.start.month in C.AVALANCHE_MONTHS:
+        hazards.append(Hazard("AVALANCHE", Level.SERIOUS,
+                              "This route crosses avalanche terrain. Read the Mount Washington Avalanche Center "
+                              f"forecast ({C.AVALANCHE_FORECAST_URL}) before you go.",
+                              "Only with avalanche training and gear, on a day the forecast allows; "
+                              "otherwise pick a route that avoids the ravines."))
     for event in alerts:
         if event in C.ALERTS_NOT_RECOMMENDED:
             level = Level.NOT_RECOMMENDED

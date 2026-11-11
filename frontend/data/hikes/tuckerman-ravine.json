@@ -11,6 +11,7 @@
   "id": "tuckerman-ravine",
   "name": "Tuckerman Ravine and Hermit Lake",
   "closed": false,
+  "avalanche_terrain": true,
   "radar_gap": false,
   "segments": [
    {
@@ -780,5 +781,202 @@
   "trails": [
    "Tuckerman Ravine Trail"
   ]
- }
+ },
+ "food": [
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 2.7,
+   "drive_min": 6,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Shovel Handle Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.7,
+   "drive_min": 17,
+   "location": [
+    44.16561,
+    -71.16548
+   ],
+   "hours_text": "May-Oct We-Fr 17:00-22:00;Nov-Apr We-Sa 17:00-22:00",
+   "hours": null,
+   "cuisine": null,
+   "website": "https://shovelhandlepub.com",
+   "far": false
+  },
+  {
+   "name": "The Shannon Door Pub & Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.2,
+   "drive_min": 18,
+   "location": [
+    44.14773,
+    -71.19072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.shannondoor.com/",
+   "far": false
+  },
+  {
+   "name": "Madeline's Coffee Shop and Sandwich Deli",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.14737,
+    -71.18415
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Christmas Farm Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    44.15015,
+    -71.17512
+   ],
+   "hours_text": "Th-Mo 17:00-20:45;Tu-We off",
+   "hours": {
+    "Mo": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Tu": [],
+    "We": [],
+    "Th": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Fr": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Sa": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Su": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://christmasfarminnrestaurant.com/",
+   "far": false
+  },
+  {
+   "name": "Autumn Nomad Cafe",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.5,
+   "drive_min": 19,
+   "location": [
+    44.14709,
+    -71.18043
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.autumnnomad.com/",
+   "far": false
+  },
+  {
+   "name": "Iammy's Ice Cream",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.1447,
+    -71.17986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Yesterday's Restraunt",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.6,
+   "drive_min": 19,
+   "location": [
+    44.14554,
+    -71.18019
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Red Fox Bar and Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.7,
+   "drive_min": 19,
+   "location": [
+    44.14048,
+    -71.18801
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  }
+ ]
 }

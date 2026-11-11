@@ -179,8 +179,8 @@ class SnowTests(unittest.TestCase):
         return {"hourly": {"time": times, "snow_depth": [depth, depth, 9.9]}, "hourly_units": {"snow_depth": unit}}
 
     def test_checks_the_high_point_first_then_the_trailhead_and_the_way_up(self):
-        self.assertEqual(snow_points(self.ROUTE), [(44.03, -71.0, 3000), (44.0, -71.0, 1000),
-                                                   (44.01, -71.0, 1600), (44.02, -71.0, 2300)])
+        self.assertEqual(snow_points(self.ROUTE), [(44.03, -71.0, 3000, False), (44.0, -71.0, 1000, False),
+                                                   (44.01, -71.0, 1600, False), (44.02, -71.0, 2300, False)])
 
     def test_finds_the_snow_line_and_the_depth_up_high(self):
         points = snow_points(self.ROUTE)
@@ -189,6 +189,14 @@ class SnowTests(unittest.TestCase):
         bare = snow_cover([self.place(0.0)] * 4, points, NOW)
         self.assertEqual(bare, {"snow_on_ground_above_ft": None, "snow_depth_in": 0})
         self.assertEqual(snow_cover([self.place(1.0, "ft")] * 4, points, NOW)["snow_depth_in"], 12)
+
+    def test_the_depth_comes_from_the_woods_not_the_wind_scoured_summit(self):
+        open_top = {"route": {**self.ROUTE["route"], "segments": [
+            {"length_mi": 2.5, "above_treeline": False}, {"length_mi": 1.5, "above_treeline": True}]}}
+        points = snow_points(open_top)
+        self.assertEqual([p[3] for p in points], [True, False, False, False])
+        snow = snow_cover([self.place(0.02), self.place(0.0), self.place(0.10), self.place(0.40)], points, NOW)
+        self.assertEqual(snow, {"snow_on_ground_above_ft": 1600, "snow_depth_in": 16})   # at 2,300 ft, in the trees
 
     def test_missing_depths_leave_the_snow_unknown(self):
         points = snow_points(self.ROUTE)

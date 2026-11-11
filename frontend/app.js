@@ -1035,7 +1035,7 @@ function renderVerdict(result, day) {
       el("span", { class: "verdict-length" }, `A ${duration(finish - start)} hike, starting ${clock(result.segments[0].enter)}`),
       el("span", { class: "verdict-spare" }, note)),
     daylightStrip(start, finish, sunrise, sunset),
-    el("div", { class: "verdict-notes" }, winterNote(result), turnaround(finish, day), ankleWarning()),
+    el("div", { class: "verdict-notes" }, avalancheNote(result), winterNote(result), turnaround(finish, day), ankleWarning()),
     realityCheck(),
     nearbyHikes());
 }
@@ -1195,6 +1195,16 @@ function turnaround(finish, day) {
 // snow depth, and what to wear on your feet for what the rating expects on the route.
 const TRACTION_WORDS = { snowshoes: "snowshoes", microspikes: "microspikes", crampons: "crampons for the icy open rock" };
 
+// Routes through avalanche terrain, from November through May: always shown, first, with the forecast.
+const AVALANCHE_FORECAST = "https://www.mountwashingtonavalanchecenter.org/";
+function avalancheNote(result) {
+  if (!result.route_hazards.some((h) => h.code === "AVALANCHE")) return null;
+  return el("p", { class: "verdict-avalanche" }, el("strong", {}, "Avalanche terrain: "),
+    "this route crosses slopes that can slide. Read today's ",
+    el("a", { href: AVALANCHE_FORECAST }, "Mount Washington Avalanche Center forecast"),
+    " before you go. Without avalanche training and gear, pick a route that stays out of the ravines.");
+}
+
 function winterNote(result) {
   const need = result.traction_needed ?? [];
   const { snow_on_ground_above_ft: line, snow_depth_in: depth } = peak.history ?? {};
@@ -1203,7 +1213,9 @@ function winterNote(result) {
   const words = need.map((t) => TRACTION_WORDS[t]);
   const trailhead = peak.route.profile[0][1];
   const where = line <= trailhead ? "from the trailhead up" : `from about ${feet(Math.round(line / 100) * 100)} up`;
-  const parts = [snowy ? `Snow on the ground ${where}${depth ? `, about ${depth} in near the top` : ""}.` : "Snow or ice likely on the way."];
+  const open = peak.route.segments.some((s) => s.above_treeline);
+  const parts = [snowy ? `Snow on the ground ${where}${depth ? `, about ${depth} in deep in the woods up high` : ""}.` : "Snow or ice likely on the way."];
+  if (snowy && open) parts.push("Above treeline the wind scours and packs it, so expect ice, hard crust and drifts.");
   if (words.length) parts.push(`Bring ${words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0]}.`);
   if (snowy) parts.push("The depth is a weather-model estimate, so check recent trail reports too.");
   return el("p", { class: "verdict-winter" }, el("strong", {}, "Snow and ice: "), parts.join(" "));
@@ -1464,7 +1476,7 @@ function renderSummitForecast() {
 const ALERT_LABELS = {
   FOOTING: "Slippery", WIND: "Wind", COLD: "Cold", HEAT: "Heat", THUNDER: "Thunderstorms",
   VISIBILITY: "Low visibility", ALERT: "Weather alert", DAYLIGHT: "Daylight", CLOSED: "Closed",
-  LOW_CONFIDENCE: "Forecast",
+  LOW_CONFIDENCE: "Forecast", AVALANCHE: "Avalanche terrain",
 };
 const READ_MS_MIN = 6000, READ_MS_PER_CHAR = 70;   // time to read an alert: slower than average reading
 

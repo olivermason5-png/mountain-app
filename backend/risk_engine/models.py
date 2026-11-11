@@ -78,6 +78,7 @@ class Route:
     name: str
     segments: tuple[Segment, ...]  # in the order they are hiked
     closed: bool = False
+    avalanche_terrain: bool = False   # crosses slopes that can slide in winter, such as Tuckerman Ravine
     radar_gap: bool = False        # radar beam blocked or overshooting at route elevations
 
 
@@ -118,7 +119,7 @@ class RecentHistory:
     min_temp_since_precip_f: float   # at ref_elev_ft
     ref_elev_ft: float
     snow_on_ground_above_ft: float | None = None
-    snow_depth_in: float | None = None    # on the ground at the route's high point
+    snow_depth_in: float | None = None    # on the ground at the highest point checked below treeline
 
 
 @dataclass(frozen=True)
