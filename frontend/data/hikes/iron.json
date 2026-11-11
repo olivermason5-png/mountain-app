@@ -1,0 +1,1151 @@
+{
+ "id": "iron",
+ "name": "Iron Mountain",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2707,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "iron",
+  "name": "Iron Mountain",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Open ledges on Iron Mountain Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 85,
+    "elev_low_ft": 1880,
+    "elev_high_ft": 1965
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Iron Mountain Trail, climbing to Iron Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.29,
+    "gain_ft": 976,
+    "elev_low_ft": 1965,
+    "elev_high_ft": 2707
+   },
+   {
+    "id": "s3",
+    "name": "Woods on Iron Mountain Trail, descending from Iron Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.29,
+    "gain_ft": 234,
+    "elev_low_ft": 1932,
+    "elev_high_ft": 2707
+   },
+   {
+    "id": "s4",
+    "name": "Open ledges on Iron Mountain Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 1880,
+    "elev_high_ft": 1932
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Iron Mountain",
+    "mi": 1.43,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 2.84
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1880
+   ],
+   [
+    0.05,
+    1923
+   ],
+   [
+    0.11,
+    1932
+   ],
+   [
+    0.16,
+    1965
+   ],
+   [
+    0.22,
+    1965
+   ],
+   [
+    0.27,
+    1972
+   ],
+   [
+    0.32,
+    2041
+   ],
+   [
+    0.38,
+    2041
+   ],
+   [
+    0.43,
+    2021
+   ],
+   [
+    0.49,
+    2077
+   ],
+   [
+    0.54,
+    2139
+   ],
+   [
+    0.59,
+    2083
+   ],
+   [
+    0.65,
+    2113
+   ],
+   [
+    0.7,
+    2201
+   ],
+   [
+    0.76,
+    2175
+   ],
+   [
+    0.8,
+    2251
+   ],
+   [
+    0.85,
+    2201
+   ],
+   [
+    0.91,
+    2244
+   ],
+   [
+    0.96,
+    2287
+   ],
+   [
+    1.02,
+    2418
+   ],
+   [
+    1.07,
+    2336
+   ],
+   [
+    1.12,
+    2425
+   ],
+   [
+    1.18,
+    2530
+   ],
+   [
+    1.23,
+    2598
+   ],
+   [
+    1.29,
+    2598
+   ],
+   [
+    1.34,
+    2690
+   ],
+   [
+    1.39,
+    2707
+   ],
+   [
+    1.45,
+    2707
+   ],
+   [
+    1.5,
+    2690
+   ],
+   [
+    1.56,
+    2598
+   ],
+   [
+    1.61,
+    2598
+   ],
+   [
+    1.66,
+    2530
+   ],
+   [
+    1.72,
+    2425
+   ],
+   [
+    1.77,
+    2336
+   ],
+   [
+    1.83,
+    2418
+   ],
+   [
+    1.88,
+    2287
+   ],
+   [
+    1.93,
+    2244
+   ],
+   [
+    1.99,
+    2201
+   ],
+   [
+    2.04,
+    2251
+   ],
+   [
+    2.1,
+    2175
+   ],
+   [
+    2.15,
+    2201
+   ],
+   [
+    2.2,
+    2113
+   ],
+   [
+    2.26,
+    2083
+   ],
+   [
+    2.3,
+    2139
+   ],
+   [
+    2.35,
+    2077
+   ],
+   [
+    2.41,
+    2021
+   ],
+   [
+    2.46,
+    2041
+   ],
+   [
+    2.52,
+    2041
+   ],
+   [
+    2.57,
+    1972
+   ],
+   [
+    2.62,
+    1965
+   ],
+   [
+    2.68,
+    1965
+   ],
+   [
+    2.73,
+    1932
+   ],
+   [
+    2.79,
+    1923
+   ],
+   [
+    2.84,
+    1880
+   ]
+  ],
+  "path": [
+   [
+    44.14334,
+    -71.23496
+   ],
+   [
+    44.14296,
+    -71.2358
+   ],
+   [
+    44.14257,
+    -71.23663
+   ],
+   [
+    44.14202,
+    -71.2371
+   ],
+   [
+    44.14194,
+    -71.23807
+   ],
+   [
+    44.1419,
+    -71.23907
+   ],
+   [
+    44.14158,
+    -71.23996
+   ],
+   [
+    44.14132,
+    -71.2395
+   ],
+   [
+    44.14091,
+    -71.24032
+   ],
+   [
+    44.14051,
+    -71.24112
+   ],
+   [
+    44.13989,
+    -71.24145
+   ],
+   [
+    44.13926,
+    -71.24191
+   ],
+   [
+    44.13879,
+    -71.24262
+   ],
+   [
+    44.13827,
+    -71.24325
+   ],
+   [
+    44.13786,
+    -71.24405
+   ],
+   [
+    44.13719,
+    -71.24412
+   ],
+   [
+    44.13753,
+    -71.24327
+   ],
+   [
+    44.13767,
+    -71.2423
+   ],
+   [
+    44.13768,
+    -71.24134
+   ],
+   [
+    44.13742,
+    -71.24106
+   ],
+   [
+    44.13751,
+    -71.24009
+   ],
+   [
+    44.13757,
+    -71.23917
+   ],
+   [
+    44.13728,
+    -71.23902
+   ],
+   [
+    44.13663,
+    -71.23941
+   ],
+   [
+    44.13594,
+    -71.23932
+   ],
+   [
+    44.13526,
+    -71.23919
+   ],
+   [
+    44.13455,
+    -71.23911
+   ],
+   [
+    44.13455,
+    -71.23911
+   ],
+   [
+    44.13526,
+    -71.23919
+   ],
+   [
+    44.13594,
+    -71.23932
+   ],
+   [
+    44.13663,
+    -71.23941
+   ],
+   [
+    44.13728,
+    -71.23902
+   ],
+   [
+    44.13757,
+    -71.23917
+   ],
+   [
+    44.13751,
+    -71.24009
+   ],
+   [
+    44.13742,
+    -71.24106
+   ],
+   [
+    44.13768,
+    -71.24134
+   ],
+   [
+    44.13767,
+    -71.2423
+   ],
+   [
+    44.13753,
+    -71.24327
+   ],
+   [
+    44.13719,
+    -71.24412
+   ],
+   [
+    44.13786,
+    -71.24405
+   ],
+   [
+    44.13827,
+    -71.24325
+   ],
+   [
+    44.13879,
+    -71.24262
+   ],
+   [
+    44.13926,
+    -71.24191
+   ],
+   [
+    44.13989,
+    -71.24145
+   ],
+   [
+    44.14051,
+    -71.24112
+   ],
+   [
+    44.14091,
+    -71.24032
+   ],
+   [
+    44.14132,
+    -71.2395
+   ],
+   [
+    44.14158,
+    -71.23996
+   ],
+   [
+    44.1419,
+    -71.23907
+   ],
+   [
+    44.14194,
+    -71.23807
+   ],
+   [
+    44.14202,
+    -71.2371
+   ],
+   [
+    44.14257,
+    -71.23663
+   ],
+   [
+    44.14296,
+    -71.2358
+   ],
+   [
+    44.14334,
+    -71.23496
+   ]
+  ],
+  "trails": [
+   "Iron Mountain Trail"
+  ]
+ },
+ "food": [
+  {
+   "name": "The Shannon Door Pub & Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.2,
+   "drive_min": 5,
+   "location": [
+    44.14773,
+    -71.19072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.shannondoor.com/",
+   "far": false
+  },
+  {
+   "name": "Red Fox Bar and Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.3,
+   "drive_min": 5,
+   "location": [
+    44.14048,
+    -71.18801
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Madeline's Coffee Shop and Sandwich Deli",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 6,
+   "location": [
+    44.14737,
+    -71.18415
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McSheffrey's Up North",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.5,
+   "drive_min": 5,
+   "location": [
+    44.12828,
+    -71.18999
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://mcsheffreysnh.com/",
+   "far": false
+  },
+  {
+   "name": "Autumn Nomad Cafe",
+   "kind": "Bakery",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.7,
+   "drive_min": 6,
+   "location": [
+    44.14709,
+    -71.18043
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.autumnnomad.com/",
+   "far": false
+  },
+  {
+   "name": "Kringle's Pizza, Subs, and Market",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.7,
+   "drive_min": 6,
+   "location": [
+    44.12318,
+    -71.18719
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.kringlesnh.com/",
+   "far": false
+  },
+  {
+   "name": "Iammy's Ice Cream",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.7,
+   "drive_min": 6,
+   "location": [
+    44.1447,
+    -71.17986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Yesterday's Restraunt",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.7,
+   "drive_min": 6,
+   "location": [
+    44.14554,
+    -71.18019
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Christmas Farm Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.0,
+   "drive_min": 7,
+   "location": [
+    44.15015,
+    -71.17512
+   ],
+   "hours_text": "Th-Mo 17:00-20:45;Tu-We off",
+   "hours": {
+    "Mo": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Tu": [],
+    "We": [],
+    "Th": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Fr": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Sa": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ],
+    "Su": [
+     [
+      "17:00",
+      "20:45"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://christmasfarminnrestaurant.com/",
+   "far": false
+  },
+  {
+   "name": "White Mountain Cider Company",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.3,
+   "drive_min": 7,
+   "location": [
+    44.10408,
+    -71.1955
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Island Chef",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.3,
+   "drive_min": 7,
+   "location": [
+    44.10529,
+    -71.19389
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Patch's Deli and Market",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.4,
+   "drive_min": 8,
+   "location": [
+    44.10952,
+    -71.18523
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Red Parka Steakhouse & Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    44.11027,
+    -71.18164
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "El Reparo",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.5,
+   "drive_min": 8,
+   "location": [
+    44.11109,
+    -71.18034
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "mexican",
+   "website": "https://www.elreparomexicanretaurantnh.com/menu",
+   "far": false
+  },
+  {
+   "name": "DQ Grill & Chill",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    44.11035,
+    -71.17866
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "ice_cream;burger",
+   "website": "https://www.dairyqueen.com/locations/nh/glen/749-nh-rte-16302/118",
+   "far": false
+  },
+  {
+   "name": "Joseph's Spaghetti Shed",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    44.09683,
+    -71.20196
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    44.11017,
+    -71.17931
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Grant's Shop 'n Save",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.6,
+   "drive_min": 8,
+   "location": [
+    44.11015,
+    -71.18011
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Shovel Handle Pub",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.8,
+   "drive_min": 8,
+   "location": [
+    44.16561,
+    -71.16548
+   ],
+   "hours_text": "May-Oct We-Fr 17:00-22:00;Nov-Apr We-Sa 17:00-22:00",
+   "hours": null,
+   "cuisine": null,
+   "website": "https://shovelhandlepub.com",
+   "far": false
+  },
+  {
+   "name": "The Sunrise Shack",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.9,
+   "drive_min": 9,
+   "location": [
+    44.11234,
+    -71.16916
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "breakfast",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Matty B's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.1,
+   "drive_min": 9,
+   "location": [
+    44.0834,
+    -71.23118
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Sport Thoma",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.4,
+   "drive_min": 10,
+   "location": [
+    44.10762,
+    -71.1619
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin' Donuts",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    44.10692,
+    -71.16073
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/bartlett/539-nh-rt-16/302/345911",
+   "far": false
+  },
+  {
+   "name": "Ledge Brewing Company",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.9,
+   "drive_min": 11,
+   "location": [
+    44.10353,
+    -71.15316
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://ledgebrewing.com/",
+   "far": false
+  },
+  {
+   "name": "Tuckerman's Restaurant & Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.09958,
+    -71.14742
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "http://www.tuckermanstavern.com/",
+   "far": false
+  },
+  {
+   "name": "Cabin Fever",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    44.07706,
+    -71.28702
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Scarecrow Pub & Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.4,
+   "drive_min": 12,
+   "location": [
+    44.09348,
+    -71.15044
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "grill",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.07491,
+    -71.13909
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "sandwich",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Trails End Ice Cream Shop",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    44.07485,
+    -71.13914
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Valley Vegan",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    44.06985,
+    -71.14251
+   ],
+   "hours_text": "Mo-Sa 08:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "breakfast",
+   "website": "https://www.valleyveganbakery.com/",
+   "far": false
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 10.2,
+   "drive_min": 23,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  }
+ ]
+}

@@ -183,7 +183,10 @@ def resolve_waypoint(graph: TrailGraph, elements: list[dict], spec: dict) -> tup
     note = None
     if features:
         feature = min(features, key=lambda pts: min(haversine_m(near, p) for p in pts))
-        node, meters = min((nearest_node(graph, p) for p in feature), key=lambda t: t[1])
+        (node, meters), point = min(((nearest_node(graph, p), p) for p in feature), key=lambda t: t[0][1])
+        if meters <= spec.get("unmapped_m", 0):
+            return _walk_off_map(graph, node, point), (f"the last {meters:.0f} m to {spec['label']} isn't on the map, "
+                                                        "so it's drawn as a straight line from the trail")
     else:
         node, meters = nearest_node(graph, near)
         note = (f"no mapped {kind} named {' or '.join(spec[kind])}, "
@@ -192,6 +195,19 @@ def resolve_waypoint(graph: TrailGraph, elements: list[dict], spec: dict) -> tup
         raise RouteError(f"{label}: the trail passes {meters:.0f} m away, more than {MAX_SNAP_M} m. "
                          "Check the trail names and the point's coordinates.")
     return node, note
+
+
+def _walk_off_map(graph: TrailGraph, node: int, point: Point) -> int:
+    """Adds a stop the map's trail doesn't reach, joined to the trail's nearest point by a straight line
+    that counts as part of that trail. A hike sets unmapped_m on a stop where the map leaves out the last
+    stretch, like Middle Sugarloaf's summit path; it's drawn the way join_gap_m draws a missing stretch."""
+    stop = min(0, *graph.coords) - 1   # below every map id, so it can't clash with one
+    meters = haversine_m(graph.coords[node], point)
+    graph.coords[stop] = point
+    graph.adjacency[stop] = [(node, meters)]
+    graph.adjacency[node].append((stop, meters))
+    graph.edge_tags[(node, stop)] = graph.edge_tags[(stop, node)] = graph.edge_tags[(node, graph.adjacency[node][0][0])]
+    return stop
 
 
 def shortest_path(graph: TrailGraph, start: int, goal: int) -> list[int]:

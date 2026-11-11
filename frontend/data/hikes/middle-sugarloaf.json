@@ -1,0 +1,942 @@
+{
+ "id": "middle-sugarloaf",
+ "name": "Middle Sugarloaf",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2444,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "middle-sugarloaf",
+  "name": "Middle Sugarloaf",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Sugarloaf Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 1657,
+    "elev_high_ft": 1657
+   },
+   {
+    "id": "s2",
+    "name": "Ledges in thin woods on Sugarloaf Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 23,
+    "elev_low_ft": 1657,
+    "elev_high_ft": 1680
+   },
+   {
+    "id": "s3",
+    "name": "Woods on Sugarloaf Trail, climbing to Middle Sugarloaf",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.91,
+    "gain_ft": 764,
+    "elev_low_ft": 1677,
+    "elev_high_ft": 2444
+   },
+   {
+    "id": "s4",
+    "name": "Woods on Sugarloaf Trail, descending from Middle Sugarloaf",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.96,
+    "gain_ft": 0,
+    "elev_low_ft": 1673,
+    "elev_high_ft": 2444
+   },
+   {
+    "id": "s5",
+    "name": "Ledges in thin woods on Sugarloaf Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 1657,
+    "elev_high_ft": 1673
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Middle Sugarloaf",
+    "mi": 1.12,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 2.25
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1657
+   ],
+   [
+    0.05,
+    1657
+   ],
+   [
+    0.11,
+    1657
+   ],
+   [
+    0.16,
+    1673
+   ],
+   [
+    0.22,
+    1680
+   ],
+   [
+    0.27,
+    1677
+   ],
+   [
+    0.32,
+    1709
+   ],
+   [
+    0.38,
+    1726
+   ],
+   [
+    0.43,
+    1709
+   ],
+   [
+    0.49,
+    1831
+   ],
+   [
+    0.54,
+    1831
+   ],
+   [
+    0.58,
+    1932
+   ],
+   [
+    0.64,
+    1975
+   ],
+   [
+    0.69,
+    2031
+   ],
+   [
+    0.75,
+    2093
+   ],
+   [
+    0.8,
+    2172
+   ],
+   [
+    0.85,
+    2224
+   ],
+   [
+    0.91,
+    2238
+   ],
+   [
+    0.96,
+    2241
+   ],
+   [
+    1.02,
+    2283
+   ],
+   [
+    1.07,
+    2382
+   ],
+   [
+    1.12,
+    2444
+   ],
+   [
+    1.18,
+    2382
+   ],
+   [
+    1.23,
+    2283
+   ],
+   [
+    1.29,
+    2241
+   ],
+   [
+    1.34,
+    2238
+   ],
+   [
+    1.39,
+    2224
+   ],
+   [
+    1.45,
+    2172
+   ],
+   [
+    1.5,
+    2093
+   ],
+   [
+    1.56,
+    2031
+   ],
+   [
+    1.61,
+    1975
+   ],
+   [
+    1.66,
+    1932
+   ],
+   [
+    1.72,
+    1831
+   ],
+   [
+    1.76,
+    1831
+   ],
+   [
+    1.81,
+    1709
+   ],
+   [
+    1.87,
+    1726
+   ],
+   [
+    1.92,
+    1709
+   ],
+   [
+    1.98,
+    1677
+   ],
+   [
+    2.03,
+    1680
+   ],
+   [
+    2.08,
+    1673
+   ],
+   [
+    2.14,
+    1657
+   ],
+   [
+    2.19,
+    1657
+   ],
+   [
+    2.25,
+    1657
+   ]
+  ],
+  "path": [
+   [
+    44.25426,
+    -71.50423
+   ],
+   [
+    44.25488,
+    -71.5047
+   ],
+   [
+    44.25551,
+    -71.50518
+   ],
+   [
+    44.2562,
+    -71.5054
+   ],
+   [
+    44.25641,
+    -71.50623
+   ],
+   [
+    44.25636,
+    -71.50723
+   ],
+   [
+    44.2564,
+    -71.50822
+   ],
+   [
+    44.25617,
+    -71.50914
+   ],
+   [
+    44.25583,
+    -71.50997
+   ],
+   [
+    44.25564,
+    -71.5109
+   ],
+   [
+    44.25525,
+    -71.5116
+   ],
+   [
+    44.2554,
+    -71.51258
+   ],
+   [
+    44.25567,
+    -71.5135
+   ],
+   [
+    44.25577,
+    -71.51446
+   ],
+   [
+    44.25575,
+    -71.51544
+   ],
+   [
+    44.25567,
+    -71.51641
+   ],
+   [
+    44.255,
+    -71.5167
+   ],
+   [
+    44.25429,
+    -71.51687
+   ],
+   [
+    44.25358,
+    -71.51704
+   ],
+   [
+    44.25288,
+    -71.51722
+   ],
+   [
+    44.25217,
+    -71.51739
+   ],
+   [
+    44.25147,
+    -71.51756
+   ],
+   [
+    44.25217,
+    -71.51739
+   ],
+   [
+    44.25288,
+    -71.51722
+   ],
+   [
+    44.25358,
+    -71.51704
+   ],
+   [
+    44.25429,
+    -71.51687
+   ],
+   [
+    44.255,
+    -71.5167
+   ],
+   [
+    44.25567,
+    -71.51641
+   ],
+   [
+    44.25575,
+    -71.51544
+   ],
+   [
+    44.25577,
+    -71.51446
+   ],
+   [
+    44.25567,
+    -71.5135
+   ],
+   [
+    44.2554,
+    -71.51258
+   ],
+   [
+    44.25525,
+    -71.5116
+   ],
+   [
+    44.25564,
+    -71.5109
+   ],
+   [
+    44.25583,
+    -71.50997
+   ],
+   [
+    44.25617,
+    -71.50914
+   ],
+   [
+    44.2564,
+    -71.50822
+   ],
+   [
+    44.25636,
+    -71.50723
+   ],
+   [
+    44.25641,
+    -71.50623
+   ],
+   [
+    44.2562,
+    -71.5054
+   ],
+   [
+    44.25551,
+    -71.50518
+   ],
+   [
+    44.25488,
+    -71.5047
+   ],
+   [
+    44.25426,
+    -71.50423
+   ]
+  ],
+  "trails": [
+   "Sugarloaf Trail"
+  ]
+ },
+ "food": [
+  {
+   "name": "Switchback Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.24518,
+    -71.47072
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "international;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Peaks Caf\u00e9",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.24515,
+    -71.47069
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "Crystal Hills",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.8,
+   "drive_min": 4,
+   "location": [
+    44.24515,
+    -71.47076
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza;burger;sandwich",
+   "website": "https://www.brettonwoods.com/Dining/Bretton_Woods_Dining/Rosebrook-Lodge",
+   "far": false
+  },
+  {
+   "name": "White Mountain Trading Post",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.9,
+   "drive_min": 4,
+   "location": [
+    44.26931,
+    -71.53649
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Latitude 44",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 1.9,
+   "drive_min": 4,
+   "location": [
+    44.24702,
+    -71.46794
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Waffle Cabin",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.2,
+   "drive_min": 5,
+   "location": [
+    44.2595,
+    -71.45986
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://wafflecabin.com/nh/bretton-woods/",
+   "far": false
+  },
+  {
+   "name": "Irving",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 2.3,
+   "drive_min": 5,
+   "location": [
+    44.26462,
+    -71.45976
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "The Mountain Bean",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 2.9,
+   "drive_min": 7,
+   "location": [
+    44.26613,
+    -71.56126
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Munroe's Family Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.0,
+   "drive_min": 7,
+   "location": [
+    44.26642,
+    -71.56274
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Wayside Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.4,
+   "drive_min": 14,
+   "location": [
+    44.27109,
+    -71.63094
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.thewaysideinn.com/",
+   "far": false
+  },
+  {
+   "name": "Rosa Flamingo's",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.9,
+   "drive_min": 20,
+   "location": [
+    44.28047,
+    -71.68002
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "italian",
+   "website": "https://rosaflamingosrestaurant.com/",
+   "far": false
+  },
+  {
+   "name": "Super Secret Ice Cream",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.1,
+   "drive_min": 20,
+   "location": [
+    44.28071,
+    -71.68417
+   ],
+   "hours_text": "Mo-Su 11:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://supersecreticecream.com/",
+   "far": false
+  },
+  {
+   "name": "The Maia Papaya",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    44.28069,
+    -71.686
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.themaiapapaya.com/",
+   "far": false
+  },
+  {
+   "name": "Circle K",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 9.2,
+   "drive_min": 20,
+   "location": [
+    44.28011,
+    -71.68627
+   ],
+   "hours_text": "24/7",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.circlek.com/store-locator/US/bethlehem/2164-main-st/M7205",
+   "far": false
+  },
+  {
+   "name": "Rek-Lis Brewing Company Brew Pub",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.28059,
+    -71.68795
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.reklisbrewing.com/",
+   "far": false
+  },
+  {
+   "name": "Rek-Lis Brewing Company Pint House",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 9.3,
+   "drive_min": 21,
+   "location": [
+    44.2813,
+    -71.68817
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Polly's Pancake Parlor",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 13.6,
+   "drive_min": 30,
+   "location": [
+    44.22133,
+    -71.77494
+   ],
+   "hours_text": "Mo-Su 07:00-15:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "cuisine": "pancake;breakfast",
+   "website": "https://www.pollyspancakeparlor.com/",
+   "far": true
+  },
+  {
+   "name": "The Glen House",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 14.0,
+   "drive_min": 31,
+   "location": [
+    44.29093,
+    -71.22559
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": true
+  }
+ ]
+}

@@ -1008,6 +1008,63 @@
       ]
     },
     {
+      "id": "middle-sugarloaf",
+      "name": "Middle Sugarloaf",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.24, -71.53, 44.275, -71.49],
+      "trails": ["Sugarloaf Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Sugarloaf Trail", "near": [44.2647, -71.5022]},
+        {"label": "Middle Sugarloaf", "peak": ["Middle Sugarloaf", "Middle Sugarloaf Mountain"], "near": [44.2533, -71.5128], "unmapped_m": 500},
+        {"label": "Trailhead", "trail_end": "Sugarloaf Trail", "near": [44.2647, -71.5022]}
+      ]
+    },
+    {
+      "id": "stinson",
+      "name": "Stinson Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.82, -71.82, 43.865, -71.76],
+      "trails": ["Stinson Mountain Trail"],
+      "join_gap_m": 300,
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Stinson Mountain Trail", "near": [43.8465, -71.8005]},
+        {"label": "Stinson Mountain", "peak": ["Stinson Mountain"], "near": [43.8375, -71.785]},
+        {"label": "Trailhead", "trail_end": "Stinson Mountain Trail", "near": [43.8465, -71.8005]}
+      ]
+    },
+    {
+      "id": "israel",
+      "name": "Mount Israel",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.815, -71.53, 43.87, -71.46],
+      "trails": ["Wentworth Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Wentworth Trail", "near": [43.83, -71.496]},
+        {"label": "Mount Israel", "peak": ["Mount Israel"], "near": [43.851, -71.495]},
+        {"label": "Trailhead", "trail_end": "Wentworth Trail", "near": [43.83, -71.496]}
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "Iron Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.12, -71.26, 44.16, -71.21],
+      "trails": ["Iron Mountain Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Iron Mountain Trail", "near": [44.1455, -71.2295]},
+        {"label": "Iron Mountain", "peak": ["Iron Mountain"], "near": [44.1348, -71.2392]},
+        {"label": "Trailhead", "trail_end": "Iron Mountain Trail", "near": [44.1455, -71.2295]}
+      ]
+    },
+    {
       "id": "cabot",
       "name": "Mount Cabot",
       "kind": "summit",

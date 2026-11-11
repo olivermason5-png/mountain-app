@@ -111,7 +111,7 @@ AREAS = {
     ("Fired On The Mtn. Cafe", "Bakery", "sweet", "vegetarian;coffee", "437 US-3 North, Lincoln, NH", (44.0694, -71.6864),
      "Vegetarian café and bakery: coffee, breakfast sandwiches and baked goods. Closes early afternoon."),
   ]),
-  "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey", "tripyramid"], [
+  "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey", "tripyramid", "stinson"], [
     ("Benton's Sugar Shack", "Breakfast", "meal", "breakfast;pancake", "2010 Route 175, Thornton, NH", (43.8850, -71.6730),
      "Six generations of the Benton family making maple syrup, poured over pancakes and fresh bread. Breakfast Thursday to Sunday, until noon or 2 PM."),
     ("Dam Brewhouse", "Brewery", "beer", None, "1323 NH Route 175, Campton, NH", (43.8640, -71.6356),
@@ -197,7 +197,7 @@ AREAS = {
     ("Burnt Timber Brewing & Tavern", "Brewpub", "beer", None, "96 Lehner St, Wolfeboro, NH", (43.5862, -71.2080),
      "Brewery and tavern in Wolfeboro, on the drive down the lake."),
   ]),
-  "squam": ("Squam Lake", (43.7897, -71.5646), ["west-rattlesnake", "morgan-percival"], [
+  "squam": ("Squam Lake", (43.7897, -71.5646), ["west-rattlesnake", "morgan-percival", "israel"], [
     ("Walter's Basin", "Restaurant", "meal", "seafood;american", "859 US-3, Holderness, NH", (43.7310, -71.5920),
      "Lakefront restaurant on Little Squam: seafood, fish fry and steaks, with tables by the water."),
     ("Squam Lake Marketplace", "Market", "quick", "sandwich;coffee", "863 US-3, Holderness, NH", (43.7321, -71.5885),
@@ -215,7 +215,7 @@ AREAS = {
     ("Harlow's Pub", "Pub", "beer", "american", "3 School St, Peterborough, NH", (42.8766, -71.9504),
      "Friendly pub in downtown Peterborough with live music on weekends."),
   ]),
-  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north", "north-moat"], [
+  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north", "north-moat", "iron"], [
     ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
      "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
     ("Delaney's Hole in the Wall", "Pub", "meal", "sushi;american", "2966 White Mountain Hwy, North Conway, NH", (44.0585, -71.1358),
@@ -246,7 +246,7 @@ AREAS = {
     ("Big Day Brewing", "Brewery", "beer", None, "20 Glen Rd, Gorham, NH", (44.3890, -71.1750),
      "Small nano brewery in Gorham, east of the trailhead on Route 2."),
   ]),
-  "twin-mountain": ("Twin Mountain", (44.2378, -71.5477), ["twins", "galehead"], [
+  "twin-mountain": ("Twin Mountain", (44.2378, -71.5477), ["twins", "galehead", "middle-sugarloaf"], [
     ("Munroe's Family Restaurant", "Restaurant", "meal", "breakfast;sandwich", "633 US-3, Twin Mountain, NH", (44.2785, -71.5428),
      "Small family restaurant for breakfast and lunch, with a pet-friendly patio. Open daily 8 AM to 2 PM."),
     ("YaYa's Market and Deli", "Deli", "quick", "sandwich;pizza", "130 Route 3 North, Twin Mountain, NH", (44.2745, -71.5402),

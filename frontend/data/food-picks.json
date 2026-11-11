@@ -2680,6 +2680,7 @@
   "osceola": "waterville-campton",
   "welch-dickey": "waterville-campton",
   "tripyramid": "waterville-campton",
+  "stinson": "waterville-campton",
   "chocorua": "conway",
   "carrigain": "conway",
   "dianas-baths": "conway",
@@ -2695,9 +2696,11 @@
   "shaw": "ossipee",
   "west-rattlesnake": "squam",
   "morgan-percival": "squam",
+  "israel": "squam",
   "pack-monadnock": "pack-monadnock",
   "kearsarge-north": "north-conway",
   "north-moat": "north-conway",
+  "iron": "north-conway",
   "adams": "randolph",
   "madison": "randolph",
   "pawtuckaway": "pawtuckaway",
@@ -2705,6 +2708,7 @@
   "waumbek": "jefferson",
   "twins": "twin-mountain",
   "galehead": "twin-mountain",
+  "middle-sugarloaf": "twin-mountain",
   "moriah": "gorham",
   "cabot": "gorham"
  }

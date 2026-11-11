@@ -833,6 +833,58 @@
    "first_trail": "Downes Brook Trail"
   },
   {
+   "id": "middle-sugarloaf",
+   "name": "Middle Sugarloaf",
+   "kind": "summit",
+   "trailhead": [
+    44.2543,
+    -71.5042
+   ],
+   "miles": 2.2,
+   "climb_ft": 787,
+   "rock_mi": 0.3,
+   "first_trail": "Sugarloaf Trail"
+  },
+  {
+   "id": "stinson",
+   "name": "Stinson Mountain",
+   "kind": "summit",
+   "trailhead": [
+    43.8494,
+    -71.8009
+   ],
+   "miles": 3.6,
+   "climb_ft": 1283,
+   "rock_mi": 0,
+   "first_trail": "Stinson Mountain Trail"
+  },
+  {
+   "id": "israel",
+   "name": "Mount Israel",
+   "kind": "summit",
+   "trailhead": [
+    43.8285,
+    -71.4844
+   ],
+   "miles": 4.0,
+   "climb_ft": 1644,
+   "rock_mi": 0,
+   "first_trail": "Wentworth Trail"
+  },
+  {
+   "id": "iron",
+   "name": "Iron Mountain",
+   "kind": "summit",
+   "trailhead": [
+    44.1433,
+    -71.235
+   ],
+   "miles": 2.8,
+   "climb_ft": 1295,
+   "rock_mi": 0.3,
+   "first_trail": "Iron Mountain Trail"
+  },
+  {
    "id": "cabot",
    "name": "Mount Cabot",
    "kind": "summit",

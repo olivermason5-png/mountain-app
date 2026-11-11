@@ -1,0 +1,1750 @@
+{
+ "id": "stinson",
+ "name": "Stinson Mountain",
+ "kind": "summit",
+ "region": "White Mountains",
+ "state": "NH",
+ "high_point_ft": 2802,
+ "draft": true,
+ "attribution": "Trail data \u00a9 OpenStreetMap contributors, available under the Open Database License. Elevation from Copernicus DEM GLO-90 (90 m) via Open-Meteo, CC BY 4.0. Land cover \u00a9 ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree height \u00a9 Meta and World Resources Institute (WRI) 2024, High Resolution Canopy Height Maps, CC BY 4.0; source imagery \u00a9 2016 Maxar.",
+ "route": {
+  "id": "stinson",
+  "name": "Stinson Mountain",
+  "closed": false,
+  "radar_gap": false,
+  "segments": [
+   {
+    "id": "s1",
+    "name": "Woods on Stinson Mountain Trail, climbing to Stinson Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.85,
+    "gain_ft": 1283,
+    "elev_low_ft": 1519,
+    "elev_high_ft": 2802
+   },
+   {
+    "id": "s2",
+    "name": "Woods on Stinson Mountain Trail, descending from Stinson Mountain",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.78,
+    "gain_ft": 0,
+    "elev_low_ft": 1519,
+    "elev_high_ft": 2802
+   }
+  ],
+  "waypoints": [
+   {
+    "label": "Trailhead",
+    "mi": 0.0
+   },
+   {
+    "label": "Stinson Mountain",
+    "mi": 1.81,
+    "feature": "peak"
+   },
+   {
+    "label": "Trailhead",
+    "mi": 3.63
+   }
+  ],
+  "profile": [
+   [
+    0.0,
+    1519
+   ],
+   [
+    0.05,
+    1558
+   ],
+   [
+    0.11,
+    1558
+   ],
+   [
+    0.16,
+    1568
+   ],
+   [
+    0.22,
+    1588
+   ],
+   [
+    0.27,
+    1617
+   ],
+   [
+    0.32,
+    1631
+   ],
+   [
+    0.38,
+    1637
+   ],
+   [
+    0.43,
+    1667
+   ],
+   [
+    0.49,
+    1677
+   ],
+   [
+    0.54,
+    1716
+   ],
+   [
+    0.59,
+    1729
+   ],
+   [
+    0.65,
+    1785
+   ],
+   [
+    0.7,
+    1795
+   ],
+   [
+    0.76,
+    1834
+   ],
+   [
+    0.81,
+    1883
+   ],
+   [
+    0.86,
+    1896
+   ],
+   [
+    0.92,
+    1949
+   ],
+   [
+    0.97,
+    2011
+   ],
+   [
+    1.03,
+    2031
+   ],
+   [
+    1.08,
+    2051
+   ],
+   [
+    1.13,
+    2136
+   ],
+   [
+    1.19,
+    2162
+   ],
+   [
+    1.24,
+    2247
+   ],
+   [
+    1.3,
+    2280
+   ],
+   [
+    1.35,
+    2352
+   ],
+   [
+    1.4,
+    2428
+   ],
+   [
+    1.46,
+    2500
+   ],
+   [
+    1.51,
+    2500
+   ],
+   [
+    1.58,
+    2589
+   ],
+   [
+    1.63,
+    2631
+   ],
+   [
+    1.68,
+    2707
+   ],
+   [
+    1.74,
+    2710
+   ],
+   [
+    1.79,
+    2802
+   ],
+   [
+    1.85,
+    2802
+   ],
+   [
+    1.9,
+    2710
+   ],
+   [
+    1.95,
+    2707
+   ],
+   [
+    2.01,
+    2631
+   ],
+   [
+    2.06,
+    2589
+   ],
+   [
+    2.12,
+    2500
+   ],
+   [
+    2.17,
+    2500
+   ],
+   [
+    2.22,
+    2428
+   ],
+   [
+    2.28,
+    2352
+   ],
+   [
+    2.33,
+    2280
+   ],
+   [
+    2.39,
+    2247
+   ],
+   [
+    2.44,
+    2162
+   ],
+   [
+    2.49,
+    2136
+   ],
+   [
+    2.55,
+    2051
+   ],
+   [
+    2.6,
+    2031
+   ],
+   [
+    2.66,
+    2011
+   ],
+   [
+    2.71,
+    1949
+   ],
+   [
+    2.76,
+    1896
+   ],
+   [
+    2.82,
+    1883
+   ],
+   [
+    2.87,
+    1834
+   ],
+   [
+    2.93,
+    1795
+   ],
+   [
+    2.98,
+    1785
+   ],
+   [
+    3.03,
+    1729
+   ],
+   [
+    3.09,
+    1716
+   ],
+   [
+    3.14,
+    1677
+   ],
+   [
+    3.2,
+    1667
+   ],
+   [
+    3.25,
+    1637
+   ],
+   [
+    3.3,
+    1631
+   ],
+   [
+    3.36,
+    1617
+   ],
+   [
+    3.41,
+    1588
+   ],
+   [
+    3.47,
+    1568
+   ],
+   [
+    3.52,
+    1558
+   ],
+   [
+    3.57,
+    1558
+   ],
+   [
+    3.63,
+    1519
+   ]
+  ],
+  "path": [
+   [
+    43.84943,
+    -71.80092
+   ],
+   [
+    43.84913,
+    -71.8
+   ],
+   [
+    43.84874,
+    -71.79918
+   ],
+   [
+    43.84834,
+    -71.79835
+   ],
+   [
+    43.84835,
+    -71.79743
+   ],
+   [
+    43.84802,
+    -71.79653
+   ],
+   [
+    43.84759,
+    -71.79573
+   ],
+   [
+    43.84706,
+    -71.79504
+   ],
+   [
+    43.84644,
+    -71.79464
+   ],
+   [
+    43.84599,
+    -71.79394
+   ],
+   [
+    43.84555,
+    -71.79315
+   ],
+   [
+    43.8451,
+    -71.79236
+   ],
+   [
+    43.84464,
+    -71.7916
+   ],
+   [
+    43.84422,
+    -71.79082
+   ],
+   [
+    43.84376,
+    -71.79007
+   ],
+   [
+    43.84317,
+    -71.78952
+   ],
+   [
+    43.84253,
+    -71.78904
+   ],
+   [
+    43.84187,
+    -71.78862
+   ],
+   [
+    43.84133,
+    -71.78802
+   ],
+   [
+    43.84108,
+    -71.78707
+   ],
+   [
+    43.84083,
+    -71.78613
+   ],
+   [
+    43.84058,
+    -71.78518
+   ],
+   [
+    43.84003,
+    -71.78454
+   ],
+   [
+    43.83957,
+    -71.78378
+   ],
+   [
+    43.83917,
+    -71.78294
+   ],
+   [
+    43.83863,
+    -71.78228
+   ],
+   [
+    43.83808,
+    -71.78164
+   ],
+   [
+    43.8374,
+    -71.78154
+   ],
+   [
+    43.83711,
+    -71.78093
+   ],
+   [
+    43.83719,
+    -71.77993
+   ],
+   [
+    43.83701,
+    -71.77913
+   ],
+   [
+    43.83642,
+    -71.77879
+   ],
+   [
+    43.83589,
+    -71.77811
+   ],
+   [
+    43.83528,
+    -71.77813
+   ],
+   [
+    43.83528,
+    -71.77813
+   ],
+   [
+    43.83589,
+    -71.77811
+   ],
+   [
+    43.83642,
+    -71.77879
+   ],
+   [
+    43.83701,
+    -71.77913
+   ],
+   [
+    43.83719,
+    -71.77993
+   ],
+   [
+    43.83711,
+    -71.78093
+   ],
+   [
+    43.8374,
+    -71.78154
+   ],
+   [
+    43.83808,
+    -71.78164
+   ],
+   [
+    43.83863,
+    -71.78228
+   ],
+   [
+    43.83917,
+    -71.78294
+   ],
+   [
+    43.83957,
+    -71.78378
+   ],
+   [
+    43.84003,
+    -71.78454
+   ],
+   [
+    43.84058,
+    -71.78518
+   ],
+   [
+    43.84083,
+    -71.78613
+   ],
+   [
+    43.84108,
+    -71.78707
+   ],
+   [
+    43.84133,
+    -71.78802
+   ],
+   [
+    43.84187,
+    -71.78862
+   ],
+   [
+    43.84253,
+    -71.78904
+   ],
+   [
+    43.84317,
+    -71.78952
+   ],
+   [
+    43.84376,
+    -71.79007
+   ],
+   [
+    43.84422,
+    -71.79082
+   ],
+   [
+    43.84464,
+    -71.7916
+   ],
+   [
+    43.8451,
+    -71.79236
+   ],
+   [
+    43.84555,
+    -71.79315
+   ],
+   [
+    43.84599,
+    -71.79394
+   ],
+   [
+    43.84644,
+    -71.79464
+   ],
+   [
+    43.84706,
+    -71.79504
+   ],
+   [
+    43.84759,
+    -71.79573
+   ],
+   [
+    43.84802,
+    -71.79653
+   ],
+   [
+    43.84835,
+    -71.79743
+   ],
+   [
+    43.84834,
+    -71.79835
+   ],
+   [
+    43.84874,
+    -71.79918
+   ],
+   [
+    43.84913,
+    -71.8
+   ],
+   [
+    43.84943,
+    -71.80092
+   ]
+  ],
+  "trails": [
+   "Stinson Mountain Trail"
+  ]
+ },
+ "food": [
+  {
+   "name": "The Common Cafe and Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.2,
+   "drive_min": 7,
+   "location": [
+    43.80426,
+    -71.81264
+   ],
+   "hours_text": "Mo-Sa 07:00-16:00,Su 07:00-14:00,Tu-Th 16:00-21:00,Fr-Sa 16:00-20:00",
+   "hours": null,
+   "cuisine": "coffee_shop;pizza;american",
+   "website": "http://www.thecommoncafeandtavern.com/",
+   "far": false
+  },
+  {
+   "name": "Stinson Mountain Grill",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 3.8,
+   "drive_min": 8,
+   "location": [
+    43.79578,
+    -71.81722
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Plain Jane's Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 4.5,
+   "drive_min": 10,
+   "location": [
+    43.78502,
+    -71.78821
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": "https://www.pjsdiner.com/",
+   "far": false
+  },
+  {
+   "name": "Nourish Proper Food Truck",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.3,
+   "drive_min": 12,
+   "location": [
+    43.77942,
+    -71.75831
+   ],
+   "hours_text": "Th-Su 09:00-18:00",
+   "hours": {
+    "Mo": [],
+    "Tu": [],
+    "We": [],
+    "Th": [
+     [
+      "09:00",
+      "18:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "09:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "09:00",
+      "18:00"
+     ]
+    ],
+    "Su": [
+     [
+      "09:00",
+      "18:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://nourishproperfood.wordpress.com/",
+   "far": false
+  },
+  {
+   "name": "The Last Chair",
+   "kind": "Brewpub",
+   "choice": "beer",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 5.8,
+   "drive_min": 13,
+   "location": [
+    43.77038,
+    -71.76275
+   ],
+   "hours_text": "Mo-Th 16:00-21:00; Fr-Su 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza",
+   "website": "https://www.thelastchairnh.com/",
+   "far": false
+  },
+  {
+   "name": "AppleKnockers General Store",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.1,
+   "drive_min": 14,
+   "location": [
+    43.91229,
+    -71.88745
+   ],
+   "hours_text": "Mo-Fr 05:30-20:00; Sa,Su 07:00-20:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "20:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "20:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://www.knocknh.com/",
+   "far": false
+  },
+  {
+   "name": "Tenney Mtn. Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.77158,
+    -71.73575
+   ],
+   "hours_text": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 12:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "pizza;sandwich;burger;pasta",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Subway",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.76871,
+    -71.74171
+   ],
+   "hours_text": "Mo-Su 07:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "sandwich",
+   "website": "https://restaurants.subway.com/united-states/nh/plymouth/683-tenny-mountain-hwy",
+   "far": false
+  },
+  {
+   "name": "Aroma Joe's",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.77087,
+    -71.7372
+   ],
+   "hours_text": "Mo-Sa 05:15-21:00; Su 05:45-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:45",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Aroma Joe's",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.3,
+   "drive_min": 14,
+   "location": [
+    43.77087,
+    -71.7372
+   ],
+   "hours_text": "Mo-Sa 05:15-21:00; Su 05:45-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:15",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:45",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "coffee_shop",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "McDonald's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    43.77142,
+    -71.7225
+   ],
+   "hours_text": "Mo-Su 00:00-24:00",
+   "hours": {
+    "Mo": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "We": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Th": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    "Su": [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   },
+   "cuisine": "burger",
+   "website": "https://www.mcdonalds.com/us/en-us/location/nh/plymouth/11-ridgeview-lane/35703.html",
+   "far": false
+  },
+  {
+   "name": "Chesley's Pizza",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.7,
+   "drive_min": 15,
+   "location": [
+    43.85012,
+    -71.666
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.chesleyspizza.com/",
+   "far": false
+  },
+  {
+   "name": "Sunset Grille",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    43.84833,
+    -71.66487
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Burger King",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.8,
+   "drive_min": 15,
+   "location": [
+    43.76998,
+    -71.7193
+   ],
+   "hours_text": "06:00-22:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:00",
+      "22:00"
+     ]
+    ]
+   },
+   "cuisine": "burger",
+   "website": "https://www.bk.com/store-locator/store/restaurant_8583",
+   "far": false
+  },
+  {
+   "name": "Moose Scoops",
+   "kind": "Ice cream",
+   "choice": "sweet",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.9,
+   "drive_min": 15,
+   "location": [
+    43.92397,
+    -71.89324
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Calamity Jane's",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 6.9,
+   "drive_min": 15,
+   "location": [
+    43.9243,
+    -71.89183
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 6.9,
+   "drive_min": 15,
+   "location": [
+    43.77029,
+    -71.71524
+   ],
+   "hours_text": "Mo-Th 05:00-22:00; Fr-Su 05:00-23:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "22:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "22:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "22:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "22:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "23:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/plymouth/25-tenney-mountain-hwy/307288",
+   "far": false
+  },
+  {
+   "name": "Plymouth Convenience",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.77027,
+    -71.71407
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Domino's",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.0,
+   "drive_min": 16,
+   "location": [
+    43.76807,
+    -71.71774
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "pizza",
+   "website": "https://www.dominos.com",
+   "far": false
+  },
+  {
+   "name": "The Covered Bridge Farm Table Restaurant & Bar",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.2,
+   "drive_min": 16,
+   "location": [
+    43.81068,
+    -71.66652
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": "https://www.farmtablenh.com/",
+   "far": false
+  },
+  {
+   "name": "The Hummingbird Center",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 7.6,
+   "drive_min": 17,
+   "location": [
+    43.79429,
+    -71.93355
+   ],
+   "hours_text": "Fr 05:00-20:00, Sa 08:00-10:00,05:00-20:00, Su 08:00-13:00",
+   "hours": null,
+   "cuisine": "regional",
+   "website": "https://www.thehummingbirdcenter.com/",
+   "far": false
+  },
+  {
+   "name": "Dunkin'",
+   "kind": "Fast food",
+   "choice": "quick",
+   "local": false,
+   "landmark": false,
+   "distance_mi": 7.8,
+   "drive_min": 17,
+   "location": [
+    43.85141,
+    -71.64394
+   ],
+   "hours_text": "Mo-Su 05:00-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "We": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Th": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "05:00",
+      "21:00"
+     ]
+    ]
+   },
+   "cuisine": "donut;coffee_shop",
+   "website": "https://locations.dunkindonuts.com/en/nh/campton/3-tower-rd/343803",
+   "far": false
+  },
+  {
+   "name": "Mad River Coffee House",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.0,
+   "drive_min": 18,
+   "location": [
+    43.85067,
+    -71.64078
+   ],
+   "hours_text": "Mo-Th 06:00-16:00; Fr-Sa 06:00-18:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Su": []
+   },
+   "cuisine": "coffee_shop",
+   "website": "https://www.madrivercoffeeroasters.com/",
+   "far": false
+  },
+  {
+   "name": "Foster's Steakhouse at Common Man Inn",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.1,
+   "drive_min": 18,
+   "location": [
+    43.76908,
+    -71.6839
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Mad River Tavern",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.3,
+   "drive_min": 18,
+   "location": [
+    43.8578,
+    -71.63567
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Campton Cupboard",
+   "kind": "Convenience store",
+   "choice": "quick",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.3,
+   "drive_min": 19,
+   "location": [
+    43.86364,
+    -71.63532
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Thai Smile",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.4,
+   "drive_min": 19,
+   "location": [
+    43.75952,
+    -71.68725
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": null,
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Caf\u00e9 Monte Alto",
+   "kind": "Caf\u00e9",
+   "choice": "coffee",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.5,
+   "drive_min": 19,
+   "location": [
+    43.7579,
+    -71.6876
+   ],
+   "hours_text": "Mo-Su 06:00-18:00",
+   "hours": {
+    "Mo": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Tu": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "We": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Th": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Fr": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ],
+    "Su": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ]
+   },
+   "cuisine": null,
+   "website": "https://montealto.com/",
+   "far": false
+  },
+  {
+   "name": "Main Street Station Diner",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.5,
+   "drive_min": 19,
+   "location": [
+    43.75844,
+    -71.68751
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "american",
+   "website": null,
+   "far": false
+  },
+  {
+   "name": "Peek A Bowl",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": false,
+   "distance_mi": 8.5,
+   "drive_min": 19,
+   "location": [
+    43.75684,
+    -71.68792
+   ],
+   "hours_text": null,
+   "hours": null,
+   "cuisine": "asian",
+   "website": "https://www.peekabowlnh.com",
+   "far": false
+  },
+  {
+   "name": "Hart's Turkey Farm Restaurant",
+   "kind": "Restaurant",
+   "choice": "meal",
+   "local": true,
+   "landmark": true,
+   "distance_mi": 20.5,
+   "drive_min": 46,
+   "location": [
+    43.64746,
+    -71.49964
+   ],
+   "hours_text": "Su-Th 11:30-20:30; Fr-Sa 11:30-21:00",
+   "hours": {
+    "Mo": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Tu": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "We": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Th": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ],
+    "Fr": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Sa": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "Su": [
+     [
+      "11:30",
+      "20:30"
+     ]
+    ]
+   },
+   "cuisine": "american;turkey",
+   "website": "https://www.hartsturkeyfarm.com/",
+   "far": true
+  }
+ ]
+}

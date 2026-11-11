@@ -260,6 +260,22 @@
   "potash": {
    "name": "Potash",
    "search": "potash"
+  },
+  "middle-sugarloaf": {
+   "name": "Sugarloaf",
+   "search": "sugarloaf"
+  },
+  "stinson": {
+   "name": "Stinson",
+   "search": "stinson"
+  },
+  "israel": {
+   "name": "Israel",
+   "search": "israel"
+  },
+  "iron": {
+   "name": "Iron Mountain",
+   "search": "iron mountain"
   }
  }
 }

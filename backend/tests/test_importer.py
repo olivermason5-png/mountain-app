@@ -188,6 +188,20 @@ class RouteTests(unittest.TestCase):
         self.assertEqual([label for label, _ in near], ["OSM way 555", "Ridge"])
         self.assertLess(near[0][1], 1)
 
+    def test_a_summit_the_map_leaves_unconnected_can_be_reached_by_a_straight_line(self):
+        elements = [{"type": "way", "id": 1, "nodes": [10, 11], "tags": {"highway": "path", "name": "Ridge"},
+                     "geometry": [{"lat": 44.0, "lon": -71.0}, {"lat": 44.0, "lon": -71.001}]},
+                    {"type": "node", "id": 900, "lat": 44.003, "lon": -71.001, "tags": {"natural": "peak", "name": "Knob"}}]
+        spec = {"label": "Knob", "peak": ["Knob"], "near": [44.003, -71.001]}
+        graph = build_graph(elements, ["Ridge"])
+        self.assertEqual(resolve_waypoint(graph, elements, spec), (11, None))   # 334 m off: stops on the trail
+        node, note = resolve_waypoint(graph, elements, {**spec, "unmapped_m": 400})
+        self.assertEqual(graph.coords[node], (44.003, -71.001))
+        self.assertIn("isn't on the map", note)
+        path, _ = route_nodes(graph, [10, node, 10])
+        self.assertEqual(path, [10, 11, node, 11, 10])
+        self.assertEqual(graph.edge_tags[(11, node)]["name"], "Ridge")
+
     def test_a_hike_can_be_marked_closed(self):
         data, _ = build_hike({**LOOP_HIKE, "closed": True}, OSM, elevations, "Simulated.", land_cover, no_tree_data)
         self.assertTrue(data["route"]["closed"])
