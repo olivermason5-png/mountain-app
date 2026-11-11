@@ -3544,5 +3544,52 @@
    }
   }
  ],
- "potash": []
+ "potash": [],
+ "crawford": [
+  {
+   "spot": {
+    "id": "beach-on-the-saco-river",
+    "name": "Beach on the Saco River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Saco River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.994813,
+    -71.119064
+   ],
+   "source": "https://www.openstreetmap.org/way/170993785",
+   "checked": false,
+   "river": "Saco River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01064500",
+    "name": "Saco River near Conway, NH",
+    "location": [
+     43.990833,
+     -71.090556
+    ],
+    "median_flow_cfs": {
+     "1": 594.0,
+     "2": 388.5,
+     "3": 836.0,
+     "4": 1965.0,
+     "5": 1565.0,
+     "6": 651.0,
+     "7": 398.5,
+     "8": 273.5,
+     "9": 207.0,
+     "10": 353.0,
+     "11": 685.5,
+     "12": 750.0
+    }
+   }
+  }
+ ]
 }

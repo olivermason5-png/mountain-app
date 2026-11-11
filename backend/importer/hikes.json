@@ -952,27 +952,13 @@
       ]
     },
     {
-      "id": "middle-sugarloaf",
-      "name": "Middle Sugarloaf",
-      "kind": "summit",
-      "region": "White Mountains",
-      "state": "NH",
-      "bbox": [44.24, -71.53, 44.275, -71.49],
-      "trails": ["Sugarloaf Trail"],
-      "waypoints": [
-        {"label": "Trailhead", "trail_end": "Sugarloaf Trail", "near": [44.2647, -71.5022]},
-        {"label": "Middle Sugarloaf", "peak": ["Middle Sugarloaf", "Middle Sugarloaf Mountain"], "near": [44.2533, -71.5128]},
-        {"label": "Trailhead", "trail_end": "Sugarloaf Trail", "near": [44.2647, -71.5022]}
-      ]
-    },
-    {
       "id": "crawford",
       "name": "Mount Crawford",
       "kind": "summit",
       "region": "White Mountains",
       "state": "NH",
       "bbox": [44.108, -71.368, 44.148, -71.318],
-      "trails": ["Davis Path"],
+      "trails": ["Davis Path", "Mount Crawford Spur"],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Davis Path", "near": [44.1187, -71.3541]},
         {"label": "Mount Crawford", "peak": ["Mount Crawford"], "near": [44.1364, -71.3322]},
