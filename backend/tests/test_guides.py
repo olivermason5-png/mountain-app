@@ -136,6 +136,9 @@ class PageTests(unittest.TestCase):
         self.assertIs(guides.home_day(days, friday.replace(day=27)), days[0])     # other days, the next outing
         page = guides.home_page({"days": days, "missing": 0, "total": 6}, None, [{"id": "pond", "name": "Pond"}], friday)
         self.assertIn("Where to hike on Saturday", page)
+        self.assertIn("A few hikes look good for Saturday, 5 by our count, based on the mountain forecast for an 8:00 AM start, with microspikes.", page)
+        self.assertEqual([guides.how_many(n) for n in (1, 3, 9, 30)], ["One hike", "A few hikes", "Several hikes", "Plenty of hikes"])
+        self.assertEqual((guides.an("8:00 AM"), guides.an("11:15 AM"), guides.an("9:30 AM")), ("an", "an", "a"))
         self.assertIn('href="/?hike=dome"', page)
         self.assertIn("Better another day: Peak.", page)
         self.assertIn("Every hike on Saturday", page)

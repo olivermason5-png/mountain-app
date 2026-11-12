@@ -474,8 +474,8 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     tabs = "".join(f'<a href="{e(day_link(d))}"{current if d is day else ""}>{e(d["label"])}</a>' for d in days)
     chips = area_chips(near, lambda slug: f'/?day={day["date"]}&near={slug}', anywhere=f'/?day={day["date"]}')
     body = [f'    <nav class="home-days" aria-label="Day">{tabs}</nav>', chips,
-            f'    <p class="guide-lede">{len(good)} {"hike looks" if len(good) == 1 else "hikes look"} good{e(place)} {e(when)}, '
-            f'rated from the mountain forecast for a regular day hike starting at {e(day["start"])}'
+            f'    <p class="guide-lede">{e(how_many(len(good)))}{e(place)} {"looks" if len(good) == 1 else "look"} good '
+            f'for {e(when.removeprefix("on "))}{f", {len(good)} by our count," if len(good) > 1 else ""} based on the mountain forecast for {e(an(day["start"]))} {e(day["start"])} start'
             f'{", with microspikes" if widget.typical_traction(date.fromisoformat(day["date"])) != "none" else ""}.</p>' if good else
             f'    <p class="guide-lede">It\'s a tough day up high{e(place)} {e(when)}: nothing rates good to go with a {e(day["start"])} start. '
             "Open a hike to try a later start, or look at another day.</p>"]
@@ -495,6 +495,16 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     body += [finder, signup_box(signup)]
     return shell(pages.HOME_TITLE, pages.HOME_DESCRIPTION, "/", f"Where to hike{place} {when}", "New Hampshire hiking conditions",
                  "\n".join(b for b in body if b))
+
+
+def how_many(count: int) -> str:
+    """The home page's count of good hikes in words: one hike, a few, several or plenty."""
+    return "One hike" if count == 1 else "A few hikes" if count <= 5 else "Several hikes" if count <= 12 else "Plenty of hikes"
+
+
+def an(clock_text: str) -> str:
+    """The article for a start time read aloud: an 8:00 AM or 11:00 AM start, a 9:30 AM one."""
+    return "an" if clock_text.startswith(("8", "11")) else "a"
 
 
 def _drive(row: dict) -> list[str]:
