@@ -1,0 +1,62 @@
+{
+ "note": "Local festivals and events hosted by businesses and towns near the trailheads, shown when the mountains aren't the place to be and on the area guides. area is a food-picks area. Add events as businesses send them; partner marks a Local partner. Checked November 2026.",
+ "calendars": {
+  "franconia-notch": {
+   "name": "the Littleton Area Chamber's events calendar",
+   "url": "https://littletonareachamber.com/north-country-calendar/"
+  },
+  "twin-mountain": {
+   "name": "the Littleton Area Chamber's events calendar",
+   "url": "https://littletonareachamber.com/north-country-calendar/"
+  },
+  "jefferson": {
+   "name": "the Littleton Area Chamber's events calendar",
+   "url": "https://littletonareachamber.com/north-country-calendar/"
+  },
+  "north-conway": {
+   "name": "North Conway's events calendar",
+   "url": "https://northconwaynh.com/events/categories"
+  },
+  "conway": {
+   "name": "North Conway's events calendar",
+   "url": "https://northconwaynh.com/events/categories"
+  },
+  "pinkham-notch": {
+   "name": "North Conway's events calendar",
+   "url": "https://northconwaynh.com/events/categories"
+  }
+ },
+ "default_calendar": {
+  "name": "Visit New Hampshire's events calendar",
+  "url": "https://www.visitnh.gov/things-to-do/events-calendar"
+ },
+ "events": [
+  {
+   "name": "Grand opening of the Bake & Clay House at Bonilla Bread",
+   "area": "twin-mountain",
+   "start": "2026-11-14",
+   "end": "2026-11-14",
+   "hours": "10 AM to 2 PM",
+   "where": "40 Lewis Hill Rd, Bethlehem, NH",
+   "why": "The Bonilla family's bakery opens its new Bake & Clay House, with a ribbon cutting by the Littleton Area Chamber."
+  },
+  {
+   "name": "Holiday Craft Market",
+   "area": "franconia-notch",
+   "start": "2026-11-27",
+   "end": "2026-11-29",
+   "hours": "10 AM to 3 PM",
+   "where": "Littleton Opera House, 2 Union St, Littleton, NH",
+   "why": "The annual holiday market of local artisans' work, in Littleton's historic opera house."
+  },
+  {
+   "name": "Holiday Festival & Tree Lighting",
+   "area": "north-conway",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "hours": "10 AM to 4 PM",
+   "where": "Settlers Green, 2 Common Ct, North Conway, NH",
+   "why": "A free day of holiday activities around Settlers Green, ending with the tree lighting at the gazebo at 4 PM."
+  }
+ ]
+}

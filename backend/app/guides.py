@@ -15,7 +15,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from . import pages, weather, widget
@@ -25,6 +25,7 @@ CACHE_S = 30 * 60        # pages are redrawn every half hour; the forecasts behi
 STALE_MAX_S = 3 * CACHE_S  # an older page is shown while a new one is drawn, up to this age
 WORKERS = 8              # forecasts fetched at once when a page needs many hikes
 TOWN_DRIVE_MAX_MIN = 35  # hikes listed for a town: trailheads within about this drive
+EVENT_DAYS_AHEAD = 14    # an area guide lists the local events in the next two weeks
 WEEKEND = (5, 6)         # Saturday, Sunday
 EMAIL_PICKS = 5
 NEWSLETTER_NAME = "The Weekend 48"   # the Friday email: the NH 48 and the weekend's 48 hours
@@ -109,6 +110,18 @@ def area_of(frontend_dir: Path = FRONTEND_DIR) -> tuple[dict[str, str], dict[str
     """{hike id: food-pick area key} and {area key: area}."""
     picks = read_json(frontend_dir / "data" / "food-picks.json", {"hikes": {}, "areas": {}})
     return picks.get("hikes", {}), picks.get("areas", {})
+
+
+def events_between(first: str, last: str, areas: set[str] | None, frontend_dir: Path = FRONTEND_DIR) -> tuple[list[dict], dict | None]:
+    """The local events in data/events.json on any day from first to last (ISO dates), in areas (None: in
+    every area), soonest first, and the events calendar to find more: the areas' own, or the state's."""
+    data = read_json(frontend_dir / "data" / "events.json", {})
+    found = sorted((ev for ev in data.get("events", [])
+                    if ev["start"] <= last and ev["end"] >= first and (areas is None or ev["area"] in areas)),
+                   key=lambda ev: (ev["start"], ev["name"]))
+    calendars = data.get("calendars", {})
+    own = [calendars[a] for a in sorted(areas or ()) if a in calendars]
+    return found, own[0] if own else data.get("default_calendar")
 
 
 def forecasts(hikes_dir: Path, entries: list[dict], now: datetime) -> dict[str, tuple[dict, dict] | None]:
@@ -224,7 +237,11 @@ def town(hikes_dir: Path, slug: str, now: datetime | None = None, frontend_dir: 
         swims.sort(key=lambda s: (s["drive_min"], s["name"]))
         area = areas.get(info["area"], {})
         food = sorted(area.get("picks", []), key=lambda p: (not p.get("family_owned"), p["drive_min"]))
-        return {"slug": slug, **info, "hikes": hikes, "when": when, "food": food, "swims": swims[:6]}
+        nearby_areas = {info["area"]} | {areas_by_hike[h["id"]] for _, h in near if h["id"] in areas_by_hike}
+        events, calendar = events_between(now.date().isoformat(), (now.date() + timedelta(days=EVENT_DAYS_AHEAD)).isoformat(),
+                                          nearby_areas, frontend_dir)
+        return {"slug": slug, **info, "hikes": hikes, "when": when, "food": food, "swims": swims[:6],
+                "events": events, "calendar": calendar}
     return _remember(("town", slug, str(hikes_dir)), make, now or datetime.now(weather.TRAIL_TZ), fresh)
 
 
@@ -282,16 +299,41 @@ def near_town(slug: str, hikes: list[dict]) -> dict[str, int]:
     return {hike_id: m for hike_id, m in minutes.items() if m <= TOWN_DRIVE_MAX_MIN}
 
 
-def pick_cards(picks: list[tuple[str, str, dict]]) -> str:
+def _event_dates(ev: dict) -> str:
+    """When an event is on, in words: "Saturday, December 5", "November 27 to 29" or "November 30 to December 2"."""
+    start, end = date.fromisoformat(ev["start"]), date.fromisoformat(ev["end"])
+    if start == end:
+        return f"{start:%A}, {start:%B} {start.day}"
+    return f"{start:%B} {start.day} to {'' if start.month == end.month else f'{end:%B} '}{end.day}"
+
+
+def things_to_do(title: str, events: list[dict], calendar: dict | None, empty: str) -> str:
+    """Local festivals and events hosted by businesses and towns nearby, with where to find more; empty
+    is what to say when none are listed."""
+    e = html.escape
+    items = "".join(
+        f'<li><strong>{e(ev["name"])}</strong>' + (' <span class="guide-kind">Local partner</span>' if ev.get("partner") else "")
+        + f'<span class="guide-meta">{e(_event_dates(ev))}, {e(ev["hours"])} · {e(ev["where"])}</span>'
+        f'<span class="guide-meta">{e(ev["why"])}</span></li>' for ev in events)
+    more = (f'<p class="guide-sub">For more, see <a href="{e(calendar["url"])}" target="_blank" rel="noopener">{e(calendar["name"])}</a>.</p>'
+            if calendar else "")
+    body = f'<ul class="guide-list">{items}</ul>' if items else f'<p class="guide-sub">{e(empty)}</p>'
+    return f'    <section class="home-instead"><h2 class="area-heading">{e(title)}</h2>{body}{more}</section>'
+
+
+def pick_cards(picks: list[tuple[str, str, dict]], careful: bool = False) -> str:
     """The home page's cards, one good hike of each size: its size, name, miles, climb and back-by time,
-    with the drive when there's a town to drive from, or else its area."""
+    with the drive when there's a town to drive from, or else its area. careful marks cards for a day
+    with nothing good to go: each is a Caution hike, with what to watch for in place of the blurb."""
     e = html.escape
     nbsp = "\u00a0"   # keeps "2:45 PM" on one line
     cards = []
     for label, blurb, r in picks:
         where = (f'{r["drive_min"]} min drive' if "drive_min" in r else f'Near {r["area"]}' if r.get("area") else "")
+        if careful:
+            label, blurb = f"{label} · go prepared", r.get("reason") or blurb
         cards.append(
-            f'<a class="home-pick" href="/?hike={e(r["id"])}"><span class="home-pick-size">{e(label)}</span>'
+            f'<a class="home-pick{" careful" if careful else ""}" href="/?hike={e(r["id"])}"><span class="home-pick-size">{e(label)}</span>'
             f'<span class="home-pick-name">{e(r["name"])}</span>'
             f'<span class="home-pick-meta">{e(_meta(r, "back by " + r["back_by"].replace(" ", nbsp)))}</span>'
             + (f'<span class="home-pick-area">{e(where)}</span>' if where else "")
@@ -333,8 +375,9 @@ def weekend_page(data: dict, signup: str | None = None, frontend_dir: Path = FRO
     e = html.escape
     top = highlights(data, frontend_dir)
     spikes = " and microspikes" if data["days"] and widget.typical_traction(date.fromisoformat(data["days"][0]["date"])) != "none" else ""
-    parts = ['    <p class="guide-lede">Every hike on the site, rated for each day of the weekend for a regular day hike '
-             f"with an 8 AM start{spikes}, so you can pick your peak over coffee. Tap a hike to change the start time, pace or gear.</p>"]
+    parts = ['    <p class="guide-lede">Every day we check the mountain forecast for every hike on the site, so you know what '
+             "to expect before you go. Here's each one rated for Saturday and Sunday, for a regular day hike with an 8 AM "
+             f"start{spikes}. Pick your peak over coffee, then tap a hike to change the start time, pace or gear.</p>"]
     if top:
         parts.append(f'    <p class="guide-headline">{e(top["headline"])}</p>')
     parts.append('    <div class="weekend-body">')   # on a phone, the cards move below the ratings
@@ -426,9 +469,10 @@ def _when(day: dict) -> str:
     return {"Today": "today", "Tomorrow": "tomorrow"}.get(day.get("label"), f"on {_weekday(day)}")
 
 
-def home_picks(day: dict) -> tuple[list[tuple[str, str, dict]], list[dict]]:
-    """One good hike of each size, with its label and blurb, then up to five more good ones."""
-    good = sorted((r for r in day["hikes"] if r["level"] == "FAVORABLE"), key=lambda r: -(r.get("climb_ft") or 0))
+def home_picks(day: dict, level: str = "FAVORABLE") -> tuple[list[tuple[str, str, dict]], list[dict]]:
+    """One hike of each size rated level (good to go, unless asked for another), with its label and blurb,
+    then up to five more."""
+    good = sorted((r for r in day["hikes"] if r["level"] == level), key=lambda r: -(r.get("climb_ft") or 0))
     picks = [(label, blurb, next(r for r in good if size_of(r) == size))
              for size, label, blurb in SIZES if any(size_of(r) == size for r in good)]
     chosen = {r["id"] for _, _, r in picks}
@@ -463,7 +507,12 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     def day_link(d: dict) -> str:
         return f'/?day={d["date"]}' + (f"&near={near}" if near else "")
     good = [r for r in day["hikes"] if r["level"] == "FAVORABLE"]
+    careful = [r for r in day["hikes"] if r["level"] == "CAUTION"]
     skip = [r for r in day["hikes"] if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
+    careful_picks = [] if good else home_picks(day, "CAUTION")[0]
+    better = None if good else next((d for d in days if d["date"] > day["date"]
+                                     and any(r["level"] == "FAVORABLE" for r in d["hikes"])), None)
+    spikes = ", with microspikes" if widget.typical_traction(date.fromisoformat(day["date"])) != "none" else ""
 
     current = ' aria-current="page"'
     tabs = "".join(f'<a href="{e(day_link(d))}"{current if d is day else ""}>{e(d["label"])}</a>' for d in days)
@@ -471,11 +520,22 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     body = [f'    <nav class="home-days" aria-label="Day">{tabs}</nav>', chips,
             f'    <p class="guide-lede">{e(how_many(len(good)))}{e(place)} {"looks" if len(good) == 1 else "look"} good '
             f'for {e(when.removeprefix("on "))}{f", {len(good)} by our count," if len(good) > 1 else ""} based on the mountain forecast for {e(an(day["start"]))} {e(day["start"])} start'
-            f'{", with microspikes" if widget.typical_traction(date.fromisoformat(day["date"])) != "none" else ""}.</p>' if good else
-            f'    <p class="guide-lede">It\'s a tough day up high{e(place)} {e(when)}: nothing rates good to go with a {e(day["start"])} start. '
-            "Open a hike to try a later start, or look at another day.</p>"]
+            f'{e(spikes)}.</p>' if good else
+            f'    <p class="guide-lede">Nothing{e(place)} rates good to go {e(when)} with {e(an(day["start"]))} {e(day["start"])} start{e(spikes)}, '
+            f'but {len(careful)} {"hike is" if len(careful) == 1 else "hikes are"} fine if you go prepared. '
+            f'{"Here it is" if len(careful) == 1 else "Here are the best of them"}, with what to watch for.</p>' if careful else
+            f'    <p class="guide-lede">It\'s a tough day up high{e(place)} {e(when)}: nothing rates good to go with {e(an(day["start"]))} '
+            f'{e(day["start"])} start. Open a hike to try a later start, or look at another day.</p>' if skip else
+            f'    <p class="guide-lede">The ratings{e(place)} for {e(when.removeprefix("on "))} aren\'t ready yet: the weather service '
+            "hasn't answered for every hike. Check back shortly, or open a hike to see its forecast.</p>"]
+    if better:
+        count = sum(r["level"] == "FAVORABLE" for r in better["hikes"])
+        body.append(f'    <p class="home-better">Looking for an easier day? <a href="{e(day_link(better))}">{e(_weekday(better))}</a> '
+                    f'has {count} {"hike that looks" if count == 1 else "hikes that look"} good.</p>')
     if picks:
         body.append(pick_cards(picks))
+    elif careful_picks:
+        body.append(pick_cards(careful_picks, careful=True))
     if town:
         body.append(f'    <p class="guide-more"><a href="/towns/{e(near)}">The {e(town["short"])} guide: where to eat after and swim spots</a></p>')
     if more:
@@ -485,6 +545,13 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
         names = [r["name"] for r in skip[:2]] + ([f"{len(skip) - 2} more"] if len(skip) > 2 else [])
         listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
         body.append(f'    <p class="home-skip">Better another day: {e(listed)}.</p>')
+    if not good:
+        areas_by_hike, _ = area_of()
+        areas = ({town["area"]} | {areas_by_hike[h] for h in near_town(near, hikes) if h in areas_by_hike}) if town else None
+        events, calendar = events_between(day["date"], day["date"], areas)
+        body.append(things_to_do(f"Not a mountain day? Things to do{place} instead", events, calendar,
+                                 f"Nothing on our list {when} yet. Each hike's page lists family-owned places to eat nearby, "
+                                 "a good way to spend a stormy day."))
     body.append(day_section(day, title=f"Every hike{place} {when}", open_=False, pick=False))
     body.append(f'    <p class="home-tip"><strong>Before you go:</strong> {e(season_tip(date.fromisoformat(day["date"])))}</p>')
     body += [finder, signup_box(signup)]
@@ -571,6 +638,9 @@ def town_page(data: dict, signup: str | None = None) -> str:
         body.append(f'    <details class="guide-day guide-fold"><summary><h2>Every hike near {e(data["short"])}</h2>'
                     f'<p class="guide-sub">{len(good) + len(chosen)} look good, {len(careful)} need care, {len(skip)} to skip.</p>'
                     f'</summary>{"".join(groups)}</details>')
+    if data.get("events") or data.get("calendar"):
+        body.append(things_to_do(f"Coming up near {data['short']}", data.get("events", []), data.get("calendar"),
+                                 "Nothing on our list for the next two weeks yet."))
     if data["food"]:
         cards = "".join(
             f'<div class="area-food"><p class="area-food-kind">{e(p["kind"])}'

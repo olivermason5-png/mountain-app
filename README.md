@@ -140,6 +140,13 @@ on the home page narrows it to one place (`/?near=lincoln`), keeping the day tab
 `TOWNS` in `backend/app/guides.py`. The pages are drawn on the server, redrawn at most every half hour,
 and listed in the sitemap so search engines find them.
 
+Local festivals and events hosted by businesses and towns are in `frontend/data/events.json`, each with
+its food-picks area, dates, hours, place and a line on why to go (`"partner": true` marks a Local partner).
+On a day when no hike rates good to go, the home page lists that day's events under "Not a mountain day?",
+near the place picked in "Staying near" or anywhere; each area guide lists the next two weeks' events
+under "Coming up". Both link an events calendar for more: the area's own from `calendars`, or Visit NH's.
+Add events as businesses send them; past ones simply stop showing.
+
 The Friday email is written from the weekend page: open `/stats/email?key=YOUR-KEY` (linked from the
 stats page) on Thursday or Friday and paste the subject and body into your newsletter tool. To show a
 signup box on the home page, the weekend page and the area guides, set `NEWSLETTER_URL` in Render to

@@ -19,6 +19,20 @@ class TrailReportLinkTests(unittest.TestCase):
 
 
 
+class EventTests(unittest.TestCase):
+    def test_events_are_in_known_areas_with_real_dates(self):
+        from datetime import date
+        areas = json.loads((ROOT / "frontend/data/food-picks.json").read_text(encoding="utf-8"))["areas"]
+        data = json.loads((ROOT / "frontend/data/events.json").read_text(encoding="utf-8"))
+        self.assertTrue(set(data["calendars"]) <= set(areas))
+        self.assertTrue(data["default_calendar"]["url"].startswith("https://"))
+        for ev in data["events"]:
+            self.assertIn(ev["area"], areas, ev["name"])
+            self.assertLessEqual(date.fromisoformat(ev["start"]), date.fromisoformat(ev["end"]), ev["name"])
+            for key in ("hours", "where", "why"):
+                self.assertTrue(ev[key], f"{ev['name']}: {key}")
+
+
 class SponsorTests(unittest.TestCase):
     def test_partners_are_hand_picked_places_in_their_area(self):
         picks = json.loads((ROOT / "frontend/data/food-picks.json").read_text(encoding="utf-8"))["areas"]

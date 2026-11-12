@@ -77,6 +77,8 @@ class PageTests(unittest.TestCase):
         self.assertEqual((row["name"], row["area"]), ("Test Loop", "Test Valley"))
         self.assertIn(row["level"], widget.LEVEL_LABELS)
         page = guides.weekend_page(data, "https://example.com/subscribe", self.site)
+        self.assertIn("Every day we check the mountain forecast for every hike on the site", page)
+        self.assertIn("with an 8 AM start and microspikes. Pick your peak over coffee", page)   # October
         self.assertIn('class="guide-headline"', page)
         self.assertIn("Before you go", page)
         self.assertIn('href="/?hike=test-loop"', page)
@@ -149,6 +151,54 @@ class PageTests(unittest.TestCase):
         self.assertIn('<option value="no-name">no-name</option>', nameless)
         self.assertIn("Where to hike today", guides.home_page({"days": days, "missing": 0, "total": 6}, "2026-10-30", [], friday))
         self.assertIn("isn't answering", guides.home_page({"days": [], "missing": 6, "total": 6}, None, [], friday))
+
+    def test_a_day_with_nothing_good_shows_the_best_to_go_prepared_for_and_a_better_day(self):
+        def row(i, miles, climb, level):
+            return {"id": i, "name": i.title(), "miles": miles, "climb_ft": climb, "area": "Test Valley", "level": level,
+                    "back_by": "1:00 PM", "reason": None if level == "FAVORABLE" else "Snow on the trail: bring microspikes."}
+        def day(date, name, label, *rows):
+            return {"date": date, "name": name, "label": label, "start": "8:00 AM", "hikes": list(rows)}
+        friday = day("2026-11-13", "Friday, November 13", "Tomorrow", row("knob", 3.5, 1100, "CAUTION"), row("dome", 10.0, 4000, "SERIOUS"))
+        saturday = day("2026-11-14", "Saturday, November 14", "Saturday", row("dome", 10.0, 4000, "NOT_RECOMMENDED"))
+        sunday = day("2026-11-15", "Sunday, November 15", "Sunday", row("knob", 3.5, 1100, "FAVORABLE"))
+        unrated = day("2026-11-16", "Monday, November 16", "Monday", {**row("knob", 3.5, 1100, "UNKNOWN"), "back_by": None})
+        thursday = datetime(2026, 11, 12, 9, 0, tzinfo=weather.TRAIL_TZ)
+        rated = {"days": [friday, saturday, sunday, unrated]}
+        page = guides.home_page(rated, "2026-11-13", [], thursday)
+        self.assertIn("Nothing rates good to go tomorrow with an 8:00 AM start, with microspikes, but 1 hike is fine if you go prepared", page)
+        self.assertIn('class="home-pick careful" href="/?hike=knob"', page)
+        self.assertIn("Something easy · go prepared", page)
+        self.assertIn("Snow on the trail: bring microspikes.", page)
+        self.assertIn('<a href="/?day=2026-11-15">Sunday</a> has 1 hike that looks good.', page)
+        tough = guides.home_page(rated, "2026-11-14", [], thursday)
+        self.assertIn("It's a tough day up high on Saturday", tough)
+        self.assertIn("Sunday</a> has 1 hike", tough)
+        self.assertNotIn("home-better", guides.home_page(rated, "2026-11-15", [], thursday))   # Sunday is good itself
+        self.assertIn("aren't ready yet", guides.home_page(rated, "2026-11-16", [], thursday))
+
+    def test_local_events_fill_a_day_that_isnt_for_the_mountains(self):
+        events = {"calendars": {"test-area": {"name": "the Test Chamber's calendar", "url": "https://example.com/events"}},
+                  "default_calendar": {"name": "Visit NH", "url": "https://example.com/nh"},
+                  "events": [{"name": "Craft Market", "area": "test-area", "start": "2026-11-27", "end": "2026-11-29",
+                              "hours": "10 AM to 3 PM", "where": "Opera House, Testville, NH", "why": "Local artisans.", "partner": True},
+                             {"name": "Tree Lighting", "area": "other-area", "start": "2026-12-05", "end": "2026-12-05",
+                              "hours": "4 PM", "where": "Elsewhere, NH", "why": "Lights."}]}
+        (self.site / "data" / "events.json").write_text(json.dumps(events))
+        found, calendar = guides.events_between("2026-11-28", "2026-11-28", {"test-area"}, self.site)
+        self.assertEqual([ev["name"] for ev in found], ["Craft Market"])
+        self.assertEqual(calendar["url"], "https://example.com/events")
+        found, calendar = guides.events_between("2026-11-20", "2026-12-10", None, self.site)
+        self.assertEqual([ev["name"] for ev in found], ["Craft Market", "Tree Lighting"])
+        self.assertEqual(calendar["name"], "Visit NH")                                   # no area: the state's calendar
+        self.assertEqual(guides.events_between("2026-11-30", "2026-12-04", None, self.site)[0], [])
+        self.assertEqual(guides._event_dates(found[0]), "November 27 to 29")
+        self.assertEqual(guides._event_dates(found[1]), "Saturday, December 5")
+        self.assertEqual(guides._event_dates({"start": "2026-11-30", "end": "2026-12-02"}), "November 30 to December 2")
+        section = guides.things_to_do("Coming up", found[:1], calendar, "Nothing yet.")
+        self.assertIn("<strong>Craft Market</strong> <span class=\"guide-kind\">Local partner</span>", section)
+        self.assertIn("November 27 to 29, 10 AM to 3 PM · Opera House, Testville, NH", section)
+        self.assertIn('href="https://example.com/nh"', section)
+        self.assertIn("Nothing yet.", guides.things_to_do("Coming up", [], None, "Nothing yet."))
 
     def test_home_can_narrow_to_where_you_are_staying(self):
         def row(i, miles, climb):

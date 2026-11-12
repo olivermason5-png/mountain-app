@@ -403,6 +403,10 @@ html { scroll-behavior: smooth; }
 .home-pick-blurb { font-size: 0.875rem; color: var(--ink-soft); flex: 1; }
 .home-pick-go { margin-top: 0.4rem; color: var(--link); font-weight: 600; font-size: 0.9375rem; }
 .home-pick-go::after { content: " \2192"; }
+/* a day with nothing good to go: the best Caution hikes, edged in the caution color */
+.home-pick.careful { border-top-color: var(--caution); }
+.home-pick.careful .home-pick-size { color: var(--caution); }
+.home-better { margin: 0.25rem 0 0.5rem; font-weight: 600; }
 .home-more { margin-top: 2rem; }
 .home-more h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
 .home-skip { margin-top: 1rem; color: var(--ink-soft); }

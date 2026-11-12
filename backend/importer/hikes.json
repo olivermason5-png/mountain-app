@@ -1200,7 +1200,8 @@
       "region": "North Country",
       "state": "NH",
       "bbox": [44.645, -71.48, 44.68, -71.42],
-      "trails": ["Percy Peaks Trail"],
+      "trails": ["Percy Peaks Trail", "North Percy Peak"],
+      "cross_join_m": 80,
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Percy Peaks Trail", "near": [44.657, -71.461]},
         {"label": "North Percy Peak", "peak": ["North Percy Peak", "North Percy"], "near": [44.663, -71.4351]},
