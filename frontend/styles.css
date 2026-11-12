@@ -248,6 +248,7 @@ html { scroll-behavior: smooth; }
 .credits summary::-webkit-details-marker { display: none; }
 .footer-links { margin: 0.6rem 0 0; font-size: 0.8125rem; }
 .footer-links a { color: var(--ink-soft); text-underline-offset: 3px; }
+.footer-legal { margin: 0.35rem 0 1rem; max-width: 72ch; font-size: 0.75rem; line-height: 1.5; color: var(--ink-soft); }
 /* Terms, safety and privacy */
 .terms-page section { max-width: 70ch; }
 .terms-page h2 { margin: 1.6rem 0 0.4rem; font: 600 1.4rem/1.2 var(--font-sign); }
@@ -255,7 +256,7 @@ html { scroll-behavior: smooth; }
 .terms-page ul { padding-left: 1.2rem; }
 .terms-page li { margin-bottom: 0.4rem; }
 .terms-updated { margin: 0; color: var(--ink-soft); font-size: 0.875rem; }
-.terms-back { margin: 2rem 0 1rem; }
+.terms-page .footer-links { margin-top: 2rem; }
 /* Widgets: the parts below the plan, each one line until it's opened, so the page stays quiet */
 .widgets h2 { font-size: 1.5rem; }
 .widget-grid { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
@@ -304,13 +305,14 @@ html { scroll-behavior: smooth; }
 .my48-next, .my48-all { margin-top: 1.75rem; }
 .my48-next h2, .my48-all h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
 .my48-list { list-style: none; margin: 0.5rem 0; padding: 0; }
-.my48-list li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
-.my48-list label { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; cursor: pointer; }
+.my48-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.my48-peak { flex: 1 1 12rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; min-width: 0; }
 .my48-name { font-weight: 600; }
+a.my48-name { color: var(--link); text-underline-offset: 3px; }
+a.my48-name:hover { text-decoration-thickness: 2px; }
 .my48-ft { font-size: 0.875rem; color: var(--ink-soft); }
-.my48-side { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.my48-side { display: flex; align-items: center; gap: 0.6rem; flex: none; margin-left: auto; }
 .my48-when { font-size: 0.8125rem; color: var(--ok-text); }
-.my48-hike { font-size: 0.875rem; }
 .my48-list li.climbed .my48-name { color: var(--ink-soft); }
 .my48-date {
   padding: 0.2rem 0.35rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
@@ -399,6 +401,7 @@ html { scroll-behavior: smooth; }
 .home-pick-size { font: 600 0.6875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--favorable); }
 .home-pick-name { font: 600 1.45rem/1.15 var(--font-sign); color: var(--sign); }
 .home-pick-meta { font-size: 0.9375rem; color: var(--ink); }
+.home-pick-back { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
 .home-pick-area { font-size: 0.8125rem; color: var(--ink-soft); }
 .home-pick-blurb { font-size: 0.875rem; color: var(--ink-soft); flex: 1; }
 .home-pick-go { margin-top: 0.4rem; color: var(--link); font-weight: 600; font-size: 0.9375rem; }

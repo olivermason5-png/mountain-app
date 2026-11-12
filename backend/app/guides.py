@@ -335,7 +335,8 @@ def pick_cards(picks: list[tuple[str, str, dict]], careful: bool = False) -> str
         cards.append(
             f'<a class="home-pick{" careful" if careful else ""}" href="/?hike={e(r["id"])}"><span class="home-pick-size">{e(label)}</span>'
             f'<span class="home-pick-name">{e(r["name"])}</span>'
-            f'<span class="home-pick-meta">{e(_meta(r, "back by " + r["back_by"].replace(" ", nbsp)))}</span>'
+            f'<span class="home-pick-meta">{e(_meta(r))}</span>'
+            f'<span class="home-pick-back">Back by {e(r["back_by"].replace(" ", nbsp))}</span>'
             + (f'<span class="home-pick-area">{e(where)}</span>' if where else "")
             + f'<span class="home-pick-blurb">{e(blurb)}</span><span class="home-pick-go">See the plan</span></a>')
     return f'    <div class="home-picks">{"".join(cards)}</div>'
@@ -361,9 +362,9 @@ def shell(title: str, description: str, path: str, heading: str, tag: str, body:
             f'        <img class="brand-logo" src="/img/logo.svg" alt="" width="58" height="58">\n'
             f'        <span class="brand-text"><span class="brand-name">{pages.SITE_NAME}</span>\n'
             f'          <span class="brand-tag">{html.escape(tag)}</span></span>\n      </a>\n'
-            f'      <nav class="guide-nav"><a href="/weekend">This weekend</a><a href="/my48">My lists</a><a href="/towns">Areas</a></nav>\n'
+            f'      <nav class="guide-nav" aria-label="Plan a trip"><a href="/weekend">This weekend</a><a href="/my48">My lists</a><a href="/towns">Areas</a></nav>\n'
             f"    </header>\n    <h1 class=\"trail-title\">{html.escape(heading)}</h1>\n{body}\n"
-            f'    <p class="footer-links"><a href="/about.html">About</a> · <a href="/terms.html">Terms, safety and privacy</a></p>\n'
+            f'    <p class="footer-links"><a href="/weekend">This weekend</a> · <a href="/towns">Areas</a> · <a href="/about.html">About</a> · <a href="/terms.html">Terms, safety and privacy</a></p>\n    <p class="footer-legal">Ratings are a planning aid, not a guarantee: mountain conditions change quickly and forecasts can be wrong. In an emergency, call 911. © Live Free or Hike.</p>\n'
             f"  </main>\n</body>\n</html>\n")
 
 

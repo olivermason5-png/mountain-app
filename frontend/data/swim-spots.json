@@ -3899,7 +3899,122 @@
  ],
  "south-moat": [],
  "north-doublehead": [],
- "tremont": [],
+ "tremont": [
+  {
+   "spot": {
+    "id": "beach-on-the-saco-river",
+    "name": "Beach on the Saco River",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on the Saco River. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.994813,
+    -71.119064
+   ],
+   "source": "https://www.openstreetmap.org/way/170993785",
+   "checked": false,
+   "river": "Saco River",
+   "lake": null,
+   "gauge": {
+    "id": "USGS-01064500",
+    "name": "Saco River near Conway, NH",
+    "location": [
+     43.990833,
+     -71.090556
+    ],
+    "median_flow_cfs": {
+     "1": 594.0,
+     "2": 388.5,
+     "3": 836.0,
+     "4": 1965.0,
+     "5": 1565.0,
+     "6": 651.0,
+     "7": 398.5,
+     "8": 273.5,
+     "9": 207.0,
+     "10": 353.0,
+     "11": 685.5,
+     "12": 750.0
+    }
+   }
+  },
+  {
+   "spot": {
+    "id": "geneva-beach",
+    "name": "Geneva Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 30,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.94135,
+    -71.134207
+   ],
+   "source": "https://www.openstreetmap.org/way/845866156",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "boulder-beach",
+    "name": "Boulder Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Little Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.935774,
+    -71.137534
+   ],
+   "source": "https://www.openstreetmap.org/way/845866155",
+   "checked": false,
+   "river": null,
+   "lake": "Little Pea Porridge Pond"
+  },
+  {
+   "spot": {
+    "id": "porridge-shore-beach",
+    "name": "Porridge Shore Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on Middle Pea Porridge Pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    43.942226,
+    -71.126087
+   ],
+   "source": "https://www.openstreetmap.org/way/845866169",
+   "checked": false,
+   "river": null,
+   "lake": "Middle Pea Porridge Pond"
+  }
+ ],
  "roberts": [],
  "hayes": [],
  "pine-gorham": [],

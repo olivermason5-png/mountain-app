@@ -10,7 +10,7 @@ const PEAK_LISTS = {
   "52": { key: "my-52wav", data: "/data/nh52wav.json", path: "/my52", title: "My 52 With a View", tab: "52 With a View", total: 52,
     what: "New Hampshire's 52 With a View",
     done: "All 52. That's a lot of views. Congratulations!",
-    note: "The 52 With a View as revised in 2025. Peaks without a Hike link aren't on the site yet; they're being added. List from ",
+    note: "The 52 With a View as revised in 2025. Peaks marked coming soon aren't on the site yet; they're being added. List from ",
     sourceName: "New England Waterfalls" },
 };
 // The months the site's ratings assume microspikes, as hikers here carry them (TRACTION_MONTHS in the
@@ -169,7 +169,7 @@ async function startLists() {
       const done = climbed[p.name];
       const live = hikesOf(p);
       const r = live.map(rating).find(Boolean);
-      const box = make("input", { type: "checkbox", id: `peak-${i}`, checked: Boolean(done) });
+      const box = make("input", { type: "checkbox", id: `peak-${i}`, checked: Boolean(done), "aria-label": `Climbed ${p.name}` });
       box.addEventListener("change", () => update(p, box.checked ? today : null));
       let side;
       if (done) {
@@ -182,11 +182,13 @@ async function startLists() {
       }
       return make("li", { class: done ? "climbed" : null },
         box,
-        make("label", { for: `peak-${i}` }, make("span", { class: "my48-name" }, p.name),
-          make("span", { class: "my48-ft" }, `${p.ft.toLocaleString("en-US")} ft`)),
-        make("span", { class: "my48-side" }, side,
-          live.length ? make("a", { href: `/?hike=${encodeURIComponent(live[0])}`, class: "my48-hike" }, "Hike")
-            : make("span", { class: "my48-soon" }, "Coming soon")));
+        // The peak's name opens its hike; a peak not on the site yet is plain text, marked coming soon.
+        make("span", { class: "my48-peak" },
+          live.length ? make("a", { href: `/?hike=${encodeURIComponent(live[0])}`, class: "my48-name" }, p.name)
+            : make("span", { class: "my48-name" }, p.name),
+          make("span", { class: "my48-ft" }, `${p.ft.toLocaleString("en-US")} ft`),
+          live.length ? null : make("span", { class: "my48-soon" }, "Coming soon")),
+        make("span", { class: "my48-side" }, side));
     });
     const all = make("section", { class: "my48-all" },
       make("h2", {}, `All ${config.total}, highest first`),
