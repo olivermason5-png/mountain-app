@@ -6,10 +6,9 @@ from pathlib import Path
 from unittest import mock
 
 try:
-    from fastapi.testclient import TestClient
-
     from app import main
     from app.main import app
+    from fastapi.testclient import TestClient
 except ImportError:
     TestClient = None
 
@@ -64,6 +63,8 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Your plan", page.text)
         data = self.client.get("/data/sample-peak.json")
         self.assertEqual(data.status_code, 200)
+        script = self.client.get("/app.js", headers={"Accept-Encoding": "gzip"})
+        self.assertEqual(script.headers["content-encoding"], "gzip")   # compressed for browsers that accept it
         self.assertEqual(data.json()["peak"]["name"], "Sample Peak")
 
     def test_weather_for_unknown_hike_is_404(self):

@@ -2,13 +2,21 @@
 from __future__ import annotations
 
 import bisect
-from typing import Callable
+from collections.abc import Callable
+from itertools import pairwise
 
 from . import canopy, landcover
 from .estimate import estimate_sections, rock_outlines
 from .food import nearby_food
 from .route import (
-    MAX_PIECE_GAP_M, METERS_PER_MILE, build_graph, build_sections, cumulative_miles, haversine_m, resample, resolve_waypoint,
+    MAX_PIECE_GAP_M,
+    METERS_PER_MILE,
+    build_graph,
+    build_sections,
+    cumulative_miles,
+    haversine_m,
+    resample,
+    resolve_waypoint,
     route_nodes,
 )
 
@@ -26,7 +34,7 @@ def trails_in_order(route: list[int], coords: dict, edge_tags: dict) -> list[str
     """The trails the route follows, in the order walked, for a trip plan left with someone: each
     stretch on one trail once, leaving out the short links between trails."""
     stretches: list[list] = []   # [name, miles]
-    for a, b in zip(route, route[1:]):
+    for a, b in pairwise(route):
         name = edge_tags[(a, b)].get("name")
         miles = haversine_m(coords[a], coords[b]) / METERS_PER_MILE
         if stretches and stretches[-1][0] == name:
@@ -71,9 +79,10 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
     feet = elevations_ft(sample_points, progress and progress("elevations"))
     profile = [[round(mi, 2), round(ft)] for (mi, _), ft in zip(samples, feet)]
     # feature: what the stop is (a summit, a pond or lake, or a waterfall), so the page can draw it
-    waypoints = [{"label": spec["label"], "mi": round(miles[i], 2),
-                  **{"feature": kind for kind in ("peak", "water", "falls") if kind in spec}}
-                 for spec, i in zip(hike["waypoints"], indexes)]
+    waypoints = []
+    for spec, i in zip(hike["waypoints"], indexes):
+        feature = next((kind for kind in ("peak", "water", "falls") if kind in spec), None)
+        waypoints.append({"label": spec["label"], "mi": round(miles[i], 2), **({"feature": feature} if feature else {})})
 
     estimated = not hike.get("sections")
     if estimated:

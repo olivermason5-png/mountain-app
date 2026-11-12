@@ -1067,6 +1067,147 @@
       ]
     },
     {
+      "id": "south-moat",
+      "name": "South Moat Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.99, -71.23, 44.03, -71.175],
+      "trails": ["Moat Mountain Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0005, -71.208]},
+        {"label": "South Moat Mountain", "peak": ["South Moat Mountain", "South Moat"], "near": [44.0176, -71.1942]},
+        {"label": "Trailhead", "trail_end": "Moat Mountain Trail", "near": [44.0005, -71.208]}
+      ]
+    },
+    {
+      "id": "north-doublehead",
+      "name": "North Doublehead",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.15, -71.17, 44.18, -71.115],
+      "trails": ["Doublehead Ski Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Doublehead Ski Trail", "near": [44.165, -71.154]},
+        {"label": "North Doublehead", "peak": ["North Doublehead", "North Doublehead Mountain"], "near": [44.1679, -71.1303]},
+        {"label": "Trailhead", "trail_end": "Doublehead Ski Trail", "near": [44.165, -71.154]}
+      ]
+    },
+    {
+      "id": "tremont",
+      "name": "Mount Tremont",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.045, -71.38, 44.1, -71.33],
+      "trails": ["Mount Tremont Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Tremont Trail", "near": [44.0858, -71.3471]},
+        {"label": "Mount Tremont", "peak": ["Mount Tremont"], "near": [44.0534, -71.3573]},
+        {"label": "Trailhead", "trail_end": "Mount Tremont Trail", "near": [44.0858, -71.3471]}
+      ]
+    },
+    {
+      "id": "roberts",
+      "name": "Mount Roberts",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.73, -71.35, 43.765, -71.3],
+      "trails": ["Mount Roberts Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mount Roberts Trail", "near": [43.744, -71.323]},
+        {"label": "Mount Roberts", "peak": ["Mount Roberts"], "near": [43.7565, -71.3265]},
+        {"label": "Trailhead", "trail_end": "Mount Roberts Trail", "near": [43.744, -71.323]}
+      ]
+    },
+    {
+      "id": "hayes",
+      "name": "Mount Hayes",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.39, -71.2, 44.43, -71.145],
+      "trails": ["Mahoosuc Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Mahoosuc Trail", "near": [44.4, -71.183]},
+        {"label": "Mount Hayes", "peak": ["Mount Hayes"], "near": [44.4159, -71.1598]},
+        {"label": "Trailhead", "trail_end": "Mahoosuc Trail", "near": [44.4, -71.183]}
+      ]
+    },
+    {
+      "id": "pine-gorham",
+      "name": "Pine Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.355, -71.235, 44.395, -71.17],
+      "trails": ["Pine Mountain Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Pine Mountain Trail", "near": [44.3899, -71.1801]},
+        {"label": "Pine Mountain", "peak": ["Pine Mountain"], "near": [44.369, -71.214]},
+        {"label": "Trailhead", "trail_end": "Pine Mountain Trail", "near": [44.3899, -71.1801]}
+      ]
+    },
+    {
+      "id": "smarts",
+      "name": "Smarts Mountain",
+      "kind": "summit",
+      "region": "Upper Valley",
+      "state": "NH",
+      "bbox": [43.8, -72.09, 43.84, -72.02],
+      "trails": ["Lambert Ridge Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Lambert Ridge Trail", "near": [43.8098, -72.07]},
+        {"label": "Smarts Mountain", "peak": ["Smarts Mountain"], "near": [43.8256, -72.0322]},
+        {"label": "Trailhead", "trail_end": "Lambert Ridge Trail", "near": [43.8098, -72.07]}
+      ]
+    },
+    {
+      "id": "black-benton",
+      "name": "Black Mountain",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [44.06, -71.97, 44.1, -71.9],
+      "trails": ["Chippewa Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Chippewa Trail", "near": [44.0816, -71.9578]},
+        {"label": "Black Mountain", "peak": ["Black Mountain"], "near": [44.0747, -71.9221]},
+        {"label": "Trailhead", "trail_end": "Chippewa Trail", "near": [44.0816, -71.9578]}
+      ]
+    },
+    {
+      "id": "sandwich-dome",
+      "name": "Sandwich Dome and Jennings Peak",
+      "kind": "summit",
+      "region": "White Mountains",
+      "state": "NH",
+      "bbox": [43.88, -71.53, 43.945, -71.47],
+      "trails": ["Sandwich Mountain Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Sandwich Mountain Trail", "near": [43.9382, -71.511]},
+        {"label": "Jennings Peak", "peak": ["Jennings Peak"], "near": [43.9001, -71.5012], "unmapped_m": 400},
+        {"label": "Sandwich Dome", "peak": ["Sandwich Dome", "Sandwich Mountain"], "near": [43.8914, -71.495]},
+        {"label": "Trailhead", "trail_end": "Sandwich Mountain Trail", "near": [43.9382, -71.511]}
+      ]
+    },
+    {
+      "id": "north-percy",
+      "name": "North Percy Peak",
+      "kind": "summit",
+      "region": "North Country",
+      "state": "NH",
+      "bbox": [44.645, -71.48, 44.68, -71.42],
+      "trails": ["Percy Peaks Trail"],
+      "waypoints": [
+        {"label": "Trailhead", "trail_end": "Percy Peaks Trail", "near": [44.657, -71.461]},
+        {"label": "North Percy Peak", "peak": ["North Percy Peak", "North Percy"], "near": [44.663, -71.4351]},
+        {"label": "Trailhead", "trail_end": "Percy Peaks Trail", "near": [44.657, -71.461]}
+      ]
+    },
+    {
       "id": "cabot",
       "name": "Mount Cabot",
       "kind": "summit",

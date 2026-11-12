@@ -8,6 +8,7 @@ from __future__ import annotations
 import heapq
 import math
 from dataclasses import dataclass
+from itertools import pairwise
 
 Point = tuple[float, float]  # (latitude, longitude)
 
@@ -82,7 +83,7 @@ def build_graph(elements: list[dict], trail_names: list[str], max_gap_m: float =
         for node_id, g in zip(el["nodes"], el["geometry"]):
             coords[node_id] = (g["lat"], g["lon"])
             trail_nodes[name].add(node_id)
-        for a, b in zip(el["nodes"], el["nodes"][1:]):
+        for a, b in pairwise(el["nodes"]):
             meters = haversine_m(coords[a], coords[b])
             adjacency.setdefault(a, []).append((b, meters))
             adjacency.setdefault(b, []).append((a, meters))
@@ -270,7 +271,7 @@ def route_nodes(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[int]
     """Trail nodes along the route through every waypoint in order, and each waypoint's index in them."""
     nodes = [waypoint_nodes[0]]
     indexes = [0]
-    for a, b in zip(waypoint_nodes, waypoint_nodes[1:]):
+    for a, b in pairwise(waypoint_nodes):
         nodes.extend(shortest_path(graph, a, b)[1:])
         indexes.append(len(nodes) - 1)
     if len(nodes) < 2:
@@ -281,7 +282,7 @@ def route_nodes(graph: TrailGraph, waypoint_nodes: list[int]) -> tuple[list[int]
 
 def cumulative_miles(points: list[Point]) -> list[float]:
     miles = [0.0]
-    for a, b in zip(points, points[1:]):
+    for a, b in pairwise(points):
         miles.append(miles[-1] + haversine_m(a, b) / METERS_PER_MILE)
     return miles
 
@@ -348,7 +349,7 @@ def build_sections(profile: list[list[float]], definitions: list[dict], review: 
             raise RouteError(f"{d['name']}: surface must be one of {', '.join(SURFACES)} "
                              f"and sun one of {', '.join(SUN_EXPOSURES)}.")
     ends = [_snap_mile(profile, d["until_mi"]) for d in definitions[:-1]] + [profile[-1][0]]
-    starts = [0.0] + ends[:-1]
+    starts = [0.0, *ends[:-1]]
     if any(end <= start for start, end in zip(starts, ends)):
         raise RouteError("Section ends must increase along the route and stay inside it.")
     return [{"id": f"s{i + 1}", "name": d["name"], "surface": d["surface"],

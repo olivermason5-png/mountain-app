@@ -8,7 +8,8 @@ import math
 import struct
 import zlib
 from collections import defaultdict
-from typing import Callable
+from collections.abc import Callable
+from functools import partial
 
 from .geotiff import GeoTiff, MapFileError, read_range
 from .route import Point
@@ -37,7 +38,7 @@ def fetch_land_cover(points: list[Point],
     for name, indexes in by_tile.items():
         url = TILE_URL.format(name=name)
         try:
-            image = GeoTiff(lambda offset, length: read(url, offset, length))
+            image = GeoTiff(partial(read, url))
             for i in indexes:
                 windows[i] = image.window(points[i])
         except (MapFileError, struct.error, zlib.error) as error:

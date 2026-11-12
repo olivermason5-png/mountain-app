@@ -10,7 +10,8 @@ import math
 import struct
 import zlib
 from collections import defaultdict
-from typing import Callable
+from collections.abc import Callable
+from functools import partial
 
 from .geotiff import GeoTiff, MapFileError, MissingFile, read_range
 from .route import Point
@@ -52,7 +53,7 @@ def fetch_tree_cover(points: list[Point],
     for key, indexes in by_tile.items():
         url = TILE_URL.format(quadkey=key)
         try:
-            image = GeoTiff(lambda offset, length: read(url, offset, length))
+            image = GeoTiff(partial(read, url))
             for i in indexes:
                 pixel_m = image.pixel_m(points[i][0])
                 radius, step = max(1, round(RADIUS_M / pixel_m)), max(1, round(SAMPLE_M / pixel_m))

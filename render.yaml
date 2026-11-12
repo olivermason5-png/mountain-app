@@ -3,7 +3,7 @@ services:
   - type: web
     name: mountain-app
     runtime: python
-    plan: free  # sleeps after 15 idle minutes and forgets saved files; change to starter for launch
+    plan: starter  # stays awake; the free plan sleeps after 15 idle minutes and forgets saved files
     buildCommand: pip install -r backend/requirements.txt
     startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health

@@ -139,11 +139,6 @@ def day_starts(days: list[dict], now: datetime, weekdays: tuple[int, ...] | None
     return starts
 
 
-def weekend_starts(days: list[dict], now: datetime) -> list[tuple[dict, str]]:
-    """The Saturday and Sunday in the forecast, each with its start."""
-    return day_starts(days, now, WEEKEND)
-
-
 def day_name(day: dict) -> str:
     d = date.fromisoformat(day["date"])
     return f"{d.strftime('%A')}, {d.strftime('%B')} {d.day}"
@@ -563,7 +558,7 @@ def town_page(data: dict, signup: str | None = None) -> str:
                         for r in good)
         groups.append(f'<h3 class="guide-group">{_badge("FAVORABLE")} More good to go</h3><ul class="guide-list cols">{items}</ul>')
     if careful:
-        items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(" · ".join(_drive(r) + [r["reason"] or _meta(r)]))}</span></li>'
+        items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(" · ".join([*_drive(r), r["reason"] or _meta(r)]))}</span></li>'
                         for r in careful)
         groups.append(f'<h3 class="guide-group">{_badge("CAUTION")} Go prepared</h3><ul class="guide-list cols">{items}</ul>')
     if skip:
@@ -591,7 +586,7 @@ def town_page(data: dict, signup: str | None = None) -> str:
         body.append(f'    <h2 class="area-heading">Swim spots</h2><p class="guide-sub">Tap one for its hike\'s page, which '
                     f'checks the water against the nearest river gauge. Swim where it\'s allowed, never alone.</p>'
                     f'<ul class="guide-list area-swims">{swims}</ul>')
-    body += [f'    <p class="guide-more"><a href="/weekend">See this weekend\'s ratings for every hike</a></p>', signup_box(signup)]
+    body += ['    <p class="guide-more"><a href="/weekend">See this weekend\'s ratings for every hike</a></p>', signup_box(signup)]
     return shell(f"Hiking near {data['short']}, NH: today's conditions | {pages.SITE_NAME}",
                  f"Hikes near {data['name']}, NH rated for today's mountain forecast, with places to eat after and swim spots.",
                  f"/towns/{data['slug']}", f"Hiking near {data['name']}", "Area guide", "\n".join(b for b in body if b))

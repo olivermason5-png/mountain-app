@@ -1,7 +1,9 @@
 """Builds frontend/data/food-picks.json from researched places. Coordinates are used here only to
 estimate drive times from each area's main trailhead; they are not saved."""
-import json, math
+import json
+import math
 from pathlib import Path
+
 from beer_trail import BEER_TRAIL, MEMBERS
 
 TRAIL_MAX_MIN = 45  # breweries offered for an area: up to this rough drive time
@@ -27,6 +29,8 @@ ON_THE_WAY = {
   "pawtuckaway": set(),
   "sandwich-range": {"West Ossipee", "Ossipee"},
   "jefferson": set(),
+  "upper-valley": set(),
+  "north-country": set(),
   "twin-mountain": {"Franconia", "Lincoln", "North Woodstock"},
   "gorham": {"Intervale", "North Conway", "Conway"},
 }
@@ -111,7 +115,7 @@ AREAS = {
     ("Fired On The Mtn. Cafe", "Bakery", "sweet", "vegetarian;coffee", "437 US-3 North, Lincoln, NH", (44.0694, -71.6864),
      "Vegetarian café and bakery: coffee, breakfast sandwiches and baked goods. Closes early afternoon."),
   ]),
-  "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey", "tripyramid", "stinson"], [
+  "waterville-campton": ("Waterville Valley and Campton", (43.9654, -71.5271), ["tecumseh", "osceola", "welch-dickey", "tripyramid", "stinson", "sandwich-dome"], [
     ("Benton's Sugar Shack", "Breakfast", "meal", "breakfast;pancake", "2010 Route 175, Thornton, NH", (43.8850, -71.6730),
      "Six generations of the Benton family making maple syrup, poured over pancakes and fresh bread. Breakfast Thursday to Sunday, until noon or 2 PM."),
     ("Dam Brewhouse", "Brewery", "beer", None, "1323 NH Route 175, Campton, NH", (43.8640, -71.6356),
@@ -137,7 +141,7 @@ AREAS = {
     ("Moat Mountain Smokehouse & Brewing Co.", "Brewery", "beer", "barbecue;pizza", "3378 White Mountain Hwy, North Conway, NH", (44.0685, -71.1436),
      "The valley's classic brewpub: house beer and smokehouse food."),
   ]),
-  "moosilauke": ("Mount Moosilauke", (43.9938, -71.8145), ["moosilauke"], [
+  "moosilauke": ("Mount Moosilauke", (43.9938, -71.8145), ["moosilauke", "black-benton"], [
     ("Calamity Jane's Restaurant", "Diner", "meal", "breakfast;american", "21 Water St, Warren, NH", (43.9243, -71.8918),
      "Old-fashioned diner in Warren with huge breakfasts. Closes mid-afternoon most days."),
     ("Ore Mill Bar & Grille", "Bar & grill", "beer", "burger", "17 Lake Tarleton Rd, Warren, NH", (43.9226, -71.8910),
@@ -189,7 +193,7 @@ AREAS = {
     ("Flying Goose Brew Pub", "Brewpub", "beer", "american", "40 Andover Rd, New London, NH", (43.3995, -71.9603),
      "Brewpub with its own beer, now also called Four Corners Grille; about 10 minutes from the park."),
   ]),
-  "ossipee": ("the Ossipee Mountains", (43.7108, -71.2920), ["shaw"], [
+  "ossipee": ("the Ossipee Mountains", (43.7108, -71.2920), ["shaw", "roberts"], [
     ("Lydia's Cafe", "Café", "meal", "american;breakfast", "17 S Main St, Wolfeboro, NH", (43.5843, -71.2075),
      "Family café named for its matriarch: homemade soups, quiche, pot roast and pies from family recipes."),
     ("Yum Yum Shop", "Bakery", "sweet", "donut;ice_cream", "16 N Main St, Wolfeboro, NH", (43.5866, -71.2101),
@@ -215,7 +219,7 @@ AREAS = {
     ("Harlow's Pub", "Pub", "beer", "american", "3 School St, Peterborough, NH", (42.8766, -71.9504),
      "Friendly pub in downtown Peterborough with live music on weekends."),
   ]),
-  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north", "north-moat", "iron"], [
+  "north-conway": ("North Conway", (44.0905, -71.1290), ["kearsarge-north", "north-moat", "iron", "south-moat", "north-doublehead", "tremont"], [
     ("Peach's Restaurant", "Breakfast", "meal", "breakfast;coffee", "2506 White Mountain Hwy, North Conway, NH", (44.0420, -71.1290),
      "Family-owned breakfast and lunch spot in a homey house; breakfast all day. 8 AM to 2 PM, closed Tuesdays and Wednesdays."),
     ("Delaney's Hole in the Wall", "Pub", "meal", "sushi;american", "2966 White Mountain Hwy, North Conway, NH", (44.0585, -71.1358),
@@ -238,6 +242,20 @@ AREAS = {
     ("Almost There", "Restaurant", "meal", "burger;american", "1287 Route 16, Albany, NH", (43.9543, -71.1925),
      "Second-generation family restaurant on Route 16 near Chocorua: burgers, steaks, fish and chips. Closed Wednesdays."),
   ]),
+  "upper-valley": ("Lyme and Hanover", (43.8098, -72.0700), ["smarts"], [
+    ("Stella's Italian Kitchen & Market", "Italian deli", "meal", "italian;sandwich;pizza", "Main St, Lyme, NH", (43.8090, -72.1560),
+     "Lyme's café and Italian kitchen: subs, lasagna, pizza and pastries, all to go, a few minutes from the trailhead."),
+    ("Lou's Restaurant & Bakery", "Breakfast", "meal", "breakfast;bakery", "30 S Main St, Hanover, NH", (43.7010, -72.2895),
+     "Hanover institution since 1947: breakfast and lunch, with everything baked in the back. Busy on weekends."),
+    ("Jan's Fairlee Diner", "Diner", "meal", "breakfast;american", "Route 5, Fairlee, VT", (43.9079, -72.1440),
+     "Classic diner across the river in Fairlee, reopened in 2022."),
+  ]),
+  "north-country": ("Nash Stream and Lancaster", (44.6570, -71.4610), ["north-percy"], [
+    ("Polish Princess Bakery", "Bakery", "sweet", "bakery;coffee", "73 Main St, Lancaster, NH", (44.4889, -71.5698),
+     "One of the last old-time Polish bakeries in New Hampshire: breads and pastries to share. Wednesday to Sunday, until 2 PM."),
+    ("Grandma's Kitchen", "Restaurant", "meal", "breakfast;american", "Route 3, Whitefield, NH", (44.3880, -71.6110),
+     "Family-owned since 1994, with big, affordable plates; known for its Thursday all-you-can-eat fish fry."),
+  ]),
   "jefferson": ("Jefferson", (44.4186, -71.4668), ["waumbek"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
@@ -257,7 +275,7 @@ AREAS = {
      "Brewery with a big menu, outdoor seating and live music most nights."),
     *LITTLETON_BETHLEHEM,
   ]),
-  "gorham": ("Gorham", (44.388, -71.165), ["moriah", "cabot"], [
+  "gorham": ("Gorham", (44.388, -71.165), ["moriah", "cabot", "hayes", "pine-gorham"], [
     ("Eastern Depot Restaurant", "Restaurant", "meal", "breakfast;american", "443 Main St, Gorham, NH", (44.3870, -71.1810),
      "Family-owned for nearly 30 years, everything homemade: big breakfasts, burgers, fish and chips and meatloaf."),
     ("Nonna's Kitchen", "Restaurant", "meal", "italian", "19 Exchange St, Gorham, NH", (44.3880, -71.1755),
@@ -274,7 +292,7 @@ FAMILY_OWNED = {"Polly's Pancake Parlor", "Iron Furnace Brewing", "Karen's Bun '
                 "Lydia's Cafe", "Yum Yum Shop", "Almost There", "Munroe's Family Restaurant", "Eastern Depot Restaurant",
                 "Nonna's Kitchen", "Gordi's Fish & Steak House", "Benton's Sugar Shack", "Peach's Restaurant",
                 "Cafe Monte Alto", "Nonie's Restaurant & Bakery", "Rosie's Restaurant",
-                "Littleton Freehouse Taproom & Eatery", "Super Secret Ice Cream"}
+                "Littleton Freehouse Taproom & Eatery", "Super Secret Ice Cream", "Grandma's Kitchen"}
 # Picks open only part of the year: first and last month open. The page leaves them out otherwise.
 SEASONS = {"Pop's Clam Shell": [5, 8], "Shibley's at the Pier": [5, 10]}
 # Picks open only part of the day, from each place's own posted hours: the latest they close, and
@@ -283,7 +301,7 @@ CLOSES = {"The Local": "20:00", "Karen's Bun 'N Bowl": "15:00", "Benton's Sugar 
           "Munroe's Family Restaurant": "14:00", "Blue Loon Bakery": "14:00",
           "Cafe Monte Alto": "17:00", "Littleton Freehouse Taproom & Eatery": "21:00", "Surf Noodle Bar": "21:00",
           "Baltic Kitchen": "17:00", "Jack & Fin's": "16:00", "The Place Above the Notch": "14:00",
-          "Northern Frosty Bar": "20:00"}
+          "Northern Frosty Bar": "20:00", "Polish Princess Bakery": "14:00"}
 OPENS = {"Nonna's Kitchen": "16:00"}
 areas, hikes = {}, {}
 for key, (name, trailhead, hike_ids, places) in AREAS.items():

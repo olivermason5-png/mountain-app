@@ -885,6 +885,123 @@
    "first_trail": "Iron Mountain Trail"
   },
   {
+   "id": "south-moat",
+   "name": "South Moat Mountain",
+   "kind": "summit",
+   "trailhead": [
+    43.9938,
+    -71.1836
+   ],
+   "miles": 5.4,
+   "climb_ft": 2195,
+   "rock_mi": 0.6,
+   "first_trail": "Moat Mountain Trail"
+  },
+  {
+   "id": "north-doublehead",
+   "name": "North Doublehead",
+   "kind": "summit",
+   "trailhead": [
+    44.1616,
+    -71.1506
+   ],
+   "miles": 3.3,
+   "climb_ft": 1443,
+   "rock_mi": 0,
+   "first_trail": "Doublehead Ski Trail"
+  },
+  {
+   "id": "tremont",
+   "name": "Mount Tremont",
+   "kind": "summit",
+   "trailhead": [
+    44.0762,
+    -71.3377
+   ],
+   "miles": 5.1,
+   "climb_ft": 2580,
+   "rock_mi": 0,
+   "first_trail": "Mount Tremont Trail"
+  },
+  {
+   "id": "roberts",
+   "name": "Mount Roberts",
+   "kind": "summit",
+   "trailhead": [
+    43.7342,
+    -71.3237
+   ],
+   "miles": 5.0,
+   "climb_ft": 1293,
+   "rock_mi": 0.7,
+   "first_trail": "Mount Roberts Trail"
+  },
+  {
+   "id": "hayes",
+   "name": "Mount Hayes",
+   "kind": "summit",
+   "trailhead": [
+    44.4008,
+    -71.1888
+   ],
+   "miles": 4.6,
+   "climb_ft": 1765,
+   "rock_mi": 0,
+   "first_trail": "Mahoosuc Trail"
+  },
+  {
+   "id": "pine-gorham",
+   "name": "Pine Mountain",
+   "kind": "summit",
+   "trailhead": [
+    44.3887,
+    -71.1853
+   ],
+   "miles": 5.7,
+   "climb_ft": 1926,
+   "rock_mi": 0.7,
+   "first_trail": "Pine Mountain Trail"
+  },
+  {
+   "id": "black-benton",
+   "name": "Black Mountain",
+   "kind": "summit",
+   "trailhead": [
+    44.0662,
+    -71.946
+   ],
+   "miles": 3.5,
+   "climb_ft": 1565,
+   "rock_mi": 0.4,
+   "first_trail": "Chippewa Trail"
+  },
+  {
+   "id": "sandwich-dome",
+   "name": "Sandwich Dome and Jennings Peak",
+   "kind": "summit",
+   "trailhead": [
+    43.9382,
+    -71.511
+   ],
+   "miles": 7.7,
+   "climb_ft": 2980,
+   "rock_mi": 0,
+   "first_trail": "Sandwich Mountain Trail"
+  },
+  {
+   "id": "north-percy",
+   "name": "North Percy Peak",
+   "kind": "summit",
+   "trailhead": [
+    44.6657,
+    -71.4577
+   ],
+   "miles": 3.2,
+   "climb_ft": 1562,
+   "rock_mi": 0.2,
+   "first_trail": "Percy Peaks Trail"
+  },
+  {
    "id": "cabot",
    "name": "Mount Cabot",
    "kind": "summit",

@@ -7,9 +7,9 @@ import json
 import time
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
 
 from .estimate import MAPPED_ROCK
 from .route import TRAIL_HIGHWAYS, Point

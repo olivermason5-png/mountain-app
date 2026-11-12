@@ -1184,9 +1184,6 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 .beer-support { margin: 1rem 0 0; max-width: 40rem; }
 
 /* Eat and Pint side by side on a wide screen (one column when there's no brewery list) */
-.eat-drink { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 0 2.5rem; align-items: start; }
-.eat-drink > section { min-width: 0; }
-.eat-drink > [hidden] { display: none; }
 .fine-print { margin-top: 1.25rem; }
 .fine-print p:empty { display: none; }
 .beer-all {

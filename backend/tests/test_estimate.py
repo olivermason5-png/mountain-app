@@ -2,7 +2,13 @@
 import unittest
 
 from importer.estimate import (
-    NEAR_ROCK_M, SCRAMBLE_GRADE, classify, estimate_sections, grades, on_rock, rock_outlines,
+    NEAR_ROCK_M,
+    SCRAMBLE_GRADE,
+    classify,
+    estimate_sections,
+    grades,
+    on_rock,
+    rock_outlines,
 )
 
 TREES, GRASS, ROCK, WATER, WETLAND = 10, 30, 60, 80, 90

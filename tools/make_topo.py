@@ -8,6 +8,7 @@ Run from the tools folder: python make_topo.py (needs numpy and matplotlib).
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np

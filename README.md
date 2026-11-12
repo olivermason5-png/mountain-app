@@ -65,7 +65,9 @@ pick the repository. Each push to GitHub updates the site. `.python-version` set
 `ship.ps1` builds hikes, adds their swim spots and pushes, in one command (from any folder by its full path, `C:\dev\mountain-app\ship.ps1`):
 `.\ship.ps1 twins galehead`. It pushes only when every hike built and the tests pass. Add `-Unzip` to first unzip the
 newest `mountain-app*.zip` in Downloads, or run `.\ship.ps1 -Unzip` alone for code changes with no
-new hike. If Windows says running scripts is disabled, use
+new hike. Add `-NoPlaces` to skip downloading places to eat near each trailhead, which is the slow part
+when the map servers are busy; the hike page still shows its area's hand-picked places from
+`tools/make_picks.py`. If Windows says running scripts is disabled, use
 `powershell -ExecutionPolicy Bypass -File .\ship.ps1 twins` instead.
 
 The free plan sleeps after 15 minutes without visitors (the next visit takes about a minute) and

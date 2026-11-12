@@ -12,7 +12,12 @@ import zlib
 from unittest import mock
 
 from importer.geotiff import (
-    EARTH_RADIUS_M, GeoTiff, MapFileError, MissingFile, lzw_decode, read_range,
+    EARTH_RADIUS_M,
+    GeoTiff,
+    MapFileError,
+    MissingFile,
+    lzw_decode,
+    read_range,
 )
 
 GEOGRAPHIC = (1, 1, 0, 2, 1024, 0, 1, 2, 2048, 0, 1, 4326)

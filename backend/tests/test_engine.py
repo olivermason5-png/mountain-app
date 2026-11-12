@@ -4,11 +4,29 @@ from datetime import datetime, timedelta, timezone
 
 from risk_engine import evaluate, to_dict
 from risk_engine.engine import (
-    book_minutes, sun_load_f, water_rate_oz_per_h, wbgt_f, wet_bulb_c, wind_chill_f,
+    book_minutes,
+    sun_load_f,
+    water_rate_oz_per_h,
+    wbgt_f,
+    wet_bulb_c,
+    wind_chill_f,
 )
 from risk_engine.models import (
-    Activity, Confidence, Forecast, ForecastHour, Ground, Level, RecentHistory,
-    Route, Segment, Sun, Surface, TrailReport, Traction, Tread, Trip,
+    Activity,
+    Confidence,
+    Forecast,
+    ForecastHour,
+    Ground,
+    Level,
+    RecentHistory,
+    Route,
+    Segment,
+    Sun,
+    Surface,
+    Traction,
+    TrailReport,
+    Tread,
+    Trip,
 )
 
 TZ = timezone(timedelta(hours=-4))  # Eastern Daylight Time

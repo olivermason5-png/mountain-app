@@ -10,14 +10,20 @@ from datetime import datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
-
 from risk_engine import RULES_VERSION
 
 from . import gauges, guides, pages, referrals, service, stats, visits, weather, widget
-from .schemas import (HikeViewRequest, ReferralRequest, SwimAssessRequest, TrailReportClickRequest, TripAssessRequest,
-                      VisitRequest)
+from .schemas import (
+    HikeViewRequest,
+    ReferralRequest,
+    SwimAssessRequest,
+    TrailReportClickRequest,
+    TripAssessRequest,
+    VisitRequest,
+)
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
@@ -48,6 +54,9 @@ app = FastAPI(
     version="0.1.0",
     description="Hiking, trail running and swim conditions ratings for people and AI agents.",
 )
+# Pages, scripts and hike files compressed for browsers that accept it: the hike page's script and a hike's
+# route data shrink to about a quarter, which matters most on a phone with one bar of signal.
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
 @app.middleware("http")

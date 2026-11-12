@@ -5,6 +5,7 @@ from unittest import mock
 
 from importer import landcover
 from importer.landcover import fetch_land_cover, tile_name
+
 from tests.test_geotiff import point_at, sample_classes, tiled_tiff
 
 

@@ -276,6 +276,46 @@
   "iron": {
    "name": "Iron Mountain",
    "search": "iron mountain"
+  },
+  "south-moat": {
+   "name": "Moat",
+   "search": "moat"
+  },
+  "north-doublehead": {
+   "name": "Doublehead",
+   "search": "doublehead"
+  },
+  "tremont": {
+   "name": "Tremont",
+   "search": "tremont"
+  },
+  "roberts": {
+   "name": "Roberts",
+   "search": "roberts"
+  },
+  "hayes": {
+   "name": "Hayes",
+   "search": "hayes"
+  },
+  "pine-gorham": {
+   "name": "Pine Mountain",
+   "search": "pine mountain"
+  },
+  "smarts": {
+   "name": "Smarts",
+   "search": "smarts"
+  },
+  "black-benton": {
+   "name": "Black Mountain",
+   "search": "black mountain"
+  },
+  "sandwich-dome": {
+   "name": "Sandwich",
+   "search": "sandwich"
+  },
+  "north-percy": {
+   "name": "Percy",
+   "search": "percy"
   }
  }
 }

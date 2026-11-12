@@ -33,6 +33,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 from .food import DRIVE_MPH, ROAD_FACTOR
@@ -100,7 +101,7 @@ def nearest_river(point: Point, rivers: list[dict]) -> tuple[str, float] | None:
     best = None
     for way in rivers:
         geometry = [(g["lat"], g["lon"]) for g in way.get("geometry", [])]
-        for a, b in zip(geometry, geometry[1:]):
+        for a, b in pairwise(geometry):
             meters = _to_segment_m(point, a, b)
             if best is None or meters < best[1]:
                 best = (way["tags"]["name"], meters)

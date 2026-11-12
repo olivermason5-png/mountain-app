@@ -18,6 +18,7 @@ import json
 import re
 import sys
 from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 
 from .route import METERS_PER_MILE, Point, haversine_m
@@ -53,7 +54,7 @@ def rail_query(point: Point, radius_m: int = SEARCH_M) -> str:
 
 
 def _length_m(geometry: list[Point]) -> float:
-    return sum(haversine_m(a, b) for a, b in zip(geometry, geometry[1:]))
+    return sum(haversine_m(a, b) for a, b in pairwise(geometry))
 
 
 def trails_near(elements: list[dict], trailhead: Point, limit: int = TRAILS_PER_HIKE) -> list[dict]:

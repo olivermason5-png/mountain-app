@@ -3,6 +3,7 @@ import unittest
 
 from importer.build import build_hike
 from importer.food import food_query, nearby_food, weekly_hours
+
 from tests.test_importer import CREDIT, LOOP_HIKE, NODES, OSM, elevations, not_needed
 
 TRAILHEAD = NODES[1]

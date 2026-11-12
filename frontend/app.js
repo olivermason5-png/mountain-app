@@ -1971,7 +1971,7 @@ function readPeakList(key) {
 }
 
 async function renderPeakListsWidget() {
-  const loaded = await Promise.all(PEAK_LISTS.map((l) => getJson(l.data).catch(() => null)));
+  const loaded = await Promise.all(PEAK_LISTS.map((l) => optionalJson(l.data)));
   const peaks = PEAK_LISTS.flatMap((l, i) => (loaded[i]?.peaks ?? []).filter((p) => p.hikes.includes(peak.id)).map((p) => ({ ...p, list: l })));
   document.getElementById("my48-widget").hidden = !peaks.length;
   syncWidgets();
@@ -2982,8 +2982,7 @@ function elevationBands(hike, tempAt) {
 // Hand-picked places for the hike's trailhead area, which go ahead of the mapped ones (without
 // repeats), and the NH Brewers Association breweries within a short drive, nearest first.
 async function foodPicks(hikeId) {
-  const data = await getJson("data/food-picks.json").catch(() => null);
-  const sponsors = await getJson("data/sponsors.json").catch(() => null);
+  const [data, sponsors] = await Promise.all([optionalJson("data/food-picks.json"), optionalJson("data/sponsors.json")]);
   const area = data?.areas[data.hikes[hikeId]];
   return {
     area: area ? data.hikes[hikeId] : null,
@@ -3051,30 +3050,36 @@ function showWeatherDown(hike) {
   document.body.classList.add("weather-down");
 }
 
+// A data file the page can do without: null if it's missing or doesn't load.
+function optionalJson(path) {
+  return getJson(path).catch(() => null);
+}
+
 // The hike named in the address (?hike=id), or the first built hike, or the sample peak if none are built.
+// Everything the hike's page needs is fetched at once, so the page waits for the slowest file, not the sum.
 async function loadPeak() {
-  const sample = await getJson("data/sample-peak.json");
-  let hikes = [];
-  try {
-    hikes = (await getJson("data/hikes/index.json")).hikes;
-  } catch {
-    return { data: sample, hikes, current: null };
-  }
-  if (!hikes.length) return { data: sample, hikes, current: null };
+  const hikes = (await optionalJson("data/hikes/index.json"))?.hikes ?? [];
+  if (!hikes.length) return { data: await getJson("data/sample-peak.json"), hikes, current: null };
   const wanted = new URLSearchParams(window.location.search).get("hike");
   const chosen = hikes.find((h) => h.id === wanted) ?? hikes[0];
-  const hike = await getJson(`data/hikes/${chosen.id}.json`);
-  const swims = (await getJson("data/swim-spots.json").catch(() => ({})))[chosen.id] ?? [];
-  const reportsAt = (await getJson("data/trail-reports.json").catch(() => null))?.hikes[chosen.id];
+  const [hike, swimSpots, reports, picks, oldNames, storyFile, railFile, live] = await Promise.all([
+    getJson(`data/hikes/${chosen.id}.json`),
+    optionalJson("data/swim-spots.json"),
+    optionalJson("data/trail-reports.json"),
+    foodPicks(chosen.id),
+    optionalJson("data/old-names.json"),
+    optionalJson("data/stories.json"),
+    optionalJson("data/rail-trails.json"),
+    getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`).catch(() => null),   // null: live weather is down
+  ]);
+  if (!live) return { down: hike, hikes, current: chosen.id };
+  const reportsAt = reports?.hikes[chosen.id];
   const netc = reportsAt ? { ...reportsAt, hike: chosen.id } : null;
-  const picks = await foodPicks(chosen.id);
-  const oldNames = await getJson("data/old-names.json").catch(() => null);
-  const stories = (await getJson("data/stories.json").catch(() => null))?.hikes[chosen.id] ?? [];
+  const names = oldNames && { hike: oldNames.hikes[chosen.id], region: oldNames.regions[hike.region] };
   try {
-    const live = await getJson(`/v1/hikes/${encodeURIComponent(chosen.id)}/weather`);
-    const railTrails = (await getJson("data/rail-trails.json").catch(() => null))?.hikes[chosen.id] ?? [];
-    const names = oldNames && { hike: oldNames.hikes[chosen.id], region: oldNames.regions[hike.region] };
-    return { data: { ...withLiveWeather(hike, live, swims, picks, netc), railTrails, oldNames: names, stories }, hikes, current: chosen.id };
+    const data = withLiveWeather(hike, live, swimSpots?.[chosen.id] ?? [], picks, netc);
+    return { data: { ...data, railTrails: railFile?.hikes[chosen.id] ?? [], oldNames: names, stories: storyFile?.hikes[chosen.id] ?? [] },
+             hikes, current: chosen.id };
   } catch {
     return { down: hike, hikes, current: chosen.id };
   }

@@ -5,6 +5,7 @@ Builds hikes, adds their swim spots and puts them live, in one command. Run it f
     .\ship.ps1 twins -Unzip                 # first unzips the newest mountain-app zip in Downloads
     .\ship.ps1 -Unzip                       # just the unzip and push, for code changes with no new hike
     .\ship.ps1 twins -Message "Add the Twins"
+    .\ship.ps1 twins -NoPlaces             # skips downloading places to eat: faster, for hikes whose area has hand-picked places
 
 It pushes only when every hike built and every test passes, so a broken route or page never goes live.
 #>
@@ -12,6 +13,7 @@ It pushes only when every hike built and every test passes, so a broken route or
 param(
     [Parameter(ValueFromRemainingArguments = $true)] [string[]] $Hikes = @(),
     [switch] $Unzip,
+    [switch] $NoPlaces,
     [string] $Message = ""
 )
 
@@ -30,7 +32,8 @@ if ($Unzip) {
 Push-Location (Join-Path $root "backend")
 try {
     if ($Hikes.Count -gt 0) {
-        & $python -m importer build @Hikes
+        $buildArgs = @("-m", "importer", "build") + $Hikes + $(if ($NoPlaces) { @("--no-places") } else { @() })
+        & $python @buildArgs
         if ($LASTEXITCODE -ne 0) {
             Write-Host "`nNot every hike built, so nothing was pushed. Send the output above to get it fixed." -ForegroundColor Red
             exit 1

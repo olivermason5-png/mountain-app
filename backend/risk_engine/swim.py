@@ -10,8 +10,17 @@ from datetime import datetime, timedelta
 from . import config as C
 from .engine import clock, hazard_dict, hours_overlapping, level_name
 from .models import (
-    Confidence, Forecast, Hazard, Level, RecentHistory, SwimAssessment, SwimPlan,
-    SwimProfile, SwimSpot, WaterConditions, WaterKind,
+    Confidence,
+    Forecast,
+    Hazard,
+    Level,
+    RecentHistory,
+    SwimAssessment,
+    SwimPlan,
+    SwimProfile,
+    SwimSpot,
+    WaterConditions,
+    WaterKind,
 )
 
 
@@ -40,10 +49,8 @@ def _hazards(spot: SwimSpot, conditions: WaterConditions, forecast: Forecast,
     if not spot.swimming_allowed:
         hazards.append(Hazard("NOT_PERMITTED", Level.NOT_RECOMMENDED,
                               "Swimming is not permitted here."))
-    for advisory in conditions.advisories:
-        hazards.append(Hazard("ADVISORY", Level.NOT_RECOMMENDED,
-                              f"Active {advisory.value} advisory for this water.",
-                              "Wait until the state lifts the advisory."))
+    hazards.extend(Hazard("ADVISORY", Level.NOT_RECOMMENDED, f"Active {advisory.value} advisory for this water.",
+                          "Wait until the state lifts the advisory.") for advisory in conditions.advisories)
 
     rain = history.precip_48h_in
     if rain >= C.SWIM_RAIN_CAUTION_IN:

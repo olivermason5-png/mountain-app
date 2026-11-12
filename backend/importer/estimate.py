@@ -17,6 +17,7 @@ from __future__ import annotations
 import bisect
 import math
 from collections import Counter
+from itertools import pairwise
 
 from .route import SAME_MILE, Point
 
@@ -92,7 +93,7 @@ def on_rock(point: Point, outline: list[Point]) -> bool:
     across = METERS_PER_DEGREE * math.cos(math.radians(lat0))
     xy = [((lon - lon0) * across, (lat - lat0) * METERS_PER_DEGREE) for lat, lon in outline]
     inside = False
-    for (x1, y1), (x2, y2) in zip(xy, xy[1:]):
+    for (x1, y1), (x2, y2) in pairwise(xy):
         if (y1 > 0) != (y2 > 0) and x1 + (0 - y1) * (x2 - x1) / (y2 - y1) > 0:
             inside = not inside   # each edge crossed by a ray from the point flips inside and outside
         length2 = (x2 - x1) ** 2 + (y2 - y1) ** 2

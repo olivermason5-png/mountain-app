@@ -5,7 +5,9 @@
   {
    "name": "Sandwich Dome",
    "ft": 3980,
-   "hikes": []
+   "hikes": [
+    "sandwich-dome"
+   ]
   },
   {
    "name": "Mount Webster",
@@ -59,7 +61,9 @@
   {
    "name": "Jennings Peak",
    "ft": 3460,
-   "hikes": []
+   "hikes": [
+    "sandwich-dome"
+   ]
   },
   {
    "name": "Mount Avalon",
@@ -71,7 +75,9 @@
   {
    "name": "North Percy",
    "ft": 3430,
-   "hikes": []
+   "hikes": [
+    "north-percy"
+   ]
   },
   {
    "name": "Mount Resolution",
@@ -86,7 +92,9 @@
   {
    "name": "Mount Tremont",
    "ft": 3371,
-   "hikes": []
+   "hikes": [
+    "tremont"
+   ]
   },
   {
    "name": "Middle Sister",
@@ -108,7 +116,9 @@
   {
    "name": "Smarts Mountain",
    "ft": 3238,
-   "hikes": []
+   "hikes": [
+    "smarts"
+   ]
   },
   {
    "name": "Mount Paugus",
@@ -151,7 +161,9 @@
   {
    "name": "North Doublehead",
    "ft": 3053,
-   "hikes": []
+   "hikes": [
+    "north-doublehead"
+   ]
   },
   {
    "name": "Eagle Crag",
@@ -209,12 +221,16 @@
   {
    "name": "Black Mountain (Benton)",
    "ft": 2830,
-   "hikes": []
+   "hikes": [
+    "black-benton"
+   ]
   },
   {
    "name": "South Moat Mountain",
    "ft": 2770,
-   "hikes": []
+   "hikes": [
+    "south-moat"
+   ]
   },
   {
    "name": "Welch and Dickey",
@@ -254,7 +270,9 @@
   {
    "name": "Mount Roberts",
    "ft": 2582,
-   "hikes": []
+   "hikes": [
+    "roberts"
+   ]
   },
   {
    "name": "Mount Pemigewasset",
@@ -266,7 +284,9 @@
   {
    "name": "Mount Hayes",
    "ft": 2555,
-   "hikes": []
+   "hikes": [
+    "hayes"
+   ]
   },
   {
    "name": "Middle Sugarloaf",
@@ -292,7 +312,9 @@
   {
    "name": "Pine Mountain",
    "ft": 2404,
-   "hikes": []
+   "hikes": [
+    "pine-gorham"
+   ]
   },
   {
    "name": "Mount Morgan",

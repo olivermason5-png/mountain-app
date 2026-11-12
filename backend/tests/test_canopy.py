@@ -7,6 +7,7 @@ from unittest import mock
 from importer import canopy
 from importer.canopy import fetch_tree_cover, quadkey, tree_share
 from importer.geotiff import EARTH_RADIUS_M
+
 from tests.test_geotiff import WEB_MERCATOR, tiled_tiff
 
 LAT, LON = 43.91629, -71.57618   # on the Welch summit cone

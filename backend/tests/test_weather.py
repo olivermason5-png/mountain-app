@@ -5,8 +5,19 @@ from unittest import mock
 
 from app import service, weather
 from app.weather import (
-    TRAIL_TZ, build_days, build_forecast, build_history, build_periods, build_uv, expand_hourly,
-    freezing_level_ft, high_point, parse_duration, snow_cover, snow_points, sun_elevation_deg,
+    TRAIL_TZ,
+    build_days,
+    build_forecast,
+    build_history,
+    build_periods,
+    build_uv,
+    expand_hourly,
+    freezing_level_ft,
+    high_point,
+    parse_duration,
+    snow_cover,
+    snow_points,
+    sun_elevation_deg,
 )
 
 NOW = datetime(2026, 10, 13, 9, 30, tzinfo=TRAIL_TZ)

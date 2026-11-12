@@ -7,9 +7,15 @@ from __future__ import annotations
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, Field, model_validator
-
 from risk_engine.models import (
-    Activity, Sun, Surface, SwimProfile, Traction, Tread, WaterAdvisory, WaterKind,
+    Activity,
+    Sun,
+    Surface,
+    SwimProfile,
+    Traction,
+    Tread,
+    WaterAdvisory,
+    WaterKind,
 )
 
 

@@ -13,16 +13,31 @@ from pathlib import Path
 from unittest import mock
 
 from app import service
+from importer import __main__ as cli
 from importer.build import build_hike, trails_in_order
 from importer.route import (
-    MAX_SNAP_M, RouteError, build_graph, climb_ft, cumulative_miles, haversine_m, paths_near, resample,
-    resolve_waypoint, route_nodes,
+    MAX_SNAP_M,
+    RouteError,
+    build_graph,
+    climb_ft,
+    cumulative_miles,
+    haversine_m,
+    paths_near,
+    resample,
+    resolve_waypoint,
+    route_nodes,
 )
-from importer import __main__ as cli
 from importer.sources import (
-    OPEN_METEO_BATCH, PointCache, fetch_elevation_ft, fetch_open_meteo_ft, fetch_osm,
-    overpass_query, parse_epqs, parse_open_meteo,
+    OPEN_METEO_BATCH,
+    PointCache,
+    fetch_elevation_ft,
+    fetch_open_meteo_ft,
+    fetch_osm,
+    overpass_query,
+    parse_epqs,
+    parse_open_meteo,
 )
+
 from tests.test_service import as_model_dump
 
 NODES = {

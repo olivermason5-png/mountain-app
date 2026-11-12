@@ -2286,6 +2286,118 @@
     }
    ]
   },
+  "upper-valley": {
+   "name": "Lyme and Hanover",
+   "picks": [
+    {
+     "name": "Stella's Italian Kitchen & Market",
+     "kind": "Italian deli",
+     "choice": "meal",
+     "cuisine": "italian;sandwich;pizza",
+     "address": "Main St, Lyme, NH",
+     "drive_min": 10,
+     "why": "Lyme's café and Italian kitchen: subs, lasagna, pizza and pastries, all to go, a few minutes from the trailhead.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Lou's Restaurant & Bakery",
+     "kind": "Breakfast",
+     "choice": "meal",
+     "cuisine": "breakfast;bakery",
+     "address": "30 S Main St, Hanover, NH",
+     "drive_min": 30,
+     "why": "Hanover institution since 1947: breakfast and lunch, with everything baked in the back. Busy on weekends.",
+     "beer_trail": false,
+     "family_owned": false
+    },
+    {
+     "name": "Jan's Fairlee Diner",
+     "kind": "Diner",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "Route 5, Fairlee, VT",
+     "drive_min": 15,
+     "why": "Classic diner across the river in Fairlee, reopened in 2022.",
+     "beer_trail": false,
+     "family_owned": false
+    }
+   ],
+   "breweries": [
+    {
+     "name": "Hoptimystic Brewing - Enfield",
+     "address": "59 Main St, Enfield, NH",
+     "drive_min": 25,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Last Chair Brewery & Restaurant",
+     "address": "5 NH-25, Plymouth, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "Dark Nebula Brewing Company",
+     "address": "612 Tenney Mountain Hwy, Plymouth, NH",
+     "drive_min": 35,
+     "beer_trail": true,
+     "on_the_way": false
+    },
+    {
+     "name": "The Traveler's Rest Brewpub",
+     "address": "22 Hemp Hill Rd, Bristol, NH",
+     "drive_min": 45,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
+  "north-country": {
+   "name": "Nash Stream and Lancaster",
+   "picks": [
+    {
+     "name": "Polish Princess Bakery",
+     "kind": "Bakery",
+     "choice": "sweet",
+     "cuisine": "bakery;coffee",
+     "address": "73 Main St, Lancaster, NH",
+     "drive_min": 30,
+     "why": "One of the last old-time Polish bakeries in New Hampshire: breads and pastries to share. Wednesday to Sunday, until 2 PM.",
+     "beer_trail": false,
+     "family_owned": false,
+     "closes": "14:00"
+    },
+    {
+     "name": "Grandma's Kitchen",
+     "kind": "Restaurant",
+     "choice": "meal",
+     "cuisine": "breakfast;american",
+     "address": "Route 3, Whitefield, NH",
+     "drive_min": 45,
+     "why": "Family-owned since 1994, with big, affordable plates; known for its Thursday all-you-can-eat fish fry.",
+     "beer_trail": false,
+     "family_owned": true
+    }
+   ],
+   "breweries": [
+    {
+     "name": "In The Woods Brewing",
+     "address": "80 State St, Northumberland, NH",
+     "drive_min": 10,
+     "beer_trail": false,
+     "on_the_way": false
+    },
+    {
+     "name": "Copper Pig Brewery",
+     "address": "1 Middle St, Lancaster, NH",
+     "drive_min": 30,
+     "beer_trail": true,
+     "on_the_way": false
+    }
+   ]
+  },
   "jefferson": {
    "name": "Jefferson",
    "picks": [
@@ -2681,6 +2793,7 @@
   "welch-dickey": "waterville-campton",
   "tripyramid": "waterville-campton",
   "stinson": "waterville-campton",
+  "sandwich-dome": "waterville-campton",
   "chocorua": "conway",
   "carrigain": "conway",
   "dianas-baths": "conway",
@@ -2689,11 +2802,13 @@
   "hedgehog": "conway",
   "potash": "conway",
   "moosilauke": "moosilauke",
+  "black-benton": "moosilauke",
   "monadnock": "monadnock",
   "cardigan": "cardigan",
   "mount-major": "mount-major",
   "kearsarge": "kearsarge",
   "shaw": "ossipee",
+  "roberts": "ossipee",
   "west-rattlesnake": "squam",
   "morgan-percival": "squam",
   "israel": "squam",
@@ -2701,15 +2816,22 @@
   "kearsarge-north": "north-conway",
   "north-moat": "north-conway",
   "iron": "north-conway",
+  "south-moat": "north-conway",
+  "north-doublehead": "north-conway",
+  "tremont": "north-conway",
   "adams": "randolph",
   "madison": "randolph",
   "pawtuckaway": "pawtuckaway",
   "passaconaway-whiteface": "sandwich-range",
+  "smarts": "upper-valley",
+  "north-percy": "north-country",
   "waumbek": "jefferson",
   "twins": "twin-mountain",
   "galehead": "twin-mountain",
   "middle-sugarloaf": "twin-mountain",
   "moriah": "gorham",
-  "cabot": "gorham"
+  "cabot": "gorham",
+  "hayes": "gorham",
+  "pine-gorham": "gorham"
  }
 }

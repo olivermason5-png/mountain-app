@@ -9,6 +9,7 @@ from unittest import mock
 from app import guides, weather, widget
 from importer.__main__ import hike_summary
 from importer.build import build_hike
+
 from tests.test_importer import LOOP_HIKE, OSM, elevations, land_cover, no_tree_data
 from tests.test_weather import GRID, NOW, NWS_FORECAST, OPEN_METEO
 
@@ -18,12 +19,12 @@ DAYS = [{"date": d, "label": d, "sunset": f"{d}T18:00:00-04:00"} for d in ("2026
 class StartTests(unittest.TestCase):
     def test_saturday_and_sunday_start_at_8(self):
         friday = datetime(2026, 10, 16, 7, 0, tzinfo=weather.TRAIL_TZ)
-        self.assertEqual(guides.weekend_starts(DAYS, friday), [(DAYS[1], "08:00"), (DAYS[2], "08:00")])
+        self.assertEqual(guides.day_starts(DAYS, friday, guides.WEEKEND), [(DAYS[1], "08:00"), (DAYS[2], "08:00")])
 
     def test_today_starts_at_the_next_quarter_hour_or_is_left_out_after_11(self):
         saturday = datetime(2026, 10, 17, 9, 5, tzinfo=weather.TRAIL_TZ)
-        self.assertEqual(guides.weekend_starts(DAYS[1:], saturday), [(DAYS[1], "09:15"), (DAYS[2], "08:00")])
-        self.assertEqual(guides.weekend_starts(DAYS[1:], saturday.replace(hour=12)), [(DAYS[2], "08:00")])
+        self.assertEqual(guides.day_starts(DAYS[1:], saturday, guides.WEEKEND), [(DAYS[1], "09:15"), (DAYS[2], "08:00")])
+        self.assertEqual(guides.day_starts(DAYS[1:], saturday.replace(hour=12), guides.WEEKEND), [(DAYS[2], "08:00")])
 
     def test_drive_minutes_match_the_food_picks(self):
         self.assertEqual(guides.drive_min((44.0, -71.5), (44.0, -71.5)), 5)

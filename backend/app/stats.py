@@ -153,8 +153,8 @@ def page(data: dict, key: str, today_month: str, kept: bool) -> str:
                       if places else '<p class="empty">No one has used a place link yet this month.</p>') + "</section>")
 
     reports = data["reports"]
-    reports_html = (f"<section><h2>Sent to New England Trail Conditions</h2>"
-                    f'<p class="sub">Hikers who followed a hike&rsquo;s link to read trail reports, or to post one.</p>'
+    reports_html = ("<section><h2>Sent to New England Trail Conditions</h2>"
+                    '<p class="sub">Hikers who followed a hike&rsquo;s link to read trail reports, or to post one.</p>'
                     + (_table(["Hike", "Read", "Post", "Total"], [[e(data["names"].get(r["hike"], r["hike"])), r["read"], r["post"], r["total"]] for r in reports], 1)
                        if reports else '<p class="empty">None yet this month.</p>') + "</section>")
 

@@ -5,14 +5,30 @@ has no web-framework dependency and can be tested on its own.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from risk_engine import evaluate, evaluate_swim, swim_to_dict, to_dict
 from risk_engine.models import (
-    Activity, Forecast, ForecastHour, Ground, RecentHistory, Route, Segment, Sun,
-    Surface, SwimPlan, SwimProfile, SwimSpot, TrailReport, Traction, Tread, Trip,
-    WaterAdvisory, WaterConditions, WaterKind,
+    Activity,
+    Forecast,
+    ForecastHour,
+    Ground,
+    RecentHistory,
+    Route,
+    Segment,
+    Sun,
+    Surface,
+    SwimPlan,
+    SwimProfile,
+    SwimSpot,
+    Traction,
+    TrailReport,
+    Tread,
+    Trip,
+    WaterAdvisory,
+    WaterConditions,
+    WaterKind,
 )
 
 Data = dict[str, Any]
@@ -68,7 +84,7 @@ def build_swim_plan(d: Data) -> SwimPlan:
 
 
 def _now(d: Data) -> datetime:
-    return d["now"] or datetime.now(timezone.utc)
+    return d["now"] or datetime.now(UTC)
 
 
 def assess_trip(d: Data) -> Data:

@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import http.client
 import math
-from array import array
-from collections import OrderedDict
 import struct
 import time
 import urllib.error
 import urllib.request
 import zlib
-from typing import Callable
+from array import array
+from collections import OrderedDict
+from collections.abc import Callable
 
 from .route import Point
 

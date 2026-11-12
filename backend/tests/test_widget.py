@@ -1,12 +1,13 @@
 import json
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
 from app import weather, widget
 from importer.build import build_hike
+
 from tests.test_importer import LOOP_HIKE, OSM, elevations, land_cover, no_tree_data
 from tests.test_weather import GRID, NOW, NWS_FORECAST, OPEN_METEO
 

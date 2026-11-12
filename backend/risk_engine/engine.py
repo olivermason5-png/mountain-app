@@ -6,14 +6,28 @@ then rates the trip as a whole. RULES.md describes the rules in plain English.
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from datetime import datetime, timedelta
-from typing import Iterable
 
 from . import config as C
 from .models import (
-    Activity, Confidence, Forecast, ForecastHour, Ground, Hazard, Level,
-    RecentHistory, Route, Segment, SegmentAssessment, Surface, TrailReport,
-    Traction, Tread, Trip, TripAssessment,
+    Activity,
+    Confidence,
+    Forecast,
+    ForecastHour,
+    Ground,
+    Hazard,
+    Level,
+    RecentHistory,
+    Route,
+    Segment,
+    SegmentAssessment,
+    Surface,
+    Traction,
+    TrailReport,
+    Tread,
+    Trip,
+    TripAssessment,
 )
 
 _GROUND_TEXT = {Ground.WET: "Wet surfaces", Ground.SNOW: "Snow", Ground.ICE: "Ice"}
