@@ -4,9 +4,17 @@ All datetimes must include a UTC offset, e.g. 2026-07-18T08:00:00-04:00.
 """
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, Field, model_validator
+
+# Limits on what a request may hold, well above any real hike, so no request can tie up the server:
+# routes on the site have under 40 sections and a week of hourly forecast is about 170 hours.
+MAX_SEGMENTS = 200
+MAX_HOURS = 400
+MAX_ITEMS = 100     # trail reports, alerts and forecast model names
+ID_LENGTH, NAME_LENGTH, TEXT_LENGTH = 64, 200, 120
+ShortText = Annotated[str, Field(max_length=TEXT_LENGTH)]
 from risk_engine.models import (
     Activity,
     Sun,
@@ -20,8 +28,8 @@ from risk_engine.models import (
 
 
 class SegmentIn(BaseModel):
-    id: str
-    name: str
+    id: str = Field(max_length=ID_LENGTH)
+    name: str = Field(max_length=NAME_LENGTH)
     length_mi: float = Field(gt=0)
     gain_ft: float = Field(ge=0)
     elev_low_ft: float
@@ -38,9 +46,9 @@ class SegmentIn(BaseModel):
 
 
 class RouteIn(BaseModel):
-    id: str
-    name: str
-    segments: list[SegmentIn] = Field(min_length=1)
+    id: str = Field(max_length=ID_LENGTH)
+    name: str = Field(max_length=NAME_LENGTH)
+    segments: list[SegmentIn] = Field(min_length=1, max_length=MAX_SEGMENTS)
     closed: bool = False
     avalanche_terrain: bool = Field(default=False, description="The route crosses avalanche terrain")
     radar_gap: bool = False
@@ -65,8 +73,8 @@ class ForecastHourIn(BaseModel):
 
 class ForecastIn(BaseModel):
     issued_at: AwareDatetime
-    hours: list[ForecastHourIn]
-    models: list[str] = []
+    hours: list[ForecastHourIn] = Field(max_length=MAX_HOURS)
+    models: list[ShortText] = Field(default=[], max_length=MAX_ITEMS)
     temp_spread_f: float = Field(default=0.0, ge=0)
     precip_prob_spread: float = Field(default=0.0, ge=0, le=1)
 
@@ -91,7 +99,7 @@ class TripIn(BaseModel):
     activity: Activity = Activity.HIKE
     tread: Tread = Tread.UNKNOWN
     traction: Traction = Traction.UNKNOWN
-    pace_factor: float = Field(default=1.0, gt=0)
+    pace_factor: float = Field(default=1.0, gt=0, le=4)
     weight_lb: float | None = Field(default=None, ge=50, le=500, description="For the water estimate")
     heat_sensitive: bool = Field(default=False, description="Not used to heat, or heat affects them more")
 
@@ -101,8 +109,8 @@ class TripAssessRequest(BaseModel):
     forecast: ForecastIn
     history: HistoryIn
     trip: TripIn
-    reports: list[TrailReportIn] = []
-    alerts: list[str] = []
+    reports: list[TrailReportIn] = Field(default=[], max_length=MAX_ITEMS)
+    alerts: list[ShortText] = Field(default=[], max_length=MAX_ITEMS)
     now: AwareDatetime | None = None   # defaults to the server's current time
 
 
@@ -119,7 +127,7 @@ class WaterConditionsIn(BaseModel):
     observed_at: AwareDatetime | None = None
     flow_cfs: float | None = Field(default=None, ge=0)
     water_temp_f: float | None = None
-    advisories: list[WaterAdvisory] = []
+    advisories: list[WaterAdvisory] = Field(default=[], max_length=MAX_ITEMS)
     last_tested_at: AwareDatetime | None = None
 
 
@@ -129,7 +137,7 @@ class SwimPlanIn(BaseModel):
     profile: SwimProfile = SwimProfile.DIP
     alone: bool = True
     after_activity: bool = True
-    duration_min: float = Field(default=45, gt=0)
+    duration_min: float = Field(default=45, gt=0, le=720)
 
 
 class SwimAssessRequest(BaseModel):
@@ -138,7 +146,7 @@ class SwimAssessRequest(BaseModel):
     forecast: ForecastIn
     history: HistoryIn
     plan: SwimPlanIn
-    travel_min: float | None = Field(default=None, ge=0)
+    travel_min: float | None = Field(default=None, ge=0, le=720)
     now: AwareDatetime | None = None   # defaults to the server's current time
 
 

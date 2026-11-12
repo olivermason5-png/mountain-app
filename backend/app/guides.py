@@ -14,6 +14,7 @@ import os
 import re
 import threading
 import time
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -307,18 +308,53 @@ def _event_dates(ev: dict) -> str:
     return f"{start:%B} {start.day} to {'' if start.month == end.month else f'{end:%B} '}{end.day}"
 
 
-def things_to_do(title: str, events: list[dict], calendar: dict | None, empty: str) -> str:
-    """Local festivals and events hosted by businesses and towns nearby, with where to find more; empty
-    is what to say when none are listed."""
+def _directions(ev: dict) -> str:
+    return "https://www.google.com/maps/dir/?api=1&" + urllib.parse.urlencode({"destination": f'{ev["name"]}, {ev["where"]}'})
+
+
+def _event_town(ev: dict) -> str:
+    """The town in an event's address ("2 Union St, Littleton, NH": Littleton)."""
+    parts = ev["where"].split(", ")
+    return parts[-2] if len(parts) >= 2 else ev["where"]
+
+
+def _event_links(ev: dict) -> str:
+    """Directions to an event and a link to add it to Google Calendar, on its dates (its hours vary)."""
     e = html.escape
-    items = "".join(
-        f'<li><strong>{e(ev["name"])}</strong>' + (' <span class="guide-kind">Local partner</span>' if ev.get("partner") else "")
-        + f'<span class="guide-meta">{e(_event_dates(ev))}, {e(ev["hours"])} · {e(ev["where"])}</span>'
-        f'<span class="guide-meta">{e(ev["why"])}</span></li>' for ev in events)
-    more = (f'<p class="guide-sub">For more, see <a href="{e(calendar["url"])}" target="_blank" rel="noopener">{e(calendar["name"])}</a>.</p>'
-            if calendar else "")
-    body = f'<ul class="guide-list">{items}</ul>' if items else f'<p class="guide-sub">{e(empty)}</p>'
-    return f'    <section class="home-instead"><h2 class="area-heading">{e(title)}</h2>{body}{more}</section>'
+    last = date.fromisoformat(ev["end"]) + timedelta(days=1)
+    calendar = "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode({
+        "action": "TEMPLATE", "text": ev["name"], "dates": f'{ev["start"].replace("-", "")}/{last:%Y%m%d}',
+        "details": f'{ev["hours"]}. {ev["why"]} Check with the host before you go.', "location": ev["where"]})
+    return (f'<p class="pick-links"><a href="{e(_directions(ev))}" target="_blank" rel="noopener">Directions</a>'
+            f'<a href="{e(calendar)}" target="_blank" rel="noopener">Add to Google Calendar</a></p>')
+
+
+def things_to_do(title: str, events: list[dict], calendar: dict | None, empty: str) -> str:
+    """Local festivals and events hosted by businesses and towns nearby, in the style of the hike page's
+    places to eat: the first as a forest-green sign with directions and a calendar link, the rest as trail
+    markers, then where to find more. empty is what to say when none are listed."""
+    e = html.escape
+    if events:
+        first, rest = events[0], events[1:]
+        partner = first.get("partner")
+        peek = f'Our pick: {first["name"]}, {_event_dates(first)}'
+        card = (f'<div class="pick{" partner" if partner else ""}">'
+                f'<p class="pick-label">{"Local partner" if partner else "Our pick for a day off the mountain"}</p>'
+                f'<h3>{e(first["name"])}</h3>'
+                f'<p class="pick-line">{e(_event_dates(first))} · {e(first["hours"])} · {e(first["where"])}</p>'
+                f'<p class="pick-why">{e(first["why"])}</p>{_event_links(first)}</div>')
+    else:
+        rest, peek = [], empty.split(". ")[0].rstrip(".") + "."
+        card = f'<p class="muted">{e(empty)}</p>'
+    markers = "".join(
+        f'<li><a class="stop" href="{e(_directions(ev))}" target="_blank" rel="noopener"><span class="stop-name">{e(ev["name"])}</span>'
+        f'<span class="stop-meta">{e(_event_dates(ev))} · {e(_event_town(ev))}</span></a></li>' for ev in rest)
+    more = (f'<div class="stops"><h3>More coming up</h3><ul class="stops-list">{markers}</ul>'
+            '<p class="stops-hint">Choose one for directions.</p></div>' if markers else "")
+    note = ("Events are listed from their hosts' public announcements; details can change, so check with the host before you go."
+            + (f' For more, see <a href="{e(calendar["url"])}" target="_blank" rel="noopener">{e(calendar["name"])}</a>.' if calendar else ""))
+    return (f'    <details class="widget events-widget" data-for="events" open><summary><span class="widget-name">{e(title)}</span>'
+            f'<span class="widget-peek">{e(peek)}</span></summary><section>{card}{more}<p class="data-note">{note}</p></section></details>')
 
 
 def pick_cards(picks: list[tuple[str, str, dict]], careful: bool = False) -> str:

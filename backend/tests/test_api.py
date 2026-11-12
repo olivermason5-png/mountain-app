@@ -25,6 +25,13 @@ class ApiTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
+    def setUp(self):
+        # each test starts with nothing counted and no failed stats tries, as after a restart
+        self.guards = mock.patch.multiple(main, COUNT_ONCE=main.guard.Once(1800), VISIT_ONCE=main.guard.Once(21600),
+                                          STATS_TRIES=main.guard.Tries(10, 3600))
+        self.guards.start()
+        self.addCleanup(self.guards.stop)
+
     def test_hike_pages_sitemap_and_robots(self):
         with tempfile.TemporaryDirectory() as folder:
             hike = {"id": "welch-dickey", "name": "Welch-Dickey Loop", "kind": "summit", "region": "White Mountains",
@@ -77,7 +84,8 @@ class ApiTests(unittest.TestCase):
             (Path(folder) / "test-hike.json").write_text("{}")
             response = self.client.get("/v1/hikes/test-hike/weather")
         self.assertEqual(response.status_code, 502)
-        self.assertIn("service down", response.json()["detail"])
+        self.assertIn("Live weather is unavailable right now", response.json()["detail"])
+        self.assertNotIn("service down", response.json()["detail"])   # the service's own error stays in the log
 
     def test_referrals_count_known_places_only(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
@@ -89,6 +97,26 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(unknown.status_code, 404)
             bad_action = self.client.post("/v1/referrals", json={"area": area, "place": info["picks"][0]["name"], "action": "share"})
             self.assertEqual(bad_action.status_code, 422)
+
+    def test_the_same_click_from_one_connection_counts_once(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"), \
+                mock.patch.object(main, "HIKES_DIR", Path(folder)):
+            (Path(folder) / "cannon.json").write_text("{}")
+            for _ in range(5):
+                self.assertEqual(self.client.post("/v1/hike-views", json={"hike": "cannon"}).status_code, 204)
+                self.assertEqual(self.client.post("/v1/visits", json={"kind": "new"}).status_code, 204)
+            other = {"CF-Connecting-IP": "203.0.113.9"}
+            self.client.post("/v1/hike-views", json={"hike": "cannon"}, headers=other)
+            self.assertEqual(main.visits.hike_report(main.visits.today().strftime("%Y-%m"), Path(folder))[0]["count"], 2)
+            self.assertEqual(main.visits.report(1)[0]["new"], 1)
+
+    def test_oversized_requests_are_refused_and_pages_carry_protections(self):
+        self.assertEqual(self.client.post("/v1/trips/assess", content=b"x" * (main.MAX_BODY_BYTES + 1),
+                                          headers={"Content-Type": "application/json"}).status_code, 413)
+        page = self.client.get("/health")
+        self.assertEqual(page.headers["x-content-type-options"], "nosniff")
+        self.assertEqual(page.headers["x-frame-options"], "SAMEORIGIN")
+        self.assertNotIn("x-frame-options", self.client.get("/widget?hikes=not-built").headers)   # made to be framed
 
     def test_trail_report_clicks_are_counted(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(main.referrals, "DB_PATH", Path(folder) / "r.sqlite"):
@@ -130,7 +158,11 @@ class ApiTests(unittest.TestCase):
                 page = self.client.get("/stats?key=s3cret&month=1999-01")
                 self.assertEqual(page.status_code, 200)
                 self.assertEqual(page.headers["cache-control"], "no-store")
+                self.assertEqual(page.headers["referrer-policy"], "no-referrer")
                 self.assertIn("Visits by week", page.text)
+                for _ in range(10):
+                    self.client.get("/stats?key=guess")
+                self.assertEqual(self.client.get("/stats?key=s3cret").status_code, 429)   # too many wrong tries
 
     def test_guide_pages(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(main, "HIKES_DIR", Path(folder)), \

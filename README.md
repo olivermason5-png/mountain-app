@@ -42,6 +42,18 @@ nearest weather station (or rates the rock as possibly wet, and says so), and le
 Weather Service stops answering, the last forecast is shown for up to six hours, with a note. Swim spots for each hike are listed in `frontend/data/swim-spots.json`
 (see Swim spots below).
 
+## Protections
+
+Requests are checked before anything runs: an assessment can hold at most 200 sections, 400 forecast
+hours and 100 reports or alerts, and bodies over 256 KB are refused (`backend/app/schemas.py`,
+`MAX_BODY_BYTES` in `main.py`). The counters (visits, hike views, places and trail reports) count the same
+thing once per connection per half hour (six hours for visits), so a script can't inflate what partners
+are shown; the stats pages allow ten wrong keys per connection an hour, then refuse for the rest of it.
+Connections are told apart by a scrambled address kept in memory only (`backend/app/guard.py`). Every
+answer carries the usual browser protections (no type sniffing, framing only by the site itself except
+for `/widget`, HTTPS only), and an outage at the weather service is logged, not shown to visitors.
+Use a long random `STATS_KEY`.
+
 ## Snow and ice
 
 In the same request, Open-Meteo gives the weather models' snow depth at four points on each hike: the

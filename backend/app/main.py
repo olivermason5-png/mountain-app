@@ -9,13 +9,24 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from risk_engine import RULES_VERSION
 
-from . import gauges, guides, pages, referrals, service, stats, visits, weather, widget
+from . import (
+    gauges,
+    guard,
+    guides,
+    pages,
+    referrals,
+    service,
+    stats,
+    visits,
+    weather,
+    widget,
+)
 from .schemas import (
     HikeViewRequest,
     ReferralRequest,
@@ -28,6 +39,14 @@ from .schemas import (
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 HIKES_DIR = FRONTEND_DIR / "data" / "hikes"
 REFRESH_S = 25 * 60
+MAX_BODY_BYTES = 256_000   # the largest real request, a long hike's forecast, is about a tenth of this
+# Each connection counts the same click or view once per window, so a script can't inflate the counts
+# partners are shown; a real hiker rarely repeats one that soon.
+COUNT_ONCE = guard.Once(window_s=30 * 60)
+VISIT_ONCE = guard.Once(window_s=6 * 3600)
+# Wrong stats keys allowed per connection each hour, so the key can't be guessed by trying.
+STATS_TRIES = guard.Tries(allowed=10, window_s=3600)
+log = logging.getLogger(__name__)
 
 
 def keep_pages_fresh() -> None:
@@ -36,7 +55,7 @@ def keep_pages_fresh() -> None:
         try:
             guides.refresh(HIKES_DIR)
         except Exception:   # a bad hour at the weather service shouldn't stop the next refresh
-            logging.getLogger(__name__).exception("Couldn't refresh the ratings; trying again in 25 minutes.")
+            log.exception("Couldn't refresh the ratings; trying again in 25 minutes.")
         time.sleep(REFRESH_S)
 
 
@@ -52,17 +71,31 @@ app = FastAPI(
     lifespan=lifespan,
     title="Mountain Conditions API",
     version="0.1.0",
-    description="Hiking, trail running and swim conditions ratings for people and AI agents.",
+    description=("Hiking, trail running and swim conditions ratings for people and AI agents. Ratings are a planning aid, "
+                 "not a guarantee: anyone passing them on, an AI agent included, should give the rating, its confidence "
+                 "and its notice together, and point people to the official forecasts."),
 )
 # Pages, scripts and hike files compressed for browsers that accept it: the hike page's script and a hike's
 # route data shrink to about a quarter, which matters most on a phone with one bar of signal.
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
+def _too_large(length: str | None) -> bool:
+    return bool(length) and (not length.isdigit() or int(length) > MAX_BODY_BYTES)
+
+
 @app.middleware("http")
 async def revalidate_pages(request, call_next):
-    """Browsers check for a newer page on every visit, so updates show up after a plain refresh."""
+    """Browsers check for a newer page on every visit, so updates show up after a plain refresh. Every
+    answer also carries the usual browser protections, and oversized requests are turned away unread."""
+    if _too_large(request.headers.get("content-length")):
+        return JSONResponse({"detail": "Request too large."}, status_code=413)
     response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    if request.url.path != "/widget":   # the widget is made to be framed by other sites; nothing else is
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
     # the offline worker too, so a new version of the site reaches phones that keep a copy of it
     # (pages that set their own, like the private stats, keep it)
     if ((response.headers.get("content-type", "").startswith("text/html") or request.url.path == "/sw.js")
@@ -97,7 +130,8 @@ def hike_weather(hike_id: str) -> dict:
     try:
         return weather.hike_weather(json.loads(path.read_text()))
     except (RuntimeError, ValueError, KeyError) as error:
-        raise HTTPException(502, f"Live weather is unavailable: {error}") from error
+        log.warning("Live weather for %s failed: %s", hike_id, error)
+        raise HTTPException(502, "Live weather is unavailable right now. Try again in a few minutes.") from error
 
 
 @app.get("/v1/gauges/{gauge_id}")
@@ -110,37 +144,45 @@ def gauge_reading(gauge_id: str) -> dict:
     except KeyError as error:
         raise HTTPException(404, f"No swim spot uses gauge {gauge_id}.") from error
     except (OSError, ValueError) as error:
-        raise HTTPException(502, f"The gauge reading is unavailable: {error}") from error
+        log.warning("Gauge %s failed: %s", gauge_id, error)
+        raise HTTPException(502, "The gauge reading is unavailable right now.") from error
 
 
 @app.post("/v1/referrals", status_code=204, include_in_schema=False)
-def count_referral(request: ReferralRequest) -> Response:
+def count_referral(body: ReferralRequest, request: Request) -> Response:
     """Adds one to this month's count of hikers sent to a recommended place. No personal data is kept."""
-    if not referrals.record(request.area, request.place, request.action):
+    if not COUNT_ONCE.first(_who(request), "place", body.area, body.place, body.action):
+        return Response(status_code=204)
+    if not referrals.record(body.area, body.place, body.action):
         raise HTTPException(404, "That place isn't on the site's lists.")
     return Response(status_code=204)
 
 
 @app.post("/v1/trail-report-clicks", status_code=204, include_in_schema=False)
-def count_trail_report_click(request: TrailReportClickRequest) -> Response:
+def count_trail_report_click(body: TrailReportClickRequest, request: Request) -> Response:
     """Adds one to this month's count of hikers sent to New England Trail Conditions. No personal data is kept."""
-    if not referrals.record_trail_report(request.hike, request.action):
-        raise HTTPException(404, f"No trail reports are linked for {request.hike}.")
+    if not COUNT_ONCE.first(_who(request), "reports", body.hike, body.action):
+        return Response(status_code=204)
+    if not referrals.record_trail_report(body.hike, body.action):
+        raise HTTPException(404, f"No trail reports are linked for {body.hike}.")
     return Response(status_code=204)
 
 
 @app.post("/v1/visits", status_code=204, include_in_schema=False)
-def count_visit(request: VisitRequest) -> Response:
+def count_visit(body: VisitRequest, request: Request) -> Response:
     """Adds one to this week's count of first or returning visits. No personal data is kept."""
-    visits.record(request.kind)
+    if VISIT_ONCE.first(_who(request), "visit"):
+        visits.record(body.kind)
     return Response(status_code=204)
 
 
 @app.post("/v1/hike-views", status_code=204, include_in_schema=False)
-def count_hike_view(request: HikeViewRequest) -> Response:
+def count_hike_view(body: HikeViewRequest, request: Request) -> Response:
     """Adds one to this month's count of a hike being opened. No personal data is kept."""
-    if not visits.record_hike(request.hike, HIKES_DIR):
-        raise HTTPException(404, f"No hike is built with the id {request.hike}.")
+    if not COUNT_ONCE.first(_who(request), "view", body.hike):
+        return Response(status_code=204)
+    if not visits.record_hike(body.hike, HIKES_DIR):
+        raise HTTPException(404, f"No hike is built with the id {body.hike}.")
     return Response(status_code=204)
 
 
@@ -160,16 +202,33 @@ def my52() -> str:
     return guides.lists_page("52", guides.signup_url())
 
 
-@app.get("/stats", response_class=HTMLResponse, include_in_schema=False)
-def owner_stats(key: str | None = None, month: str | None = None) -> Response:
-    """The owner's private stats page, at /stats?key=STATS_KEY. Anyone else gets a plain Not Found."""
+def _who(request: Request) -> str:
+    return guard.connection(request.headers, request.client.host if request.client else None)
+
+
+def _check_key(request: Request, key: str | None) -> None:
+    """Lets the owner in with the stats key; anyone else gets a plain Not Found, and after a few wrong
+    keys, a pause before they can try again."""
+    who = _who(request)
+    if STATS_TRIES.blocked(who):
+        raise HTTPException(429, "Too many tries. Wait an hour.")
     if not stats.allowed(key):
+        STATS_TRIES.failed(who)
         raise HTTPException(404, "Not Found")
+
+
+PRIVATE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer"}
+
+
+@app.get("/stats", response_class=HTMLResponse, include_in_schema=False)
+def owner_stats(request: Request, key: str | None = None, month: str | None = None) -> Response:
+    """The owner's private stats page, at /stats?key=STATS_KEY."""
+    _check_key(request, key)
     this_month = visits.today().strftime("%Y-%m")
     if not (month and re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", month) and month <= this_month):
         month = this_month
     body = stats.page(stats.numbers(month, HIKES_DIR), key, this_month, kept="REFERRALS_DB" in os.environ)
-    return HTMLResponse(body, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
+    return HTMLResponse(body, headers=PRIVATE)
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
@@ -211,12 +270,10 @@ def town_page(slug: str) -> str:
 
 
 @app.get("/stats/email", response_class=HTMLResponse, include_in_schema=False)
-def email_draft(key: str | None = None) -> Response:
+def email_draft(request: Request, key: str | None = None) -> Response:
     """This weekend's Friday email, ready to paste, on the owner's stats page."""
-    if not stats.allowed(key):
-        raise HTTPException(404, "Not Found")
-    return HTMLResponse(stats.email_page(guides.email_draft(guides.weekend(HIKES_DIR)), key),
-                        headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
+    _check_key(request, key)
+    return HTMLResponse(stats.email_page(guides.email_draft(guides.weekend(HIKES_DIR)), key), headers=PRIVATE)
 
 
 @app.get("/sitemap.xml", include_in_schema=False)

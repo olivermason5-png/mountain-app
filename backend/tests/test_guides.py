@@ -195,9 +195,13 @@ class PageTests(unittest.TestCase):
         self.assertEqual(guides._event_dates(found[1]), "Saturday, December 5")
         self.assertEqual(guides._event_dates({"start": "2026-11-30", "end": "2026-12-02"}), "November 30 to December 2")
         section = guides.things_to_do("Coming up", found[:1], calendar, "Nothing yet.")
-        self.assertIn("<strong>Craft Market</strong> <span class=\"guide-kind\">Local partner</span>", section)
-        self.assertIn("November 27 to 29, 10 AM to 3 PM · Opera House, Testville, NH", section)
+        self.assertIn('<div class="pick partner"><p class="pick-label">Local partner</p><h3>Craft Market</h3>', section)
+        self.assertIn("November 27 to 29 · 10 AM to 3 PM · Opera House, Testville, NH", section)
+        self.assertIn("dates=20261127%2F20261130", section)                     # the calendar's end day is the day after
+        self.assertIn("destination=Craft+Market%2C+Opera+House%2C+Testville%2C+NH", section)
         self.assertIn('href="https://example.com/nh"', section)
+        both = guides.things_to_do("Coming up", found, calendar, "Nothing yet.")
+        self.assertIn('<span class="stop-name">Tree Lighting</span><span class="stop-meta">Saturday, December 5 · Elsewhere</span>', both)
         self.assertIn("Nothing yet.", guides.things_to_do("Coming up", [], None, "Nothing yet."))
 
     def test_home_can_narrow_to_where_you_are_staying(self):

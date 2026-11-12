@@ -1145,6 +1145,10 @@ thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
 }
 .stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .stops-hint { margin: 0.6rem 0 0; font-size: 0.8125rem; color: var(--ink-soft); }
+a.stop { text-decoration: none; }
+/* Local events on the guide pages, in the same panel as the hike page's places to eat */
+.events-widget { margin: 1.75rem 0 1.25rem; --widget-color: var(--brass); }
+.events-widget > section { padding-top: 0.5rem; }
 /* Brewers Association members off the Beer Trail: the same marker in slate instead of sign forest. */
 .stop.member { --blaze: #2b3d4f; border-left-color: var(--blaze); }
 .stop.member:hover, .stop.member:focus-visible, .stop.member[aria-pressed="true"] { background: var(--blaze); border-color: var(--blaze); }
