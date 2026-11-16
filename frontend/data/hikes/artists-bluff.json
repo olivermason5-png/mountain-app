@@ -11,6 +11,7 @@
   "id": "artists-bluff",
   "name": "Artist's Bluff and Bald Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.15,
     "gain_ft": 95,
     "elev_low_ft": 2011,
-    "elev_high_ft": 2106
+    "elev_high_ft": 2106,
+    "facing": "south"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.44,
     "gain_ft": 217,
     "elev_low_ft": 2106,
-    "elev_high_ft": 2297
+    "elev_high_ft": 2297,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.15,
     "gain_ft": 0,
     "elev_low_ft": 2231,
-    "elev_high_ft": 2297
+    "elev_high_ft": 2297,
+    "facing": "north"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.45,
     "gain_ft": 53,
     "elev_low_ft": 2060,
-    "elev_high_ft": 2231
+    "elev_high_ft": 2231,
+    "facing": "south"
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.3,
     "gain_ft": 0,
     "elev_low_ft": 2011,
-    "elev_high_ft": 2113
+    "elev_high_ft": 2113,
+    "facing": "south"
    }
   ],
   "waypoints": [

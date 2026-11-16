@@ -354,6 +354,28 @@
  "monadnock": [
   {
    "spot": {
+    "id": "surry-mountain-lake-beach",
+    "name": "Surry Mountain Lake Beach",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A 600-foot sandy beach on the flood-control lake the U.S. Army Corps of Engineers built on the Ashuelot River in 1941, 6 miles north of Keene on NH 12A. No lifeguards, so you swim at your own risk; check for posted water-quality advisories. Open Wednesday to Sunday, 8 AM to 8 PM, in season.",
+   "location": [
+    43.0022,
+    -72.3228
+   ],
+   "source": "https://www.recreation.gov/camping/campgrounds/249984",
+   "operator": "usace",
+   "drive_min": 35,
+   "checked": true
+  },
+  {
+   "spot": {
     "id": "ranger-beach",
     "name": "Ranger Beach",
     "kind": "lake",
@@ -1232,6 +1254,28 @@
   }
  ],
  "kearsarge": [
+  {
+   "spot": {
+    "id": "elm-brook-park",
+    "name": "Elm Brook Park",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A swim beach on Elm Brook Pool, the one developed park in the Corps of Engineers' Hopkinton-Everett flood-control lakes, off NH 127 in Contoocook. No lifeguards. $5 a car, children under 16 free; open 10 AM to 6 PM, closed Tuesdays and Wednesdays, and it can close when the lake is holding back a flood.",
+   "location": [
+    43.1886,
+    -71.7278
+   ],
+   "source": "https://www.recreation.gov/camping/campgrounds/234090",
+   "operator": "usace",
+   "drive_min": 35,
+   "checked": true
+  },
   {
    "spot": {
     "id": "elkins-beach",
@@ -4016,9 +4060,129 @@
   }
  ],
  "roberts": [],
- "hayes": [],
+ "hayes": [
+  {
+   "spot": {
+    "id": "frenchman-s-hole",
+    "name": "Frenchman's Hole",
+    "kind": "lake",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "drive_min": 35,
+   "details": "Mapped in OpenStreetMap as a place to swim, on a lake or pond. Not checked by us: look at the current, the depth and any posted rules before you go in.",
+   "location": [
+    44.510585,
+    -70.918343
+   ],
+   "source": "https://www.openstreetmap.org/node/6845098943",
+   "checked": false,
+   "river": null,
+   "lake": null
+  }
+ ],
  "pine-gorham": [],
  "black-benton": [],
  "sandwich-dome": [],
- "north-percy": []
+ "north-percy": [],
+ "twins": [
+  {
+   "spot": {
+    "id": "lower-ammonoosuc-falls",
+    "name": "Lower Ammonoosuc Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A large pool below a 15-foot cascade, a quarter-mile flat walk off US-302 near Twin Mountain. Stay well away from the falls and the current right below them.",
+   "location": [
+    44.2697,
+    -71.4827
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-lowerammonoosucfalls.html",
+   "river": "Ammonoosuc River",
+   "drive_min": 10,
+   "checked": true
+  }
+ ],
+ "bonds": [
+  {
+   "spot": {
+    "id": "lower-falls-kancamagus",
+    "name": "Lower Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "Big pool and granite water slides on the Swift River, right off the Kancamagus in Albany. Parking fee; very busy on hot weekends, so go early.",
+   "location": [
+    44.0152,
+    -71.2448
+   ],
+   "source": "https://newenglandwaterfalls.com/waterfallsofthekancamagushighway.php",
+   "river": "Swift River",
+   "drive_min": 40,
+   "checked": true
+  }
+ ],
+ "isolation": [
+  {
+   "spot": {
+    "id": "jackson-falls",
+    "name": "Jackson Falls",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "Pools and potholes on Wildcat Brook in Jackson village, free and town-owned. The rocks are very slippery, and summer weekends are busy.",
+   "location": [
+    44.1481,
+    -71.1812
+   ],
+   "source": "https://newenglandwaterfalls.com/nh-jacksonfalls.html",
+   "river": "Wildcat Brook",
+   "drive_min": 10,
+   "checked": true
+  }
+ ],
+ "cabot": [
+  {
+   "spot": {
+    "id": "moose-brook-state-park",
+    "name": "Moose Brook State Park",
+    "kind": "river",
+    "swimming_allowed": true,
+    "median_flow_cfs": null,
+    "depth_verified": false
+   },
+   "conditions": {
+    "advisories": []
+   },
+   "details": "A swimming area fed by cold, clear Moose Brook in Gorham, with a bathhouse the Civilian Conservation Corps built in the 1930s. Day-use fee; open May through October.",
+   "location": [
+    44.4078,
+    -71.2306
+   ],
+   "source": "https://nhstateparks.org/visit/state-parks/moose-brook-state-park",
+   "river": "Moose Brook",
+   "drive_min": 20,
+   "checked": true
+  }
+ ]
 }

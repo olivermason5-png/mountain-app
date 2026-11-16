@@ -3,14 +3,16 @@ from __future__ import annotations
 
 import bisect
 from collections.abc import Callable
-from itertools import pairwise
+from itertools import accumulate, pairwise
 
-from . import canopy, landcover
+from . import aspect, canopy, landcover
 from .estimate import estimate_sections, rock_outlines
 from .food import nearby_food
 from .route import (
     MAX_PIECE_GAP_M,
     METERS_PER_MILE,
+    SAME_MILE,
+    RouteError,
     build_graph,
     build_sections,
     cumulative_miles,
@@ -61,6 +63,9 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
     (see food.food_query), when it was downloaded. progress, given what is being fetched,
     returns that callback.
     """
+    for r in hike.get("open_rock", []):
+        if not (r.get("name") and r.get("trail") and r.get("surface") in ("slab", "scramble")):
+            raise RouteError(f"Each open_rock entry needs a name, a trail, and a surface of slab or scramble: {r}")
     elements = osm["elements"]
     graph = build_graph(elements, hike["trails"], hike.get("join_gap_m", MAX_PIECE_GAP_M), hike.get("cross_join_m", 0))
 
@@ -91,13 +96,29 @@ def build_hike(hike: dict, osm: dict, elevations_ft: Callable[..., list[float]],
         # the trail each point is on: the route edge whose miles contain it
         edges = [min(bisect.bisect_right(miles, mi) - 1, len(route) - 2) for mi, _ in samples]
         tags = [graph.edge_tags[(route[j], route[j + 1])] for j in edges]
-        definitions = estimate_sections(profile, sample_points, covers, tree_shares, tags,
-                                        rock_outlines(elements), waypoints)
+        definitions, unmatched = estimate_sections(profile, sample_points, covers, tree_shares, tags,
+                                                   rock_outlines(elements), waypoints, hike.get("open_rock", []))
         notes.append("Sections are estimated from tree height, land cover, mapped bare rock and steepness. To confirm them, "
                      "write them into hikes.json; python -m importer compare shows the estimate next to yours.")
+        notes += [f"Open rock {name!r} matched no part of the route: check its trail name, legs and elevations."
+                  for name in unmatched]
     else:
         definitions = hike["sections"]
+        if hike.get("open_rock"):
+            notes.append("open_rock is only used for estimated sections; this hike's written sections set their own surfaces.")
     segments = build_sections(profile, definitions, review=estimated)
+    # The way each section faces, from the terrain beside its points. It's an extra: when the terrain
+    # can't be read now, the hike is built without it, and a later build adds it.
+    try:
+        faces = aspect.facings(sample_points, feet, elevations_ft, progress and progress("terrain around the trail"))
+    except RuntimeError as error:
+        faces = {}
+        notes.append(f"Built without which way the slopes face: {error}. Build it again later to add them; "
+                     "what's downloaded so far is kept.")
+    ends = list(accumulate(seg["length_mi"] for seg in segments))
+    on = {i: min(bisect.bisect_left(ends, profile[i][0] - SAME_MILE), len(segments) - 1) for i in faces}
+    segments = [{**seg, "facing": aspect.section_facing([f for i, f in faces.items() if on[i] == k])}
+                for k, seg in enumerate(segments)]
 
     # Sections are found on the map's own miles; every mile figure is then scaled together.
     scale = hike["book_mi"] / profile[-1][0] if hike.get("book_mi") else TRAIL_LENGTH_FACTOR

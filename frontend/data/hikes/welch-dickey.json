@@ -11,6 +11,7 @@
   "id": "welch-dickey",
   "name": "Welch-Dickey Loop",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.05,
     "gain_ft": 555,
     "elev_low_ft": 1115,
-    "elev_high_ft": 1683
+    "elev_high_ft": 1683,
+    "facing": "south"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.44,
     "gain_ft": 279,
     "elev_low_ft": 1657,
-    "elev_high_ft": 1936
+    "elev_high_ft": 1936,
+    "facing": "west"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.55,
     "gain_ft": 591,
     "elev_low_ft": 1936,
-    "elev_high_ft": 2487
+    "elev_high_ft": 2487,
+    "facing": "south"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.16,
     "gain_ft": 69,
     "elev_low_ft": 2484,
-    "elev_high_ft": 2556
+    "elev_high_ft": 2556,
+    "facing": "east"
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.27,
     "gain_ft": 151,
     "elev_low_ft": 2556,
-    "elev_high_ft": 2723
+    "elev_high_ft": 2723,
+    "facing": "east"
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 0.72,
     "gain_ft": 0,
     "elev_low_ft": 2267,
-    "elev_high_ft": 2700
+    "elev_high_ft": 2700,
+    "facing": null
    },
    {
     "id": "s7",
@@ -95,7 +102,8 @@
     "length_mi": 1.2,
     "gain_ft": 0,
     "elev_low_ft": 1115,
-    "elev_high_ft": 2267
+    "elev_high_ft": 2267,
+    "facing": "south"
    }
   ],
   "waypoints": [

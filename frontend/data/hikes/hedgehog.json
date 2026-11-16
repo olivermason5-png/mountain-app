@@ -11,6 +11,7 @@
   "id": "hedgehog",
   "name": "Mount Hedgehog",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.74,
     "gain_ft": 1237,
     "elev_low_ft": 1263,
-    "elev_high_ft": 2500
+    "elev_high_ft": 2500,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.68,
     "gain_ft": 0,
     "elev_low_ft": 1263,
-    "elev_high_ft": 2500
+    "elev_high_ft": 2500,
+    "facing": null
    }
   ],
   "waypoints": [

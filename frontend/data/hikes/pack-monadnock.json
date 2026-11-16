@@ -11,6 +11,7 @@
   "id": "pack-monadnock",
   "name": "Pack Monadnock",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.39,
     "gain_ft": 897,
     "elev_low_ft": 1506,
-    "elev_high_ft": 2270
+    "elev_high_ft": 2270,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.41,
     "gain_ft": 133,
     "elev_low_ft": 1506,
-    "elev_high_ft": 2270
+    "elev_high_ft": 2270,
+    "facing": null
    }
   ],
   "waypoints": [

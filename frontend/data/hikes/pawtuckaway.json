@@ -11,6 +11,7 @@
   "id": "pawtuckaway",
   "name": "Pawtuckaway South Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.5,
     "gain_ft": 249,
     "elev_low_ft": 591,
-    "elev_high_ft": 840
+    "elev_high_ft": 840,
+    "facing": "north"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.5,
     "gain_ft": 0,
     "elev_low_ft": 591,
-    "elev_high_ft": 840
+    "elev_high_ft": 840,
+    "facing": "north"
    }
   ],
   "waypoints": [

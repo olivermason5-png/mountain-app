@@ -11,6 +11,7 @@
   "id": "shaw",
   "name": "Mount Shaw",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.15,
     "gain_ft": 69,
     "elev_low_ft": 689,
-    "elev_high_ft": 758
+    "elev_high_ft": 758,
+    "facing": "south"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 3.18,
     "gain_ft": 2310,
     "elev_low_ft": 758,
-    "elev_high_ft": 2976
+    "elev_high_ft": 2976,
+    "facing": "west"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 3.18,
     "gain_ft": 139,
     "elev_low_ft": 748,
-    "elev_high_ft": 2976
+    "elev_high_ft": 2976,
+    "facing": "west"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.1,
     "gain_ft": 0,
     "elev_low_ft": 689,
-    "elev_high_ft": 748
+    "elev_high_ft": 748,
+    "facing": null
    }
   ],
   "waypoints": [

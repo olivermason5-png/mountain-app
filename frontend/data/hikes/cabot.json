@@ -11,6 +11,7 @@
   "id": "cabot",
   "name": "Mount Cabot",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 4.83,
     "gain_ft": 2926,
     "elev_low_ft": 1716,
-    "elev_high_ft": 4134
+    "elev_high_ft": 4134,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 4.77,
     "gain_ft": 459,
     "elev_low_ft": 1716,
-    "elev_high_ft": 4134
+    "elev_high_ft": 4134,
+    "facing": null
    }
   ],
   "waypoints": [

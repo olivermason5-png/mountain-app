@@ -11,6 +11,7 @@
   "id": "potash",
   "name": "Mount Potash",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.99,
     "gain_ft": 1358,
     "elev_low_ft": 1263,
-    "elev_high_ft": 2621
+    "elev_high_ft": 2621,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.11,
     "gain_ft": 92,
     "elev_low_ft": 2569,
-    "elev_high_ft": 2661
+    "elev_high_ft": 2661,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.16,
     "gain_ft": 52,
     "elev_low_ft": 2569,
-    "elev_high_ft": 2661
+    "elev_high_ft": 2661,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 1.93,
     "gain_ft": 33,
     "elev_low_ft": 1263,
-    "elev_high_ft": 2621
+    "elev_high_ft": 2621,
+    "facing": null
    }
   ],
   "waypoints": [

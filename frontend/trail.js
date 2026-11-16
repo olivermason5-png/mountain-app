@@ -47,7 +47,7 @@ function hikeCard(s) {
         el("p", { class: "saved-when" }, `${s.date} · saved ${savedWhen(s.saved_at)}. Conditions may have changed since.`)),
       badge(s.level, s.rating)),
     el("dl", { class: "saved-times" },
-      ...[["Start", s.start], ["Back by", s.back_by], ["Sunset", s.sunset], ["Latest safe start", s.latest_start]]
+      ...[["Start", s.start], ["Back by", s.back_by], ["Sunset", s.sunset], ["Latest start", s.latest_start]]
         .map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value)))),
     el("p", { class: "saved-call" }, `If you're not back by ${s.call_by}, whoever has your plan should call 911.`),
     el("p", { class: "saved-plan" }, s.plan),

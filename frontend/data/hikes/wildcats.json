@@ -11,6 +11,7 @@
   "id": "wildcats",
   "name": "Wildcat D and Wildcat Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -20,13 +21,53 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 1.84,
-    "gain_ft": 2099,
+    "length_mi": 0.22,
+    "gain_ft": 161,
     "elev_low_ft": 1962,
-    "elev_high_ft": 3993
+    "elev_high_ft": 2123,
+    "facing": null
    },
    {
     "id": "s2",
+    "name": "Steep ledges on Wildcat Ridge Trail, climbing",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.03,
+    "gain_ft": 1558,
+    "elev_low_ft": 2123,
+    "elev_high_ft": 3681,
+    "facing": null
+   },
+   {
+    "id": "s3",
+    "name": "Steep ledges on Wildcat Ridge Trail",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 95,
+    "elev_low_ft": 3681,
+    "elev_high_ft": 3776,
+    "facing": null
+   },
+   {
+    "id": "s4",
+    "name": "Woods on Wildcat Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.54,
+    "gain_ft": 285,
+    "elev_low_ft": 3776,
+    "elev_high_ft": 3993,
+    "facing": null
+   },
+   {
+    "id": "s5",
     "name": "Open ledges on Wildcat Ridge Trail",
     "surface": "slab",
     "above_treeline": true,
@@ -35,10 +76,11 @@
     "length_mi": 0.11,
     "gain_ft": 95,
     "elev_low_ft": 3911,
-    "elev_high_ft": 4006
+    "elev_high_ft": 4006,
+    "facing": null
    },
    {
-    "id": "s3",
+    "id": "s6",
     "name": "Woods on Wildcat Ridge Trail, climbing",
     "surface": "trail",
     "above_treeline": false,
@@ -47,43 +89,8 @@
     "length_mi": 0.96,
     "gain_ft": 473,
     "elev_low_ft": 3763,
-    "elev_high_ft": 4236
-   },
-   {
-    "id": "s4",
-    "name": "Open ledges on Wildcat Ridge Trail",
-    "surface": "slab",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.11,
-    "gain_ft": 10,
-    "elev_low_ft": 4199,
-    "elev_high_ft": 4209
-   },
-   {
-    "id": "s5",
-    "name": "Woods on Wildcat Ridge Trail",
-    "surface": "trail",
-    "above_treeline": false,
-    "sun": "shade",
-    "review": true,
-    "length_mi": 0.32,
-    "gain_ft": 124,
-    "elev_low_ft": 4154,
-    "elev_high_ft": 4278
-   },
-   {
-    "id": "s6",
-    "name": "Open ledges on Wildcat Ridge Trail",
-    "surface": "slab",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.38,
-    "gain_ft": 105,
-    "elev_low_ft": 4259,
-    "elev_high_ft": 4383
+    "elev_high_ft": 4236,
+    "facing": null
    },
    {
     "id": "s7",
@@ -92,10 +99,11 @@
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.38,
-    "gain_ft": 0,
-    "elev_low_ft": 4259,
-    "elev_high_ft": 4383
+    "length_mi": 0.11,
+    "gain_ft": 10,
+    "elev_low_ft": 4199,
+    "elev_high_ft": 4209,
+    "facing": null
    },
    {
     "id": "s8",
@@ -105,9 +113,10 @@
     "sun": "shade",
     "review": true,
     "length_mi": 0.32,
-    "gain_ft": 55,
+    "gain_ft": 124,
     "elev_low_ft": 4154,
-    "elev_high_ft": 4265
+    "elev_high_ft": 4278,
+    "facing": null
    },
    {
     "id": "s9",
@@ -116,13 +125,53 @@
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.11,
-    "gain_ft": 30,
-    "elev_low_ft": 4199,
-    "elev_high_ft": 4236
+    "length_mi": 0.38,
+    "gain_ft": 105,
+    "elev_low_ft": 4259,
+    "elev_high_ft": 4383,
+    "facing": null
    },
    {
     "id": "s10",
+    "name": "Open ledges on Wildcat Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 0,
+    "elev_low_ft": 4259,
+    "elev_high_ft": 4383,
+    "facing": null
+   },
+   {
+    "id": "s11",
+    "name": "Woods on Wildcat Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.32,
+    "gain_ft": 55,
+    "elev_low_ft": 4154,
+    "elev_high_ft": 4265,
+    "facing": null
+   },
+   {
+    "id": "s12",
+    "name": "Open ledges on Wildcat Ridge Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 30,
+    "elev_low_ft": 4199,
+    "elev_high_ft": 4236,
+    "facing": null
+   },
+   {
+    "id": "s13",
     "name": "Woods on Wildcat Ridge Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -131,10 +180,11 @@
     "length_mi": 0.97,
     "gain_ft": 240,
     "elev_low_ft": 3763,
-    "elev_high_ft": 4236
+    "elev_high_ft": 4236,
+    "facing": null
    },
    {
-    "id": "s11",
+    "id": "s14",
     "name": "Open ledges on Wildcat Ridge Trail",
     "surface": "slab",
     "above_treeline": true,
@@ -143,19 +193,60 @@
     "length_mi": 0.11,
     "gain_ft": 39,
     "elev_low_ft": 3911,
-    "elev_high_ft": 3967
+    "elev_high_ft": 3967,
+    "facing": null
    },
    {
-    "id": "s12",
+    "id": "s15",
     "name": "Woods on Wildcat Ridge Trail, descending",
     "surface": "trail",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 1.77,
+    "length_mi": 0.54,
     "gain_ft": 111,
+    "elev_low_ft": 3681,
+    "elev_high_ft": 3993,
+    "facing": null
+   },
+   {
+    "id": "s16",
+    "name": "Steep ledges on Wildcat Ridge Trail",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 0,
+    "elev_low_ft": 3593,
+    "elev_high_ft": 3681,
+    "facing": null
+   },
+   {
+    "id": "s17",
+    "name": "Steep ledges on Wildcat Ridge Trail, descending",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 1.02,
+    "gain_ft": 0,
+    "elev_low_ft": 2057,
+    "elev_high_ft": 3593,
+    "facing": null
+   },
+   {
+    "id": "s18",
+    "name": "Woods on Wildcat Ridge Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
     "elev_low_ft": 1962,
-    "elev_high_ft": 3993
+    "elev_high_ft": 2057,
+    "facing": null
    }
   ],
   "waypoints": [

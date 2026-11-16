@@ -11,6 +11,7 @@
   "id": "hi-cannon-loop",
   "name": "Cannon Mountain via Hi-Cannon and Lonesome Lake",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -20,37 +21,53 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 1.24,
-    "gain_ft": 1686,
+    "length_mi": 0.92,
+    "gain_ft": 1142,
     "elev_low_ft": 1775,
-    "elev_high_ft": 3461
+    "elev_high_ft": 2917,
+    "facing": null
    },
    {
     "id": "s2",
-    "name": "Steep ledges on Hi-Cannon Trail",
-    "surface": "scramble",
-    "above_treeline": true,
-    "sun": "open",
+    "name": "Ladder and ledges on Hi-Cannon Trail, climbing",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "shade",
     "review": true,
-    "length_mi": 0.11,
-    "gain_ft": 105,
-    "elev_low_ft": 3461,
-    "elev_high_ft": 3566
+    "length_mi": 0.32,
+    "gain_ft": 544,
+    "elev_low_ft": 2917,
+    "elev_high_ft": 3461,
+    "facing": null
    },
    {
     "id": "s3",
-    "name": "Open ledges on Hi-Cannon Trail, climbing to Cannon Mountain",
+    "name": "Ladder and ledges on Hi-Cannon Trail, climbing",
     "surface": "slab",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.97,
-    "gain_ft": 541,
-    "elev_low_ft": 3540,
-    "elev_high_ft": 4055
+    "length_mi": 0.7,
+    "gain_ft": 456,
+    "elev_low_ft": 3461,
+    "elev_high_ft": 3891,
+    "facing": null
    },
    {
     "id": "s4",
+    "name": "Open ledges on Kinsman Ridge Trail, climbing to Cannon Mountain",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.38,
+    "gain_ft": 203,
+    "elev_low_ft": 3878,
+    "elev_high_ft": 4055,
+    "facing": null
+   },
+   {
+    "id": "s5",
     "name": "Open ledges on Kinsman Ridge Trail, descending from Cannon Mountain",
     "surface": "slab",
     "above_treeline": true,
@@ -59,10 +76,11 @@
     "length_mi": 0.32,
     "gain_ft": 26,
     "elev_low_ft": 3878,
-    "elev_high_ft": 4055
+    "elev_high_ft": 4055,
+    "facing": null
    },
    {
-    "id": "s5",
+    "id": "s6",
     "name": "Steep ledges on Kinsman Ridge Trail, descending",
     "surface": "scramble",
     "above_treeline": true,
@@ -71,10 +89,11 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 3615,
-    "elev_high_ft": 3878
+    "elev_high_ft": 3878,
+    "facing": null
    },
    {
-    "id": "s6",
+    "id": "s7",
     "name": "Woods on Kinsman Ridge Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -83,10 +102,11 @@
     "length_mi": 0.16,
     "gain_ft": 23,
     "elev_low_ft": 3360,
-    "elev_high_ft": 3615
+    "elev_high_ft": 3615,
+    "facing": null
    },
    {
-    "id": "s7",
+    "id": "s8",
     "name": "Open ledges on Lonesome Lake Trail",
     "surface": "slab",
     "above_treeline": true,
@@ -95,10 +115,11 @@
     "length_mi": 0.27,
     "gain_ft": 115,
     "elev_low_ft": 3353,
-    "elev_high_ft": 3481
+    "elev_high_ft": 3481,
+    "facing": null
    },
    {
-    "id": "s8",
+    "id": "s9",
     "name": "Woods on Lonesome Lake Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -107,10 +128,11 @@
     "length_mi": 0.59,
     "gain_ft": 0,
     "elev_low_ft": 2753,
-    "elev_high_ft": 3409
+    "elev_high_ft": 3409,
+    "facing": null
    },
    {
-    "id": "s9",
+    "id": "s10",
     "name": "Open ledges on Lonesome Lake Trail",
     "surface": "slab",
     "above_treeline": true,
@@ -119,10 +141,11 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 2733,
-    "elev_high_ft": 2766
+    "elev_high_ft": 2766,
+    "facing": null
    },
    {
-    "id": "s10",
+    "id": "s11",
     "name": "Woods on Lonesome Lake Trail, descending from Lonesome Lake",
     "surface": "trail",
     "above_treeline": false,
@@ -131,7 +154,8 @@
     "length_mi": 1.35,
     "gain_ft": 88,
     "elev_low_ft": 1775,
-    "elev_high_ft": 2782
+    "elev_high_ft": 2782,
+    "facing": null
    }
   ],
   "waypoints": [

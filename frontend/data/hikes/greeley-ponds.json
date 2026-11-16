@@ -11,6 +11,7 @@
   "id": "greeley-ponds",
   "name": "Greeley Ponds",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.21,
     "gain_ft": 449,
     "elev_low_ft": 1962,
-    "elev_high_ft": 2359
+    "elev_high_ft": 2359,
+    "facing": "west"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 2.15,
     "gain_ft": 246,
     "elev_low_ft": 1962,
-    "elev_high_ft": 2359
+    "elev_high_ft": 2359,
+    "facing": "west"
    }
   ],
   "waypoints": [

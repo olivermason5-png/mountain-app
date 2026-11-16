@@ -1,7 +1,7 @@
 """Planning pages drawn on the server from the same forecasts and ratings as each hike's page, so they
 read without scripts and show up in search: this weekend's hikes (/weekend) and a guide to each base
-town (/towns/<town>). Every hike is rated for the site's typical outing (hiking at a standard pace,
-shoes with good tread, microspikes from October through May), starting at 8 AM.
+town (/towns/<town>). Every hike is rated for the site's typical outing (widget.TYPICAL_TRIP: an everyday
+hiker at an easygoing pace, in good shoes, with no microspikes), starting at 8 AM.
 
 The weekend page also gives the owner a ready-to-send Friday email (email_draft).
 """
@@ -360,7 +360,7 @@ def things_to_do(title: str, events: list[dict], calendar: dict | None, empty: s
 def pick_cards(picks: list[tuple[str, str, dict]], careful: bool = False) -> str:
     """The home page's cards, one good hike of each size: its size, name, miles, climb and back-by time,
     with the drive when there's a town to drive from, or else its area. careful marks cards for a day
-    with nothing good to go: each is a Caution hike, with what to watch for in place of the blurb."""
+    with nothing Favorable: each is a Caution hike, with what to watch for in place of the blurb."""
     e = html.escape
     nbsp = "\u00a0"   # keeps "2:45 PM" on one line
     cards = []
@@ -411,10 +411,9 @@ def _hike_link(row: dict) -> str:
 def weekend_page(data: dict, signup: str | None = None, frontend_dir: Path = FRONTEND_DIR) -> str:
     e = html.escape
     top = highlights(data, frontend_dir)
-    spikes = " and microspikes" if data["days"] and widget.typical_traction(date.fromisoformat(data["days"][0]["date"])) != "none" else ""
     parts = ['    <p class="guide-lede">Every day we check the mountain forecast for every hike on the site, so you know what '
-             "to expect before you go. Here's each one rated for Saturday and Sunday, for a regular day hike with an 8 AM "
-             f"start{spikes}. Pick your peak over coffee, then tap a hike to change the start time, pace or gear.</p>"]
+             "to expect before you go. Here's each one rated for Saturday and Sunday, for an everyday hiker with an 8 AM "
+             f"start: {widget.TYPICAL_IN_WORDS}. Pick your peak over coffee, then tap a hike to change the start time, pace or gear.</p>"]
     if top:
         parts.append(f'    <p class="guide-headline">{e(top["headline"])}</p>')
     parts.append('    <div class="weekend-body">')   # on a phone, the cards move below the ratings
@@ -446,15 +445,15 @@ def weekend_page(data: dict, signup: str | None = None, frontend_dir: Path = FRO
 
 
 def day_section(day: dict, title: str, open_: bool, pick: bool = True) -> str:
-    """One day's ratings for every hike, folded under its title: the pick, then good to go by area, go
+    """One day's ratings for every hike, folded under its title: the pick, then Favorable by area, go
     prepared with the reason, and better another day."""
     e = html.escape
     groups = {level: [r for r in day["hikes"] if r["level"] == level] for level in LEVEL_ORDER}
     good, careful = groups["FAVORABLE"], groups["CAUTION"]
-    skip = groups["SERIOUS"] + groups["NOT_RECOMMENDED"]
+    icy, skip = _split_icy(groups["SERIOUS"] + groups["NOT_RECOMMENDED"])
     parts = [f'    <details class="guide-day guide-fold"{" open" if open_ else ""}><summary><h2>{e(title)}</h2>'
-             f'<p class="guide-sub">{len(good)} look good, {len(careful)} need care, {len(skip)} to skip, '
-             f'starting at {e(day["start"])}.</p></summary>']
+             f'<p class="guide-sub">{_counts(len(good), len(careful), len(icy), len(skip))}, '
+             f'starting at {e(day["start"])} with {e(widget.TYPICAL_IN_WORDS)}.</p></summary>']
     best = day_pick(day) if pick else None
     if best:
         parts.append(f'<p class="guide-pick"><span class="guide-pick-label">Our pick</span> {_hike_link(best)}'
@@ -463,7 +462,7 @@ def day_section(day: dict, title: str, open_: bool, pick: bool = True) -> str:
         by_area: dict[str, list] = {}
         for r in good:
             by_area.setdefault(r["area"] or "Elsewhere in New Hampshire", []).append(r)
-        parts.append(f'<h3 class="guide-group">{_badge("FAVORABLE")} Good to go</h3>')
+        parts.append(f'<h3 class="guide-group">{_badge("FAVORABLE")} Conditions look good</h3>')
         for area in sorted(by_area, key=lambda a: (a.startswith("Elsewhere"), a)):
             items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(_meta(r, "back by " + r["back_by"]))}</span></li>'
                             for r in by_area[area])
@@ -471,11 +470,33 @@ def day_section(day: dict, title: str, open_: bool, pick: bool = True) -> str:
     if careful:
         items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(r["reason"] or _meta(r))}</span></li>' for r in careful)
         parts.append(f'<h3 class="guide-group">{_badge("CAUTION")} Go prepared</h3><ul class="guide-list cols">{items}</ul>')
+    if icy:
+        parts.append(_icy_group(icy, lambda r: _meta(r, "back by " + r["back_by"])))
     if skip:
         items = " · ".join(_hike_link(r) for r in skip)
         parts.append(f'<h3 class="guide-group">{_badge("SERIOUS")} Better another day</h3><p class="guide-skip">{items}</p>')
     parts.append("</details>")
     return "".join(parts)
+
+
+def _split_icy(skip: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Hikes that are better another day, split into the ones only too icy for shoes alone, which rate
+    Caution with microspikes, and the rest."""
+    return [r for r in skip if widget.icy_only(r)], [r for r in skip if not widget.icy_only(r)]
+
+
+def _counts(good: int, careful: int, icy: int, skip: int) -> str:
+    """How a day's hikes divide up, e.g. 12 look good, 3 need care, 20 need microspikes, 4 to skip."""
+    return (f"{good} look good, {careful} need care, "
+            + (f"{icy} {'needs' if icy == 1 else 'need'} microspikes, " if icy else "") + f"{skip} to skip")
+
+
+def _icy_group(icy: list[dict], meta) -> str:
+    """The hikes too icy for shoes alone, with what it takes to go: microspikes and the know-how to use them."""
+    items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{html.escape(meta(r))}</span></li>' for r in icy)
+    return (f'<h3 class="guide-group">{_badge("CAUTION")} Only with microspikes</h3>'
+            '<p class="guide-note">Too icy for shoes alone. With microspikes, and the know-how to use them, these rate Caution.</p>'
+            f'<ul class="guide-list cols">{items}</ul>')
 
 
 # ---------- the home page: one question, where to hike, answered quietly
@@ -507,7 +528,7 @@ def _when(day: dict) -> str:
 
 
 def home_picks(day: dict, level: str = "FAVORABLE") -> tuple[list[tuple[str, str, dict]], list[dict]]:
-    """One hike of each size rated level (good to go, unless asked for another), with its label and blurb,
+    """One hike of each size rated level (Favorable, unless asked for another), with its label and blurb,
     then up to five more."""
     good = sorted((r for r in day["hikes"] if r["level"] == level), key=lambda r: -(r.get("climb_ft") or 0))
     picks = [(label, blurb, next(r for r in good if size_of(r) == size))
@@ -546,10 +567,10 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     good = [r for r in day["hikes"] if r["level"] == "FAVORABLE"]
     careful = [r for r in day["hikes"] if r["level"] == "CAUTION"]
     skip = [r for r in day["hikes"] if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
+    icy = _split_icy(skip)[0]
     careful_picks = [] if good else home_picks(day, "CAUTION")[0]
     better = None if good else next((d for d in days if d["date"] > day["date"]
                                      and any(r["level"] == "FAVORABLE" for r in d["hikes"])), None)
-    spikes = ", with microspikes" if widget.typical_traction(date.fromisoformat(day["date"])) != "none" else ""
 
     current = ' aria-current="page"'
     tabs = "".join(f'<a href="{e(day_link(d))}"{current if d is day else ""}>{e(d["label"])}</a>' for d in days)
@@ -557,11 +578,11 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     body = [f'    <nav class="home-days" aria-label="Day">{tabs}</nav>', chips,
             f'    <p class="guide-lede">{e(how_many(len(good)))}{e(place)} {"looks" if len(good) == 1 else "look"} good '
             f'for {e(when.removeprefix("on "))}{f", {len(good)} by our count," if len(good) > 1 else ""} based on the mountain forecast for {e(an(day["start"]))} {e(day["start"])} start'
-            f'{e(spikes)}.</p>' if good else
-            f'    <p class="guide-lede">Nothing{e(place)} rates good to go {e(when)} with {e(an(day["start"]))} {e(day["start"])} start{e(spikes)}, '
-            f'but {len(careful)} {"hike is" if len(careful) == 1 else "hikes are"} fine if you go prepared. '
+            f'. Rated for {e(widget.TYPICAL_IN_WORDS)}.</p>' if good else
+            f'    <p class="guide-lede">Nothing{e(place)} rates Favorable {e(when)} with {e(an(day["start"]))} {e(day["start"])} start, '
+            f'but {len(careful)} {"hike rates" if len(careful) == 1 else "hikes rate"} Caution, for hikers who come prepared. '
             f'{"Here it is" if len(careful) == 1 else "Here are the best of them"}, with what to watch for.</p>' if careful else
-            f'    <p class="guide-lede">It\'s a tough day up high{e(place)} {e(when)}: nothing rates good to go with {e(an(day["start"]))} '
+            f'    <p class="guide-lede">It\'s a tough day up high{e(place)} {e(when)}: nothing rates Favorable with {e(an(day["start"]))} '
             f'{e(day["start"])} start. Open a hike to try a later start, or look at another day.</p>' if skip else
             f'    <p class="guide-lede">The ratings{e(place)} for {e(when.removeprefix("on "))} aren\'t ready yet: the weather service '
             "hasn't answered for every hike. Check back shortly, or open a hike to see its forecast.</p>"]
@@ -581,7 +602,9 @@ def home_page(rated: dict, day_date: str | None, hikes: list[dict], now: datetim
     if skip:
         names = [r["name"] for r in skip[:2]] + ([f"{len(skip) - 2} more"] if len(skip) > 2 else [])
         listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-        body.append(f'    <p class="home-skip">Better another day: {e(listed)}.</p>')
+        spikes = ("" if not icy else " With microspikes, it rates Caution." if len(skip) == 1
+                  else f' With microspikes, {len(icy)} of them {"rates" if len(icy) == 1 else "rate"} Caution.')
+        body.append(f'    <p class="home-skip">Better another day: {e(listed)}.{e(spikes)}</p>')
     if not good:
         areas_by_hike, _ = area_of()
         areas = ({town["area"]} | {areas_by_hike[h] for h in near_town(near, hikes) if h in areas_by_hike}) if town else None
@@ -621,7 +644,7 @@ def lists_page(which: str = "48", signup: str | None = None) -> str:
     drawn in the browser (lists.js), because which peaks you've climbed is kept only on your own device."""
     path, heading, tag, what = PEAK_LISTS[which]
     body = [f'    <p class="guide-lede">Tick off {what} as you climb them, with the date you did each one, and see which '
-            "of the ones you have left look good to go. Your lists are saved on this device only: no account, nothing sent anywhere.</p>",
+            "of the ones you have left look good. Your lists are saved on this device only: no account, nothing sent anywhere.</p>",
             f'    <div id="my-lists" class="my48" data-list="{which}" aria-live="polite"><p class="guide-note">Loading your list…</p></div>',
             '    <noscript><p class="guide-note">Your lists need JavaScript to be kept on this device.</p></noscript>',
             signup_box(signup)]
@@ -639,7 +662,7 @@ def town_page(data: dict, signup: str | None = None) -> str:
     chosen = {r["id"] for _, _, r in picks}
     good = [r for r in rated if r["level"] == "FAVORABLE" and r["id"] not in chosen]
     careful = [r for r in rated if r["level"] == "CAUTION"]
-    skip = [r for r in rated if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
+    icy, skip = _split_icy([r for r in rated if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")])
     unrated = [r for r in data["hikes"] if not r["rated"]]
     when = data["when"] or ""
     when = when[0].lower() + when[1:] if when.startswith(("Today", "Tomorrow")) else when
@@ -654,17 +677,19 @@ def town_page(data: dict, signup: str | None = None) -> str:
     if picks:
         body += ['    <h2 class="area-heading">Our picks nearby</h2>', pick_cards(picks)]
     elif rated:
-        body.append('    <p class="home-skip">Nothing nearby rates good to go for a typical start. Open a hike to try a later '
+        body.append('    <p class="home-skip">Nothing nearby rates Favorable for a typical start. Open a hike to try a later '
                     'start, or see <a href="/weekend">the weekend</a>.</p>')
     groups = []
     if good:
         items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(_meta(r, *_drive(r), "back by " + r["back_by"]))}</span></li>'
                         for r in good)
-        groups.append(f'<h3 class="guide-group">{_badge("FAVORABLE")} More good to go</h3><ul class="guide-list cols">{items}</ul>')
+        groups.append(f'<h3 class="guide-group">{_badge("FAVORABLE")} More with good conditions</h3><ul class="guide-list cols">{items}</ul>')
     if careful:
         items = "".join(f'<li>{_hike_link(r)}<span class="guide-meta">{e(" · ".join([*_drive(r), r["reason"] or _meta(r)]))}</span></li>'
                         for r in careful)
         groups.append(f'<h3 class="guide-group">{_badge("CAUTION")} Go prepared</h3><ul class="guide-list cols">{items}</ul>')
+    if icy:
+        groups.append(_icy_group(icy, lambda r: " · ".join([*_drive(r), _meta(r)])))
     if skip:
         groups.append(f'<h3 class="guide-group">{_badge("SERIOUS")} Better another day</h3>'
                       f'<p class="guide-skip">{" · ".join(_hike_link(r) for r in skip)}</p>')
@@ -673,7 +698,7 @@ def town_page(data: dict, signup: str | None = None) -> str:
                       f'<p class="guide-skip">{" · ".join(_hike_link(r) for r in unrated)}</p>')
     if groups:
         body.append(f'    <details class="guide-day guide-fold"><summary><h2>Every hike near {e(data["short"])}</h2>'
-                    f'<p class="guide-sub">{len(good) + len(chosen)} look good, {len(careful)} need care, {len(skip)} to skip.</p>'
+                    f'<p class="guide-sub">{_counts(len(good) + len(chosen), len(careful), len(icy), len(skip))}.</p>'
                     f'</summary>{"".join(groups)}</details>')
     if data.get("events") or data.get("calendar"):
         body.append(things_to_do(f"Coming up near {data['short']}", data.get("events", []), data.get("calendar"),
@@ -761,8 +786,8 @@ SEASON_TIPS = {   # by month: the one thing a New England hiker should pack or p
                "if the clouds start stacking up.",
     (9,): "Fall days are crisp and getting shorter. Toss a warm layer and a headlamp in the pack, even if it's "
           "shorts weather at the trailhead.",
-    (10, 11): "The sun's setting early now, around half past four by November. Carry a headlamp, a hat and gloves, "
-              "even when it feels mild in the parking lot.",
+    (10, 11): "The sun's setting early now, around half past four by November, and ice forms up high on cold nights. "
+              "Carry a headlamp, a hat, gloves and microspikes, even when it feels mild in the parking lot.",
 }
 
 
@@ -799,7 +824,7 @@ def highlights(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict | None:
     if featured is None:
         headline = "A stay-low weekend in the mountains"
     elif best_day == 0:
-        headline = f"{_weekday(data['days'][0])}'s a go for {featured['name']}"
+        headline = f"{_weekday(data['days'][0])} looks good for {featured['name']}"
     else:
         headline = f"Hold out for {_weekday(data['days'][best_day])}: {featured['name']} looks good"
     return {"headline": headline, "featured": featured,
@@ -819,11 +844,11 @@ def email_draft(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict:
     good_by_day = [[r for r in d["hikes"] if r["level"] == "FAVORABLE"] for d in data["days"]]
 
     lines = ["Morning, hikers.", "",
-             "Here's how the weekend is shaping up in the mountains. Every hike on the site is rated for a regular "
-             "day hike with an 8 AM start, so you can pick your peak over coffee.", ""]
+             "Here's how the weekend is shaping up in the mountains. Every hike on the site is rated for an everyday "
+             f"hiker with an 8 AM start: {widget.TYPICAL_IN_WORDS}. Pick your peak over coffee.", ""]
     for day, good in zip(data["days"], good_by_day):
         careful = [r for r in day["hikes"] if r["level"] == "CAUTION"]
-        skip = [r for r in day["hikes"] if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")]
+        icy, skip = _split_icy([r for r in day["hikes"] if r["level"] in ("SERIOUS", "NOT_RECOMMENDED")])
         count = f"{len(good)} {'hike looks' if len(good) == 1 else 'hikes look'} good" if good else "a tough day up high"
         lines.append(f"{day['name'].upper()}: {count.upper()}")
         if good:
@@ -840,6 +865,9 @@ def email_draft(data: dict, frontend_dir: Path = FRONTEND_DIR) -> dict:
             lines += [f"- {r['name']}: {r['reason'] or _meta(r)}" for r in careful[:3]]
             if len(careful) > 3:
                 lines.append(f"- and {len(careful) - 3} more on the site")
+        if icy:
+            more = f" and {len(icy) - 6} more" if len(icy) > 6 else ""
+            lines.append(f"Only with microspikes (too icy for shoes alone): {'; '.join(r['name'] for r in icy[:6])}{more}.")
         if skip:
             more = f" and {len(skip) - 6} more" if len(skip) > 6 else ""
             lines.append(f"Better another day: {'; '.join(r['name'] for r in skip[:6])}{more}.")

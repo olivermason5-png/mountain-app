@@ -24,7 +24,8 @@
     "length_mi": 2.38,
     "gain_ft": 1818,
     "elev_low_ft": 2080,
-    "elev_high_ft": 3898
+    "elev_high_ft": 3898,
+    "facing": "east"
    },
    {
     "id": "s2",
@@ -36,7 +37,8 @@
     "length_mi": 0.11,
     "gain_ft": 85,
     "elev_low_ft": 3898,
-    "elev_high_ft": 3983
+    "elev_high_ft": 3983,
+    "facing": "south"
    },
    {
     "id": "s3",
@@ -48,7 +50,8 @@
     "length_mi": 0.32,
     "gain_ft": 374,
     "elev_low_ft": 3983,
-    "elev_high_ft": 4357
+    "elev_high_ft": 4357,
+    "facing": "south"
    },
    {
     "id": "s4",
@@ -57,37 +60,79 @@
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.16,
-    "gain_ft": 197,
+    "length_mi": 0.11,
+    "gain_ft": 154,
     "elev_low_ft": 4357,
-    "elev_high_ft": 4554
+    "elev_high_ft": 4511,
+    "facing": "south"
    },
    {
     "id": "s5",
+    "name": "Tuckerman headwall on Tuckerman Ravine Trail, climbing",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.49,
+    "gain_ft": 1057,
+    "elev_low_ft": 4511,
+    "elev_high_ft": 5433,
+    "facing": "south"
+   },
+   {
+    "id": "s6",
     "name": "Steep ledges on Tuckerman Ravine Trail, climbing to Mount Washington",
     "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.96,
-    "gain_ft": 1815,
-    "elev_low_ft": 4554,
-    "elev_high_ft": 6234
+    "length_mi": 0.53,
+    "gain_ft": 801,
+    "elev_low_ft": 5433,
+    "elev_high_ft": 6234,
+    "facing": "east"
    },
    {
-    "id": "s6",
+    "id": "s7",
     "name": "Steep ledges on Tuckerman Ravine Trail, descending from Mount Washington",
     "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 1.43,
-    "gain_ft": 135,
-    "elev_low_ft": 3927,
-    "elev_high_ft": 6234
+    "length_mi": 0.53,
+    "gain_ft": 0,
+    "elev_low_ft": 5292,
+    "elev_high_ft": 6234,
+    "facing": "south"
    },
    {
-    "id": "s7",
+    "id": "s8",
+    "name": "Tuckerman headwall on Tuckerman Ravine Trail, descending",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.58,
+    "gain_ft": 135,
+    "elev_low_ft": 4337,
+    "elev_high_ft": 5292,
+    "facing": "south"
+   },
+   {
+    "id": "s9",
+    "name": "Steep ledges on Tuckerman Ravine Trail, descending",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.32,
+    "gain_ft": 0,
+    "elev_low_ft": 3927,
+    "elev_high_ft": 4337,
+    "facing": "south"
+   },
+   {
+    "id": "s10",
     "name": "Ledges in thin woods on Tuckerman Ravine Trail",
     "surface": "slab",
     "above_treeline": false,
@@ -96,10 +141,11 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 3878,
-    "elev_high_ft": 3927
+    "elev_high_ft": 3927,
+    "facing": "south"
    },
    {
-    "id": "s8",
+    "id": "s11",
     "name": "Woods on Tuckerman Ravine Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -108,7 +154,8 @@
     "length_mi": 2.33,
     "gain_ft": 0,
     "elev_low_ft": 2080,
-    "elev_high_ft": 3878
+    "elev_high_ft": 3878,
+    "facing": "east"
    }
   ],
   "waypoints": [

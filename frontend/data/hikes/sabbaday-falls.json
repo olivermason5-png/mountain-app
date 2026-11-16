@@ -11,6 +11,7 @@
   "id": "sabbaday-falls",
   "name": "Sabbaday Falls",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.37,
     "gain_ft": 131,
     "elev_low_ft": 1355,
-    "elev_high_ft": 1486
+    "elev_high_ft": 1486,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.33,
     "gain_ft": 0,
     "elev_low_ft": 1355,
-    "elev_high_ft": 1486
+    "elev_high_ft": 1486,
+    "facing": null
    }
   ],
   "waypoints": [

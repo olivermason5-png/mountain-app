@@ -34,6 +34,9 @@
       "state": "NH",
       "bbox": [43.955, -71.62, 44.03, -71.48],
       "trails": ["Mount Osceola Trail"],
+      "open_rock": [
+        {"name": "The chimney", "trail": "Mount Osceola Trail", "surface": "scramble", "to": "East Osceola", "from_ft": 3900, "to_ft": 4300}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Mount Osceola Trail", "near": [43.983, -71.56]},
         {"label": "Mount Osceola", "peak": ["Mount Osceola"], "near": [44.0016, -71.5356]},
@@ -101,6 +104,9 @@
       "book_source": "https://www.trailfinder.info/trails/trail/mount-monadnock-hiking-trails",
       "bbox": [42.83, -72.123, 42.876, -72.072],
       "trails": ["White Dot Trail"],
+      "open_rock": [
+        {"name": "Steep ledges", "trail": "White Dot Trail", "surface": "slab", "from_ft": 2300}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "White Dot Trail", "near": [42.8452, -72.087]},
         {"label": "Mount Monadnock", "peak": ["Mount Monadnock"], "near": [42.8612, -72.1081]},
@@ -118,6 +124,9 @@
       "bbox": [44.242, -71.318, 44.286, -71.238],
       "avalanche_terrain": true,
       "trails": ["Tuckerman Ravine Trail"],
+      "open_rock": [
+        {"name": "Tuckerman headwall", "trail": "Tuckerman Ravine Trail", "surface": "scramble", "from_ft": 4400, "to_ft": 5400}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Tuckerman Ravine Trail", "near": [44.2572, -71.2533]},
         {"label": "Mount Washington", "peak": ["Mount Washington"], "near": [44.2706, -71.3033]},
@@ -164,6 +173,9 @@
       "state": "NH",
       "bbox": [44.188, -71.424, 44.228, -71.361],
       "trails": ["Webster-Jackson Trail", "Webster-Jackson Trail (Mount Jackson Branch)", "Webster Cliff Trail"],
+      "open_rock": [
+        {"name": "Summit ledges", "trail": "Webster-Jackson Trail (Mount Jackson Branch)", "surface": "scramble", "from_ft": 3850}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Webster-Jackson Trail", "near": [44.2131, -71.4085]},
         {"label": "Mount Jackson", "peak": ["Mount Jackson"], "near": [44.2035, -71.3756]},
@@ -210,6 +222,9 @@
       "book_source": "https://www.hikingproject.com/trail/7010619/mt-chocorua-champney-falls-route",
       "bbox": [43.939, -71.309, 44.006, -71.258],
       "trails": ["Champney Falls Trail", "Piper Trail"],
+      "open_rock": [
+        {"name": "Summit cone", "trail": "Piper Trail", "surface": "scramble", "from_ft": 3200}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Champney Falls Trail", "near": [43.9907, -71.2939]},
         {"label": "Mount Chocorua", "peak": ["Mount Chocorua"], "near": [43.9542, -71.2733]},
@@ -587,6 +602,10 @@
       "book_source": "https://www.waterville.com/hikes/mount-tripyramid-loop",
       "bbox": [43.94, -71.53, 44.0, -71.42],
       "trails": ["Livermore Road - 53", "Livermore Trail", "Livermore Trail - 53", "Mt. Tripyramid Trail", "Pine Bend Brook Trail"],
+      "open_rock": [
+        {"name": "North Slide", "trail": "Mt. Tripyramid Trail", "surface": "slab", "to": "North Tripyramid", "from_ft": 2950},
+        {"name": "South Slide", "trail": "Mt. Tripyramid Trail", "surface": "slab", "to": "Trailhead", "from_ft": 3250}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Livermore Road - 53", "near": [43.965, -71.5135]},
         {"label": "North Tripyramid", "peak": ["North Tripyramid", "North Peak"], "near": [43.9737, -71.4445]},
@@ -603,6 +622,9 @@
       "state": "NH",
       "bbox": [44.11, -71.75, 44.15, -71.67],
       "trails": ["Lonesome Lake Trail", "Fishin' Jimmy Trail", "Kinsman Ridge Trail"],
+      "open_rock": [
+        {"name": "Steep ledges", "trail": "Fishin' Jimmy Trail", "surface": "slab", "from_ft": 3000}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]},
         {"label": "North Kinsman", "peak": ["North Kinsman", "North Kinsman Mountain", "Kinsman Mountain"], "near": [44.1335, -71.7395]},
@@ -648,6 +670,9 @@
       "state": "NH",
       "bbox": [43.9, -71.42, 43.965, -71.34],
       "trails": ["Blueberry Ledge Trail", "Rollins Trail", "Dicey's Mill Trail"],
+      "open_rock": [
+        {"name": "Upper ledges", "trail": "Blueberry Ledge Trail", "surface": "scramble", "from_ft": 3100}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Blueberry Ledge Trail", "near": [43.915, -71.357]},
         {"label": "Mount Whiteface", "peak": ["Mount Whiteface"], "near": [43.9367, -71.4078]},
@@ -663,6 +688,9 @@
       "state": "NH",
       "bbox": [44.29, -71.36, 44.31, -71.31],
       "trails": ["Caps Ridge Trail"],
+      "open_rock": [
+        {"name": "The Caps", "trail": "Caps Ridge Trail", "surface": "scramble", "from_ft": 3800}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Caps Ridge Trail", "near": [44.2965, -71.3545]},
         {"label": "Mount Jefferson", "peak": ["Mount Jefferson"], "near": [44.3042, -71.3169]},
@@ -695,6 +723,9 @@
       "book_source": "https://hikenewengland.com/Monroe990912.php",
       "bbox": [44.248, -71.37, 44.274, -71.31],
       "trails": ["Ammonoosuc Ravine Trail", "Ammonoosuc Ravine Trail (New 2025)", "Crawford Path", "Mount Monroe Loop"],
+      "open_rock": [
+        {"name": "Ammonoosuc Ravine slabs", "trail": "Ammonoosuc Ravine Trail", "surface": "slab", "from_ft": 3450}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Ammonoosuc Ravine Trail", "near": [44.2669, -71.3613]},
         {"label": "Mount Monroe", "peak": ["Mount Monroe"], "near": [44.2556, -71.3225]},
@@ -725,6 +756,9 @@
       "state": "NH",
       "bbox": [44.238, -71.26, 44.266, -71.195],
       "trails": ["Wildcat Ridge Trail"],
+      "open_rock": [
+        {"name": "Steep ledges", "trail": "Wildcat Ridge Trail", "surface": "scramble", "to": ["Wildcat D", "Trailhead"], "from_ft": 2100, "to_ft": 3700}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Wildcat Ridge Trail", "near": [44.2454, -71.253]},
         {"label": "Wildcat D", "peak": ["Wildcat D", "Wildcat Mountain D"], "near": [44.2492, -71.2239]},
@@ -890,6 +924,9 @@
       "state": "NH",
       "bbox": [44.13, -71.713, 44.165, -71.675],
       "trails": ["Lonesome Lake Trail", "Hi-Cannon Trail", "Kinsman Ridge Trail"],
+      "open_rock": [
+        {"name": "Ladder and ledges", "trail": "Hi-Cannon Trail", "surface": "slab", "from_ft": 2900}
+      ],
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Lonesome Lake Trail", "near": [44.1418, -71.6843]},
         {"label": "Cannon Mountain", "peak": ["Cannon Mountain"], "near": [44.1565, -71.6981]},
@@ -1201,6 +1238,9 @@
       "state": "NH",
       "bbox": [44.645, -71.48, 44.68, -71.42],
       "trails": ["Percy Peaks Trail", "North Percy Peak"],
+      "open_rock": [
+        {"name": "Open slabs", "trail": "Percy Peaks Trail", "surface": "slab", "from_ft": 2700}
+      ],
       "cross_join_m": 80,
       "waypoints": [
         {"label": "Trailhead", "trail_end": "Percy Peaks Trail", "near": [44.657, -71.461]},

@@ -11,6 +11,7 @@
   "id": "monroe",
   "name": "Mount Monroe",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -20,25 +21,53 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 3.14,
-    "gain_ft": 2208,
+    "length_mi": 2.56,
+    "gain_ft": 1267,
     "elev_low_ft": 2493,
-    "elev_high_ft": 4406
+    "elev_high_ft": 3465,
+    "facing": null
    },
    {
     "id": "s2",
-    "name": "Steep ledges on Ammonoosuc Ravine Trail, climbing",
+    "name": "Ammonoosuc Ravine slabs on Ammonoosuc Ravine Trail, climbing",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.58,
+    "gain_ft": 941,
+    "elev_low_ft": 3465,
+    "elev_high_ft": 4406,
+    "facing": null
+   },
+   {
+    "id": "s3",
+    "name": "Ammonoosuc Ravine slabs on Ammonoosuc Ravine Trail, climbing",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.41,
+    "gain_ft": 571,
+    "elev_low_ft": 4406,
+    "elev_high_ft": 4977,
+    "facing": null
+   },
+   {
+    "id": "s4",
+    "name": "Steep ledges on Crawford Path, climbing",
     "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.64,
-    "gain_ft": 840,
-    "elev_low_ft": 4406,
-    "elev_high_ft": 5246
+    "length_mi": 0.23,
+    "gain_ft": 269,
+    "elev_low_ft": 4977,
+    "elev_high_ft": 5246,
+    "facing": null
    },
    {
-    "id": "s3",
+    "id": "s5",
     "name": "Open ledges on Mount Monroe Loop",
     "surface": "slab",
     "above_treeline": true,
@@ -47,10 +76,11 @@
     "length_mi": 0.12,
     "gain_ft": 33,
     "elev_low_ft": 5246,
-    "elev_high_ft": 5279
+    "elev_high_ft": 5279,
+    "facing": null
    },
    {
-    "id": "s4",
+    "id": "s6",
     "name": "Open ledges on Mount Monroe Loop",
     "surface": "slab",
     "above_treeline": true,
@@ -59,31 +89,60 @@
     "length_mi": 0.18,
     "gain_ft": 0,
     "elev_low_ft": 5223,
-    "elev_high_ft": 5279
+    "elev_high_ft": 5279,
+    "facing": null
    },
    {
-    "id": "s5",
-    "name": "Steep ledges on Ammonoosuc Ravine Trail, descending",
+    "id": "s7",
+    "name": "Steep ledges on Mount Monroe Loop, descending",
     "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.64,
+    "length_mi": 0.23,
     "gain_ft": 0,
-    "elev_low_ft": 4301,
-    "elev_high_ft": 5223
+    "elev_low_ft": 4934,
+    "elev_high_ft": 5223,
+    "facing": null
    },
    {
-    "id": "s6",
+    "id": "s8",
+    "name": "Ammonoosuc Ravine slabs on Ammonoosuc Ravine Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.41,
+    "gain_ft": 0,
+    "elev_low_ft": 4301,
+    "elev_high_ft": 4934,
+    "facing": null
+   },
+   {
+    "id": "s9",
+    "name": "Ammonoosuc Ravine slabs on Ammonoosuc Ravine Trail, descending",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.58,
+    "gain_ft": 0,
+    "elev_low_ft": 3406,
+    "elev_high_ft": 4301,
+    "facing": null
+   },
+   {
+    "id": "s10",
     "name": "Woods on Ammonoosuc Ravine Trail (New 2025), descending",
     "surface": "trail",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 3.08,
+    "length_mi": 2.5,
     "gain_ft": 295,
     "elev_low_ft": 2493,
-    "elev_high_ft": 4301
+    "elev_high_ft": 3425,
+    "facing": null
    }
   ],
   "waypoints": [

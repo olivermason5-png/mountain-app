@@ -11,6 +11,7 @@
   "id": "mount-major",
   "name": "Mount Major",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.16,
     "gain_ft": 603,
     "elev_low_ft": 732,
-    "elev_high_ft": 1302
+    "elev_high_ft": 1302,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.1,
     "gain_ft": 119,
     "elev_low_ft": 1302,
-    "elev_high_ft": 1421
+    "elev_high_ft": 1421,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.24,
     "gain_ft": 301,
     "elev_low_ft": 1421,
-    "elev_high_ft": 1722
+    "elev_high_ft": 1722,
+    "facing": "east"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.1,
     "gain_ft": 0,
     "elev_low_ft": 1585,
-    "elev_high_ft": 1722
+    "elev_high_ft": 1722,
+    "facing": "north"
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.19,
     "gain_ft": 0,
     "elev_low_ft": 1355,
-    "elev_high_ft": 1585
+    "elev_high_ft": 1585,
+    "facing": "east"
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 0.1,
     "gain_ft": 0,
     "elev_low_ft": 1240,
-    "elev_high_ft": 1355
+    "elev_high_ft": 1355,
+    "facing": "north"
    },
    {
     "id": "s7",
@@ -95,7 +102,8 @@
     "length_mi": 1.11,
     "gain_ft": 36,
     "elev_low_ft": 732,
-    "elev_high_ft": 1240
+    "elev_high_ft": 1240,
+    "facing": null
    }
   ],
   "waypoints": [

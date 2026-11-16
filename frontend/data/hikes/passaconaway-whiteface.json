@@ -11,6 +11,7 @@
   "id": "passaconaway-whiteface",
   "name": "Mount Whiteface and Mount Passaconaway",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -20,58 +21,63 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 3.12,
-    "gain_ft": 2458,
+    "length_mi": 2.54,
+    "gain_ft": 1943,
     "elev_low_ft": 1243,
-    "elev_high_ft": 3668
+    "elev_high_ft": 3153,
+    "facing": null
    },
    {
     "id": "s2",
-    "name": "Steep ledges on Blueberry Ledge Trail, climbing",
+    "name": "Upper ledges on Blueberry Ledge Trail, climbing",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.58,
+    "gain_ft": 515,
+    "elev_low_ft": 3153,
+    "elev_high_ft": 3668,
+    "facing": null
+   },
+   {
+    "id": "s3",
+    "name": "Upper ledges on Blueberry Ledge Trail, climbing",
     "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.22,
-    "gain_ft": 315,
+    "length_mi": 0.16,
+    "gain_ft": 253,
     "elev_low_ft": 3668,
-    "elev_high_ft": 3983
-   },
-   {
-    "id": "s3",
-    "name": "Woods on Rollins Trail",
-    "surface": "trail",
-    "above_treeline": false,
-    "sun": "shade",
-    "review": true,
-    "length_mi": 0.32,
-    "gain_ft": 62,
-    "elev_low_ft": 3944,
-    "elev_high_ft": 4006
+    "elev_high_ft": 3921,
+    "facing": null
    },
    {
     "id": "s4",
-    "name": "Woods on Rollins Trail",
-    "surface": "trail",
-    "above_treeline": false,
-    "sun": "shade",
-    "review": true,
-    "length_mi": 0.16,
-    "gain_ft": 0,
-    "elev_low_ft": 3963,
-    "elev_high_ft": 3973
-   },
-   {
-    "id": "s5",
-    "name": "Ledges in thin woods on Rollins Trail",
-    "surface": "slab",
+    "name": "Upper ledges on Blueberry Ledge Trail",
+    "surface": "scramble",
     "above_treeline": false,
     "sun": "partial",
     "review": true,
-    "length_mi": 0.16,
+    "length_mi": 0.05,
+    "gain_ft": 62,
+    "elev_low_ft": 3921,
+    "elev_high_ft": 3983,
+    "facing": null
+   },
+   {
+    "id": "s5",
+    "name": "Upper ledges on Blueberry Ledge Trail",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.05,
     "gain_ft": 0,
-    "elev_low_ft": 3904,
-    "elev_high_ft": 3963
+    "elev_low_ft": 3967,
+    "elev_high_ft": 3983,
+    "facing": null
    },
    {
     "id": "s6",
@@ -80,13 +86,53 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 0.11,
-    "gain_ft": 0,
-    "elev_low_ft": 3829,
-    "elev_high_ft": 3904
+    "length_mi": 0.27,
+    "gain_ft": 62,
+    "elev_low_ft": 3944,
+    "elev_high_ft": 4006,
+    "facing": null
    },
    {
     "id": "s7",
+    "name": "Woods on Rollins Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 3963,
+    "elev_high_ft": 3973,
+    "facing": null
+   },
+   {
+    "id": "s8",
+    "name": "Ledges in thin woods on Rollins Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 0,
+    "elev_low_ft": 3904,
+    "elev_high_ft": 3963,
+    "facing": null
+   },
+   {
+    "id": "s9",
+    "name": "Woods on Rollins Trail",
+    "surface": "trail",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.11,
+    "gain_ft": 0,
+    "elev_low_ft": 3829,
+    "elev_high_ft": 3904,
+    "facing": null
+   },
+   {
+    "id": "s10",
     "name": "Ledges in thin woods on Rollins Trail",
     "surface": "slab",
     "above_treeline": false,
@@ -95,10 +141,11 @@
     "length_mi": 0.16,
     "gain_ft": 7,
     "elev_low_ft": 3799,
-    "elev_high_ft": 3829
+    "elev_high_ft": 3829,
+    "facing": null
    },
    {
-    "id": "s8",
+    "id": "s11",
     "name": "Woods on Rollins Trail",
     "surface": "trail",
     "above_treeline": false,
@@ -107,10 +154,11 @@
     "length_mi": 2.27,
     "gain_ft": 676,
     "elev_low_ft": 3294,
-    "elev_high_ft": 3940
+    "elev_high_ft": 3940,
+    "facing": null
    },
    {
-    "id": "s9",
+    "id": "s12",
     "name": "Open ledges on Dicey's Mill Trail",
     "surface": "slab",
     "above_treeline": true,
@@ -119,10 +167,11 @@
     "length_mi": 0.16,
     "gain_ft": 105,
     "elev_low_ft": 3940,
-    "elev_high_ft": 4045
+    "elev_high_ft": 4045,
+    "facing": null
    },
    {
-    "id": "s10",
+    "id": "s13",
     "name": "Open ledges on Dicey's Mill Trail, descending from Mount Passaconaway",
     "surface": "slab",
     "above_treeline": true,
@@ -131,10 +180,11 @@
     "length_mi": 0.16,
     "gain_ft": 0,
     "elev_low_ft": 3878,
-    "elev_high_ft": 4045
+    "elev_high_ft": 4045,
+    "facing": null
    },
    {
-    "id": "s11",
+    "id": "s14",
     "name": "Woods on Dicey's Mill Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -143,7 +193,8 @@
     "length_mi": 3.93,
     "gain_ft": 90,
     "elev_low_ft": 1247,
-    "elev_high_ft": 3878
+    "elev_high_ft": 3878,
+    "facing": null
    }
   ],
   "waypoints": [

@@ -11,6 +11,7 @@
   "id": "iron",
   "name": "Iron Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.16,
     "gain_ft": 85,
     "elev_low_ft": 1880,
-    "elev_high_ft": 1965
+    "elev_high_ft": 1965,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.29,
     "gain_ft": 976,
     "elev_low_ft": 1965,
-    "elev_high_ft": 2707
+    "elev_high_ft": 2707,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 1.29,
     "gain_ft": 234,
     "elev_low_ft": 1932,
-    "elev_high_ft": 2707
+    "elev_high_ft": 2707,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 1880,
-    "elev_high_ft": 1932
+    "elev_high_ft": 1932,
+    "facing": null
    }
   ],
   "waypoints": [

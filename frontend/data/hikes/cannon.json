@@ -11,6 +11,7 @@
   "id": "cannon",
   "name": "Cannon Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.19,
     "gain_ft": 1785,
     "elev_low_ft": 2008,
-    "elev_high_ft": 3793
+    "elev_high_ft": 3793,
+    "facing": "north"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.65,
     "gain_ft": 322,
     "elev_low_ft": 3786,
-    "elev_high_ft": 4049
+    "elev_high_ft": 4049,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.7,
     "gain_ft": 66,
     "elev_low_ft": 3658,
-    "elev_high_ft": 4049
+    "elev_high_ft": 4049,
+    "facing": "north"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 1.08,
     "gain_ft": 0,
     "elev_low_ft": 2008,
-    "elev_high_ft": 3658
+    "elev_high_ft": 3658,
+    "facing": "north"
    }
   ],
   "waypoints": [

@@ -11,6 +11,7 @@
   "id": "hancock",
   "name": "North and South Hancock",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 4.21,
     "gain_ft": 2156,
     "elev_low_ft": 2119,
-    "elev_high_ft": 4242
+    "elev_high_ft": 4242,
+    "facing": "west"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.16,
     "gain_ft": 131,
     "elev_low_ft": 4242,
-    "elev_high_ft": 4373
+    "elev_high_ft": 4373,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 4239,
-    "elev_high_ft": 4373
+    "elev_high_ft": 4373,
+    "facing": "east"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.97,
     "gain_ft": 791,
     "elev_low_ft": 3294,
-    "elev_high_ft": 4239
+    "elev_high_ft": 4239,
+    "facing": "west"
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 4.11,
     "gain_ft": 60,
     "elev_low_ft": 2119,
-    "elev_high_ft": 4098
+    "elev_high_ft": 4098,
+    "facing": "west"
    }
   ],
   "waypoints": [

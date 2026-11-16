@@ -11,6 +11,7 @@
   "id": "arethusa-falls",
   "name": "Arethusa Falls",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.54,
     "gain_ft": 774,
     "elev_low_ft": 1316,
-    "elev_high_ft": 2103
+    "elev_high_ft": 2103,
+    "facing": "east"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.46,
     "gain_ft": 13,
     "elev_low_ft": 1316,
-    "elev_high_ft": 2103
+    "elev_high_ft": 2103,
+    "facing": "east"
    }
   ],
   "waypoints": [

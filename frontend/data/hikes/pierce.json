@@ -11,6 +11,7 @@
   "id": "pierce",
   "name": "Mount Pierce",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 3.09,
     "gain_ft": 2291,
     "elev_low_ft": 1909,
-    "elev_high_ft": 4144
+    "elev_high_ft": 4144,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.11,
     "gain_ft": 138,
     "elev_low_ft": 4134,
-    "elev_high_ft": 4272
+    "elev_high_ft": 4272,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.17,
     "gain_ft": 0,
     "elev_low_ft": 4114,
-    "elev_high_ft": 4272
+    "elev_high_ft": 4272,
+    "facing": "north"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 3.03,
     "gain_ft": 56,
     "elev_low_ft": 1909,
-    "elev_high_ft": 4144
+    "elev_high_ft": 4144,
+    "facing": null
    }
   ],
   "waypoints": [

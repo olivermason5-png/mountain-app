@@ -11,6 +11,7 @@
   "id": "israel",
   "name": "Mount Israel",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.04,
     "gain_ft": 1621,
     "elev_low_ft": 1007,
-    "elev_high_ft": 2598
+    "elev_high_ft": 2598,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.99,
     "gain_ft": 23,
     "elev_low_ft": 1007,
-    "elev_high_ft": 2598
+    "elev_high_ft": 2598,
+    "facing": null
    }
   ],
   "waypoints": [

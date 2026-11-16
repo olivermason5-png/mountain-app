@@ -11,6 +11,7 @@
   "id": "tripyramid",
   "name": "Mount Tripyramid",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -20,25 +21,53 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 4.22,
-    "gain_ft": 1806,
+    "length_mi": 4.13,
+    "gain_ft": 1596,
     "elev_low_ft": 1568,
-    "elev_high_ft": 3219
+    "elev_high_ft": 3009,
+    "facing": "south"
    },
    {
     "id": "s2",
-    "name": "Steep ledges on Mt. Tripyramid Trail, climbing to North Tripyramid",
-    "surface": "scramble",
+    "name": "North Slide on Mt. Tripyramid Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 141,
+    "elev_low_ft": 3009,
+    "elev_high_ft": 3150,
+    "facing": "west"
+   },
+   {
+    "id": "s3",
+    "name": "North Slide on Mt. Tripyramid Trail",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 69,
+    "elev_low_ft": 3150,
+    "elev_high_ft": 3219,
+    "facing": null
+   },
+   {
+    "id": "s4",
+    "name": "North Slide on Mt. Tripyramid Trail, climbing to North Tripyramid",
+    "surface": "slab",
     "above_treeline": true,
     "sun": "open",
     "review": true,
     "length_mi": 0.29,
     "gain_ft": 895,
     "elev_low_ft": 3219,
-    "elev_high_ft": 4114
+    "elev_high_ft": 4114,
+    "facing": "north"
    },
    {
-    "id": "s3",
+    "id": "s5",
     "name": "Woods on Mt. Tripyramid Trail, North Tripyramid to Middle Tripyramid",
     "surface": "trail",
     "above_treeline": false,
@@ -47,10 +76,11 @@
     "length_mi": 0.68,
     "gain_ft": 227,
     "elev_low_ft": 3858,
-    "elev_high_ft": 4121
+    "elev_high_ft": 4121,
+    "facing": "east"
    },
    {
-    "id": "s4",
+    "id": "s6",
     "name": "Woods on Mt. Tripyramid Trail, Middle Tripyramid to South Tripyramid",
     "surface": "trail",
     "above_treeline": false,
@@ -59,58 +89,76 @@
     "length_mi": 0.34,
     "gain_ft": 112,
     "elev_low_ft": 3937,
-    "elev_high_ft": 4049
+    "elev_high_ft": 4049,
+    "facing": "east"
    },
    {
-    "id": "s5",
-    "name": "Woods on Mt. Tripyramid Trail",
-    "surface": "trail",
+    "id": "s7",
+    "name": "South Slide on Mt. Tripyramid Trail",
+    "surface": "slab",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
     "length_mi": 0.1,
     "gain_ft": 0,
     "elev_low_ft": 3911,
-    "elev_high_ft": 3999
-   },
-   {
-    "id": "s6",
-    "name": "Steep ledges on Mt. Tripyramid Trail, descending",
-    "surface": "scramble",
-    "above_treeline": false,
-    "sun": "partial",
-    "review": true,
-    "length_mi": 0.15,
-    "gain_ft": 0,
-    "elev_low_ft": 3448,
-    "elev_high_ft": 3911
-   },
-   {
-    "id": "s7",
-    "name": "Steep ledges on Mt. Tripyramid Trail, descending",
-    "surface": "scramble",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.1,
-    "gain_ft": 0,
-    "elev_low_ft": 3222,
-    "elev_high_ft": 3448
+    "elev_high_ft": 3999,
+    "facing": "west"
    },
    {
     "id": "s8",
+    "name": "South Slide on Mt. Tripyramid Trail",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 0,
+    "elev_low_ft": 3776,
+    "elev_high_ft": 3911,
+    "facing": null
+   },
+   {
+    "id": "s9",
+    "name": "South Slide on Mt. Tripyramid Trail, descending",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.1,
+    "gain_ft": 0,
+    "elev_low_ft": 3448,
+    "elev_high_ft": 3776,
+    "facing": "west"
+   },
+   {
+    "id": "s10",
+    "name": "South Slide on Mt. Tripyramid Trail, descending",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 0,
+    "elev_low_ft": 3222,
+    "elev_high_ft": 3448,
+    "facing": "south"
+   },
+   {
+    "id": "s11",
     "name": "Steep ledges on Mt. Tripyramid Trail, descending",
     "surface": "scramble",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 0.1,
+    "length_mi": 0.15,
     "gain_ft": 16,
     "elev_low_ft": 3045,
-    "elev_high_ft": 3222
+    "elev_high_ft": 3222,
+    "facing": "south"
    },
    {
-    "id": "s9",
+    "id": "s12",
     "name": "Woods on Livermore Road - 53, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -119,7 +167,8 @@
     "length_mi": 4.22,
     "gain_ft": 66,
     "elev_low_ft": 1568,
-    "elev_high_ft": 3061
+    "elev_high_ft": 3061,
+    "facing": null
    }
   ],
   "waypoints": [

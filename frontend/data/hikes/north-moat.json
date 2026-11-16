@@ -11,6 +11,7 @@
   "id": "north-moat",
   "name": "North Moat Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.37,
     "gain_ft": 967,
     "elev_low_ft": 686,
-    "elev_high_ft": 1601
+    "elev_high_ft": 1601,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 2.37,
     "gain_ft": 32,
     "elev_low_ft": 686,
-    "elev_high_ft": 1601
+    "elev_high_ft": 1601,
+    "facing": null
    }
   ],
   "waypoints": [

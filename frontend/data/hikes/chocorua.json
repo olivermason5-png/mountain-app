@@ -11,6 +11,7 @@
   "id": "chocorua",
   "name": "Mount Chocorua",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -20,46 +21,102 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 3.34,
-    "gain_ft": 2145,
+    "length_mi": 3.08,
+    "gain_ft": 2102,
     "elev_low_ft": 1283,
-    "elev_high_ft": 3245
+    "elev_high_ft": 3202,
+    "facing": "north"
    },
    {
     "id": "s2",
-    "name": "Open ledges on Piper Trail, climbing to Mount Chocorua",
-    "surface": "slab",
+    "name": "Summit cone on Piper Trail",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.21,
+    "gain_ft": 43,
+    "elev_low_ft": 3202,
+    "elev_high_ft": 3245,
+    "facing": "north"
+   },
+   {
+    "id": "s3",
+    "name": "Summit cone on Piper Trail",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 0,
+    "elev_low_ft": 3205,
+    "elev_high_ft": 3205,
+    "facing": "east"
+   },
+   {
+    "id": "s4",
+    "name": "Summit cone on Piper Trail, climbing to Mount Chocorua",
+    "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
     "length_mi": 0.26,
     "gain_ft": 181,
     "elev_low_ft": 3205,
-    "elev_high_ft": 3386
+    "elev_high_ft": 3386,
+    "facing": "east"
    },
    {
-    "id": "s3",
-    "name": "Open ledges on Piper Trail, descending from Mount Chocorua",
-    "surface": "slab",
+    "id": "s5",
+    "name": "Summit cone on Piper Trail, descending from Mount Chocorua",
+    "surface": "scramble",
     "above_treeline": true,
     "sun": "open",
     "review": true,
     "length_mi": 0.31,
     "gain_ft": 0,
     "elev_low_ft": 3205,
-    "elev_high_ft": 3386
+    "elev_high_ft": 3386,
+    "facing": "east"
    },
    {
-    "id": "s4",
+    "id": "s6",
+    "name": "Summit cone on Piper Trail",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "partial",
+    "review": true,
+    "length_mi": 0.05,
+    "gain_ft": 14,
+    "elev_low_ft": 3205,
+    "elev_high_ft": 3219,
+    "facing": "east"
+   },
+   {
+    "id": "s7",
+    "name": "Summit cone on Piper Trail",
+    "surface": "scramble",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.21,
+    "gain_ft": 26,
+    "elev_low_ft": 3163,
+    "elev_high_ft": 3245,
+    "facing": "north"
+   },
+   {
+    "id": "s8",
     "name": "Woods on Champney Falls Trail, descending",
     "surface": "trail",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 3.29,
-    "gain_ft": 223,
+    "length_mi": 3.03,
+    "gain_ft": 183,
     "elev_low_ft": 1283,
-    "elev_high_ft": 3245
+    "elev_high_ft": 3163,
+    "facing": "north"
    }
   ],
   "waypoints": [

@@ -19,6 +19,19 @@ class TrailReportLinkTests(unittest.TestCase):
 
 
 
+class OpenRockTests(unittest.TestCase):
+    def test_hand_marked_rock_names_the_hikes_own_trails_and_stops(self):
+        for hike in json.loads((ROOT / "backend/importer/hikes.json").read_text(encoding="utf-8"))["hikes"]:
+            stops = {w["label"] for w in hike["waypoints"][1:]}
+            for rock in hike.get("open_rock", []):
+                with self.subTest(hike=hike["id"], rock=rock["name"]):
+                    self.assertIn(rock["trail"], hike["trails"])
+                    self.assertIn(rock["surface"], ("slab", "scramble"))
+                    legs = rock.get("to", [])
+                    self.assertLessEqual(set([legs] if isinstance(legs, str) else legs), stops)
+                    self.assertLess(rock.get("from_ft", 0), rock.get("to_ft", 7000))
+
+
 class EventTests(unittest.TestCase):
     def test_events_are_in_known_areas_with_real_dates(self):
         from datetime import date

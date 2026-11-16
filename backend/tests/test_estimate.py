@@ -53,9 +53,12 @@ class ClassifyTests(unittest.TestCase):
 class SectionTests(unittest.TestCase):
     TAGS = {"name": "Ridge Trail", "highway": "path"}
 
-    def estimate(self, covers, rise_ft=0, rock=(), summit_at=None, tree_shares=None):
+    def estimate(self, covers, rise_ft=0, rock=(), summit_at=None, tree_shares=None, open_rock=()):
         """Sections for a route of 0.05 mi steps; summit_at puts a summit stop at that point, where
         the route turns from climbing to descending."""
+        return self.estimate_with_notes(covers, rise_ft, rock, summit_at, tree_shares, open_rock)[0]
+
+    def estimate_with_notes(self, covers, rise_ft=0, rock=(), summit_at=None, tree_shares=None, open_rock=()):
         n = len(covers)
         top = summit_at if summit_at is not None else n - 1
         profile = [[round(i * 0.05, 2), 1000 + rise_ft * min(i, 2 * top - i) / top] for i in range(n)]
@@ -65,7 +68,7 @@ class SectionTests(unittest.TestCase):
             stops.append({"label": "Test Peak", "mi": profile[summit_at][0]})
         stops.append({"label": "Trailhead", "mi": profile[-1][0]})
         shares = list(tree_shares) if tree_shares is not None else [None] * n
-        return estimate_sections(profile, points, covers, shares, [self.TAGS] * n, list(rock), stops)
+        return estimate_sections(profile, points, covers, shares, [self.TAGS] * n, list(rock), stops, list(open_rock))
 
     def test_one_point_flicker_is_smoothed_away(self):
         sections = self.estimate([WOODS] * 6 + [LEDGE] + [WOODS] * 6)
@@ -117,6 +120,30 @@ class SectionTests(unittest.TestCase):
         sections = self.estimate([WOODS] * 21, tree_shares=shares)
         self.assertEqual([(s["surface"], s["sun"]) for s in sections],
                          [("trail", "shade"), ("slab", "open"), ("trail", "shade")])
+
+
+    def test_open_rock_marked_by_hand_wins_in_the_woods(self):
+        # a slide the maps draw as wooded trail, from 1,200 ft up to the summit, on the way up only
+        slide = {"name": "North Slide", "trail": "Ridge Trail", "surface": "slab", "to": "Test Peak", "from_ft": 1200}
+        sections = self.estimate([WOODS] * 21, rise_ft=500, summit_at=12, open_rock=[slide])
+        self.assertEqual([(s["surface"], s["sun"]) for s in sections],
+                         [("trail", "shade"), ("slab", "shade"), ("trail", "shade")])
+        self.assertEqual(sections[1]["name"], "North Slide on Ridge Trail, climbing to Test Peak")
+
+    def test_a_short_pitch_marked_by_hand_is_kept(self):
+        # one point is too short for a section of its own and would be smoothed away; marked rock stays
+        chimney = {"name": "The chimney", "trail": "Ridge Trail", "surface": "scramble", "to": "Test Peak",
+                   "from_ft": 1120, "to_ft": 1130}   # the fourth point only, at 1,125 ft
+        sections = self.estimate([WOODS] * 21, rise_ft=500, summit_at=12, open_rock=[chimney])
+        self.assertEqual([s["surface"] for s in sections], ["trail", "scramble", "trail", "trail"])
+        self.assertEqual(sections[1]["name"], "The chimney on Ridge Trail")
+
+    def test_open_rock_on_another_trail_or_leg_matches_nothing_and_says_so(self):
+        elsewhere = {"name": "Elsewhere", "trail": "Other Trail", "surface": "slab"}
+        wrong_leg = {"name": "Wrong leg", "trail": "Ridge Trail", "surface": "slab", "to": "Nowhere"}
+        sections, unmatched = self.estimate_with_notes([WOODS] * 21, open_rock=[elsewhere, wrong_leg])
+        self.assertEqual([s["surface"] for s in sections], ["trail"])
+        self.assertEqual(unmatched, ["Elsewhere", "Wrong leg"])
 
 
 class MappedRockTests(unittest.TestCase):

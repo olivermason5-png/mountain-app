@@ -14,6 +14,7 @@ from risk_engine.engine import (
 from risk_engine.models import (
     Activity,
     Confidence,
+    Facing,
     Forecast,
     ForecastHour,
     Ground,
@@ -165,6 +166,95 @@ class RatingTests(unittest.TestCase):
     def test_nws_warning(self):
         result = run(alerts=("High Wind Warning",))
         self.assertEqual(result.level, Level.NOT_RECOMMENDED)
+        self.assertEqual(run(alerts=("Flood Watch",)).level, Level.CAUTION)
+        self.assertEqual(run(alerts=("Frost Advisory", "Red Flag Warning")).level, Level.FAVORABLE)   # not about trails
+
+
+class LingeringIceTests(unittest.TestCase):
+    """Snow and ice left up high by earlier weather, in the cold months, without any recent rain."""
+    # A summit route: woods to 3,500 ft, then a short climb to 4,200 ft. Dry for two days.
+    HIGH = Route("high", "High peak", (
+        Segment("s1", "Woods", 2.0, 1500, 2000, 3500, Surface.TRAIL, False),
+        Segment("s2", "Summit", 0.5, 700, 3500, 4200, Surface.TRAIL, False),
+        Segment("s3", "Descent", 2.5, 0, 2000, 4200, Surface.TRAIL, False),
+    ))
+
+    def rate(self, month, temp_f, low_48h_f, traction=Traction.NONE, reports=(), route=HIGH):
+        now = NOW.replace(month=month)
+        hours = tuple(ForecastHour(start=now.replace(hour=h), temp_f=temp_f, ref_elev_ft=1100, wind_mph=5, gust_mph=10,
+                                   precip_prob=0.0, freezing_level_ft=12000) for h in range(6, 21))
+        forecast = Forecast(issued_at=now - timedelta(hours=1), hours=hours, models=("NWS",))
+        history = replace(DRY_HISTORY, min_temp_since_precip_f=low_48h_f, min_temp_48h_f=low_48h_f)
+        trip = Trip(now.replace(hour=8), now.replace(hour=17), tread=Tread.GOOD, traction=traction)
+        return evaluate(route, forecast, history, reports, trip, now)
+
+    def test_a_cold_night_leaves_ice_above_3000_ft_without_any_rain(self):
+        # 40°F at 1,100 ft overnight is about 31°F at 3,500 ft
+        result = self.rate(11, temp_f=50, low_48h_f=40)
+        woods = segment(result, "s1")
+        self.assertEqual(woods.ground, Ground.ICE)
+        self.assertEqual(woods.level, Level.SERIOUS)        # no traction
+        self.assertIn("ice lingers there this time of year", woods.hazards[0].message)
+        self.assertIn("microspikes", woods.hazards[0].change_if)
+        self.assertEqual(self.rate(11, temp_f=50, low_48h_f=40, traction=Traction.MICROSPIKES).level, Level.CAUTION)
+
+    def test_freezing_ahead_counts_too(self):
+        # a mild two days, but 38°F at the trailhead while you're out is freezing at 3,500 ft
+        self.assertEqual(segment(self.rate(10, temp_f=38, low_48h_f=45), "s1").ground, Ground.ICE)
+
+    def test_above_4000_ft_snow_is_assumed_all_winter_even_in_a_thaw(self):
+        result = self.rate(1, temp_f=55, low_48h_f=55)
+        self.assertEqual(segment(result, "s1").ground, Ground.DRY)      # tops out at 3,500 ft
+        summit = segment(result, "s2")
+        self.assertEqual(summit.ground, Ground.SNOW)
+        self.assertIn("snow and ice linger above 4,000 ft", summit.hazards[0].message)
+        self.assertEqual(result.level, Level.SERIOUS)
+
+    def test_not_in_summer_low_down_or_with_a_fresh_report(self):
+        self.assertEqual(self.rate(7, temp_f=40, low_48h_f=20).level, Level.FAVORABLE)   # no lingering ice in July
+        low = Route("low", "Low hill", (Segment("s1", "Woods", 2.0, 1500, 1000, 2900, Surface.TRAIL, False),))
+        self.assertEqual(self.rate(11, temp_f=50, low_48h_f=30, route=low).level, Level.FAVORABLE)
+        bare = tuple(TrailReport(NOW.replace(month=11) - timedelta(hours=12), elev, Ground.DRY) for elev in (2500, 3500, 4200))
+        self.assertEqual(self.rate(11, temp_f=50, low_48h_f=30, reports=bare).level, Level.FAVORABLE)
+
+    def test_shaded_north_slopes_hold_ice_from_2000_ft_in_the_low_sun_months(self):
+        def slope(facing, sun=Sun.SHADE):
+            return Route("slope", "Slope", (Segment("s1", "Woods", 1.5, 1000, 1500, 2600, Surface.TRAIL, False, sun, facing),))
+        # a 36°F night at 1,100 ft is about 31°F at 2,600 ft; a 40°F night stays above freezing up there
+        north = segment(self.rate(12, temp_f=45, low_48h_f=36, route=slope(Facing.NORTH)), "s1")
+        self.assertEqual(north.ground, Ground.ICE)
+        self.assertIn("north-facing slope gets little winter sun", north.hazards[0].message)
+        self.assertEqual(self.rate(12, temp_f=45, low_48h_f=36, route=slope(Facing.SOUTH)).level, Level.FAVORABLE)
+        self.assertEqual(self.rate(12, temp_f=45, low_48h_f=36, route=slope(Facing.NORTH, Sun.OPEN)).level,
+                         Level.FAVORABLE)    # open to the sky: no different from a sunny slope
+        self.assertEqual(self.rate(4, temp_f=45, low_48h_f=36, route=slope(Facing.NORTH)).level,
+                         Level.FAVORABLE)    # by April the sun is high enough to reach it
+        self.assertEqual(self.rate(12, temp_f=45, low_48h_f=40, route=slope(Facing.NORTH)).level,
+                         Level.FAVORABLE)    # no freezing up there: no ice
+
+    def test_bare_rock_at_any_height_is_icy_while_its_freezing_on_it(self):
+        slabs = Route("slabs", "Low slabs", (Segment("s1", "Slabs", 1.0, 900, 1500, 2400, Surface.SLAB, True),))
+        cold = segment(self.rate(11, temp_f=35, low_48h_f=25, route=slabs), "s1")   # about 30°F on the slabs
+        self.assertEqual(cold.ground, Ground.ICE)
+        self.assertEqual(cold.level, Level.NOT_RECOMMENDED)                         # no traction on icy rock
+        self.assertIn("seeping over bare rock", cold.hazards[0].message)
+        self.assertEqual(self.rate(11, temp_f=40, low_48h_f=25, route=slabs).level, Level.FAVORABLE)   # thawed by day
+
+    def test_the_season_gives_the_reason_only_when_the_forecast_doesnt(self):
+        def stormy(**weather):
+            now = NOW.replace(month=12)
+            hours = tuple(ForecastHour(start=now.replace(hour=h), temp_f=30, ref_elev_ft=1100, wind_mph=5, gust_mph=10,
+                                       precip_prob=0.9, freezing_level_ft=500, **weather) for h in range(6, 21))
+            trip = Trip(now.replace(hour=8), now.replace(hour=17), tread=Tread.GOOD, traction=Traction.NONE)
+            result = evaluate(self.HIGH, Forecast(now - timedelta(hours=1), hours, ("NWS",)),
+                              replace(DRY_HISTORY, min_temp_48h_f=20), (), trip, now)
+            return segment(result, "s1")
+        snow = stormy()              # new snow on top of old ice: the ice is the worse, and the season explains it
+        self.assertEqual(snow.ground, Ground.ICE)
+        self.assertIn("lingers", snow.hazards[0].message)
+        glaze = stormy(freezing_rain=True)   # freezing rain makes the ice itself
+        self.assertEqual(glaze.ground, Ground.ICE)
+        self.assertNotIn("lingers", glaze.hazards[0].message)
 
 
 def overnight_rain_forecast(morning_temp_f=50.0):

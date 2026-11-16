@@ -64,6 +64,8 @@ class PageTests(unittest.TestCase):
     def fake_get(self, url):
         if "open-meteo" in url:
             return OPEN_METEO
+        if "alerts" in url:
+            return {"features": []}
         if "points" in url:
             return {"properties": {"forecastGridData": "grid", "forecast": "periods"}}
         return {"grid": GRID, "periods": NWS_FORECAST}[url]
@@ -78,7 +80,8 @@ class PageTests(unittest.TestCase):
         self.assertIn(row["level"], widget.LEVEL_LABELS)
         page = guides.weekend_page(data, "https://example.com/subscribe", self.site)
         self.assertIn("Every day we check the mountain forecast for every hike on the site", page)
-        self.assertIn("with an 8 AM start and microspikes. Pick your peak over coffee", page)   # October
+        self.assertIn("for an everyday hiker with an 8 AM start: an easygoing pace, shoes with good tread and no microspikes. "
+                      "Pick your peak over coffee", page)
         self.assertIn('class="guide-headline"', page)
         self.assertIn("Before you go", page)
         self.assertIn('href="/?hike=test-loop"', page)
@@ -100,7 +103,7 @@ class PageTests(unittest.TestCase):
                     "hikes": [good, {**good, "id": "x", "name": "Small Hill", "climb_ft": 300}, windy,
                               {**good, "id": "z", "name": "Closed Hollow", "level": "NOT_RECOMMENDED"}]}
         body = guides.email_draft({"days": [saturday]}, self.site)["body"]
-        self.assertEqual(guides.email_draft({"days": [saturday]}, self.site)["subject"], "Saturday's a go for Test Loop")
+        self.assertEqual(guides.email_draft({"days": [saturday]}, self.site)["subject"], "Saturday looks good for Test Loop")
         self.assertIn("SATURDAY, OCTOBER 17: 2 HIKES LOOK GOOD", body)
         self.assertIn("The pick: Test Loop. 5.0 mi · 2,000 ft climb, back by 2:00 PM.", body)
         self.assertIn("- Small Hill:", body)
@@ -139,7 +142,9 @@ class PageTests(unittest.TestCase):
         self.assertIs(guides.home_day(days, friday.replace(day=27)), days[0])     # other days, the next outing
         page = guides.home_page({"days": days, "missing": 0, "total": 6}, None, [{"id": "pond", "name": "Pond"}], friday)
         self.assertIn("Where to hike on Saturday", page)
-        self.assertIn("A few hikes look good for Saturday, 5 by our count, based on the mountain forecast for an 8:00 AM start, with microspikes.", page)
+        self.assertIn("A few hikes look good for Saturday, 5 by our count, based on the mountain forecast for an 8:00 AM start. "
+                      "Rated for an easygoing pace, shoes with good tread and no microspikes.", page)
+        self.assertIn("Conditions look good</h3>", page)
         self.assertEqual([guides.how_many(n) for n in (1, 3, 9, 30)], ["One hike", "A few hikes", "Several hikes", "Plenty of hikes"])
         self.assertEqual((guides.an("8:00 AM"), guides.an("11:15 AM"), guides.an("9:30 AM")), ("an", "an", "a"))
         self.assertIn('href="/?hike=dome"', page)
@@ -152,10 +157,28 @@ class PageTests(unittest.TestCase):
         self.assertIn("Where to hike today", guides.home_page({"days": days, "missing": 0, "total": 6}, "2026-10-30", [], friday))
         self.assertIn("isn't answering", guides.home_page({"days": [], "missing": 6, "total": 6}, None, [], friday))
 
+    def test_hikes_only_too_icy_for_shoes_are_listed_with_microspikes(self):
+        def row(i, level, with_spikes=None):
+            return {"id": i, "name": i.title(), "miles": 4.0, "climb_ft": 2000, "area": "Test Valley", "level": level,
+                    "with_spikes": with_spikes, "back_by": "1:00 PM", "reason": None}
+        day = {"date": "2026-11-14", "name": "Saturday, November 14", "label": "Saturday", "start": "8:00 AM",
+               "hikes": [row("knob", "FAVORABLE"), row("dome", "SERIOUS", "CAUTION"), row("crag", "NOT_RECOMMENDED", "SERIOUS")]}
+        section = guides.day_section(day, "Saturday", open_=True)
+        self.assertIn("1 look good, 0 need care, 1 needs microspikes, 1 to skip", section)
+        self.assertIn('Only with microspikes</h3><p class="guide-note">Too icy for shoes alone.', section)
+        self.assertLess(section.index('href="/?hike=dome"'), section.index("Better another day"))
+        self.assertGreater(section.index('href="/?hike=crag"'), section.index("Better another day"))
+        friday = datetime(2026, 11, 13, 9, 0, tzinfo=weather.TRAIL_TZ)
+        page = guides.home_page({"days": [day], "missing": 0, "total": 3}, None, [], friday)
+        self.assertIn("Better another day: Dome and Crag. With microspikes, 1 of them rates Caution.", page)
+        email = guides.email_draft({"days": [day]}, self.site)["body"]
+        self.assertIn("Only with microspikes (too icy for shoes alone): Dome.", email)
+        self.assertIn("Better another day: Crag.", email)
+
     def test_a_day_with_nothing_good_shows_the_best_to_go_prepared_for_and_a_better_day(self):
         def row(i, miles, climb, level):
             return {"id": i, "name": i.title(), "miles": miles, "climb_ft": climb, "area": "Test Valley", "level": level,
-                    "back_by": "1:00 PM", "reason": None if level == "FAVORABLE" else "Snow on the trail: bring microspikes."}
+                    "back_by": "1:00 PM", "reason": None if level == "FAVORABLE" else "Wet rock up high: wear boots with good tread and take the slabs slow."}
         def day(date, name, label, *rows):
             return {"date": date, "name": name, "label": label, "start": "8:00 AM", "hikes": list(rows)}
         friday = day("2026-11-13", "Friday, November 13", "Tomorrow", row("knob", 3.5, 1100, "CAUTION"), row("dome", 10.0, 4000, "SERIOUS"))
@@ -165,10 +188,10 @@ class PageTests(unittest.TestCase):
         thursday = datetime(2026, 11, 12, 9, 0, tzinfo=weather.TRAIL_TZ)
         rated = {"days": [friday, saturday, sunday, unrated]}
         page = guides.home_page(rated, "2026-11-13", [], thursday)
-        self.assertIn("Nothing rates good to go tomorrow with an 8:00 AM start, with microspikes, but 1 hike is fine if you go prepared", page)
+        self.assertIn("Nothing rates Favorable tomorrow with an 8:00 AM start, but 1 hike rates Caution, for hikers who come prepared.", page)
         self.assertIn('class="home-pick careful" href="/?hike=knob"', page)
         self.assertIn("Something easy · go prepared", page)
-        self.assertIn("Snow on the trail: bring microspikes.", page)
+        self.assertIn("Wet rock up high: wear boots with good tread and take the slabs slow.", page)
         self.assertIn('<a href="/?day=2026-11-15">Sunday</a> has 1 hike that looks good.', page)
         tough = guides.home_page(rated, "2026-11-14", [], thursday)
         self.assertIn("It's a tough day up high on Saturday", tough)

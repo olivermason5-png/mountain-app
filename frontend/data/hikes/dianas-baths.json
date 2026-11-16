@@ -11,6 +11,7 @@
   "id": "dianas-baths",
   "name": "Diana's Baths",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.6,
     "gain_ft": 97,
     "elev_low_ft": 591,
-    "elev_high_ft": 659
+    "elev_high_ft": 659,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.6,
     "gain_ft": 29,
     "elev_low_ft": 591,
-    "elev_high_ft": 659
+    "elev_high_ft": 659,
+    "facing": null
    }
   ],
   "waypoints": [

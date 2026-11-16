@@ -13,10 +13,7 @@ const PEAK_LISTS = {
     note: "The 52 With a View as revised in 2025. Peaks marked coming soon aren't on the site yet; they're being added. List from ",
     sourceName: "New England Waterfalls" },
 };
-// The months the site's ratings assume microspikes, as hikers here carry them (TRACTION_MONTHS in the
-// risk engine's config).
-const WINTER_MONTHS = new Set([10, 11, 12, 1, 2, 3, 4, 5]);
-const LEVELS = { FAVORABLE: "Good to go", CAUTION: "Caution", SERIOUS: "Serious", NOT_RECOMMENDED: "Not recommended" };
+const LEVELS = { FAVORABLE: "Favorable", CAUTION: "Caution", SERIOUS: "Serious", NOT_RECOMMENDED: "Not recommended" };
 
 function readClimbed(key) {
   try { return JSON.parse(localStorage.getItem(key) ?? "{}"); } catch { return {}; }
@@ -78,7 +75,7 @@ async function startLists() {
 
   const rating = (hikeId) => day?.hikes[hikeId] ?? null;
 
-  // The hikes that would tick off the most peaks still to go, good to go on the chosen day.
+  // The hikes that would tick off the most peaks still to go, rated Favorable on the chosen day.
   function nextUp(list, climbed) {
     const byHike = new Map();
     for (const p of list.peaks.filter((p) => !climbed[p.name])) {
@@ -151,9 +148,9 @@ async function startLists() {
 
     const picks = day ? nextUp(list, climbed) : [];
     const next = make("section", { class: "my48-next" },
-      make("h2", {}, day ? `Next up, good to go ${when(day)}` : "Next up"),
+      make("h2", {}, day ? `Next up, rated Favorable ${when(day)}` : "Next up"),
       !day ? make("p", { class: "guide-note" }, "Today's ratings aren't available right now; your list still works.")
-        : count === config.total ? make("p", {}, "You've done them all. Any of them looks good for a second round.")
+        : count === config.total ? make("p", {}, "You've done them all. Pick any for a second round.")
         : picks.length ? make("ul", { class: "guide-list" }, picks.map(([id, peaks]) => {
           const r = rating(id);
           return make("li", {},
@@ -162,7 +159,7 @@ async function startLists() {
               `${peaks.length === 1 ? "1 new peak" : `${peaks.length} new peaks`}: ${peaks.map((p) => p.name).join(", ")}`
               + (r.back_by ? `. Back by ${r.back_by}.` : ".")));
         }))
-        : make("p", {}, `None of the peaks you have left on the site rate good to go ${when(day)}. Try another day.`));
+        : make("p", {}, `None of the peaks you have left on the site rate Favorable ${when(day)}. Try another day.`));
 
     const today = localDate();
     const rows = list.peaks.map((p, i) => {
@@ -192,9 +189,9 @@ async function startLists() {
     });
     const all = make("section", { class: "my48-all" },
       make("h2", {}, `All ${config.total}, highest first`),
-      make("p", { class: "guide-sub" }, day ? `Ratings are for ${when(day).replace(/^on /, "")}, for a regular day hike starting at ${day.start}`
-        + `${WINTER_MONTHS.has(Number(day.date.slice(5, 7))) ? ", with microspikes" : ""}. `
-        + "Tick a peak and set the date you climbed it." : "Tick a peak and set the date you climbed it."),
+      make("p", { class: "guide-sub" }, day ? `Ratings are for ${when(day).replace(/^on /, "")}, for an everyday hiker starting at ${day.start}: `
+        + "an easygoing pace, good shoes and no microspikes. Tick a peak and set the date you climbed it."
+        : "Tick a peak and set the date you climbed it."),
       make("ol", { class: "my48-list" }, rows),
       make("p", { class: "guide-note" }, config.note, make("a", { href: list.source }, config.sourceName), "."));
 

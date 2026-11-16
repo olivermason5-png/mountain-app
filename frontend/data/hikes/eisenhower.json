@@ -11,6 +11,7 @@
   "id": "eisenhower",
   "name": "Mount Eisenhower",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.86,
     "gain_ft": 2395,
     "elev_low_ft": 2060,
-    "elev_high_ft": 4337
+    "elev_high_ft": 4337,
+    "facing": "north"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.43,
     "gain_ft": 420,
     "elev_low_ft": 4308,
-    "elev_high_ft": 4728
+    "elev_high_ft": 4728,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.5,
     "gain_ft": 0,
     "elev_low_ft": 4301,
-    "elev_high_ft": 4728
+    "elev_high_ft": 4728,
+    "facing": "north"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 2.81,
     "gain_ft": 140,
     "elev_low_ft": 2060,
-    "elev_high_ft": 4337
+    "elev_high_ft": 4337,
+    "facing": "north"
    }
   ],
   "waypoints": [

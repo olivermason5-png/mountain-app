@@ -11,6 +11,7 @@
   "id": "morgan-percival",
   "name": "Mount Morgan and Mount Percival",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.98,
     "gain_ft": 1349,
     "elev_low_ft": 846,
-    "elev_high_ft": 2195
+    "elev_high_ft": 2195,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.75,
     "gain_ft": 128,
     "elev_low_ft": 2096,
-    "elev_high_ft": 2208
+    "elev_high_ft": 2208,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 2.57,
     "gain_ft": 164,
     "elev_low_ft": 846,
-    "elev_high_ft": 2208
+    "elev_high_ft": 2208,
+    "facing": null
    }
   ],
   "waypoints": [

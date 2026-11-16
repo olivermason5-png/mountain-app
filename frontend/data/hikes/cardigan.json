@@ -11,6 +11,7 @@
   "id": "cardigan",
   "name": "Mount Cardigan",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.16,
     "gain_ft": 784,
     "elev_low_ft": 1998,
-    "elev_high_ft": 2782
+    "elev_high_ft": 2782,
+    "facing": "west"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.22,
     "gain_ft": 256,
     "elev_low_ft": 2782,
-    "elev_high_ft": 3038
+    "elev_high_ft": 3038,
+    "facing": "west"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.11,
     "gain_ft": 76,
     "elev_low_ft": 3038,
-    "elev_high_ft": 3114
+    "elev_high_ft": 3114,
+    "facing": "north"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.17,
     "gain_ft": 0,
     "elev_low_ft": 2989,
-    "elev_high_ft": 3114
+    "elev_high_ft": 3114,
+    "facing": "north"
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.23,
     "gain_ft": 0,
     "elev_low_ft": 2782,
-    "elev_high_ft": 2989
+    "elev_high_ft": 2989,
+    "facing": "west"
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 1.11,
     "gain_ft": 0,
     "elev_low_ft": 1998,
-    "elev_high_ft": 2782
+    "elev_high_ft": 2782,
+    "facing": "west"
    }
   ],
   "waypoints": [

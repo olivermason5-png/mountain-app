@@ -11,6 +11,7 @@
   "id": "avalon",
   "name": "Mount Avalon",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.77,
     "gain_ft": 1433,
     "elev_low_ft": 1900,
-    "elev_high_ft": 3333
+    "elev_high_ft": 3333,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.72,
     "gain_ft": 0,
     "elev_low_ft": 1900,
-    "elev_high_ft": 3333
+    "elev_high_ft": 3333,
+    "facing": null
    }
   ],
   "waypoints": [

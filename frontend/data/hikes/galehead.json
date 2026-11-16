@@ -11,6 +11,7 @@
   "id": "galehead",
   "name": "Galehead Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 4.6,
     "gain_ft": 2463,
     "elev_low_ft": 1608,
-    "elev_high_ft": 3717
+    "elev_high_ft": 3717,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.43,
     "gain_ft": 295,
     "elev_low_ft": 3717,
-    "elev_high_ft": 4012
+    "elev_high_ft": 4012,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.49,
     "gain_ft": 0,
     "elev_low_ft": 3678,
-    "elev_high_ft": 4012
+    "elev_high_ft": 4012,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 4.55,
     "gain_ft": 338,
     "elev_low_ft": 1608,
-    "elev_high_ft": 3678
+    "elev_high_ft": 3678,
+    "facing": null
    }
   ],
   "waypoints": [

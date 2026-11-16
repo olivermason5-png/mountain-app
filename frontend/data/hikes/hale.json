@@ -11,6 +11,7 @@
   "id": "hale",
   "name": "Mount Hale",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.23,
     "gain_ft": 2224,
     "elev_low_ft": 1821,
-    "elev_high_ft": 4045
+    "elev_high_ft": 4045,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 2.17,
     "gain_ft": 0,
     "elev_low_ft": 1821,
-    "elev_high_ft": 4045
+    "elev_high_ft": 4045,
+    "facing": null
    }
   ],
   "waypoints": [

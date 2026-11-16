@@ -41,6 +41,14 @@ class Sun(Enum):
     OPEN = "open"
 
 
+class Facing(Enum):
+    """The way a section's hillside faces: the way the ground falls away."""
+    NORTH = "north"
+    EAST = "east"
+    SOUTH = "south"
+    WEST = "west"
+
+
 class Activity(Enum):
     HIKE = "hike"
     TRAIL_RUN = "trail_run"
@@ -70,6 +78,7 @@ class Segment:
     surface: Surface
     above_treeline: bool
     sun: Sun | None = None           # None: open above treeline, shaded below
+    facing: Facing | None = None     # None: flat, mixed or not known
 
 
 @dataclass(frozen=True)
@@ -120,6 +129,7 @@ class RecentHistory:
     ref_elev_ft: float
     snow_on_ground_above_ft: float | None = None
     snow_depth_in: float | None = None    # on the ground at the highest point checked below treeline
+    min_temp_48h_f: float | None = None   # lowest in the last 48 hours, at ref_elev_ft
 
 
 @dataclass(frozen=True)

@@ -23,7 +23,7 @@
    ],
    "miles": 8.0,
    "climb_ft": 3188,
-   "rock_mi": 2.9,
+   "rock_mi": 3.1,
    "first_trail": "Mount Osceola Trail"
   },
   {
@@ -166,7 +166,7 @@
    ],
    "miles": 7.2,
    "climb_ft": 2549,
-   "rock_mi": 0.6,
+   "rock_mi": 1.1,
    "first_trail": "Champney Falls Trail"
   },
   {
@@ -478,7 +478,7 @@
    ],
    "miles": 10.2,
    "climb_ft": 3122,
-   "rock_mi": 0.6,
+   "rock_mi": 0.8,
    "first_trail": "Livermore Road - 53"
   },
   {
@@ -530,7 +530,7 @@
    ],
    "miles": 10.8,
    "climb_ft": 3713,
-   "rock_mi": 0.9,
+   "rock_mi": 1.5,
    "first_trail": "Blueberry Ledge Trail"
   },
   {
@@ -569,7 +569,7 @@
    ],
    "miles": 7.8,
    "climb_ft": 3376,
-   "rock_mi": 1.6,
+   "rock_mi": 2.7,
    "first_trail": "Ammonoosuc Ravine Trail"
   },
   {
@@ -595,7 +595,7 @@
    ],
    "miles": 7.4,
    "climb_ft": 3381,
-   "rock_mi": 1.2,
+   "rock_mi": 3.4,
    "first_trail": "Wildcat Ridge Trail"
   },
   {
@@ -724,8 +724,8 @@
     -71.684
    ],
    "miles": 5.2,
-   "climb_ft": 2584,
-   "rock_mi": 1.9,
+   "climb_ft": 2597,
+   "rock_mi": 2.2,
    "first_trail": "Lonesome Lake Trail"
   },
   {
@@ -998,7 +998,7 @@
    ],
    "miles": 4.1,
    "climb_ft": 2291,
-   "rock_mi": 0.6,
+   "rock_mi": 1.2,
    "first_trail": "Percy Peaks Trail"
   },
   {

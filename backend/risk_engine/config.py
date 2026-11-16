@@ -6,7 +6,7 @@ Each value is labeled with its basis:
                    and incident data; not yet validated
 """
 
-RULES_VERSION = "1.5.0"
+RULES_VERSION = "1.6.0"
 
 NOTICE = (
     "Informational only. Mountain conditions change quickly and forecasts can be "
@@ -66,6 +66,24 @@ MODEL_PRECIP_SPREAD = 0.30
 # (White Mountains shoulder and winter season practice)
 TRACTION_MONTHS = frozenset({10, 11, 12, 1, 2, 3, 4, 5})
 
+# Ice and snow the cold months leave behind (starting values, set on the cautious side). Snow and ice from
+# earlier storms stay on the upper trails long after the last 48 hours of weather stop showing them, and
+# water seeping across the trail freezes. From October through May, open rock at any height is taken to
+# have ice in places whenever it's at or below freezing while you're on it, and a section that climbs to
+# 3,000 ft whenever it has been at or below freezing up there in the last two days or will be before you're
+# off it; from November through April, a section reaching 4,000 ft is taken to have snow underfoot whatever
+# the temperature. A trail report from the last 72 hours overrides all three.
+LINGERING_ICE_MONTHS = TRACTION_MONTHS
+LINGERING_ICE_FT = 3000
+WINTER_SNOW_MONTHS = frozenset({11, 12, 1, 2, 3, 4})
+WINTER_SNOW_FT = 4000
+# North-facing slopes in the low-sun months (starting value): from November through March the sun stays
+# low in the south, so a north-facing section in the woods gets little or no direct sun and its ice lasts
+# weeks longer than on a sunny slope. Such a section is taken to have ice from 2,000 ft instead of 3,000,
+# on the same test of freezing temperatures.
+NORTH_FACING_MONTHS = frozenset({11, 12, 1, 2, 3})
+NORTH_FACING_ICE_FT = 2000
+
 # Months a route through avalanche terrain is rated Serious at best and sends hikers to the avalanche
 # forecast: snow can load the ravines from November, and the Mount Washington Avalanche Center forecasts
 # into spring (starting value, on the cautious side)
@@ -122,6 +140,18 @@ ALERTS_NOT_RECOMMENDED = frozenset({
     "High Wind Warning",
     "Ice Storm Warning",
     "Winter Storm Warning",
+})
+# NWS alerts that say nothing about conditions on a trail: frost and freeze alerts are for crops and
+# gardens (the forecast's own temperatures are rated instead), and fire weather alerts are about
+# burning, not walking.
+ALERTS_IGNORED = frozenset({
+    "Fire Weather Watch",
+    "Freeze Warning",
+    "Freeze Watch",
+    "Frost Advisory",
+    "Hard Freeze Warning",
+    "Hard Freeze Watch",
+    "Red Flag Warning",
 })
 
 # ---------------------------------------------------------------- Swimming

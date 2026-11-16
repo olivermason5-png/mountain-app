@@ -11,6 +11,7 @@
   "id": "monadnock",
   "name": "Mount Monadnock",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,58 +24,37 @@
     "length_mi": 0.93,
     "gain_ft": 801,
     "elev_low_ft": 1430,
-    "elev_high_ft": 2231
+    "elev_high_ft": 2231,
+    "facing": "east"
    },
    {
     "id": "s2",
-    "name": "Steep ledges on White Dot Trail, climbing",
-    "surface": "scramble",
+    "name": "Steep ledges on White Dot Trail, climbing to Mount Monadnock",
+    "surface": "slab",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.4,
-    "gain_ft": 571,
+    "length_mi": 1.0,
+    "gain_ft": 921,
     "elev_low_ft": 2231,
-    "elev_high_ft": 2802
+    "elev_high_ft": 3130,
+    "facing": "east"
    },
    {
     "id": "s3",
-    "name": "Open ledges on White Dot Trail, climbing to Mount Monadnock",
+    "name": "Steep ledges on White Dot Trail, descending from Mount Monadnock",
     "surface": "slab",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.6,
-    "gain_ft": 350,
-    "elev_low_ft": 2789,
-    "elev_high_ft": 3130
+    "length_mi": 0.99,
+    "gain_ft": 22,
+    "elev_low_ft": 2175,
+    "elev_high_ft": 3130,
+    "facing": "south"
    },
    {
     "id": "s4",
-    "name": "Open ledges on White Dot Trail, descending from Mount Monadnock",
-    "surface": "slab",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.6,
-    "gain_ft": 22,
-    "elev_low_ft": 2723,
-    "elev_high_ft": 3130
-   },
-   {
-    "id": "s5",
-    "name": "Steep ledges on White Dot Trail, descending",
-    "surface": "scramble",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.38,
-    "gain_ft": 0,
-    "elev_low_ft": 2175,
-    "elev_high_ft": 2723
-   },
-   {
-    "id": "s6",
     "name": "Woods on White Dot Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -83,7 +63,8 @@
     "length_mi": 0.88,
     "gain_ft": 0,
     "elev_low_ft": 1430,
-    "elev_high_ft": 2175
+    "elev_high_ft": 2175,
+    "facing": "south"
    }
   ],
   "waypoints": [

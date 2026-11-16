@@ -11,6 +11,7 @@
   "id": "jefferson",
   "name": "Mount Jefferson",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,43 +24,47 @@
     "length_mi": 0.86,
     "gain_ft": 685,
     "elev_low_ft": 3022,
-    "elev_high_ft": 3707
+    "elev_high_ft": 3707,
+    "facing": "west"
    },
    {
     "id": "s2",
-    "name": "Open ledges on Caps Ridge Trail, climbing",
-    "surface": "slab",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.32,
-    "gain_ft": 240,
-    "elev_low_ft": 3707,
-    "elev_high_ft": 3947
-   },
-   {
-    "id": "s3",
-    "name": "Steep ledges on Caps Ridge Trail, climbing",
-    "surface": "scramble",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 1.03,
-    "gain_ft": 1647,
-    "elev_low_ft": 3947,
-    "elev_high_ft": 5594
-   },
-   {
-    "id": "s4",
     "name": "Open ledges on Caps Ridge Trail",
     "surface": "slab",
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.11,
-    "gain_ft": 59,
-    "elev_low_ft": 5594,
-    "elev_high_ft": 5653
+    "length_mi": 0.22,
+    "gain_ft": 125,
+    "elev_low_ft": 3707,
+    "elev_high_ft": 3832,
+    "facing": "west"
+   },
+   {
+    "id": "s3",
+    "name": "The Caps on Caps Ridge Trail, climbing to Mount Jefferson",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 1.24,
+    "gain_ft": 1821,
+    "elev_low_ft": 3832,
+    "elev_high_ft": 5653,
+    "facing": "west"
+   },
+   {
+    "id": "s4",
+    "name": "The Caps on Caps Ridge Trail, descending from Mount Jefferson",
+    "surface": "scramble",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 1.23,
+    "gain_ft": 0,
+    "elev_low_ft": 3789,
+    "elev_high_ft": 5653,
+    "facing": "west"
    },
    {
     "id": "s5",
@@ -68,37 +73,14 @@
     "above_treeline": true,
     "sun": "open",
     "review": true,
-    "length_mi": 0.11,
+    "length_mi": 0.22,
     "gain_ft": 0,
-    "elev_low_ft": 5535,
-    "elev_high_ft": 5653
+    "elev_low_ft": 3671,
+    "elev_high_ft": 3789,
+    "facing": "north"
    },
    {
     "id": "s6",
-    "name": "Steep ledges on Caps Ridge Trail, descending",
-    "surface": "scramble",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 1.02,
-    "gain_ft": 0,
-    "elev_low_ft": 3878,
-    "elev_high_ft": 5535
-   },
-   {
-    "id": "s7",
-    "name": "Open ledges on Caps Ridge Trail, descending",
-    "surface": "slab",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.32,
-    "gain_ft": 0,
-    "elev_low_ft": 3671,
-    "elev_high_ft": 3878
-   },
-   {
-    "id": "s8",
     "name": "Woods on Caps Ridge Trail, descending",
     "surface": "trail",
     "above_treeline": false,
@@ -107,7 +89,8 @@
     "length_mi": 0.81,
     "gain_ft": 0,
     "elev_low_ft": 3022,
-    "elev_high_ft": 3671
+    "elev_high_ft": 3671,
+    "facing": "west"
    }
   ],
   "waypoints": [

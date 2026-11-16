@@ -11,6 +11,7 @@
   "id": "willey-range",
   "name": "Mount Tom, Field and Willey",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.75,
     "gain_ft": 2175,
     "elev_low_ft": 1900,
-    "elev_high_ft": 4039
+    "elev_high_ft": 4039,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.4,
     "gain_ft": 634,
     "elev_low_ft": 3720,
-    "elev_high_ft": 4298
+    "elev_high_ft": 4298,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.7,
     "gain_ft": 170,
     "elev_low_ft": 3993,
-    "elev_high_ft": 4298
+    "elev_high_ft": 4298,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.16,
     "gain_ft": 20,
     "elev_low_ft": 4134,
-    "elev_high_ft": 4170
+    "elev_high_ft": 4170,
+    "facing": null
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.38,
     "gain_ft": 114,
     "elev_low_ft": 4131,
-    "elev_high_ft": 4199
+    "elev_high_ft": 4199,
+    "facing": null
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 0.11,
     "gain_ft": 43,
     "elev_low_ft": 4199,
-    "elev_high_ft": 4242
+    "elev_high_ft": 4242,
+    "facing": null
    },
    {
     "id": "s7",
@@ -95,7 +102,8 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 4160,
-    "elev_high_ft": 4242
+    "elev_high_ft": 4242,
+    "facing": null
    },
    {
     "id": "s8",
@@ -107,7 +115,8 @@
     "length_mi": 0.38,
     "gain_ft": 85,
     "elev_low_ft": 4131,
-    "elev_high_ft": 4180
+    "elev_high_ft": 4180,
+    "facing": null
    },
    {
     "id": "s9",
@@ -119,7 +128,8 @@
     "length_mi": 0.16,
     "gain_ft": 0,
     "elev_low_ft": 4140,
-    "elev_high_ft": 4170
+    "elev_high_ft": 4170,
+    "facing": null
    },
    {
     "id": "s10",
@@ -131,7 +141,8 @@
     "length_mi": 3.4,
     "gain_ft": 348,
     "elev_low_ft": 1900,
-    "elev_high_ft": 4298
+    "elev_high_ft": 4298,
+    "facing": null
    }
   ],
   "waypoints": [

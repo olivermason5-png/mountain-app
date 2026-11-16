@@ -11,6 +11,7 @@
   "id": "willard",
   "name": "Mount Willard",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.6,
     "gain_ft": 954,
     "elev_low_ft": 1900,
-    "elev_high_ft": 2854
+    "elev_high_ft": 2854,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.1,
     "gain_ft": 0,
     "elev_low_ft": 2815,
-    "elev_high_ft": 2854
+    "elev_high_ft": 2854,
+    "facing": "east"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 1.5,
     "gain_ft": 0,
     "elev_low_ft": 1900,
-    "elev_high_ft": 2815
+    "elev_high_ft": 2815,
+    "facing": null
    }
   ],
   "waypoints": [

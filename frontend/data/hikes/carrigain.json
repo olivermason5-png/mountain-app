@@ -11,6 +11,7 @@
   "id": "carrigain",
   "name": "Mount Carrigain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 4.85,
     "gain_ft": 3344,
     "elev_low_ft": 1434,
-    "elev_high_ft": 4390
+    "elev_high_ft": 4390,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.22,
     "gain_ft": 85,
     "elev_low_ft": 4298,
-    "elev_high_ft": 4390
+    "elev_high_ft": 4390,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.38,
     "gain_ft": 269,
     "elev_low_ft": 4383,
-    "elev_high_ft": 4652
+    "elev_high_ft": 4652,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.38,
     "gain_ft": 52,
     "elev_low_ft": 4298,
-    "elev_high_ft": 4652
+    "elev_high_ft": 4652,
+    "facing": null
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.22,
     "gain_ft": 92,
     "elev_low_ft": 4298,
-    "elev_high_ft": 4390
+    "elev_high_ft": 4390,
+    "facing": null
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 4.8,
     "gain_ft": 408,
     "elev_low_ft": 1434,
-    "elev_high_ft": 4360
+    "elev_high_ft": 4360,
+    "facing": null
    }
   ],
   "waypoints": [

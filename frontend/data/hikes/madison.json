@@ -11,6 +11,7 @@
   "id": "madison",
   "name": "Mount Madison",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.11,
     "gain_ft": 23,
     "elev_low_ft": 1322,
-    "elev_high_ft": 1345
+    "elev_high_ft": 1345,
+    "facing": "north"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 3.73,
     "gain_ft": 3534,
     "elev_low_ft": 1345,
-    "elev_high_ft": 4780
+    "elev_high_ft": 4780,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.45,
     "gain_ft": 561,
     "elev_low_ft": 4780,
-    "elev_high_ft": 5305
+    "elev_high_ft": 5305,
+    "facing": "west"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.11,
     "gain_ft": 36,
     "elev_low_ft": 5190,
-    "elev_high_ft": 5305
+    "elev_high_ft": 5305,
+    "facing": "north"
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.4,
     "gain_ft": 0,
     "elev_low_ft": 4705,
-    "elev_high_ft": 5226
+    "elev_high_ft": 5226,
+    "facing": "west"
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 3.8,
     "gain_ft": 99,
     "elev_low_ft": 1322,
-    "elev_high_ft": 4705
+    "elev_high_ft": 4705,
+    "facing": "north"
    }
   ],
   "waypoints": [

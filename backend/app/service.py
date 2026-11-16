@@ -11,6 +11,7 @@ from typing import Any
 from risk_engine import evaluate, evaluate_swim, swim_to_dict, to_dict
 from risk_engine.models import (
     Activity,
+    Facing,
     Forecast,
     ForecastHour,
     Ground,
@@ -38,7 +39,8 @@ def build_segment(s: Data) -> Segment:
     return Segment(id=s["id"], name=s["name"], length_mi=s["length_mi"], gain_ft=s["gain_ft"],
                    elev_low_ft=s["elev_low_ft"], elev_high_ft=s["elev_high_ft"],
                    surface=Surface(s["surface"]), above_treeline=s["above_treeline"],
-                   sun=Sun(s["sun"]) if s.get("sun") else None)
+                   sun=Sun(s["sun"]) if s.get("sun") else None,
+                   facing=Facing(s["facing"]) if s.get("facing") else None)
 
 
 def build_route(d: Data) -> Route:

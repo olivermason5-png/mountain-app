@@ -11,6 +11,7 @@
   "id": "webster",
   "name": "Mount Webster",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.33,
     "gain_ft": 2005,
     "elev_low_ft": 1916,
-    "elev_high_ft": 3829
+    "elev_high_ft": 3829,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 2.33,
     "gain_ft": 96,
     "elev_low_ft": 1916,
-    "elev_high_ft": 3829
+    "elev_high_ft": 3829,
+    "facing": null
    }
   ],
   "waypoints": [

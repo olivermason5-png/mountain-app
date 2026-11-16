@@ -24,7 +24,8 @@
     "length_mi": 2.8,
     "gain_ft": 2133,
     "elev_low_ft": 1427,
-    "elev_high_ft": 3409
+    "elev_high_ft": 3409,
+    "facing": null
    },
    {
     "id": "s2",
@@ -36,7 +37,8 @@
     "length_mi": 1.19,
     "gain_ft": 617,
     "elev_low_ft": 3353,
-    "elev_high_ft": 3944
+    "elev_high_ft": 3944,
+    "facing": null
    },
    {
     "id": "s3",
@@ -48,7 +50,8 @@
     "length_mi": 3.73,
     "gain_ft": 230,
     "elev_low_ft": 1427,
-    "elev_high_ft": 3944
+    "elev_high_ft": 3944,
+    "facing": null
    }
   ],
   "waypoints": [

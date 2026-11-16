@@ -11,6 +11,7 @@
   "id": "twins",
   "name": "North and South Twin",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.17,
     "gain_ft": 639,
     "elev_low_ft": 1870,
-    "elev_high_ft": 2480
+    "elev_high_ft": 2480,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.11,
     "gain_ft": 86,
     "elev_low_ft": 2480,
-    "elev_high_ft": 2566
+    "elev_high_ft": 2566,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 1.31,
     "gain_ft": 1309,
     "elev_low_ft": 2566,
-    "elev_high_ft": 3875
+    "elev_high_ft": 3875,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.11,
     "gain_ft": 111,
     "elev_low_ft": 3875,
-    "elev_high_ft": 3986
+    "elev_high_ft": 3986,
+    "facing": null
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.38,
     "gain_ft": 594,
     "elev_low_ft": 3986,
-    "elev_high_ft": 4580
+    "elev_high_ft": 4580,
+    "facing": null
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 0.27,
     "gain_ft": 184,
     "elev_low_ft": 4551,
-    "elev_high_ft": 4695
+    "elev_high_ft": 4695,
+    "facing": null
    },
    {
     "id": "s7",
@@ -95,7 +102,8 @@
     "length_mi": 0.65,
     "gain_ft": 154,
     "elev_low_ft": 4452,
-    "elev_high_ft": 4741
+    "elev_high_ft": 4741,
+    "facing": null
    },
    {
     "id": "s8",
@@ -107,7 +115,8 @@
     "length_mi": 0.11,
     "gain_ft": 79,
     "elev_low_ft": 4557,
-    "elev_high_ft": 4636
+    "elev_high_ft": 4636,
+    "facing": null
    },
    {
     "id": "s9",
@@ -119,7 +128,8 @@
     "length_mi": 0.49,
     "gain_ft": 193,
     "elev_low_ft": 4636,
-    "elev_high_ft": 4829
+    "elev_high_ft": 4829,
+    "facing": null
    },
    {
     "id": "s10",
@@ -131,7 +141,8 @@
     "length_mi": 0.54,
     "gain_ft": 0,
     "elev_low_ft": 4636,
-    "elev_high_ft": 4829
+    "elev_high_ft": 4829,
+    "facing": null
    },
    {
     "id": "s11",
@@ -143,7 +154,8 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 4514,
-    "elev_high_ft": 4636
+    "elev_high_ft": 4636,
+    "facing": null
    },
    {
     "id": "s12",
@@ -155,7 +167,8 @@
     "length_mi": 1.15,
     "gain_ft": 358,
     "elev_low_ft": 4245,
-    "elev_high_ft": 4741
+    "elev_high_ft": 4741,
+    "facing": null
    },
    {
     "id": "s13",
@@ -167,7 +180,8 @@
     "length_mi": 0.16,
     "gain_ft": 0,
     "elev_low_ft": 3924,
-    "elev_high_ft": 4245
+    "elev_high_ft": 4245,
+    "facing": null
    },
    {
     "id": "s14",
@@ -179,7 +193,8 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 3730,
-    "elev_high_ft": 3924
+    "elev_high_ft": 3924,
+    "facing": null
    },
    {
     "id": "s15",
@@ -191,7 +206,8 @@
     "length_mi": 1.3,
     "gain_ft": 0,
     "elev_low_ft": 2533,
-    "elev_high_ft": 3730
+    "elev_high_ft": 3730,
+    "facing": null
    },
    {
     "id": "s16",
@@ -203,7 +219,8 @@
     "length_mi": 0.11,
     "gain_ft": 0,
     "elev_low_ft": 2438,
-    "elev_high_ft": 2533
+    "elev_high_ft": 2533,
+    "facing": null
    },
    {
     "id": "s17",
@@ -215,7 +232,8 @@
     "length_mi": 2.12,
     "gain_ft": 29,
     "elev_low_ft": 1870,
-    "elev_high_ft": 2467
+    "elev_high_ft": 2467,
+    "facing": null
    }
   ],
   "waypoints": [

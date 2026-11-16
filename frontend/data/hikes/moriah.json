@@ -11,6 +11,7 @@
   "id": "moriah",
   "name": "Mount Moriah",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.2,
     "gain_ft": 751,
     "elev_low_ft": 801,
-    "elev_high_ft": 1552
+    "elev_high_ft": 1552,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.1,
     "gain_ft": 49,
     "elev_low_ft": 1552,
-    "elev_high_ft": 1601
+    "elev_high_ft": 1601,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 3.22,
     "gain_ft": 2313,
     "elev_low_ft": 1601,
-    "elev_high_ft": 3891
+    "elev_high_ft": 3891,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 3.22,
     "gain_ft": 23,
     "elev_low_ft": 1591,
-    "elev_high_ft": 3891
+    "elev_high_ft": 3891,
+    "facing": null
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.1,
     "gain_ft": 0,
     "elev_low_ft": 1473,
-    "elev_high_ft": 1591
+    "elev_high_ft": 1591,
+    "facing": null
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 1.15,
     "gain_ft": 0,
     "elev_low_ft": 801,
-    "elev_high_ft": 1480
+    "elev_high_ft": 1480,
+    "facing": null
    }
   ],
   "waypoints": [

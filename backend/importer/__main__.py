@@ -162,7 +162,8 @@ def compare(hike: dict, refresh: bool, fetch: Fetchers) -> bool:
     print("  Estimated:")
     start = 0.0
     for s in segments:
-        print(f"    {start:4.2f} to {start + s['length_mi']:4.2f} mi  {s['surface']:8} {s['sun']:7}  {s['name']}")
+        print(f"    {start:4.2f} to {start + s['length_mi']:4.2f} mi  {s['surface']:8} {s['sun']:7} "
+              f"{s.get('facing') or 'mixed':5}  {s['name']}")
         start += s["length_mi"]
     print("  In hikes.json:")
     start = 0.0

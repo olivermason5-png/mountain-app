@@ -11,6 +11,7 @@
   "id": "zealand-falls",
   "name": "Zealand Falls",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 2.83,
     "gain_ft": 683,
     "elev_low_ft": 2070,
-    "elev_high_ft": 2631
+    "elev_high_ft": 2631,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 2.77,
     "gain_ft": 119,
     "elev_low_ft": 2070,
-    "elev_high_ft": 2631
+    "elev_high_ft": 2631,
+    "facing": null
    }
   ],
   "waypoints": [

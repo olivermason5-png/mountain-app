@@ -29,7 +29,10 @@ from importer.route import (
 )
 from importer.sources import (
     OPEN_METEO_BATCH,
+    OPEN_METEO_INTERVAL_S,
+    OPEN_METEO_URL,
     PointCache,
+    RateLimited,
     fetch_elevation_ft,
     fetch_open_meteo_ft,
     fetch_osm,
@@ -430,6 +433,15 @@ class SourceTests(unittest.TestCase):
         self.assertIn("latitude=43.919300%2C43.925500", url)
         self.assertIn("longitude=-71.575900%2C-71.583500", url)
 
+    def test_open_meteo_saying_too_many_stops_at_once(self):
+        error = urllib.error.HTTPError(OPEN_METEO_URL, 429, "Too Many Requests", {}, None)
+        with mock.patch("importer.sources.urllib.request.urlopen", side_effect=error) as urlopen, \
+                mock.patch("importer.sources.time.sleep") as sleep, mock.patch("importer.sources._open_meteo_last", [0.0]):
+            with self.assertRaisesRegex(RateLimited, "10,000 a day"):
+                fetch_open_meteo_ft([(44.0, -71.5)])
+        self.assertEqual(urlopen.call_count, 1)                 # no retries, which would only count against us
+        self.assertTrue(all(c.args[0] <= OPEN_METEO_INTERVAL_S for c in sleep.call_args_list))
+
     def test_cache_asks_only_for_missing_points_in_batches(self):
         batches = []
 
@@ -467,8 +479,8 @@ class CommandTests(unittest.TestCase):
         received = []
         data, _ = build_hike(LOOP_HIKE, OSM, recording(elevations), "Elevation from a test source.",
                              recording(land_cover), recording(no_tree_data), progress=progress)
-        self.assertEqual(asked, ["elevations", "land cover", "tree height"])
-        self.assertEqual(received, ["elevations", "land cover", "tree height"])
+        self.assertEqual(asked, ["elevations", "land cover", "tree height", "terrain around the trail"])
+        self.assertEqual(received, ["elevations", "land cover", "tree height", "terrain around the trail"])
         self.assertIn("Elevation from a test source.", data["attribution"])
 
     def test_hike_list_is_written_even_when_nothing_was_built(self):

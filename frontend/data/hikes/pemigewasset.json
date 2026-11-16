@@ -11,6 +11,7 @@
   "id": "pemigewasset",
   "name": "Mount Pemigewasset",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.56,
     "gain_ft": 1085,
     "elev_low_ft": 1381,
-    "elev_high_ft": 2470
+    "elev_high_ft": 2470,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.56,
     "gain_ft": 30,
     "elev_low_ft": 1381,
-    "elev_high_ft": 2470
+    "elev_high_ft": 2470,
+    "facing": null
    }
   ],
   "waypoints": [

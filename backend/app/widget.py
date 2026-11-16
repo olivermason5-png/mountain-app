@@ -1,20 +1,17 @@
 """The conditions widget: a small page that inns, outfitters and guide services put on their own sites
 in an iframe, showing today's rating for up to four nearby hikes, each linking to its full page here.
 
-Each hike is rated for the typical outing the site starts everyone with (hiking, a standard pace,
-shoes with good tread, and microspikes from October through May, when hikers here carry them),
-starting at 8 AM, or at the next quarter hour later in the
-morning, or tomorrow at 8 AM once it's past 11. Drawn on the server, so the host page needs no script.
+Each hike is rated for the typical outing the site starts everyone with (TYPICAL_TRIP), starting at
+8 AM, or at the next quarter hour later in the morning, or tomorrow at 8 AM once it's past 11. Drawn
+on the server, so the host page needs no script.
 """
 from __future__ import annotations
 
 import html
 import json
 import re
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
-
-from risk_engine.config import TRACTION_MONTHS
 
 from . import pages, service, weather
 from .schemas import TripAssessRequest
@@ -22,6 +19,12 @@ from .schemas import TripAssessRequest
 MAX_HIKES = 4
 FIRST_START = "08:00"
 LAST_START = "11:00"   # later than this, the widget rates tomorrow instead of a short day
+# The typical outing every list, guide and widget rates, set for an everyday hiker, not a seasoned one:
+# hiking at an easygoing pace (a quarter longer than book time, which assumes a fit hiker who doesn't
+# stop), in shoes with good tread, with no microspikes or other traction. A hiker with more gear or a
+# faster pace changes the plan on the hike's page.
+TYPICAL_TRIP = {"activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.25}
+TYPICAL_IN_WORDS = "an easygoing pace, shoes with good tread and no microspikes"
 LEVEL_LABELS = {"FAVORABLE": "Favorable", "CAUTION": "Caution", "SERIOUS": "Serious",
                 "NOT_RECOMMENDED": "Not recommended", "UNKNOWN": "Unknown"}
 
@@ -59,27 +62,32 @@ def rate(hike: dict, live: dict) -> dict | None:
     return rate_on(hike, live, *chosen) if chosen else None
 
 
-def typical_traction(day: date) -> str:
-    """The typical outing's traction: microspikes in the months hikers here carry them, otherwise none."""
-    return "microspikes" if day.month in TRACTION_MONTHS else "none"
-
-
 def rate_on(hike: dict, live: dict, day: dict, start: str) -> dict:
-    """The hike's rating for the typical outing on a forecast day, starting at HH:MM."""
+    """The hike's rating for the typical outing on a forecast day, starting at HH:MM. A hike that rates
+    Serious or Not recommended is rated again as if the hiker had microspikes (with_spikes), so the lists
+    can say which ones are only icy, not a bad day; None for the rest."""
     now = datetime.fromisoformat(live["now"])
     sunset = datetime.fromisoformat(day["sunset"])
     begin = sunset.replace(hour=int(start[:2]), minute=int(start[3:]), second=0, microsecond=0)
-    traction = typical_traction(begin.date())
-    request = TripAssessRequest(
-        now=now, route=hike["route"], forecast=live["forecast"], history=live["history"],
-        trip={"start": begin, "sunset": sunset, "activity": "hike",
-              "tread": "good", "traction": traction, "pace_factor": 1.0})
-    result = service.assess_trip(request.model_dump())
-    # Wherever the rating shows, it says when it counts on microspikes, so a hiker without them knows.
+
+    def assess(traction: str) -> dict:
+        request = TripAssessRequest(
+            now=now, route=hike["route"], forecast=live["forecast"], history=live["history"],
+            alerts=weather.alerts_between(live.get("alerts", []), begin, sunset),
+            trip={"start": begin, "sunset": sunset, **TYPICAL_TRIP, "traction": traction})
+        return service.assess_trip(request.model_dump())
+
+    result = assess(TYPICAL_TRIP["traction"])
     return {"level": result["level"],
-            "when": f"{day['label']}, starting {clock(start)}" + (", with microspikes" if traction != "none" else ""),
+            "with_spikes": assess("microspikes")["level"] if result["level"] in ("SERIOUS", "NOT_RECOMMENDED") else None,
+            "when": f"{day['label']}, starting {clock(start)}",
             "back_by": clock(result["est_finish"][11:16]),
             "reason": plain_reason(result["top_reasons"][0]) if result["top_reasons"] else None}
+
+
+def icy_only(row: dict) -> bool:
+    """Whether a hike that's better another day for the typical outing rates Caution or better with microspikes."""
+    return row.get("with_spikes") in ("FAVORABLE", "CAUTION")
 
 
 _WHERE = {"the trail": "the trail", "open rock": "the open rock up high"}
@@ -94,9 +102,9 @@ def plain_reason(reason: dict) -> str:
         if ground == "Wet surfaces":
             return ("Wet rock up high: wear boots with good tread and take the slabs slow." if where == "open rock"
                     else "Wet, slick trail: wear boots with good tread.")
-        if ground == "Snow":
-            return f"Snow on {_WHERE[where]}: bring microspikes and warm layers."
-        return f"Ice likely on {_WHERE[where]}: bring microspikes and take it slow."
+        if ground == "Ice" and where == "open rock":
+            return "Ice likely on the open rock up high: better another day unless you have crampons and know how to use them."
+        return f"{ground} {'likely ' if ground == 'Ice' else ''}on {_WHERE[where]}: better another day unless you have microspikes."
     if code == "DAYLIGHT":
         if m := re.search(r"after sunset \(([^)]+)\)", message):
             return f"You'd finish after dark (sunset {m.group(1)}): start earlier or pick a shorter hike."
@@ -111,6 +119,8 @@ def plain_reason(reason: dict) -> str:
         return "The trail is closed for now."
     if code == "AVALANCHE":
         return "Crosses avalanche terrain: read the Mount Washington Avalanche Center forecast first."
+    if code == "ALERT" and (m := re.match(r"National Weather Service (.+) in effect\.$", message)):
+        return f"{m.group(1)} from the National Weather Service: read it before you go."
     return message
 
 
@@ -178,6 +188,6 @@ def page(rows: list[dict]) -> str:
             f'<style>{STYLE}</style></head><body><div class="box">'
             f'<div class="head"><strong>Hiking conditions</strong><span>for a typical day hike</span></div>'
             f'{hikes}'
-            f'<div class="foot">Ratings by <a href="{html.escape(pages.SITE_URL)}/" target="_blank" rel="noopener">'
+            f'<div class="foot">Rated for {TYPICAL_IN_WORDS}. Ratings by <a href="{html.escape(pages.SITE_URL)}/" target="_blank" rel="noopener">'
             f'{pages.SITE_NAME}</a>. Conditions change; check before you go.</div>'
             f'</div></body></html>')

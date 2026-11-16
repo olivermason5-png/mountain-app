@@ -61,6 +61,17 @@ OPEN_METEO = {
     },
 }
 
+# Active alerts: a wind advisory through this afternoon, plus a test message and a cancellation to leave out.
+NO_ALERTS = {"features": []}
+ALERTS = {"features": [
+    {"properties": {"event": "Wind Advisory", "status": "Actual", "messageType": "Alert",
+                    "onset": "2026-10-13T06:00:00-04:00", "ends": "2026-10-13T16:00:00-04:00"}},
+    {"properties": {"event": "Winter Storm Warning", "status": "Test", "messageType": "Alert",
+                    "onset": "2026-10-13T06:00:00-04:00", "ends": None}},
+    {"properties": {"event": "Flood Watch", "status": "Actual", "messageType": "Cancel",
+                    "onset": "2026-10-13T06:00:00-04:00", "ends": None}},
+]}
+
 NWS_FORECAST = {"properties": {"periods": [
     {"name": "Today", "isDaytime": True, "temperature": 52, "temperatureUnit": "F", "windSpeed": "5 to 10 mph",
      "windDirection": "NW", "shortForecast": "Mostly Sunny", "probabilityOfPrecipitation": {"value": 10}},
@@ -223,6 +234,8 @@ class SnowTests(unittest.TestCase):
         snowy = [top, self.place(0.25)]   # the high point, then the trailhead
 
         def fake_get(url):
+            if "alerts" in url:
+                return NO_ALERTS
             return snowy if "open-meteo" in url else answers["points" if "points" in url else url]
 
         weather._cache.clear()
@@ -233,6 +246,36 @@ class SnowTests(unittest.TestCase):
         self.assertEqual(data["history"]["snow_on_ground_above_ft"], 1000)
         self.assertEqual(data["history"]["snow_depth_in"], 10)
         self.assertIn("Snow on the ground", data["sources"])
+
+
+class AlertTests(unittest.TestCase):
+    def test_only_actual_alerts_are_kept(self):
+        self.assertEqual([a["event"] for a in weather.build_alerts(ALERTS)], ["Wind Advisory"])
+
+    def test_an_alert_counts_for_a_trip_it_overlaps(self):
+        alerts = weather.build_alerts(ALERTS) + [{"event": "Winter Storm Watch", "onset": "2026-10-14T13:00:00-04:00", "ends": None}]
+        today = (NOW, NOW.replace(hour=18))
+        tomorrow = (NOW + timedelta(days=1), (NOW + timedelta(days=1)).replace(hour=18))
+        self.assertEqual(weather.alerts_between(alerts, *today), ["Wind Advisory"])
+        self.assertEqual(weather.alerts_between(alerts, *tomorrow), ["Winter Storm Watch"])   # no end: until lifted
+        self.assertEqual(weather.alerts_between(alerts, NOW.replace(hour=16), NOW.replace(hour=18)), [])   # advisory over
+
+    def test_alerts_that_cant_be_checked_say_so(self):
+        answers = {"points": {"properties": {"forecastGridData": "grid", "forecast": "periods"}},
+                   "grid": GRID, "periods": NWS_FORECAST}
+
+        def fake_get(url):
+            if "alerts" in url:
+                raise RuntimeError("alerts down")
+            return OPEN_METEO if "open-meteo" in url else answers["points" if "points" in url else url]
+
+        weather._cache.clear()
+        weather._open_meteo.clear()
+        with mock.patch.object(weather, "get_json", side_effect=fake_get):
+            data = weather.hike_weather(HikeWeatherTests.HIKE, NOW)
+        weather._cache.clear()
+        self.assertEqual(data["alerts"], [])
+        self.assertIn("Weather alerts couldn't be checked", data["notice"])
 
 
 class HikeWeatherTests(unittest.TestCase):
@@ -247,6 +290,8 @@ class HikeWeatherTests(unittest.TestCase):
                    "grid": GRID, "periods": NWS_FORECAST}
 
         def fake_get(url):
+            if "alerts" in url:
+                return ALERTS
             return OPEN_METEO if "open-meteo" in url else answers["points" if "points" in url else url]
 
         weather._cache.clear()
@@ -254,7 +299,10 @@ class HikeWeatherTests(unittest.TestCase):
         with mock.patch.object(weather, "get_json", side_effect=fake_get) as get:
             first = weather.hike_weather(self.HIKE, NOW)
             second = weather.hike_weather(self.HIKE, NOW + timedelta(minutes=5))
-        self.assertEqual(get.call_count, 4)
+        self.assertEqual(get.call_count, 5)   # points, grid, periods, Open-Meteo and alerts, once
+        self.assertEqual(first["alerts"], [{"event": "Wind Advisory", "onset": "2026-10-13T06:00:00-04:00",
+                                             "ends": "2026-10-13T16:00:00-04:00"}])
+        self.assertEqual(first["history"]["min_temp_48h_f"], 50.0)
         self.assertEqual(first["forecast"], second["forecast"])
         self.assertEqual(second["now"], "2026-10-13T09:35:00-04:00")
         self.assertEqual((first["sky"], first["wind_dir"]), ("Mostly Sunny", "NW"))
@@ -282,6 +330,8 @@ class FallbackTests(unittest.TestCase):
 
     def fake(self, open_meteo_error=None, observations=None):
         def get(url):
+            if "alerts" in url:
+                return NO_ALERTS
             if "open-meteo" in url:
                 raise open_meteo_error or AssertionError("unexpected Open-Meteo call")
             if "observations" in url:

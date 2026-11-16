@@ -21,13 +21,27 @@
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 1.74,
-    "gain_ft": 1841,
+    "length_mi": 1.47,
+    "gain_ft": 1430,
     "elev_low_ft": 1273,
-    "elev_high_ft": 3045
+    "elev_high_ft": 2703,
+    "facing": null
    },
    {
     "id": "s2",
+    "name": "Open slabs on Percy Peaks Trail, climbing",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 411,
+    "elev_low_ft": 2703,
+    "elev_high_ft": 3045,
+    "facing": null
+   },
+   {
+    "id": "s3",
     "name": "Steep ledges on North Percy Peak, climbing",
     "surface": "scramble",
     "above_treeline": true,
@@ -36,19 +50,8 @@
     "length_mi": 0.16,
     "gain_ft": 226,
     "elev_low_ft": 3045,
-    "elev_high_ft": 3271
-   },
-   {
-    "id": "s3",
-    "name": "Open ledges on North Percy Peak",
-    "surface": "slab",
-    "above_treeline": true,
-    "sun": "open",
-    "review": true,
-    "length_mi": 0.16,
-    "gain_ft": 112,
-    "elev_low_ft": 3271,
-    "elev_high_ft": 3383
+    "elev_high_ft": 3271,
+    "facing": null
    },
    {
     "id": "s4",
@@ -58,12 +61,26 @@
     "sun": "open",
     "review": true,
     "length_mi": 0.16,
-    "gain_ft": 43,
+    "gain_ft": 112,
     "elev_low_ft": 3271,
-    "elev_high_ft": 3383
+    "elev_high_ft": 3383,
+    "facing": null
    },
    {
     "id": "s5",
+    "name": "Open ledges on North Percy Peak",
+    "surface": "slab",
+    "above_treeline": true,
+    "sun": "open",
+    "review": true,
+    "length_mi": 0.16,
+    "gain_ft": 43,
+    "elev_low_ft": 3271,
+    "elev_high_ft": 3383,
+    "facing": null
+   },
+   {
+    "id": "s6",
     "name": "Steep ledges on North Percy Peak, descending",
     "surface": "scramble",
     "above_treeline": true,
@@ -72,19 +89,34 @@
     "length_mi": 0.16,
     "gain_ft": 0,
     "elev_low_ft": 3041,
-    "elev_high_ft": 3271
+    "elev_high_ft": 3271,
+    "facing": null
    },
    {
-    "id": "s6",
+    "id": "s7",
+    "name": "Open slabs on Percy Peaks Trail, descending",
+    "surface": "slab",
+    "above_treeline": false,
+    "sun": "shade",
+    "review": true,
+    "length_mi": 0.27,
+    "gain_ft": 69,
+    "elev_low_ft": 2684,
+    "elev_high_ft": 3041,
+    "facing": null
+   },
+   {
+    "id": "s8",
     "name": "Woods on Percy Peaks Trail, descending",
     "surface": "trail",
     "above_treeline": false,
     "sun": "shade",
     "review": true,
-    "length_mi": 1.68,
-    "gain_ft": 69,
+    "length_mi": 1.41,
+    "gain_ft": 0,
     "elev_low_ft": 1273,
-    "elev_high_ft": 3041
+    "elev_high_ft": 2684,
+    "facing": null
    }
   ],
   "waypoints": [

@@ -1,13 +1,11 @@
 import json
 import tempfile
 import unittest
-from datetime import date
 from pathlib import Path
 from unittest import mock
 
 from app import weather, widget
 from importer.build import build_hike
-
 from tests.test_importer import LOOP_HIKE, OSM, elevations, land_cover, no_tree_data
 from tests.test_weather import GRID, NOW, NWS_FORECAST, OPEN_METEO
 
@@ -36,18 +34,21 @@ class PlainReasonTests(unittest.TestCase):
     def reason(self, code, message):
         return widget.plain_reason({"code": code, "message": message})
 
-    def test_the_typical_outing_carries_microspikes_from_october_through_may(self):
-        self.assertEqual(widget.typical_traction(date(2026, 11, 14)), "microspikes")
-        self.assertEqual(widget.typical_traction(date(2026, 5, 30)), "microspikes")
-        self.assertEqual(widget.typical_traction(date(2026, 7, 4)), "none")
+    def test_the_typical_outing_is_an_everyday_hiker_without_traction(self):
+        self.assertEqual(widget.TYPICAL_TRIP, {"activity": "hike", "tread": "good", "traction": "none", "pace_factor": 1.25})
 
     def test_reasons_read_like_advice(self):
         self.assertEqual(self.reason("FOOTING", "Wet surfaces likely on open rock (tread: good, traction: none)."),
                          "Wet rock up high: wear boots with good tread and take the slabs slow.")
         self.assertEqual(self.reason("FOOTING", "Ice likely on the trail (tread: good, traction: none)."),
-                         "Ice likely on the trail: bring microspikes and take it slow.")
+                         "Ice likely on the trail: better another day unless you have microspikes.")
+        self.assertEqual(self.reason("FOOTING", "Ice likely on the trail: temperatures up high dip to freezing, and ice "
+                                                "lingers there this time of year (tread: good, traction: none)."),
+                         "Ice likely on the trail: better another day unless you have microspikes.")
+        self.assertEqual(self.reason("FOOTING", "Ice likely on open rock (tread: good, traction: none)."),
+                         "Ice likely on the open rock up high: better another day unless you have crampons and know how to use them.")
         self.assertEqual(self.reason("FOOTING", "Snow likely on open rock (tread: good, traction: none)."),
-                         "Snow on the open rock up high: bring microspikes and warm layers.")
+                         "Snow on the open rock up high: better another day unless you have microspikes.")
         self.assertEqual(self.reason("DAYLIGHT", "Estimated finish 3:33 PM is less than 60 minutes before sunset (4:28 PM)."),
                          "You'd finish within an hour of sunset (4:28 PM): start earlier, and pack a headlamp.")
         self.assertEqual(self.reason("DAYLIGHT", "Estimated finish 5:10 PM is after sunset (4:28 PM)."),
@@ -58,7 +59,7 @@ class PlainReasonTests(unittest.TestCase):
                          "Gusts to 47 mph above treeline around 1:00 PM: dress for the wind, or turn back at treeline.")
         self.assertEqual(self.reason("CLOSED", "This route is officially closed."), "The trail is closed for now.")
         self.assertEqual(self.reason("ALERT", "National Weather Service Wind Advisory in effect."),
-                         "National Weather Service Wind Advisory in effect.")
+                         "Wind Advisory from the National Weather Service: read it before you go.")
 
 
 class PageTests(unittest.TestCase):
@@ -77,6 +78,8 @@ class PageTests(unittest.TestCase):
     def fake_get(self, url):
         if "open-meteo" in url:
             return OPEN_METEO
+        if "alerts" in url:
+            return {"features": []}
         if "points" in url:
             return {"properties": {"forecastGridData": "grid", "forecast": "periods"}}
         return {"grid": GRID, "periods": NWS_FORECAST}[url]
@@ -87,10 +90,26 @@ class PageTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in rows], ["test-loop"])
         rating = rows[0]["rating"]
         self.assertIn(rating["level"], widget.LEVEL_LABELS)
-        self.assertEqual(rating["when"], "Today, starting 9:30 AM, with microspikes")   # October
+        self.assertEqual(rating["when"], "Today, starting 9:30 AM")
         html = widget.page(rows)
         self.assertIn("/?hike=test-loop", html)
         self.assertIn(widget.LEVEL_LABELS[rating["level"]], html)
+
+    def test_a_weather_service_warning_on_the_day_counts(self):
+        with mock.patch.object(weather, "get_json", side_effect=self.fake_get):
+            hike = json.loads((self.dir / "test-loop.json").read_text())
+            live = weather.hike_weather(hike, NOW)
+        storm = {"event": "Winter Storm Warning", "onset": "2026-10-13T06:00:00-04:00", "ends": "2026-10-13T20:00:00-04:00"}
+        frost = {"event": "Frost Advisory", "onset": "2026-10-13T06:00:00-04:00", "ends": "2026-10-13T20:00:00-04:00"}
+        stormy = widget.rate_on(hike, {**live, "alerts": [storm]}, live["days"][0], "09:30")
+        self.assertEqual(stormy["level"], "NOT_RECOMMENDED")
+        self.assertEqual(stormy["reason"], "Winter Storm Warning from the National Weather Service: read it before you go.")
+        self.assertEqual(stormy["with_spikes"], "NOT_RECOMMENDED")   # microspikes don't help in a winter storm
+        self.assertFalse(widget.icy_only(stormy))
+        self.assertEqual(widget.rate_on(hike, {**live, "alerts": [frost]}, live["days"][0], "09:30"),
+                         widget.rate_on(hike, live, live["days"][0], "09:30"))   # crops, not trails
+        tomorrow = widget.rate_on(hike, {**live, "alerts": [storm]}, live["days"][1], "08:00")
+        self.assertNotEqual(tomorrow["level"], "NOT_RECOMMENDED")                 # over by then
 
     def test_a_hike_without_live_weather_still_shows_and_links(self):
         with mock.patch.object(weather, "get_json", side_effect=RuntimeError("weather service down")):

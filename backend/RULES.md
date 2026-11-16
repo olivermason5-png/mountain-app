@@ -1,4 +1,4 @@
-# Risk Engine Rules (v1.5.0)
+# Risk Engine Rules (v1.6.0)
 
 Scope: hiking, trail running, and swimming in the White Mountains. The engine rates a planned trip section by section, for the hours the user is expected to be on each section, then rates the trip as a whole. The website and the public API both call this one engine, so people and AI agents always get the same answer.
 
@@ -20,9 +20,9 @@ The engine never outputs the word "safe."
 
 | Input | Contents |
 |---|---|
-| Route | Ordered segments, each with length, elevation gain, low and high elevation, surface (trail, slab, scramble), whether it is above treeline, and how much sun reaches it (shade, partial, open; by default open above treeline and shade below). Route-level flags for official closure and radar coverage gaps. |
+| Route | Ordered segments, each with length, elevation gain, low and high elevation, surface (trail, slab, scramble), whether it is above treeline, how much sun reaches it (shade, partial, open; by default open above treeline and shade below), and which way its hillside faces (north, east, south, west, or none when flat or mixed). Route-level flags for official closure and radar coverage gaps. |
 | Forecast | Hourly temperature (at a reference elevation), wind and gusts at the route's high point, precipitation probability, freezing level, thunder probability, visibility, freezing rain flag; and, when available, dew point, cloud cover, the sun's height and the UV index. Issue time, source models, and how much the models disagree. |
-| Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, and, when known, the snow line (the lowest elevation with snow on the ground) and the snow depth at the route's highest point below treeline (wind scours open summits, so the depth there says little). The website estimates both from the weather models' snow depth at the trailhead, the high point and two points between. |
+| Recent history | Precipitation in the last 48 hours, lowest temperature since it fell, lowest temperature in the 48 hours, and, when known, the snow line (the lowest elevation with snow on the ground) and the snow depth at the route's highest point below treeline (wind scours open summits, so the depth there says little). The website estimates both from the weather models' snow depth at the trailhead, the high point and two points between. |
 | Trail reports | Time, elevation, and observed surface: dry, wet, snow, or ice. |
 | Trip | Start time, sunset, activity, shoe tread (good, worn, unknown), traction (none, microspikes, crampons, unknown), pace factor, body weight (optional, for water), and whether heat affects the hiker more. |
 | Alerts | Active National Weather Service alerts for the area. |
@@ -36,8 +36,9 @@ Each segment's duration is AMC book time (30 minutes per mile plus 30 minutes pe
 Worked out per segment, taking the worst result:
 
 1. **Existing surface.** Trail reports from the last 72 hours within 500 ft of the segment's elevation range take priority. Without one, the engine infers: snow if the segment reaches the observed snow line; if 0.10 in or more of precipitation fell in the last 48 hours, ice if the segment has been at or below 32°F since, otherwise wet.
-2. **Precipitation before arrival and during the trip.** Any forecast hour with at least a 30% chance, from up to 48 hours before the user reaches the segment through the time they leave it: freezing rain means ice; if the segment reaches within 1,000 ft of the freezing level, snow; otherwise wet. Rain forecast overnight therefore counts toward a dry morning.
-3. **Refreeze.** A wet segment becomes ice if its temperature reaches 32°F after the last wet hour and before the user leaves it.
+2. **Lingering snow and ice** (no trail report). Snow and ice from earlier storms stay on the upper trails after the last 48 hours of weather and the models' snow depth stop showing them, and seeps freeze overnight. From October through May, a slab or scramble at any height is icy if it is at or below 32°F while the user is on it, since water seeping over bare rock freezes; and a segment reaching 3,000 ft is icy if it has been at or below 32°F up there in the last 48 hours, or will be from now until the user leaves it. From November through March the sun stays low in the south, so a north-facing segment that isn't open to the sky gets the same test from 2,000 ft. From November through April, a segment reaching 4,000 ft has at least snow, whatever the temperature. The footing reason says when the season, not the forecast, is the cause.
+3. **Precipitation before arrival and during the trip.** Any forecast hour with at least a 30% chance, from up to 48 hours before the user reaches the segment through the time they leave it: freezing rain means ice; if the segment reaches within 1,000 ft of the freezing level, snow; otherwise wet. Rain forecast overnight therefore counts toward a dry morning.
+4. **Refreeze.** A wet segment becomes ice if its temperature reaches 32°F after the last wet hour and before the user leaves it.
 
 Temperatures are adjusted to each segment's highest point at 3.5°F per 1,000 ft.
 
@@ -84,6 +85,7 @@ WBGT in shade is 0.7 × wet-bulb temperature + 0.3 × air temperature, with the 
 | NWS Blizzard, High Wind, Ice Storm, or Winter Storm Warning | Not recommended |
 | Any other NWS Warning | Serious |
 | NWS Watch or Advisory | Caution |
+| NWS Frost Advisory, Freeze Watch or Warning, Hard Freeze Watch or Warning, Fire Weather Watch, Red Flag Warning | Not rated: they are about crops and burning, not trails |
 | Estimated finish after sunset | Serious |
 | Estimated finish within 60 minutes of sunset | Caution |
 
@@ -161,6 +163,7 @@ Water quality at most wild spots is estimated from rain, not measured, so those 
 | Sun adding up to 11°F (6°C) of WBGT | Shade lowers WBGT about 0.7°C per 10% of sun blocked ("Broad Scale Spatial Modelling of Wet Bulb Globe Temperature...", IJERPH 2023); the scaling for cloud and sun height is a starting value |
 | Sun protection from UV index 3 | EPA UV index scale |
 | Water: half a liter an hour, up to a quart in the heat; not past what you sweat | REI hydration guidance; heat work/rest tables (3/4 quart from WBGT 78°F, 1 quart from 88°F); sweat follows heat production, not sex (Gagnon and Kenny) |
+| Lingering ice on freezing bare rock and above 3,000 ft (October through May), on shaded north-facing slopes above 2,000 ft (November through March), and snow above 4,000 ft (November through April) | Starting values, set on the cautious side from White Mountain practice: traction is carried from late fall to spring, and ice and snow hang on near the summits |
 | All other thresholds | Starting values, not yet validated |
 
 ## Not covered yet

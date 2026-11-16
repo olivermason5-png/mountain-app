@@ -1,6 +1,6 @@
 """Live weather for a hike: the National Weather Service forecast at its high point, plus
-the last two days of rain, sunrise and sunset, the UV index and snow on the ground from Open-Meteo,
-and the sun's height worked out for every forecast hour.
+its active alerts, the last two days of rain, sunrise and sunset, the UV index and snow on the ground
+from Open-Meteo, and the sun's height worked out for every forecast hour.
 
 Returned in the shapes the risk engine takes, so the page can send them straight
 to /v1/trips/assess and /v1/swims/assess.
@@ -29,6 +29,7 @@ STALE_MAX_S = 6 * 3600  # if the weather service stops answering, the last forec
 OPEN_METEO_CACHE_S = 2 * 3600   # recent rain, sunrise and UV change slowly, and Open-Meteo limits how often it's asked
 RATE_LIMIT_PAUSE_S = 1200       # after Open-Meteo says "too many requests", it isn't asked again for this long
 NWS_OBSERVATIONS_URL = "https://api.weather.gov/stations/{station}/observations"
+NWS_ALERTS_URL = "https://api.weather.gov/alerts/active?point={lat:.4f},{lon:.4f}"
 SUNRISE_DEG = -0.833    # the sun's center is this far below the horizon at sunrise and sunset (refraction and its size)
 FORECAST_DAYS = 4
 RETRY_WAITS_S = (2, 5)
@@ -180,6 +181,30 @@ def build_forecast(grid: dict, now: datetime, point: tuple[float, float], uv: di
     }
 
 
+def build_alerts(answer: dict) -> list[dict]:
+    """The weather service's active alerts for a point, as {"event", "onset", "ends"} with ISO times
+    (ends None when it has no set end), leaving out tests, drafts and cancellations."""
+    alerts = []
+    for feature in answer.get("features", []):
+        p = feature.get("properties", {})
+        if p.get("status") != "Actual" or p.get("messageType") == "Cancel" or not p.get("event"):
+            continue
+        alerts.append({"event": p["event"], "onset": p.get("onset") or p.get("effective"), "ends": p.get("ends")})
+    return alerts
+
+
+def alerts_between(alerts: list[dict], start: datetime, end: datetime) -> list[str]:
+    """The names of the alerts in effect at any time from start to end, each once. An alert without
+    an end time counts until the weather service lifts it."""
+    names = []
+    for alert in alerts:
+        onset = datetime.fromisoformat(alert["onset"]) if alert.get("onset") else None
+        ends = datetime.fromisoformat(alert["ends"]) if alert.get("ends") else None
+        if (onset is None or onset < end) and (ends is None or ends > start) and alert["event"] not in names:
+            names.append(alert["event"])
+    return names
+
+
 def build_periods(forecast: dict, count: int = 6) -> list[dict]:
     """The weather service's plain-language periods: Today, Tonight, Wednesday and so on."""
     periods = []
@@ -202,7 +227,7 @@ def _local(text: str) -> datetime:
 
 
 def build_history(om: dict, now: datetime) -> dict:
-    """Rain over the last 48 hours, and the coldest it has been since the last wet hour."""
+    """Rain over the last 48 hours, the coldest it has been since the last wet hour, and the coldest in all 48."""
     times = [_local(t) for t in om["hourly"]["time"]]
     rain = om["hourly"]["precipitation"]
     temps = om["hourly"]["temperature_2m"]
@@ -214,6 +239,7 @@ def build_history(om: dict, now: datetime) -> dict:
     return {
         "precip_48h_in": round(sum(rain[i] or 0 for i in window), 2),
         "min_temp_since_precip_f": round(min(temps[i] for i in since if temps[i] is not None), 1),
+        "min_temp_48h_f": round(min(temps[i] for i in window if temps[i] is not None), 1),
         "ref_elev_ft": round(om["elevation"] * FT_PER_M),
         "snow_on_ground_above_ft": None,
     }
@@ -284,6 +310,7 @@ def history_from_observations(observations: dict, station_elev_m: float, now: da
     return {
         "precip_48h_in": round(sum(rain or 0 for _, rain, _ in rows), 2),
         "min_temp_since_precip_f": round(min(t for _, _, t in since if t is not None), 1),
+        "min_temp_48h_f": round(min(t for _, _, t in rows if t is not None), 1),
         "ref_elev_ft": round(station_elev_m * FT_PER_M),
         "snow_on_ground_above_ft": None,
     }
@@ -418,6 +445,11 @@ def _fetch_weather(hike: dict, now: datetime) -> dict:
     periods = build_periods(forecast)
     built = build_forecast(grid, now, (lat, lon), build_uv(om) if om else {})
     notices = []
+    try:
+        alerts = build_alerts(get_json(NWS_ALERTS_URL.format(lat=lat, lon=lon)))
+    except (RuntimeError, ValueError, KeyError, TypeError):
+        alerts = []
+        notices.append("Weather alerts couldn't be checked, so look for any at weather.gov before you go.")
     history = None
     if om:
         try:
@@ -440,6 +472,7 @@ def _fetch_weather(hike: dict, now: datetime) -> dict:
         "now": now.isoformat(),
         "forecast": built,
         "history": history,
+        "alerts": alerts,
         "days": build_days(om, now) if om else days_from_sun((lat, lon), now),
         "periods": periods,
         "sky": periods[0]["sky"],

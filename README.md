@@ -54,6 +54,19 @@ answer carries the usual browser protections (no type sniffing, framing only by 
 for `/widget`, HTTPS only), and an outage at the weather service is logged, not shown to visitors.
 Use a long random `STATS_KEY`.
 
+## The typical outing
+
+The home page, weekend and area guides, peak lists, newsletter and widget rate every hike for the same
+outing, set for an everyday hiker rather than a seasoned one: hiking at an easygoing pace (a quarter
+longer than AMC book time, which assumes a fit hiker who doesn't stop), in shoes with good tread, with
+no microspikes or other traction (`TYPICAL_TRIP` in `backend/app/widget.py`, `TYPICAL_TRIP` in
+`frontend/app.js`). So in the cold months a snowy or icy hike rates Serious, "Better another day", and its
+reason says what gear would change that. Those hikes are rated a second time with microspikes, and the
+ones that rate Caution with them are listed apart as "Only with microspikes", so a hiker who owns them
+still has plenty to choose from. A visitor with more gear sets it in the hike page's plan.
+Active National Weather Service alerts for each hike's high point count toward the rating on the days
+they cover; frost, freeze and fire weather alerts are left out because they aren't about trails.
+
 ## Snow and ice
 
 In the same request, Open-Meteo gives the weather models' snow depth at four points on each hike: the
@@ -61,9 +74,12 @@ high point, the trailhead and two points on the way up. The lowest of them with 
 snow line, and the rating treats every section that reaches it as snowy; the depth at the highest point
 checked below treeline decides snowshoes (8 in or more), since wind scours the open summits. The rating then says what to wear on your feet (`traction_needed`:
 snowshoes, then crampons for ice on open rock, or microspikes), and the hike page shows it with the snow
-line and depth, marked as a model estimate. From October through May the site's typical outing carries
-microspikes, as hikers here do, so the home page, guides, lists and widget rate snowy hikes for a hiker
-with them, and say so wherever the rating shows. Hikes through avalanche terrain set `"avalanche_terrain": true`
+line and depth, marked as a model estimate. Snow and ice from earlier storms linger up high after the
+models stop counting them, and seeps freeze on bare rock, so from October through May open rock counts
+as icy whenever it's freezing on it during the hike, a section reaching 3,000 ft counts as icy whenever it
+has been freezing up there in the last two days or will be during the hike (from 2,000 ft on shaded
+north-facing slopes from November through March, when the low sun never reaches them), and from November through
+April a section reaching 4,000 ft counts as snowy whatever the weather. Hikes through avalanche terrain set `"avalanche_terrain": true`
 in `hikes.json` (Mount Washington and Tuckerman Ravine, by the Tuckerman Ravine Trail): from November
 through May they rate Serious at best and the page links the Mount Washington Avalanche Center forecast.
 See RULES.md.
@@ -212,7 +228,7 @@ their own sites, showing today's rating for up to four hikes, each linking to it
         width="100%" height="300" style="border:0" loading="lazy"></iframe>
 ```
 
-It rates the typical outing (hiking, standard pace, good tread, microspikes from October through May) starting at 8 AM, or the
+It rates the typical outing (see below) starting at 8 AM, or the
 next quarter hour until 11, then tomorrow at 8. Allow about 90 px of height per hike plus 70.
 The server draws it (`backend/app/widget.py`), so the host page needs no script.
 
@@ -291,8 +307,8 @@ names with Abenaki partners before adding them.
 
 ## The plan sentence
 
-The hike page opens with a typical plan filled in (hiking, the first day offered, 8 AM or the next
-start ahead today, a standard pace, good shoes, microspikes from October through May), so the hike is rated right away. Once a
+The hike page opens with a typical plan filled in (the first day offered, 8 AM or the next start
+ahead today, and the typical outing below), so the hike is rated right away. Once a
 visitor changes the plan, their usual way of going (activity, start time, pace, shoes and traction,
 not the day) is remembered in their browser and filled in on their next visit instead. Weight and
 "heat affects me more" are remembered too. Nothing is sent to the server.
@@ -351,6 +367,26 @@ always counts as open rock. On open rock, the steepness decides slab or scramble
 with `--refresh` once so the saved map data includes the mapped rock. The page marks them as estimated. To confirm a hike's sections, write them
 into `hikes.json`; `python -m importer compare <hike-id>` prints the estimate next to them.
 
+Some steep slabs, slides and scrambles sit in the woods, where the maps draw them as ordinary trail
+(Tripyramid's North Slide, the Osceola chimney, the Ammonoosuc Ravine slabs). A hike's `open_rock`
+list in `hikes.json` marks them by hand, and wins over the estimate:
+
+```
+"open_rock": [
+  {"name": "North Slide", "trail": "Mt. Tripyramid Trail", "surface": "slab", "to": "North Tripyramid", "from_ft": 2950}
+]
+```
+
+`trail` is the map's name for the trail, `surface` is `slab` or `scramble`, and the optional `to` (the
+stop or stops the leg leads to), `from_ft` and `to_ft` narrow it to part of the trail. The section is
+named after it ("North Slide on Mt. Tripyramid Trail, climbing to North Tripyramid"). The build says
+when an entry matches no part of the route. Rebuild the hike after changing it.
+
+Each build also works out which way every section faces (`facing`): the terrain is read 150 m north,
+south, east and west of each point on the route, the way the ground falls away is the way it faces, and
+a section faces the way at least half its points do (`backend/importer/aspect.py`). The hike page lists
+it with each section, and the rating uses it for ice on shaded north-facing slopes.
+
 Each build also saves places to eat from OpenStreetMap for the page's "Eat after" card: those
 within about 15 km of the trailhead (breweries, pubs and bars, restaurants, cafés, ice cream,
 bakeries, fast food, convenience stores), and local landmarks up to about 40 km away. `--refresh`
@@ -371,4 +407,9 @@ guidebook. `on_the_way` marks the ones in towns on the usual drive home from tha
 in `tools/make_picks.py`). Picks on the Beer Trail have `beer_trail: true`.
 
 Elevations come from Open-Meteo by default (fast, 90 m terrain data). Add `--elevation usgs` for
-more detailed 10 m USGS data; it is much slower because USGS limits how fast it answers.
+more detailed 10 m USGS data; it is much slower because USGS limits how fast it answers. Open-Meteo's
+free service counts every point and allows 5,000 an hour and 10,000 a day, so the build sends one
+request of up to 100 points every 10 seconds, and stops asking as soon as Open-Meteo says it's had
+enough. Every point downloaded is saved, so the next build picks up where the last one stopped. Which
+way the slopes face is an extra: a hike whose terrain can't be read is built without it, with a note,
+and a later build adds it.

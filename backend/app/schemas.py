@@ -17,6 +17,7 @@ ID_LENGTH, NAME_LENGTH, TEXT_LENGTH = 64, 200, 120
 ShortText = Annotated[str, Field(max_length=TEXT_LENGTH)]
 from risk_engine.models import (
     Activity,
+    Facing,
     Sun,
     Surface,
     SwimProfile,
@@ -37,6 +38,7 @@ class SegmentIn(BaseModel):
     surface: Surface
     above_treeline: bool
     sun: Sun | None = Field(default=None, description="Sun reaching the section; default: open above treeline, shade below")
+    facing: Facing | None = Field(default=None, description="The way the section's hillside faces; none when flat or mixed")
 
     @model_validator(mode="after")
     def check_elevations(self) -> SegmentIn:
@@ -85,6 +87,7 @@ class HistoryIn(BaseModel):
     ref_elev_ft: float
     snow_on_ground_above_ft: float | None = None
     snow_depth_in: float | None = Field(default=None, ge=0, description="Snow on the ground at the route's highest point below treeline")
+    min_temp_48h_f: float | None = Field(default=None, description="Lowest temperature in the last 48 hours, at ref_elev_ft")
 
 
 class TrailReportIn(BaseModel):

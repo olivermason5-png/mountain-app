@@ -11,6 +11,7 @@
   "id": "lonesome-lake",
   "name": "Lonesome Lake",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.34,
     "gain_ft": 1056,
     "elev_low_ft": 1775,
-    "elev_high_ft": 2782
+    "elev_high_ft": 2782,
+    "facing": "east"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.11,
     "gain_ft": 36,
     "elev_low_ft": 2723,
-    "elev_high_ft": 2759
+    "elev_high_ft": 2759,
+    "facing": "west"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 1.24,
     "gain_ft": 62,
     "elev_low_ft": 1775,
-    "elev_high_ft": 2782
+    "elev_high_ft": 2782,
+    "facing": "east"
    }
   ],
   "waypoints": [

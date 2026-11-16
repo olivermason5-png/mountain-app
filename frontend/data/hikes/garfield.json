@@ -11,6 +11,7 @@
   "id": "garfield",
   "name": "Mount Garfield",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 4.96,
     "gain_ft": 2912,
     "elev_low_ft": 1552,
-    "elev_high_ft": 4285
+    "elev_high_ft": 4285,
+    "facing": "north"
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.16,
     "gain_ft": 154,
     "elev_low_ft": 4285,
-    "elev_high_ft": 4439
+    "elev_high_ft": 4439,
+    "facing": "north"
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.16,
     "gain_ft": 0,
     "elev_low_ft": 4206,
-    "elev_high_ft": 4439
+    "elev_high_ft": 4439,
+    "facing": "north"
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 4.9,
     "gain_ft": 166,
     "elev_low_ft": 1552,
-    "elev_high_ft": 4206
+    "elev_high_ft": 4206,
+    "facing": "north"
    }
   ],
   "waypoints": [

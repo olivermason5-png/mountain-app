@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.client
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
@@ -31,10 +32,18 @@ ELEVATION_RETRY_WAITS_S = (5, 15, 30, 60, 120)
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/elevation"
 OPEN_METEO_BATCH = 100                    # the most points Open-Meteo accepts in one request
 OPEN_METEO_RETRY_WAITS_S = (5, 15, 30)
+# Open-Meteo's free service counts each point as a call, and allows 600 a minute, 5,000 an hour and
+# 10,000 a day: a full request of 100 points every 10 seconds stays inside the minute's share.
+OPEN_METEO_INTERVAL_S = 10
+_open_meteo_last = [0.0]   # when the last request went out
 FEET_PER_METER = 3.28084
 EPQS_URL = "https://epqs.nationalmap.gov/v1/json"
 USER_AGENT = "mountain-app-importer/0.1 (personal hiking conditions project)"
 NO_DATA_FT = -1000   # USGS reports missing elevation as a large negative number
+
+
+class RateLimited(RuntimeError):
+    """A service said it's been asked too often; asking again straight away only makes it worse."""
 
 
 def overpass_query(bbox: list[float]) -> str:
@@ -127,10 +136,15 @@ def fetch_open_meteo_ft(points: list[Point],
     request = urllib.request.Request(f"{OPEN_METEO_URL}?{query}", headers={"User-Agent": USER_AGENT})
     error: Exception | None = None
     for wait in (*waits_s, None):
+        time.sleep(max(0.0, _open_meteo_last[0] + OPEN_METEO_INTERVAL_S - time.monotonic()))
+        _open_meteo_last[0] = time.monotonic()
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return parse_open_meteo(json.load(response), len(points))
         except (*RETRYABLE, KeyError, ValueError) as caught:
+            if isinstance(caught, urllib.error.HTTPError) and caught.code == 429:   # waiting seconds won't help
+                raise RateLimited("Open-Meteo has had enough requests from this computer for now "
+                                  "(its free service allows 5,000 points an hour and 10,000 a day)") from caught
             error = caught
             if wait is not None:
                 print(f"\n  Open-Meteo didn't answer; trying again in {wait} seconds", flush=True)

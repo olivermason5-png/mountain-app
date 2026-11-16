@@ -11,6 +11,7 @@
   "id": "crawford",
   "name": "Mount Crawford",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 0.16,
     "gain_ft": 0,
     "elev_low_ft": 1014,
-    "elev_high_ft": 1024
+    "elev_high_ft": 1024,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.73,
     "gain_ft": 1758,
     "elev_low_ft": 1014,
-    "elev_high_ft": 2772
+    "elev_high_ft": 2772,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.22,
     "gain_ft": 210,
     "elev_low_ft": 2772,
-    "elev_high_ft": 2982
+    "elev_high_ft": 2982,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.22,
     "gain_ft": 105,
     "elev_low_ft": 2963,
-    "elev_high_ft": 3087
+    "elev_high_ft": 3087,
+    "facing": null
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.27,
     "gain_ft": 124,
     "elev_low_ft": 2910,
-    "elev_high_ft": 3087
+    "elev_high_ft": 3087,
+    "facing": null
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 0.22,
     "gain_ft": 0,
     "elev_low_ft": 2740,
-    "elev_high_ft": 2910
+    "elev_high_ft": 2910,
+    "facing": null
    },
    {
     "id": "s7",
@@ -95,7 +102,8 @@
     "length_mi": 1.72,
     "gain_ft": 0,
     "elev_low_ft": 1014,
-    "elev_high_ft": 2740
+    "elev_high_ft": 2740,
+    "facing": null
    },
    {
     "id": "s8",
@@ -107,7 +115,8 @@
     "length_mi": 0.11,
     "gain_ft": 3,
     "elev_low_ft": 1014,
-    "elev_high_ft": 1024
+    "elev_high_ft": 1024,
+    "facing": null
    }
   ],
   "waypoints": [

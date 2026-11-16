@@ -13,6 +13,7 @@ from . import config as C
 from .models import (
     Activity,
     Confidence,
+    Facing,
     Forecast,
     ForecastHour,
     Ground,
@@ -93,14 +94,37 @@ def _precip_ground(seg: Segment, hour: ForecastHour) -> Ground:
     return Ground.WET
 
 
+def _lingering_ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour],
+                      history: RecentHistory, month: int) -> tuple[Ground, str | None]:
+    """Ice and snow the cold months leave that the last 48 hours of rain and the weather models' snow
+    depth can miss, with the reason in words; DRY when none."""
+    if month in C.LINGERING_ICE_MONTHS:
+        during = [temp_at_elev(h.temp_f, h.ref_elev_ft, seg.elev_high_ft) for h in window]
+        if seg.surface is not Surface.TRAIL and min(during) <= C.FREEZING_F:
+            return Ground.ICE, "water seeping over bare rock turns to ice at these temperatures"
+        shaded_north = (seg.facing is Facing.NORTH and sun_of(seg) != "open" and month in C.NORTH_FACING_MONTHS)
+        if seg.elev_high_ft >= (C.NORTH_FACING_ICE_FT if shaded_north else C.LINGERING_ICE_FT):
+            past = history.min_temp_48h_f if history.min_temp_48h_f is not None else history.min_temp_since_precip_f
+            lows = [temp_at_elev(past, history.ref_elev_ft, seg.elev_high_ft), *during]
+            lows += [temp_at_elev(h.temp_f, h.ref_elev_ft, seg.elev_high_ft) for h in lead_in]
+            if min(lows) <= C.FREEZING_F:
+                return Ground.ICE, ("this north-facing slope gets little winter sun, so ice lingers on it" if shaded_north
+                                    else "temperatures up high dip to freezing, and ice lingers there this time of year")
+    if seg.elev_high_ft >= C.WINTER_SNOW_FT and month in C.WINTER_SNOW_MONTHS:
+        return Ground.SNOW, f"snow and ice linger above {C.WINTER_SNOW_FT:,} ft this time of year"
+    return Ground.DRY, None
+
+
 def _ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour],
-            history: RecentHistory, reports: list[TrailReport]) -> Ground:
-    """Surface state while the user is on the segment.
+            history: RecentHistory, reports: list[TrailReport], month: int) -> tuple[Ground, str | None]:
+    """Surface state while the user is on the segment, with the reason in words when it comes from
+    snow or ice lingering up high in the cold months rather than from recent or forecast weather.
 
     lead_in holds the forecast hours between now and the user's arrival, so rain
     forecast for tonight counts toward tomorrow morning's surface.
     """
-    # Existing surface: recent reports win; otherwise infer from the last 48 hours.
+    # Existing surface: recent reports win; otherwise infer from the last 48 hours and the season.
+    lingering, season = None, Ground.DRY
     if reports:
         ground = max(r.ground for r in reports)
     else:
@@ -112,11 +136,14 @@ def _ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour
             low = temp_at_elev(history.min_temp_since_precip_f, history.ref_elev_ft,
                                seg.elev_high_ft)
             ground = max(ground, Ground.ICE if low <= C.FREEZING_F else Ground.WET)
+        season, why = _lingering_ground(seg, lead_in, window, history, month)
+        if season > ground:
+            ground, lingering = season, why
 
     # Precipitation forecast before arrival or while on the segment can only make it worse.
     wet_hours = [h for h in lead_in + window if _precip_expected(h)]
-    for h in wet_hours:
-        ground = max(ground, _precip_ground(seg, h))
+    forecast = max((_precip_ground(seg, h) for h in wet_hours), default=Ground.DRY)
+    ground = max(ground, forecast)
 
     # Wet surfaces refreeze if the segment reaches freezing after the last wet hour.
     since = wet_hours[-1].start if wet_hours else None
@@ -124,7 +151,8 @@ def _ground(seg: Segment, lead_in: list[ForecastHour], window: list[ForecastHour
             temp_at_elev(h.temp_f, h.ref_elev_ft, seg.elev_high_ft) <= C.FREEZING_F
             for h in lead_in + window if since is None or h.start >= since):
         ground = Ground.ICE
-    return ground
+    # The season gives the reason only when the forecast doesn't already account for the surface.
+    return ground, (lingering if lingering and ground is season and forecast < season else None)
 
 
 def _footing_level(ground: Ground, surface: Surface, tread: Tread,
@@ -156,7 +184,7 @@ def _footing_level(ground: Ground, surface: Surface, tread: Tread,
     return level
 
 
-def _footing_hazard(seg: Segment, ground: Ground, trip: Trip) -> Hazard | None:
+def _footing_hazard(seg: Segment, ground: Ground, trip: Trip, why: str | None = None) -> Hazard | None:
     level = _footing_level(ground, seg.surface, trip.tread, trip.traction, trip.activity)
     if level is Level.FAVORABLE:
         return None
@@ -167,7 +195,7 @@ def _footing_hazard(seg: Segment, ground: Ground, trip: Trip) -> Hazard | None:
         if alt < level:
             change_if = f"Drops to {label(alt)} with {text}."
             break
-    message = (f"{_GROUND_TEXT[ground]} likely on {_SURFACE_TEXT[seg.surface]} "
+    message = (f"{_GROUND_TEXT[ground]} likely on {_SURFACE_TEXT[seg.surface]}{f': {why}' if why else ''} "
                f"(tread: {trip.tread.value}, traction: {trip.traction.value}).")
     return Hazard("FOOTING", level, message, change_if)
 
@@ -324,6 +352,8 @@ def _route_hazards(route: Route, alerts: Iterable[str], trip: Trip,
                               "Only with avalanche training and gear, on a day the forecast allows; "
                               "otherwise pick a route that avoids the ravines."))
     for event in alerts:
+        if event in C.ALERTS_IGNORED:
+            continue
         if event in C.ALERTS_NOT_RECOMMENDED:
             level = Level.NOT_RECOMMENDED
         elif event.endswith("Warning"):
@@ -433,18 +463,18 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
     assessments: list[SegmentAssessment] = []
     any_precip = False
     max_uv = 0.0   # highest UV index while on sections open to the sun
-    clock = trip.start
+    walked = trip.start   # when the user reaches each segment
     for seg in route.segments:
-        enter = clock
-        clock = enter + timedelta(minutes=book_minutes(seg, trip.pace_factor))
-        window = hours_overlapping(forecast.hours, enter, clock)
+        enter = walked
+        walked = enter + timedelta(minutes=book_minutes(seg, trip.pace_factor))
+        window = hours_overlapping(forecast.hours, enter, walked)
 
         if stale or not window:
             reason = (f"Forecast is {forecast_age.total_seconds() / 3600:.0f} hours old; "
                       f"ratings need one under {C.FORECAST_MAX_AGE_H} hours."
                       if stale else "No forecast covers the time you would be on this section.")
             assessments.append(SegmentAssessment(
-                segment_id=seg.id, enter=enter, exit=clock, level=None,
+                segment_id=seg.id, enter=enter, exit=walked, level=None,
                 confidence=Confidence.LOW, ground=None, unknown_reason=reason))
             continue
 
@@ -452,9 +482,9 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
         seg_reports = _reports_for(seg, reports, now)
         lead_in = [h for h in forecast.hours
                    if enter - timedelta(hours=48) <= h.start and h.start + timedelta(hours=1) <= enter]
-        ground = _ground(seg, lead_in, window, history, seg_reports)
+        ground, why = _ground(seg, lead_in, window, history, seg_reports, enter.month)
         cold, coldest = _cold_hazard(seg, window)
-        hazards = [h for h in (_footing_hazard(seg, ground, trip), _wind_hazard(seg, window),
+        hazards = [h for h in (_footing_hazard(seg, ground, trip, why), _wind_hazard(seg, window),
                                cold, _heat_hazard(seg, window, trip), _thunder_hazard(seg, window),
                                _visibility_hazard(seg, window)) if h]
         if sun_of(seg) != "shade":
@@ -471,10 +501,10 @@ def evaluate(route: Route, forecast: Forecast, history: RecentHistory,
 
         hazards.sort(key=lambda h: h.level, reverse=True)
         assessments.append(SegmentAssessment(
-            segment_id=seg.id, enter=enter, exit=clock, level=level, confidence=confidence,
+            segment_id=seg.id, enter=enter, exit=walked, level=level, confidence=confidence,
             ground=ground, hazards=hazards, min_wind_chill_f=coldest))
 
-    finish = clock
+    finish = walked
     latest_start = trip.sunset - (finish - trip.start) - timedelta(minutes=C.DAYLIGHT_BUFFER_MIN)
     route_hazards = _route_hazards(route, alerts, trip, finish, latest_start)
 

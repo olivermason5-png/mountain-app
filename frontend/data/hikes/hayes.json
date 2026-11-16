@@ -24,7 +24,8 @@
     "length_mi": 2.32,
     "gain_ft": 1765,
     "elev_low_ft": 804,
-    "elev_high_ft": 2569
+    "elev_high_ft": 2569,
+    "facing": null
    },
    {
     "id": "s2",
@@ -36,7 +37,8 @@
     "length_mi": 2.32,
     "gain_ft": 0,
     "elev_low_ft": 804,
-    "elev_high_ft": 2569
+    "elev_high_ft": 2569,
+    "facing": null
    }
   ],
   "waypoints": [

@@ -90,9 +90,20 @@ function tripRequest(trip) {
     forecast: peak.forecast,
     history: peak.history,
     reports: peak.reports,
-    alerts: [],
+    alerts: alertsBetween(peak.alerts, trip.start, trip.sunset),
     trip,
   };
+}
+
+// The names of the weather service alerts in effect at any time from start to end (ISO times), each
+// once; an alert without an end time counts until it's lifted (alerts_between in the server's weather.py).
+function alertsBetween(alerts, start, end) {
+  const from = Date.parse(start), to = Date.parse(end);
+  const names = new Set();
+  for (const a of alerts ?? []) {
+    if ((!a.onset || Date.parse(a.onset) < to) && (!a.ends || Date.parse(a.ends) > from)) names.add(a.event);
+  }
+  return [...names];
 }
 
 // ---------- static sections
@@ -370,7 +381,7 @@ function renderRoute() {
           el("span", { class: "route-section-name" }, s.name), " ",
           el("span", { class: "route-level" }),
           el("span", { class: "route-section-meta" }, `${s.length_mi} mi, ${feet(s.elev_low_ft)} to ${feet(s.elev_high_ft)}` +
-            `${s.above_treeline ? ", exposed" : ""}${s.review ? " (estimated)" : ""}`));
+            `${s.facing ? `, faces ${s.facing}` : ""}${s.above_treeline ? ", exposed" : ""}${s.review ? " (estimated)" : ""}`));
         button.addEventListener("click", () => showSection(i));
         return el("li", {}, button);
       })),
@@ -469,6 +480,7 @@ function pointDetail(mi) {
     el("span", {}, `Mile ${mi.toFixed(1)} · ${feet(ft)} · ${plan ? `about ${clock(iso)}` : `now, ${clock(iso)}`}`),
     el("span", {}, conditions
       ? `${conditions.label}, ${Math.round(conditions.tempF)}°F${SUN_TEXT[peak.route.segments[i].sun] ?? ""}`
+        + (peak.route.segments[i].facing ? `, faces ${peak.route.segments[i].facing}` : "")
       : "No forecast for this time"),
     plan ? null : el("span", { class: "detail-hint" }, "Fill in your plan to see each section's rating and time"),
   ].filter(Boolean);
@@ -1012,7 +1024,7 @@ function renderVerdict(result, day) {
     kind = "moon";
     note = latest < Date.parse(peak.now)
       ? "That's after dark, and it's too late today for a daylight finish; a morning start works better."
-      : `That's after dark. Bring a headlamp, or start by ${clock(result.latest_start)} to finish with an hour of daylight to spare.`;
+      : `That's after dark. Start by ${clock(result.latest_start)} to finish with an hour of daylight to spare, or pick a shorter hike.`;
   } else if (start > latest) {
     kind = "sunset";
     note = `That's close to sunset. Starting by ${clock(result.latest_start)} leaves an hour to spare.`;
@@ -1216,6 +1228,9 @@ function winterNote(result) {
   const open = peak.route.segments.some((s) => s.above_treeline);
   const parts = [snowy ? `Snow on the ground ${where}${depth ? `, about ${depth} in deep in the woods up high` : ""}.` : "Snow or ice likely on the way."];
   if (snowy && open) parts.push("Above treeline the wind scours and packs it, so expect ice, hard crust and drifts.");
+  const shadedNorth = result.segments.some((a, i) => a.ground && a.ground !== "DRY" && a.ground !== "WET"
+    && peak.route.segments[i].facing === "north");
+  if (shadedNorth) parts.push("Expect the most ice on the north-facing stretches, which the winter sun barely reaches.");
   if (words.length) parts.push(`Bring ${words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0]}.`);
   if (snowy) parts.push("The depth is a weather-model estimate, so check recent trail reports too.");
   return el("p", { class: "verdict-winter" }, el("strong", {}, "Snow and ice: "), parts.join(" "));
@@ -2830,10 +2845,20 @@ function usableSaved(name, saved) {
   return PLAN_CHOICES[name].options.some(([value]) => value === saved);
 }
 
+// Until November 2026 the typical outing carried microspikes from October through May and went at book
+// time, and a plan saved then kept them whether or not the hiker chose them; those two parts are dropped
+// once, so the hiker's next plan starts from the current typical outing.
+const USUAL_VERSION = "2";
+
 // Puts back what this browser remembers; says whether the hiker's usual plan was among it.
 function restoreFields(form) {
   let usual = false;
   try {
+    if (localStorage.getItem("usual-version") !== USUAL_VERSION) {
+      localStorage.removeItem("usual-traction");
+      localStorage.removeItem("usual-pace");
+      localStorage.setItem("usual-version", USUAL_VERSION);
+    }
     for (const name of REMEMBERED) {
       const field = form.elements[name];
       const saved = localStorage.getItem(`plan-${name}`);
@@ -2855,16 +2880,12 @@ function restoreFields(form) {
 // Each rating request gets a number, so an older answer that arrives late doesn't overwrite a newer one.
 let tripSeq = 0;
 
-// Before a plan is filled in, the alert line still warns about today's conditions: it rates a typical
-// outing (the first day offered, starting at 8 AM or the next start ahead, a standard pace, good shoes,
-// microspikes in the months hikers here carry them) and shows only its alerts, with no rating. A plan,
-// once complete, takes over the line.
-// The typical outing's traction: microspikes from October through May, as the rating's gear list says
-// (TRACTION_MONTHS in the risk engine's config), otherwise none.
-const TRACTION_MONTHS = new Set([10, 11, 12, 1, 2, 3, 4, 5]);
-function typicalTraction(date) {
-  return TRACTION_MONTHS.has(Number(date.slice(5, 7))) ? "microspikes" : "none";
-}
+// Before a plan is filled in, the alert line still warns about today's conditions: it rates the typical
+// outing (the first day offered, starting at 8 AM or the next start ahead) and shows only its alerts,
+// with no rating. A plan, once complete, takes over the line.
+// The typical outing, the same one the home page, guides, lists and widget rate (TYPICAL_TRIP in the
+// server's widget.py): an everyday hiker at an easygoing pace, in good shoes, with no microspikes.
+const TYPICAL_TRIP = { activity: "hike", pace: "1.25", tread: "good", ankle: "low", traction: "none" };
 
 // The typical outing's first day and start: 8 AM, or the next start still ahead today.
 function typicalStart() {
@@ -2872,16 +2893,14 @@ function typicalStart() {
   return { date, start: isToday(date) && earliestToday() > "08:00" ? earliestToday() : "08:00" };
 }
 
-// Fills every empty part of the plan with the typical outing (hiking, the first day offered, its
-// typical start, a standard pace, good shoes, its traction), so the page rates the hike as soon as it
-// opens. A pace remembered from an earlier visit is kept. The note says it's a starting point, until
-// the plan is changed.
+// Fills every empty part of the plan with the typical outing (the first day offered, its typical start,
+// and TYPICAL_TRIP), so the page rates the hike as soon as it opens. A plan remembered from an earlier
+// visit is kept. The note says it's a starting point, until the plan is changed.
 function fillTypicalPlan(form, usual = false) {
   const { date, start } = typicalStart();
   if (!date) return;
   const [h, m] = start.split(":").map(Number);
-  const typical = { activity: "hike", day: date, time: `${h % 12 || 12}:${String(m).padStart(2, "0")}`,
-                    half: h >= 12 ? "pm" : "am", pace: "1", tread: "good", ankle: "low", traction: typicalTraction(date) };
+  const typical = { ...TYPICAL_TRIP, day: date, time: `${h % 12 || 12}:${String(m).padStart(2, "0")}`, half: h >= 12 ? "pm" : "am" };
   for (const key of PLAN_ORDER) {
     if (!form.elements[key].value) form.elements[key].value = typical[key];
     showChoice(form, key);
@@ -2890,7 +2909,7 @@ function fillTypicalPlan(form, usual = false) {
   const note = document.getElementById("plan-typical");
   note.textContent = usual
     ? "Filled in with your plan from last time. Change any underlined part to fit today."
-    : "We started you with a typical plan, so the hike is rated right away. Change any underlined part to fit yours.";
+    : "We started you with a plan for an everyday hiker: an easygoing pace, good shoes and no microspikes. Change any underlined part to fit yours.";
   note.hidden = false;
 }
 
@@ -2901,8 +2920,8 @@ async function conditionAlerts(form) {
   if (!day) return;
   try {
     const result = await postJson("/v1/trips/assess", tripRequest({
-      start: withClock(day.sunset, start), sunset: day.sunset, activity: "hike", tread: "good", traction: typicalTraction(date),
-      weight_lb: null, pace_factor: 1, heat_sensitive: false,
+      start: withClock(day.sunset, start), sunset: day.sunset, activity: TYPICAL_TRIP.activity, tread: TYPICAL_TRIP.tread,
+      traction: TYPICAL_TRIP.traction, weight_lb: null, pace_factor: Number(TYPICAL_TRIP.pace), heat_sensitive: false,
     }));
     if (seq === tripSeq && missingChoices(form).length) {
       renderTripAlerts(result);
@@ -3029,6 +3048,7 @@ function withLiveWeather(hike, live, swims, picks, netc) {
     periods: live.periods,
     forecast: live.forecast,
     history: live.history,
+    alerts: live.alerts ?? [],
     attribution: `${hike.attribution} ${live.sources}`,
     weatherNotice: live.notice || "",
   };

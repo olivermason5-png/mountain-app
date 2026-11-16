@@ -11,6 +11,7 @@
   "id": "moosilauke",
   "name": "Mount Moosilauke",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 3.14,
     "gain_ft": 2285,
     "elev_low_ft": 2425,
-    "elev_high_ft": 4547
+    "elev_high_ft": 4547,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 0.26,
     "gain_ft": 95,
     "elev_low_ft": 4547,
-    "elev_high_ft": 4642
+    "elev_high_ft": 4642,
+    "facing": null
    },
    {
     "id": "s3",
@@ -47,7 +50,8 @@
     "length_mi": 0.15,
     "gain_ft": 66,
     "elev_low_ft": 4642,
-    "elev_high_ft": 4708
+    "elev_high_ft": 4708,
+    "facing": null
    },
    {
     "id": "s4",
@@ -59,7 +63,8 @@
     "length_mi": 0.15,
     "gain_ft": 69,
     "elev_low_ft": 4708,
-    "elev_high_ft": 4777
+    "elev_high_ft": 4777,
+    "facing": null
    },
    {
     "id": "s5",
@@ -71,7 +76,8 @@
     "length_mi": 0.2,
     "gain_ft": 0,
     "elev_low_ft": 4685,
-    "elev_high_ft": 4777
+    "elev_high_ft": 4777,
+    "facing": null
    },
    {
     "id": "s6",
@@ -83,7 +89,8 @@
     "length_mi": 0.15,
     "gain_ft": 0,
     "elev_low_ft": 4642,
-    "elev_high_ft": 4685
+    "elev_high_ft": 4685,
+    "facing": null
    },
    {
     "id": "s7",
@@ -95,7 +102,8 @@
     "length_mi": 0.26,
     "gain_ft": 0,
     "elev_low_ft": 4455,
-    "elev_high_ft": 4642
+    "elev_high_ft": 4642,
+    "facing": null
    },
    {
     "id": "s8",
@@ -107,7 +115,8 @@
     "length_mi": 3.09,
     "gain_ft": 186,
     "elev_low_ft": 2425,
-    "elev_high_ft": 4455
+    "elev_high_ft": 4455,
+    "facing": null
    }
   ],
   "waypoints": [

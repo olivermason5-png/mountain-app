@@ -11,6 +11,7 @@
   "id": "stinson",
   "name": "Stinson Mountain",
   "closed": false,
+  "avalanche_terrain": false,
   "radar_gap": false,
   "segments": [
    {
@@ -23,7 +24,8 @@
     "length_mi": 1.85,
     "gain_ft": 1283,
     "elev_low_ft": 1519,
-    "elev_high_ft": 2802
+    "elev_high_ft": 2802,
+    "facing": null
    },
    {
     "id": "s2",
@@ -35,7 +37,8 @@
     "length_mi": 1.78,
     "gain_ft": 0,
     "elev_low_ft": 1519,
-    "elev_high_ft": 2802
+    "elev_high_ft": 2802,
+    "facing": null
    }
   ],
   "waypoints": [
